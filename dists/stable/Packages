@@ -1088,6 +1088,19 @@ Size: 869835
 SHA256: e8d25eb1f7492669b7567635bd191682bc736839dc1f841dd20aa7aa71f2818e
 Filename: stable-x86_64/isl25_0.25-r2_x86_64.tpkg
 
+Package: iwx-firmware
+Version: 20241210
+Type: legacy
+Architecture: all
+Section: kernel
+License: Intel firmware licence (redistributable, see LICENCE.iwlwifi_firmware)
+Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+Description: Firmware for Intel Wi-Fi 6/6E AX200, AX201, AX210, AX211 and 9560 adapters (iwx driver)
+Installed-Size: 17135
+Size: 6798685
+SHA256: 301a95df2deb8ac0f2074ebdfc5186888d839ae5d00da0d0c3bb0e023a0018df
+Filename: stable-x86_64/iwx-firmware_20241210_x86_64.tpkg
+
 Package: jansson
 Version: 2.14-r4
 Type: legacy
