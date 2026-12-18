@@ -4,8 +4,8 @@ The default package repository of [FreeTNU](https://github.com/tnuproject/freetn
 
 The build tools and recipes are under the [BSD-2-Clause license](LICENSE).
 Each package keeps its own upstream license (shown in its `License:` field).
-This repository is developed inside the FreeTNU monorepo (`universev2/`) and
-mirrored here with `git subtree`.
+FreeTNU's build clones this repository into its `universev2/` directory
+(`make universe`), and that directory is git-ignored in FreeTNU.
 
 Layout (what `tpkg` expects):
 
