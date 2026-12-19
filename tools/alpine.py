@@ -65,7 +65,16 @@ def load_index():
 def dep_name(d):
     return re.split(r"[=<>~]", d.lstrip("!"))[0]
 
+# FreeTNU has no udevd: eudev's libudev reports devices as uninitialized
+# (no /run/udev/data), so libinput would ignore every input device.
+# libudev-zero implements the same ABI straight from sysfs.
+REPLACE = {"eudev-libs": "libudev-zero"}
+
 def resolve_one(d, pkgs, prov):
+    n = _resolve(d, pkgs, prov)
+    return REPLACE.get(n, n)
+
+def _resolve(d, pkgs, prov):
     n = dep_name(d)
     if n in pkgs: return n
     c = prov.get(n)

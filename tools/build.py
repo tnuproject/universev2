@@ -97,9 +97,13 @@ class Builder:
         for i, n in enumerate(names, 1):
             p = pkgs[n]
             fn = asset_name(n, p.version)
+            deps = [d for d in alpine.direct_deps(n, pkgs, prov)]
             if os.path.exists(os.path.join(self.assets, fn)) and os.path.exists(os.path.join(self.assets, fn + ".meta")):
-                self.index[n] = eval(open(os.path.join(self.assets, fn + ".meta")).read())
-                continue
+                m = eval(open(os.path.join(self.assets, fn + ".meta")).read())
+                # rebuilt when the dependency mapping changed (alpine.REPLACE)
+                if m.get("Depends", "") == ", ".join(deps):
+                    self.index[n] = m
+                    continue
             print(f"[{i}/{total}] {n} {p.version}", flush=True)
             apk = alpine.fetch_apk(p)
             members, ctrl = alpine.apk_members(apk)
@@ -111,7 +115,6 @@ class Builder:
                 elif m.issym(): files.append({"path": name, "type": "symlink", "link": m.linkname, "mode": 0o777})
                 elif m.islnk(): files.append({"path": name, "type": "hardlink", "link": m.linkname.lstrip("./")})
                 elif m.isfile(): files.append({"path": name, "type": "file", "data": data, "mode": m.mode & 0o7777})
-            deps = [d for d in alpine.direct_deps(n, pkgs, prov)]
             meta = {
                 "Package": n, "Version": p.version, "Type": "legacy", "Architecture": "x86_64", "Section": section_of(p),
                 "Depends": ", ".join(deps), "Description": p.desc, "Homepage": p.url, "License": p.license,
