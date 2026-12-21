@@ -83,11 +83,35 @@ SERVICES = {
                                  "exec /usr/bin/node_exporter\n"),
 }
 
+NGINX_DEFAULT = """# FreeTNU: the default site serves /var/www/localhost/htdocs
+server {
+	listen 80 default_server;
+	listen [::]:80 default_server;
+	root /var/www/localhost/htdocs;
+	index index.html index.htm;
+	location / {
+		try_files $uri $uri/ =404;
+	}
+}
+"""
+WELCOME = """<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Welcome to FreeTNU</title></head>
+<body style="font-family: sans-serif; max-width: 40em; margin: 4em auto">
+<h1>It works!</h1>
+<p>This web server runs on <b>FreeTNU</b>. Its pages are in <code>/var/www/localhost/htdocs</code>;
+the configuration is in <code>/etc/nginx</code> (nginx) or <code>/etc/apache2</code> (Apache).</p>
+</body></html>
+"""
+
 def service_files(name):
     """bootd unit + start script for a server package (see SERVICES)"""
     sv = SERVICES.get(name)
     if not sv: return []
     unit, user, uid, home, script = sv
+    extra = []
+    if name == "nginx":
+        extra = [{"path": "var/www/localhost/htdocs", "type": "dir", "mode": 0o755},
+                 {"path": "var/www/localhost/htdocs/index.html", "type": "file", "data": WELCOME.encode(), "mode": 0o644}]
     text = (f"[Service]\nDescription={unit} ({name})\nType=simple\nRestart=on-failure\n"
             f"Exec=/bin/tsh /usr/libexec/freetnu/svc/{unit}\n"
             # a server installed from the repository starts only when asked:
@@ -99,7 +123,7 @@ def service_files(name):
         {"path": "usr/libexec/freetnu/svc", "type": "dir", "mode": 0o755},
         {"path": f"usr/libexec/freetnu/svc/{unit}", "type": "file", "mode": 0o755,
          "data": f"#!/bin/tsh\n# bootd start script for {unit} (FreeTNU): stays in the foreground\n{script}".encode()},
-    ]
+    ] + extra
 
 def adduser_script(name):
     """the daemon's system user and group, if the package needs one"""
@@ -210,6 +234,10 @@ class Builder:
                 "Depends": ", ".join(deps), "Description": p.desc, "Homepage": p.url, "License": p.license,
                 "Origin": f"alpine/{p.branch}/{p.repo}/{p.origin or n}",
             }
+            if n == "nginx":
+                # Alpine's default site answers 404 to everything: serve a welcome page
+                for f in files:
+                    if f["path"] == "etc/nginx/http.d/default.conf": f["data"] = NGINX_DEFAULT.encode()
             files += service_files(n)
             self.write_tpkg(meta, files, postinst_of(n))
 

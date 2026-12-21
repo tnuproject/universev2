@@ -9579,9 +9579,9 @@ Description: HTTP and reverse proxy server (stable version)
 Homepage: https://www.nginx.org/
 License: BSD-2-Clause
 Origin: alpine/v3.21/main/nginx
-Installed-Size: 1005
-Size: 448948
-SHA256: 84c757a897de565634f289da7d7dfd0fe999d8e293d0beec55a50f3719868f8f
+Installed-Size: 1006
+Size: 449129
+SHA256: cccb3ece3544689b39e0652c1432eb7c08a55982bd6c46c85fa8c87e0c64a3d7
 Filename: stable-x86_64/nginx_1.26.3-r6_x86_64.tpkg
 
 Package: nmap
