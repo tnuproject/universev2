@@ -41,6 +41,20 @@ def section_of(p):
 def stanza(m):
     return "".join(f"{k}: {v}\n" for k, v in m.items() if v not in (None, ""))
 
+def postinst_of(name):
+    """Install scripts for ported packages whose Alpine .post-install does
+    something tpkg must repeat (run by /bin/tsh after unpacking)."""
+    m = re.fullmatch(r"openjdk(\d+)-jre-headless", name)
+    if m:
+        v = m.group(1)
+        # /usr/bin/java (java-common) points into /usr/lib/jvm/default-jvm:
+        # the newest JDK installed becomes the default
+        # (newest wins: 25 replaces an older default, older ones only fill a gap)
+        if int(v) >= 25:
+            return {"postinst": f"rm -f /usr/lib/jvm/default-jvm\nln -s java-{v}-openjdk /usr/lib/jvm/default-jvm\n"}
+        return {"postinst": f"test -e /usr/lib/jvm/default-jvm || ln -s java-{v}-openjdk /usr/lib/jvm/default-jvm\n"}
+    return None
+
 class Builder:
     def __init__(self, out):
         self.out = out
@@ -121,7 +135,7 @@ class Builder:
                 "Depends": ", ".join(deps), "Description": p.desc, "Homepage": p.url, "License": p.license,
                 "Origin": f"alpine/{p.branch}/{p.repo}/{p.origin or n}",
             }
-            self.write_tpkg(meta, files)
+            self.write_tpkg(meta, files, postinst_of(n))
 
     # --------------------------------------------------------------- recipes
     def recipes(self, only=None):

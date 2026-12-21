@@ -9207,8 +9207,8 @@ Homepage: https://github.com/openjdk/jdk21u
 License: GPL-2.0-with-classpath-exception
 Origin: alpine/v3.21/community/openjdk21
 Installed-Size: 192254
-Size: 65605216
-SHA256: a7aa02424e2d07779151c3fe78accbd63cf899134c48732c73af1771bd00a10b
+Size: 65605405
+SHA256: c9c1fb2138e509d0e085c21844423f12b03b94639a3231d4058eabaa970508bb
 Filename: stable-x86_64/openjdk21-jre-headless_21.0.10_p7-r0_x86_64.tpkg
 
 Package: openjdk25-jdk
@@ -9266,8 +9266,8 @@ Homepage: https://github.com/openjdk/jdk25u
 License: GPL-2.0-with-classpath-exception
 Origin: alpine/v3.25/community/openjdk25
 Installed-Size: 232866
-Size: 80111149
-SHA256: 16863b9fc33ca6071427312fb5ef3150dadb5cacc4ee6dc6860703850be340ed
+Size: 80111302
+SHA256: dd0f937b2d1f0abaf05b39e48ff363591b93cfbb8f03761a980d9dfcaec69378
 Filename: stable-x86_64/openjdk25-jre-headless_25.0.5.1_p2-r1_x86_64.tpkg
 
 Package: openjdk8-jre
