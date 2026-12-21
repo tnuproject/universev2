@@ -7370,6 +7370,21 @@ Size: 1470964
 SHA256: 1fd78e42b39278a34b2a114201edd6b082558244d0a48e2ed6b65a5afdab19c9
 Filename: stable-x86_64/networkmanager_1.50.2-r0_x86_64.tpkg
 
+Package: networkmanager-cli
+Version: 1.50.2-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: networkmanager, musl, glib, libintl, libnm, readline
+Description: Network Management daemon (command line interface)
+Homepage: https://wiki.gnome.org/Projects/NetworkManager
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/networkmanager
+Installed-Size: 732
+Size: 258775
+SHA256: 5d145e79b7ac56d4bd0c116f87ab7f6011968c8e049c0820fb50274db13611a4
+Filename: stable-x86_64/networkmanager-cli_1.50.2-r0_x86_64.tpkg
+
 Package: networkmanager-qt
 Version: 6.8.0-r0
 Type: legacy
