@@ -41,9 +41,84 @@ def section_of(p):
 def stanza(m):
     return "".join(f"{k}: {v}\n" for k, v in m.items() if v not in (None, ""))
 
+# Server daemons: a bootd unit (disabled until `bootctl enable NAME`) and a
+# start script that keeps the daemon in the foreground, plus the system user
+# Alpine's pre-install would create (uids 130+: 101/102 are messagebus and
+# sddm in the base system). name: (unit, user, uid, home, script)
+SERVICES = {
+    "nginx": ("nginx", "nginx", 130, "/var/lib/nginx",
+              "mkdir -p /run/nginx /var/lib/nginx/tmp /var/log/nginx\nchown nginx /var/lib/nginx/tmp\nexec /usr/sbin/nginx -g 'daemon off;'\n"),
+    "apache2": ("apache2", "apache", 131, "/var/www",
+                "mkdir -p /run/apache2 /var/log/apache2\nexec /usr/sbin/httpd -DFOREGROUND\n"),
+    "lighttpd": ("lighttpd", "lighttpd", 132, "/var/www/localhost",
+                 "mkdir -p /run/lighttpd /var/log/lighttpd\nchown lighttpd /var/log/lighttpd\nexec /usr/sbin/lighttpd -D -f /etc/lighttpd/lighttpd.conf\n"),
+    "caddy": ("caddy", "caddy", 133, "/var/lib/caddy",
+              "mkdir -p /var/lib/caddy\nexec /usr/sbin/caddy run --config /etc/caddy/Caddyfile --adapter caddyfile\n"),
+    "haproxy": ("haproxy", "haproxy", 134, "/var/lib/haproxy",
+                "mkdir -p /run/haproxy /var/lib/haproxy\nexec /usr/sbin/haproxy -W -db -f /etc/haproxy/haproxy.cfg\n"),
+    "php83-fpm": ("php-fpm83", "nobody", 0, "",
+                  "mkdir -p /run/php-fpm83 /var/log/php83\nexec /usr/sbin/php-fpm83 -F\n"),
+    "openssh-server": ("sshd", "sshd", 22, "/var/empty",
+                       "mkdir -p /var/empty /run/sshd\ntest -e /etc/ssh/ssh_host_ed25519_key || /usr/bin/ssh-keygen -A\nexec /usr/sbin/sshd -D -e\n"),
+    "mariadb": ("mariadb", "mysql", 135, "/var/lib/mysql",
+                "mkdir -p /run/mysqld /var/lib/mysql\nchown mysql /run/mysqld /var/lib/mysql\n"
+                "test -d /var/lib/mysql/mysql || /usr/bin/mariadb-install-db --user=mysql --datadir=/var/lib/mysql --skip-test-db\n"
+                "exec /usr/bin/mariadbd --user=mysql --datadir=/var/lib/mysql\n"),
+    "postgresql17": ("postgresql", "postgres", 70, "/var/lib/postgresql",
+                     "mkdir -p /run/postgresql /var/lib/postgresql/17\nchown postgres /run/postgresql /var/lib/postgresql /var/lib/postgresql/17\n"
+                     "test -f /var/lib/postgresql/17/data/PG_VERSION || su postgres -c '/usr/bin/initdb -D /var/lib/postgresql/17/data'\n"
+                     "exec su postgres -c '/usr/bin/postgres -D /var/lib/postgresql/17/data'\n"),
+    "redis": ("redis", "redis", 136, "/var/lib/redis",
+              "mkdir -p /var/lib/redis /run/redis\nchown redis /var/lib/redis /run/redis\nexec /usr/bin/redis-server /etc/redis.conf --daemonize no --dir /var/lib/redis\n"),
+    "memcached": ("memcached", "memcached", 137, "/dev/null", "exec /usr/bin/memcached -u memcached\n"),
+    "dnsmasq": ("dnsmasq", "dnsmasq", 138, "/dev/null", "exec /usr/sbin/dnsmasq -k\n"),
+    "unbound": ("unbound", "unbound", 139, "/etc/unbound", "exec /usr/sbin/unbound -d\n"),
+    "vsftpd": ("vsftpd", "ftp", 140, "/var/lib/ftp", "mkdir -p /var/lib/ftp /var/empty\nexec /usr/sbin/vsftpd /etc/vsftpd/vsftpd.conf\n"),
+    "samba-server": ("smbd", "nobody", 0, "", "mkdir -p /run/samba /var/log/samba\nexec /usr/sbin/smbd -F --no-process-group\n"),
+    "mosquitto": ("mosquitto", "mosquitto", 141, "/var/empty", "exec /usr/sbin/mosquitto -c /etc/mosquitto/mosquitto.conf\n"),
+    "squid": ("squid", "squid", 142, "/var/cache/squid",
+              "mkdir -p /var/cache/squid /var/log/squid /run/squid\nchown squid /var/cache/squid /var/log/squid /run/squid\nexec /usr/sbin/squid -N -f /etc/squid/squid.conf\n"),
+    "cronie": ("crond", "", 0, "", "exec /usr/sbin/crond -n\n"),
+    "prometheus-node-exporter": ("node-exporter", "prometheus", 143, "/var/lib/prometheus",
+                                 "exec /usr/bin/node_exporter\n"),
+}
+
+def service_files(name):
+    """bootd unit + start script for a server package (see SERVICES)"""
+    sv = SERVICES.get(name)
+    if not sv: return []
+    unit, user, uid, home, script = sv
+    text = (f"[Service]\nDescription={unit} ({name})\nType=simple\nRestart=on-failure\n"
+            f"Exec=/bin/tsh /usr/libexec/freetnu/svc/{unit}\n"
+            # a server installed from the repository starts only when asked:
+            # sudo bootctl enable {unit}; sudo bootctl start {unit}
+            "Enabled=no\n")
+    return [
+        {"path": "etc/bootd/services", "type": "dir", "mode": 0o755},
+        {"path": f"etc/bootd/services/65-{unit}.service", "type": "file", "data": text.encode(), "mode": 0o644},
+        {"path": "usr/libexec/freetnu/svc", "type": "dir", "mode": 0o755},
+        {"path": f"usr/libexec/freetnu/svc/{unit}", "type": "file", "mode": 0o755,
+         "data": f"#!/bin/tsh\n# bootd start script for {unit} (FreeTNU): stays in the foreground\n{script}".encode()},
+    ]
+
+def adduser_script(name):
+    """the daemon's system user and group, if the package needs one"""
+    sv = SERVICES.get(name)
+    if not sv or not sv[2]: return ""
+    _, user, uid, home, _ = sv
+    # postgres runs its commands through su -c, which needs a real shell
+    shell = "/bin/sh" if user == "postgres" else "/bin/false"
+    return (f"grep -q '^{user}:' /etc/group || echo '{user}:x:{uid}:' >> /etc/group\n"
+            f"grep -q '^{user}:' /etc/passwd || echo '{user}:x:{uid}:{uid}:{user}:{home}:{shell}' >> /etc/passwd\n"
+            f"grep -q '^{user}:' /etc/shadow || echo '{user}:!:0:0:99999:7:::' >> /etc/shadow\n")
+
 def postinst_of(name):
     """Install scripts for ported packages whose Alpine .post-install does
     something tpkg must repeat (run by /bin/tsh after unpacking)."""
+    if adduser_script(name):
+        return {"postinst": adduser_script(name) + f"echo 'To start it: sudo bootctl enable {SERVICES[name][0]} && sudo bootctl start {SERVICES[name][0]}'\n"}
+    if name in SERVICES:
+        return {"postinst": f"echo 'To start it: sudo bootctl enable {SERVICES[name][0]} && sudo bootctl start {SERVICES[name][0]}'\n"}
     m = re.fullmatch(r"openjdk(\d+)-jre-headless", name)
     if m:
         v = m.group(1)
@@ -135,6 +210,7 @@ class Builder:
                 "Depends": ", ".join(deps), "Description": p.desc, "Homepage": p.url, "License": p.license,
                 "Origin": f"alpine/{p.branch}/{p.repo}/{p.origin or n}",
             }
+            files += service_files(n)
             self.write_tpkg(meta, files, postinst_of(n))
 
     # --------------------------------------------------------------- recipes

@@ -655,6 +655,21 @@ Size: 62095
 SHA256: f3caf03960bad315177b56366488ce9e1707225bf6c7871539758b453df92185
 Filename: stable-x86_64/accountsservice_23.13.9-r2_x86_64.tpkg
 
+Package: acl
+Version: 2.3.2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: acl-libs, musl
+Description: Access control list utilities
+Homepage: https://savannah.nongnu.org/projects/acl
+License: LGPL-2.1-or-later AND GPL-2.0-or-later
+Origin: alpine/v3.21/main/acl
+Installed-Size: 75
+Size: 23319
+SHA256: 9f2bcbb346c42f10d53bf77f4700ef20f64b6ba0b69f73474bcb59777c6a5371
+Filename: stable-x86_64/acl_2.3.2-r1_x86_64.tpkg
+
 Package: acl-libs
 Version: 2.3.2-r1
 Type: legacy
@@ -744,6 +759,66 @@ Size: 2970154
 SHA256: 01300a0481b221faf002c30e0bb606f7735d326f661085184e18f52e66114b90
 Filename: stable-x86_64/aom-libs_3.11.0-r0_x86_64.tpkg
 
+Package: apache2
+Version: 2.4.71-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: dash-binsh, apr, apr-util, musl, pcre2, zlib
+Description: A high performance Unix-based HTTP server
+Homepage: https://httpd.apache.org/
+License: Apache-2.0
+Origin: alpine/v3.21/main/apache2
+Installed-Size: 2513
+Size: 777175
+SHA256: d984328d79b4136bb1c168f5aca45134aa15f091f7730bdcb15449c2845b654b
+Filename: stable-x86_64/apache2_2.4.71-r0_x86_64.tpkg
+
+Package: apache2-proxy
+Version: 2.4.71-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: apache2, musl
+Description: Proxy modules for the Apache HTTP Server
+Homepage: https://httpd.apache.org/
+License: Apache-2.0
+Origin: alpine/v3.21/main/apache2
+Installed-Size: 537
+Size: 173983
+SHA256: 740446ee921646d3cebfba2dee40146330b71102439e1b4946d11c742112586c
+Filename: stable-x86_64/apache2-proxy_2.4.71-r0_x86_64.tpkg
+
+Package: apache2-ssl
+Version: 2.4.71-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: apache2, openssl, dash-binsh, musl, libcrypto3, libssl3
+Description: SSL/TLS module for the Apache HTTP Server
+Homepage: https://httpd.apache.org/
+License: Apache-2.0
+Origin: alpine/v3.21/main/apache2
+Installed-Size: 227
+Size: 91749
+SHA256: d862f24336f898afe60ad5ed738fd679e38dd63b48ae9859dc3ddc695c955cdf
+Filename: stable-x86_64/apache2-ssl_2.4.71-r0_x86_64.tpkg
+
+Package: apache2-utils
+Version: 2.4.71-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: apr, apr-util, musl, libcrypto3, libssl3
+Description: Apache utility programs for webservers
+Homepage: https://httpd.apache.org/
+License: Apache-2.0
+Origin: alpine/v3.21/main/apache2
+Installed-Size: 224
+Size: 61659
+SHA256: 972923961b92f38410b6f37e45105f0edde0ac3451bc972bcd4512f1918a6389
+Filename: stable-x86_64/apache2-utils_2.4.71-r0_x86_64.tpkg
+
 Package: appstream
 Version: 1.0.3-r1
 Type: legacy
@@ -773,6 +848,51 @@ Installed-Size: 397
 Size: 107526
 SHA256: f647f827f390f0d2029aa4c268971fd642b464f25d8f42146399767be2f3a05d
 Filename: stable-x86_64/appstream-qt_1.0.3-r1_x86_64.tpkg
+
+Package: apr
+Version: 1.7.5-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libuuid
+Description: The Apache Portable Runtime
+Homepage: https://apr.apache.org/
+License: Apache-2.0
+Origin: alpine/v3.21/main/apr
+Installed-Size: 203
+Size: 91784
+SHA256: b68c95ef651604558e9189f8fe8fd7516bcccfbccb343774c70b5b1e9bc91e9d
+Filename: stable-x86_64/apr_1.7.5-r0_x86_64.tpkg
+
+Package: apr-util
+Version: 1.6.4-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: apr, musl, libcrypto3, libexpat
+Description: The Apache Portable Runtime Utility Library
+Homepage: https://apr.apache.org/
+License: Apache-2.0
+Origin: alpine/v3.21/main/apr-util
+Installed-Size: 177
+Size: 78291
+SHA256: fc93a7daeda3edfceede593c71bb4eac3ac42ee419489d0ec7a0d234418a40ff
+Filename: stable-x86_64/apr-util_1.6.4-r0_x86_64.tpkg
+
+Package: argon2-libs
+Version: 20190702-r5
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: The password hash Argon2, winner of PHC (libraries)
+Homepage: https://github.com/P-H-C/phc-winner-argon2
+License: Apache-2.0 OR CC0-1.0
+Origin: alpine/v3.21/main/argon2
+Installed-Size: 38
+Size: 18776
+SHA256: 7877fadee9bdab055d4e048f14030f217773e51fcd0e97bb1bc85ff50bd27650
+Filename: stable-x86_64/argon2-libs_20190702-r5_x86_64.tpkg
 
 Package: ark
 Version: 24.08.3-r0
@@ -848,6 +968,21 @@ Installed-Size: 47
 Size: 14037
 SHA256: 30fb988d018f40da022d27a623b1ef1573233638c0bed07241dd3e0e2712e37b
 Filename: stable-x86_64/attr_2.5.2-r2_x86_64.tpkg
+
+Package: augeas-libs
+Version: 1.12.0-r6
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libxml2
+Description: Libraries for augeas
+Homepage: http://augeas.net
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/main/augeas
+Installed-Size: 1122
+Size: 394720
+SHA256: 2dde74ed8ec2093c1e8590f3cea336af8e19247fa276185276289475e36514fc
+Filename: stable-x86_64/augeas-libs_1.12.0-r6_x86_64.tpkg
 
 Package: avahi
 Version: 0.8-r19
@@ -983,6 +1118,21 @@ Installed-Size: 10041
 Size: 5121130
 SHA256: fece73f22af48aa55eeaab74505991bc3e0df6d2abeaefe7ca46a9cfb76d62da
 Filename: stable-x86_64/binutils_2.43.1-r3_x86_64.tpkg
+
+Package: borgbackup
+Version: 1.4.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: py3-msgpack, py3-packaging, python3, acl-libs, musl, libcrypto3, lz4-libs, libxxhash, zstd-libs
+Description: Deduplicating backup program
+Homepage: https://www.borgbackup.org/
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/borgbackup
+Installed-Size: 2165
+Size: 733919
+SHA256: 48b1cb568b443478954b0e453cfb6a8242b1407ad24644af686a2b31d44989b7
+Filename: stable-x86_64/borgbackup_1.4.0-r0_x86_64.tpkg
 
 Package: breeze
 Version: 6.2.4-r1
@@ -1132,6 +1282,21 @@ Size: 105732
 SHA256: 79cb9da21a8dd69b17232b2ce3098a41e37f398eb1e01cfc3d2fff091f8e0168
 Filename: stable-x86_64/ca-certificates-bundle_20261020-r0_x86_64.tpkg
 
+Package: caddy
+Version: 2.8.4-r7
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: ca-certificates, dash-binsh, musl
+Description: Fast, multi-platform web server with automatic HTTPS
+Homepage: https://caddyserver.com/
+License: Apache-2.0
+Origin: alpine/v3.21/community/caddy
+Installed-Size: 45898
+Size: 16028323
+SHA256: ecde01bfd44beb2cb7e728bf510138508861bcec7fd0dbf97d8bbbb26fe1d28e
+Filename: stable-x86_64/caddy_2.8.4-r7_x86_64.tpkg
+
 Package: cage
 Version: 0.2.0-r0
 Type: legacy
@@ -1206,6 +1371,51 @@ Installed-Size: 97
 Size: 39391
 SHA256: a39cddac4d5c2f181b27a0485de2a5445c8b06101e94699bf11947d68e0cedf2
 Filename: stable-x86_64/cdparanoia-libs_10.2-r14_x86_64.tpkg
+
+Package: certbot
+Version: 3.0.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: py3-acme, py3-configargparse, py3-configobj, py3-cryptography, py3-distro, py3-distutils-extra, py3-josepy, py3-parsedatetime, py3-pyrfc3339, py3-setuptools, py3-tz, python3
+Description: An ACME client that can update Apache/Nginx configurations
+Homepage: https://github.com/certbot/certbot
+License: Apache-2.0
+Origin: alpine/v3.21/community/certbot
+Installed-Size: 1461
+Size: 342081
+SHA256: 504abbb6ad703667f96c9c0f468b08a10303fc77ff6acdc7d558ec6911eaab70
+Filename: stable-x86_64/certbot_3.0.1-r0_x86_64.tpkg
+
+Package: certbot-apache
+Version: 3.0.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: certbot, py3-acme, py3-augeas, py3-setuptools, python3
+Description: Apache plugin for Certbot client
+Homepage: https://github.com/certbot/certbot
+License: Apache-2.0
+Origin: alpine/v3.21/community/certbot-apache
+Installed-Size: 738
+Size: 180699
+SHA256: 39f2760533ee88d7ece5f2047e4f354276614d01d77833c611a24767464e47a5
+Filename: stable-x86_64/certbot-apache_3.0.1-r0_x86_64.tpkg
+
+Package: certbot-nginx
+Version: 3.0.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: certbot, py3-acme, py3-openssl, py3-parsing, py3-setuptools, python3
+Description: Nginx plugin for Certbot client
+Homepage: https://github.com/certbot/certbot
+License: Apache-2.0
+Origin: alpine/v3.21/community/certbot-nginx
+Installed-Size: 319
+Size: 78640
+SHA256: 3259f874c6e3d8358014f935ae7e88f64460e80e7c5967c0e4bfd6d3b20c8da6
+Filename: stable-x86_64/certbot-nginx_3.0.1-r0_x86_64.tpkg
 
 Package: cjson
 Version: 1.7.19-r0
@@ -1311,6 +1521,21 @@ Size: 7308
 SHA256: 609d5c7837d84df692cd07e4b5458044069217e7f0e36d4acb2a1c3c17b638a2
 Filename: stable-x86_64/cmatrix_2.0-r2_x86_64.tpkg
 
+Package: composer
+Version: 2.8.9-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83, php83-phar, php83-curl, php83-iconv, php83-mbstring, php83-openssl, php83-zip, 7zip
+Description: Dependency manager for PHP
+Homepage: https://getcomposer.org/
+License: MIT
+Origin: alpine/v3.21/community/composer
+Installed-Size: 3053
+Size: 750860
+SHA256: 9b12cf2aaea16c9c9335d23b7dd1fbb9e003f0ff77c4c7cf47dbe63e0b3ec6ac
+Filename: stable-x86_64/composer_2.8.9-r0_x86_64.tpkg
+
 Package: cowsay
 Version: 3.8.0
 Type: legacy
@@ -1321,6 +1546,21 @@ Installed-Size: 25
 Size: 11328
 SHA256: 76fa797f13c1e735b38f731815d63710e752008b759367b7b8645fd7c5a650e3
 Filename: stable-x86_64/cowsay_3.8.0_x86_64.tpkg
+
+Package: cronie
+Version: 1.7.2-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, musl-obstack
+Description: The standard UNIX daemon crond that runs specified programs at scheduled times
+Homepage: https://github.com/cronie-crond/cronie
+License: ISC
+Origin: alpine/v3.21/community/cronie
+Installed-Size: 174
+Size: 74027
+SHA256: 3e048294e6a97c0045a2357800990851aac1a7f6211ca38071dc57a3ab4ce523
+Filename: stable-x86_64/cronie_1.7.2-r0_x86_64.tpkg
 
 Package: cryptsetup-libs
 Version: 2.7.5-r1
@@ -1501,6 +1741,49 @@ Installed-Size: 45
 Size: 15427
 SHA256: fc4d4e7e468cf594fcaa648560766ea35fd2f1fa679c7b16c950527ab2df1ada
 Filename: stable-x86_64/dmenu_5.3-r0_x86_64.tpkg
+
+Package: dnsmasq
+Version: 2.90-r3
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: dnsmasq-common, dash-binsh, musl
+Description: A lightweight DNS, DHCP, RA, TFTP and PXE server
+Homepage: https://www.thekelleys.org.uk/dnsmasq/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/dnsmasq
+Installed-Size: 309
+Size: 167249
+SHA256: 0e8a0fec602d1b879de955638eaa0ced7ac1274f1336f15d532239e97724ad59
+Filename: stable-x86_64/dnsmasq_2.90-r3_x86_64.tpkg
+
+Package: dnsmasq-common
+Version: 2.90-r3
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Description: A lightweight DNS, DHCP, RA, TFTP and PXE server (common files)
+Homepage: https://www.thekelleys.org.uk/dnsmasq/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/dnsmasq
+Installed-Size: 28
+Size: 10834
+SHA256: f6efdf2e50a0f4896ec27f5a4020e47a58a79b71b7d8a9b9daa8c0cd9c29dc5c
+Filename: stable-x86_64/dnsmasq-common_2.90-r3_x86_64.tpkg
+
+Package: dnssec-root
+Version: 20190225-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Description: The DNSSEC root key(s)
+Homepage: https://www.iana.org/dnssec/
+License: Public-Domain
+Origin: alpine/v3.21/main/dnssec-root
+Installed-Size: 1
+Size: 722
+SHA256: 802c5a70429a84d6bf68772834370d2266e2b651ad3eab50c256619998637c60
+Filename: stable-x86_64/dnssec-root_20190225-r2_x86_64.tpkg
 
 Package: docbook-xml
 Version: 4.5-r9
@@ -2539,6 +2822,21 @@ Size: 220954
 SHA256: 9cc56169226ba70ff413ebbf50e04ce6e222b7c5b0d00f85b8d000f5facad721
 Filename: stable-x86_64/gmp_6.3.0-r2_x86_64.tpkg
 
+Package: gnupg
+Version: 2.4.9-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: gpg, gpg-agent, gpg-wks-server, gpgsm, gpgv, gnupg-dirmngr, gnupg-utils, gnupg-wks-client
+Description: GNU Privacy Guard 2 - meta package for full GnuPG suite
+Homepage: https://www.gnupg.org/
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/main/gnupg
+Installed-Size: 1
+Size: 395
+SHA256: 37991f17db40367c1aab0bf1eecc8389f575c1ede840b84f74cdcd0093ec1e6b
+Filename: stable-x86_64/gnupg_2.4.9-r0_x86_64.tpkg
+
 Package: gnupg-dirmngr
 Version: 2.4.9-r0
 Type: legacy
@@ -2583,6 +2881,36 @@ Installed-Size: 224
 Size: 110076
 SHA256: ff6f87832221068a52ec5a3c677020398745e8730c0a918d9fb5ed9be4f78594
 Filename: stable-x86_64/gnupg-keyboxd_2.4.9-r0_x86_64.tpkg
+
+Package: gnupg-utils
+Version: 2.4.9-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: libassuan, libbz2, musl, libgcrypt, libgpg-error, libksba, zlib
+Description: GNU Privacy Guard 2 - utility programs
+Homepage: https://www.gnupg.org/
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/main/gnupg
+Installed-Size: 833
+Size: 387583
+SHA256: 55620138c2dfb050b30f5704936a80b6c931dd699536db495e15f2549313165f
+Filename: stable-x86_64/gnupg-utils_2.4.9-r0_x86_64.tpkg
+
+Package: gnupg-wks-client
+Version: 2.4.9-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: gpg, gpg-agent, gnupg-dirmngr, libassuan, musl, libgcrypt, libgpg-error
+Description: GNU Privacy Guard 2 - Web Key Service client
+Homepage: https://www.gnupg.org/
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/main/gnupg
+Installed-Size: 168
+Size: 84792
+SHA256: ff6a80d07621e928de07542a36412cde73ae6918ce52e15485f6cd70cfa663e2
+Filename: stable-x86_64/gnupg-wks-client_2.4.9-r0_x86_64.tpkg
 
 Package: gnutls
 Version: 3.8.14-r0
@@ -2644,6 +2972,21 @@ Size: 310438
 SHA256: 53db5ca9dbf443001482d41e39b97f39a99732e1a096c0947a92fe4317e8cd61
 Filename: stable-x86_64/gpg-agent_2.4.9-r0_x86_64.tpkg
 
+Package: gpg-wks-server
+Version: 2.4.9-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: gpg, gpg-agent, musl, libgcrypt, libgpg-error
+Description: GNU Privacy Guard 2 - Web Key Service server
+Homepage: https://www.gnupg.org/
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/main/gnupg
+Installed-Size: 151
+Size: 73834
+SHA256: 93e23578a5bf30cd84559f9b394ce93b0c750640832b9968c7fc5ba3658d500d
+Filename: stable-x86_64/gpg-wks-server_2.4.9-r0_x86_64.tpkg
+
 Package: gpgme
 Version: 1.24.1-r0
 Type: legacy
@@ -2688,6 +3031,21 @@ Installed-Size: 482
 Size: 235111
 SHA256: ab5a9f17696e52a9351314c6e94185be1e000e6e3f64222c2f7b212b0c286afc
 Filename: stable-x86_64/gpgsm_2.4.9-r0_x86_64.tpkg
+
+Package: gpgv
+Version: 2.4.9-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: libassuan, libbz2, musl, libgcrypt, libgpg-error, npth, zlib
+Description: GNU Privacy Guard 2 - signature verification only
+Homepage: https://www.gnupg.org/
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/main/gnupg
+Installed-Size: 429
+Size: 223095
+SHA256: 926a20aa1a7fbf90a22eb96748a3aca394405bcc940e1690324c02da70c09fe8
+Filename: stable-x86_64/gpgv_2.4.9-r0_x86_64.tpkg
 
 Package: gpsd
 Version: 3.25-r2
@@ -2837,6 +3195,21 @@ Installed-Size: 121
 Size: 52995
 SHA256: 565bb646001d390836098c0e47cb03856e982d59a0739763c675227dd6249cfc
 Filename: stable-x86_64/gzip_1.13-r1_x86_64.tpkg
+
+Package: haproxy
+Version: 3.0.31-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: dash-binsh, musl, libcrypto3, lua5.4-libs, pcre2, libssl3, zlib
+Description: A TCP/HTTP reverse proxy for high availability environments
+Homepage: https://www.haproxy.org/
+License: GPL-2.0-or-later WITH OpenSSL-Exception
+Origin: alpine/v3.21/main/haproxy
+Installed-Size: 3843
+Size: 1685771
+SHA256: 83ef942d01e8b97d9ccad87d3c1c25adf51bf1739f614065ddaa6d7b9e74195b
+Filename: stable-x86_64/haproxy_3.0.31-r0_x86_64.tpkg
 
 Package: harfbuzz
 Version: 9.0.0-r1
@@ -4970,6 +5343,21 @@ Size: 50234
 SHA256: dd64f4ba2233e4057533ee2776192878fc7ca3d96cf59587b1c92b34fc2eeec4
 Filename: stable-x86_64/libaccounts-qt6_1.17-r2_x86_64.tpkg
 
+Package: libaio
+Version: 0.3.113-r2
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Asynchronous input/output library
+Homepage: https://pagure.io/libaio
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/main/libaio
+Installed-Size: 14
+Size: 3108
+SHA256: bf7efa418d45f0c56ab210e9bd614c669652356e83d71b49a0c948af4d8fb41a
+Filename: stable-x86_64/libaio_0.3.113-r2_x86_64.tpkg
+
 Package: libarchive
 Version: 3.8.11-r0
 Type: legacy
@@ -5104,6 +5492,21 @@ Installed-Size: 22
 Size: 6776
 SHA256: 4ff249dea3d14735c2e62bb513503cba34063ad31f36feaeeb710b11c13d8163
 Filename: stable-x86_64/libattr_2.5.2-r2_x86_64.tpkg
+
+Package: libauth-samba
+Version: 4.20.6-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: samba-libs, musl, samba-util-libs, linux-pam, talloc, tdb-libs, tevent, libwbclient
+Description: Samba auth library shared by common-tools, server and clients
+Homepage: https://www.samba.org/
+License: GPL-3.0-or-later AND LGPL-3.0-or-later
+Origin: alpine/v3.21/main/samba
+Installed-Size: 166
+Size: 62878
+SHA256: 3018180b64c172baa25b806bc4fc230878a49d9d6cfbbf88b001825824788df3
+Filename: stable-x86_64/libauth-samba_4.20.6-r1_x86_64.tpkg
 
 Package: libavc1394
 Version: 0.5.4-r3
@@ -5449,6 +5852,21 @@ Installed-Size: 1670
 Size: 706793
 SHA256: feb3e22ca9146917fc4496790f90939a28cbd8805760f382224a0b687a47db64
 Filename: stable-x86_64/libdav1d_1.5.0-r0_x86_64.tpkg
+
+Package: libdbi
+Version: 0.9.0-r5
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Database independent abstraction layer for C
+Homepage: https://libdbi.sourceforge.net/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/main/libdbi
+Installed-Size: 59
+Size: 22236
+SHA256: 52aa53737bb82a05a82a3c56d4b0daa52a3d53ec06a691cce7fead890fa293d8
+Filename: stable-x86_64/libdbi_0.9.0-r5_x86_64.tpkg
 
 Package: libdbusmenu-glib
 Version: 16.04.0-r6
@@ -6785,6 +7203,21 @@ Size: 95471
 SHA256: 5638ecbd3e8a859eedba9c615c03063aa95b10055165f6c26f59bf855a8f7a58
 Filename: stable-x86_64/libpng_1.6.59-r0_x86_64.tpkg
 
+Package: libpq
+Version: 17.12-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libcrypto3, libssl3
+Description: PostgreSQL client library
+Homepage: https://www.postgresql.org/
+License: PostgreSQL
+Origin: alpine/v3.21/main/postgresql17
+Installed-Size: 323
+Size: 143706
+SHA256: 2e805b5b71e786cea54d33ce3cdf8c796e2e54c2fef0c707b2013fd0866d61d7
+Filename: stable-x86_64/libpq_17.12-r0_x86_64.tpkg
+
 Package: libprotobuf-lite
 Version: 24.4-r4
 Type: legacy
@@ -7429,6 +7862,21 @@ Size: 110844
 SHA256: f5f786b6ffa859a74aceae0b20d566a02c6377fe0a1a9429ba77eeb6a00badf9
 Filename: stable-x86_64/libupnp_1.14.19-r0_x86_64.tpkg
 
+Package: liburing
+Version: 2.8-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Linux kernel io_uring access library
+Homepage: https://git.kernel.dk/cgit/liburing/
+License: LGPL-2.1-or-later OR MIT
+Origin: alpine/v3.21/main/liburing
+Installed-Size: 22
+Size: 9226
+SHA256: 78ae2ba534000c30b7d0e25dd8977594bc574aacdf4b701fdb53842149eee2a7
+Filename: stable-x86_64/liburing_2.8-r0_x86_64.tpkg
+
 Package: libusb
 Version: 1.0.27-r0
 Type: legacy
@@ -7623,6 +8071,21 @@ Installed-Size: 46
 Size: 19874
 SHA256: 9d1537c0ffe13d997c77e7f893cbd978922885682e0cca26c75d6d90e01890b9
 Filename: stable-x86_64/libwebpmux_1.4.0-r0_x86_64.tpkg
+
+Package: libwebsockets
+Version: 4.3.3-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libcrypto3, libssl3
+Description: C library for lightweight websocket clients and servers
+Homepage: https://libwebsockets.org/
+License: MIT
+Origin: alpine/v3.21/main/libwebsockets
+Installed-Size: 331
+Size: 166363
+SHA256: 8cde50ea0c3f6138fcd27eaaddd832b2b679e4f3b5846d85f57c055156bec447
+Filename: stable-x86_64/libwebsockets_4.3.3-r0_x86_64.tpkg
 
 Package: libweston
 Version: 14.0.0-r1
@@ -8179,6 +8642,21 @@ Size: 262391
 SHA256: 18d9296cfdf378734b9c712c59d26ed4b3945658aa530251d92604851ecb3020
 Filename: stable-x86_64/libzmq_4.3.5-r2_x86_64.tpkg
 
+Package: lighttpd
+Version: 1.4.85-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: dash-binsh, brotli-libs, musl, libcrypto3, libdbi, libldap, lua5.4-libs, pcre2, libssl3, zlib, zstd-libs
+Description: Secure, fast, compliant and very flexible web-server
+Homepage: https://www.lighttpd.net
+License: BSD-3-Clause
+Origin: alpine/v3.21/main/lighttpd
+Installed-Size: 889
+Size: 353043
+SHA256: 7db14a4905f82e11c46039d2e2883adf0277ae2aec481856d501b707b3a2d578
+Filename: stable-x86_64/lighttpd_1.4.85-r0_x86_64.tpkg
+
 Package: lilv-libs
 Version: 0.24.24-r1
 Type: legacy
@@ -8283,6 +8761,21 @@ Installed-Size: 94
 Size: 47662
 SHA256: 1f3f67d9ef4810b6e163c45b080d0d0ddc301988287d4c6fb5a435b3274805fd
 Filename: stable-x86_64/lmdb_0.9.33-r0_x86_64.tpkg
+
+Package: logrotate
+Version: 3.21.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: dash-binsh, acl-libs, musl, popt
+Description: Tool to rotate logfiles
+Homepage: https://github.com/logrotate/logrotate
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/logrotate
+Installed-Size: 75
+Size: 32234
+SHA256: 22380eb9072ab4254908641aba2fa0bf1a93afba8f1ac2dede57a8c43ceccb33
+Filename: stable-x86_64/logrotate_3.21.0-r1_x86_64.tpkg
 
 Package: lrzip
 Version: 0.651-r1
@@ -8419,6 +8912,51 @@ Size: 116653
 SHA256: 2c6e84af086eed295de403d96038949321793b61fd87e69cfdf1525e9af2030c
 Filename: stable-x86_64/make_4.4.1-r2_x86_64.tpkg
 
+Package: mariadb
+Version: 11.4.14-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: mariadb-common, dash-binsh, libaio, musl, libcrypto3, libcurl, libgcc, xz-libs, libncursesw, linux-pam, pcre2, libssl3, libstdc++, libxml2, zlib, zstd-libs
+Description: A fast SQL database server
+Homepage: https://www.mariadb.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/mariadb
+Installed-Size: 179717
+Size: 53771042
+SHA256: aee78120c7aa3f52e6f228903a2bb26149c1cf535a98fe8c4c56b1dc2c05e446
+Filename: stable-x86_64/mariadb_11.4.14-r0_x86_64.tpkg
+
+Package: mariadb-client
+Version: 11.4.14-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: mariadb-common, musl, libcrypto3, libgcc, libncursesw, libssl3, libstdc++, zlib
+Description: Client for the MariaDB database
+Homepage: https://www.mariadb.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/mariadb
+Installed-Size: 37689
+Size: 8755846
+SHA256: e568569ac655fe07bcc0212d3f01568403de2e4b7c6556bffe193b1d08f7d8c3
+Filename: stable-x86_64/mariadb-client_11.4.14-r0_x86_64.tpkg
+
+Package: mariadb-common
+Version: 11.4.14-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: dash-binsh
+Description: MariaDB common files for both server and client
+Homepage: https://www.mariadb.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/mariadb
+Installed-Size: 2053
+Size: 625077
+SHA256: d8d28b22054ceadf7f66b237323d4baef935c081caf0c9cbad09544a761be5ab
+Filename: stable-x86_64/mariadb-common_11.4.14-r0_x86_64.tpkg
+
 Package: mbedtls
 Version: 3.6.8-r0
 Type: legacy
@@ -8448,6 +8986,21 @@ Installed-Size: 18
 Size: 7388
 SHA256: 44062ac36c07bd7c83669a2a39ed4fa679aa1d7feb2170e0a976a8a304d53985
 Filename: stable-x86_64/mcookie_2.40.4-r1_x86_64.tpkg
+
+Package: memcached
+Version: 1.6.32-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: dash-binsh, musl, libevent, libsasl, libseccomp
+Description: Distributed memory object caching system
+Homepage: https://memcached.org/
+License: BSD-3-Clause
+Origin: alpine/v3.21/main/memcached
+Installed-Size: 257
+Size: 131000
+SHA256: 4f7a7c464c6a33efd7aed72d6b4e30bacc7f1f33db0553d1d0d84fe5e81c88fd
+Filename: stable-x86_64/memcached_1.6.32-r0_x86_64.tpkg
 
 Package: mesa
 Version: 24.2.8-r0
@@ -8659,6 +9212,36 @@ Size: 274342
 SHA256: 0f9f5245810906959961de274cd30b5626dd32df51e445bf777acd422637ad3f
 Filename: stable-x86_64/modemmanager-qt_6.8.0-r0_x86_64.tpkg
 
+Package: mosquitto
+Version: 2.0.20-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: dash-binsh, musl, cjson, libcrypto3, mosquitto-libs, libssl3, libwebsockets
+Description: open source MQTT broker
+Homepage: https://mosquitto.org/
+License: EPL-1.0 OR EPL-2.0
+Origin: alpine/v3.21/main/mosquitto
+Installed-Size: 523
+Size: 207548
+SHA256: 0f7f50c449ca4df8e683cc165ee2258febbe41cd955f42652b05004a785de443
+Filename: stable-x86_64/mosquitto_2.0.20-r0_x86_64.tpkg
+
+Package: mosquitto-libs
+Version: 2.0.20-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, c-ares, libcrypto3, libssl3
+Description: open source MQTT broker (libraries)
+Homepage: https://mosquitto.org/
+License: EPL-1.0 OR EPL-2.0
+Origin: alpine/v3.21/main/mosquitto
+Installed-Size: 94
+Size: 42766
+SHA256: b680fe6a04da0669a9343a913ade7c675cf3890196388cc01f63676fd66e02e9
+Filename: stable-x86_64/mosquitto-libs_2.0.20-r0_x86_64.tpkg
+
 Package: mpc1
 Version: 1.3.1-r1
 Type: legacy
@@ -8807,6 +9390,21 @@ Size: 6380
 SHA256: 28581daede1acb5694f6031013553a644da290235a7cd8e3639e9290e7dda02e
 Filename: stable-x86_64/musl-fts_1.2.7-r6_x86_64.tpkg
 
+Package: musl-obstack
+Version: 1.2.3-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: Standalone library to implement GNU libc's obstack
+Homepage: https://github.com/void-linux/musl-obstack
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/musl-obstack
+Installed-Size: 14
+Size: 3115
+SHA256: 647f76a702510555ce9164fb492e2799850016d60e0fcbd533ae93006b6413f1
+Filename: stable-x86_64/musl-obstack_1.2.3-r2_x86_64.tpkg
+
 Package: nano
 Version: 8.2-r0
 Type: legacy
@@ -8821,6 +9419,21 @@ Installed-Size: 305
 Size: 160884
 SHA256: 4b3e36cdf09fb72ef8e8f529a84006912a003dbc28026c5cbb951243ad358290
 Filename: stable-x86_64/nano_8.2-r0_x86_64.tpkg
+
+Package: ncdu
+Version: 1.21-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libncursesw
+Description: Text-based disk usage viewer
+Homepage: https://dev.yorhel.nl/ncdu
+License: MIT
+Origin: alpine/v3.21/main/ncdu
+Installed-Size: 70
+Size: 34413
+SHA256: 192f709f5e67e15a139c3c57b13e97553944f6a0b1e9759656d5c7f9cbbcf09c
+Filename: stable-x86_64/ncdu_1.21-r0_x86_64.tpkg
 
 Package: ncurses-terminfo
 Version: 6.5_p20241006-r3
@@ -8955,6 +9568,21 @@ Installed-Size: 134
 Size: 62290
 SHA256: ab3680673b7260a1d830463e267635e5e95dfcb4337303d2446f2a0fd2445ef8
 Filename: stable-x86_64/nghttp2-libs_1.69.0-r0_x86_64.tpkg
+
+Package: nginx
+Version: 1.26.3-r6
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: dash-binsh, musl, libcrypto3, pcre, libssl3, zlib
+Description: HTTP and reverse proxy server (stable version)
+Homepage: https://www.nginx.org/
+License: BSD-2-Clause
+Origin: alpine/v3.21/main/nginx
+Installed-Size: 1005
+Size: 448948
+SHA256: 84c757a897de565634f289da7d7dfd0fe999d8e293d0beec55a50f3719868f8f
+Filename: stable-x86_64/nginx_1.26.3-r6_x86_64.tpkg
 
 Package: nmap
 Version: 7.95-r1
@@ -9314,6 +9942,21 @@ Size: 44156283
 SHA256: 48e04798392d929d366776121b0334f7f241e6f9c1caf45b04089d20f581f58e
 Filename: stable-x86_64/openjdk8-jre-lib_8.452.09-r0_x86_64.tpkg
 
+Package: openssh
+Version: 9.9_p2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: openssh-client-krb5, openssh-sftp-server, openssh-server, musl, libcrypto3
+Description: Port of OpenBSD's free SSH release
+Homepage: https://www.openssh.com/portable.html
+License: SSH-OpenSSH
+Origin: alpine/v3.21/main/openssh
+Installed-Size: 331
+Size: 142404
+SHA256: dd577027e2997fb181a4fa0a046d8368263518898cea2b6d91005796cdf2ff18
+Filename: stable-x86_64/openssh_9.9_p2-r1_x86_64.tpkg
+
 Package: openssh-client-common
 Version: 9.9_p2-r1
 Type: legacy
@@ -9358,6 +10001,65 @@ Installed-Size: 471
 Size: 209800
 SHA256: 80a1c308aa23d06db99e81cf8f6d37f822fc9d413d92b38359735aac56aff823
 Filename: stable-x86_64/openssh-keygen_9.9_p2-r1_x86_64.tpkg
+
+Package: openssh-server
+Version: 9.9_p2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: openssh-keygen, openssh-server-common, dash-binsh, musl, libcrypto3, zlib
+Description: OpenSSH server
+Homepage: https://www.openssh.com/portable.html
+License: SSH-OpenSSH
+Origin: alpine/v3.21/main/openssh
+Installed-Size: 1307
+Size: 600534
+SHA256: fd75cc9ebcaf1e4d4c502cf97401b378d0632b3d78766f295d07fac5da249d1b
+Filename: stable-x86_64/openssh-server_9.9_p2-r1_x86_64.tpkg
+
+Package: openssh-server-common
+Version: 9.9_p2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Description: OpenSSH server configuration files
+Homepage: https://www.openssh.com/portable.html
+License: SSH-OpenSSH
+Origin: alpine/v3.21/main/openssh
+Installed-Size: 4
+Size: 1855
+SHA256: 093ebabf6861ddd35ddf6fb4cec8891837a5bfeb53710d82c5ef5a747c343a76
+Filename: stable-x86_64/openssh-server-common_9.9_p2-r1_x86_64.tpkg
+
+Package: openssh-sftp-server
+Version: 9.9_p2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: ssh sftp server module
+Homepage: https://www.openssh.com/portable.html
+License: SSH-OpenSSH
+Origin: alpine/v3.21/main/openssh
+Installed-Size: 130
+Size: 60597
+SHA256: bdf85def54e0ab51d9f677e611e0d29caf6f20015f1b888cecfba5dd3fd6310d
+Filename: stable-x86_64/openssh-sftp-server_9.9_p2-r1_x86_64.tpkg
+
+Package: openssl
+Version: 3.3.7-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: libssl3, libcrypto3, musl
+Description: Toolkit for Transport Layer Security (TLS)
+Homepage: https://www.openssl.org/
+License: Apache-2.0
+Origin: alpine/v3.21/main/openssl
+Installed-Size: 770
+Size: 329872
+SHA256: cd5ca1f31e8ba533b1d9d31d44b4fbeee36a01f242e1ee54635a806800b4426d
+Filename: stable-x86_64/openssl_3.3.7-r2_x86_64.tpkg
 
 Package: opus
 Version: 1.5.2-r1
@@ -9478,6 +10180,21 @@ Size: 29997
 SHA256: 2516d17536e0731d144e7ba9fbf16522f8b92233ba825b7d21e7512d7c4905a2
 Filename: stable-x86_64/pciutils-libs_3.13.0-r1_x86_64.tpkg
 
+Package: pcre
+Version: 8.45-r3
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: Perl-compatible regular expression library
+Homepage: https://www.pcre.org/
+License: BSD-3-Clause
+Origin: alpine/v3.21/main/pcre
+Installed-Size: 380
+Size: 146416
+SHA256: 904db743bb4475b94dc7dacbe5fee066c2c0012d3094ffa8808f57f99725e98f
+Filename: stable-x86_64/pcre_8.45-r3_x86_64.tpkg
+
 Package: pcre2
 Version: 10.43-r1
 Type: legacy
@@ -9537,6 +10254,320 @@ Installed-Size: 632
 Size: 219604
 SHA256: ca925dc2e9c967b699d963f9f48840997c24c3574e230f19f42a9214e36973ce
 Filename: stable-x86_64/phonon-qt6_4.12.0-r0_x86_64.tpkg
+
+Package: php83
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, argon2-libs, musl, libedit, pcre2, libxml2, zlib
+Description: The PHP83 language runtime engine
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 8198
+Size: 1968427
+SHA256: 8c24c0c77a43be530f8827bffd9cc5ad46dc36895839d22d49601ea301463a60
+Filename: stable-x86_64/php83_8.3.36-r0_x86_64.tpkg
+
+Package: php83-apache2
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, apache2, argon2-libs, musl, libedit, pcre2, libxml2, zlib
+Description: PHP83 Module for Apache2
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 4763
+Size: 1925353
+SHA256: 410e48885ce81af57124fb9cd5e800c309e7a3956be2958e267eb70c9290e502
+Filename: stable-x86_64/php83-apache2_8.3.36-r0_x86_64.tpkg
+
+Package: php83-common
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Description: The PHP83 language runtime engine (common config)
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 72
+Size: 24389
+SHA256: 2540c21207f48985fc0b45f8b7f995cef152d5f2972dc70a5713b7a4f9140648
+Filename: stable-x86_64/php83-common_8.3.36-r0_x86_64.tpkg
+
+Package: php83-ctype
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, musl
+Description: PHP83 extension: ctype
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 14
+Size: 3637
+SHA256: 3c635d3923472a049130838f5c460407fd260764473f8ef315485d5eb0052057
+Filename: stable-x86_64/php83-ctype_8.3.36-r0_x86_64.tpkg
+
+Package: php83-curl
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, musl, libcurl
+Description: PHP83 extension: cURL
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 110
+Size: 36515
+SHA256: cf2f7d0388cd34f04cceb8f536cb481e797ab440ec983bd874b27dbca64ca45a
+Filename: stable-x86_64/php83-curl_8.3.36-r0_x86_64.tpkg
+
+Package: php83-fpm
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, acl-libs, argon2-libs, musl, libedit, pcre2, libxml2, zlib
+Description: PHP83 FastCGI Process Manager
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 8248
+Size: 2018299
+SHA256: c4de14414bde9283cee9d37a726de6b300498ba012a4849d4b708eb663942d34
+Filename: stable-x86_64/php83-fpm_8.3.36-r0_x86_64.tpkg
+
+Package: php83-gd
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, libxpm, libavif, musl, freetype, libjpeg-turbo, libpng, libwebp, zlib
+Description: PHP83 extension: GD imaging
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 379
+Size: 127084
+SHA256: ad8b256a026ab0933d439d92bf2a89dd269940307598b0f047823f5417bcef73
+Filename: stable-x86_64/php83-gd_8.3.36-r0_x86_64.tpkg
+
+Package: php83-iconv
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, musl
+Description: PHP83 extension: Iconv
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 46
+Size: 16947
+SHA256: 934bfe965a9361b619e0a5b19bfd5c8bf765bd452b49f51d10ded14e387f1061
+Filename: stable-x86_64/php83-iconv_8.3.36-r0_x86_64.tpkg
+
+Package: php83-intl
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, musl, libgcc, icu-libs, libstdc++
+Description: PHP83 extension: Internationalization
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 479
+Size: 157619
+SHA256: 1dec293a260d45b496e51839da3b90b57e0382193862e1a4166ee29e49076bee
+Filename: stable-x86_64/php83-intl_8.3.36-r0_x86_64.tpkg
+
+Package: php83-mbstring
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, musl, oniguruma
+Description: PHP83 extension: Multibyte String Functions
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 1145
+Size: 646607
+SHA256: e7a707468030d48b2481bf52ddd01d76e9f73c9a9e300e90149a03dd870cbcc3
+Filename: stable-x86_64/php83-mbstring_8.3.36-r0_x86_64.tpkg
+
+Package: php83-mysqli
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, php83-mysqlnd, php83-openssl, musl
+Description: PHP83 extension: MySQLi
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 126
+Size: 39992
+SHA256: 207ce5d056f7fb6a49bc0e531ef94a90b5f46697db1f49b1aa290e6051305325
+Filename: stable-x86_64/php83-mysqli_8.3.36-r0_x86_64.tpkg
+
+Package: php83-mysqlnd
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, php83-openssl, musl
+Description: PHP83 extension: MySQLnd
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 190
+Size: 78164
+SHA256: 705cd58ed5212c6b5af2e549391999f83a199c5ab7656a1106a7c9818f408483
+Filename: stable-x86_64/php83-mysqlnd_8.3.36-r0_x86_64.tpkg
+
+Package: php83-openssl
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, musl, libcrypto3, libssl3
+Description: PHP83 extension: OpenSSL
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 203
+Size: 74518
+SHA256: 112f659ec1bc1051cbfa00a0abf27303248552d708b6155bb731d1fe91b12919
+Filename: stable-x86_64/php83-openssl_8.3.36-r0_x86_64.tpkg
+
+Package: php83-pdo
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, musl
+Description: PHP83 extension: PHP Data Objects
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 102
+Size: 41531
+SHA256: 39a5ac767f69c9bc01be65e6c0c510222aaa6aa1b0488ca88ad7dc77f9bcc330
+Filename: stable-x86_64/php83-pdo_8.3.36-r0_x86_64.tpkg
+
+Package: php83-pdo_mysql
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, php83-pdo, php83-mysqlnd, musl
+Description: PHP83 extension: MySQL driver for PDO
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 30
+Size: 11706
+SHA256: abe7c8c2d493370445b3589202d33441d0782e4f991ae3caee6f532d5c6ebcd3
+Filename: stable-x86_64/php83-pdo_mysql_8.3.36-r0_x86_64.tpkg
+
+Package: php83-pdo_pgsql
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, php83-pdo, musl, libpq
+Description: PHP83 extension: PostgreSQL driver for PDO
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 46
+Size: 17802
+SHA256: 571a968f8b700af20568d0a72aae3bf5bebed43b9a010cd00789e063868fe7f0
+Filename: stable-x86_64/php83-pdo_pgsql_8.3.36-r0_x86_64.tpkg
+
+Package: php83-pdo_sqlite
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, php83-pdo, musl, sqlite-libs
+Description: PHP83 extension: SQLite 3.x driver for PDO
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 34
+Size: 11173
+SHA256: c5dbf29729aaf189ffa3bf22d9f2473e6b9827c7464552f6f19d22711a17cdc8
+Filename: stable-x86_64/php83-pdo_sqlite_8.3.36-r0_x86_64.tpkg
+
+Package: php83-phar
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, php83, musl
+Description: PHP83 extension: PHP Archive
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 277
+Size: 124230
+SHA256: d5dbacfbc486b4130ac13fa11c2900dc5661e4a4c8e1c0ff96ecee3294c81301
+Filename: stable-x86_64/php83-phar_8.3.36-r0_x86_64.tpkg
+
+Package: php83-session
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, musl
+Description: PHP83 extension: Sessions
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 96
+Size: 36963
+SHA256: da974f9ea4c7f311a1444514fdb6f0459eef41365d47dd0215d93c083a7c05c6
+Filename: stable-x86_64/php83-session_8.3.36-r0_x86_64.tpkg
+
+Package: php83-xml
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, musl, libxml2
+Description: PHP83 extension: XML
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 51
+Size: 18126
+SHA256: 1527f7168477ab4654bd5b460fd247ba7867a98e6cc4d143bd3433b9342650f2
+Filename: stable-x86_64/php83-xml_8.3.36-r0_x86_64.tpkg
+
+Package: php83-zip
+Version: 8.3.36-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: php83-common, musl, libzip
+Description: PHP83 extension: Zip
+Homepage: https://www.php.net/
+License: PHP-3.01 BSD-3-Clause LGPL-2.0-or-later MIT Zend-2.0
+Origin: alpine/v3.21/community/php83
+Installed-Size: 82
+Size: 27885
+SHA256: 6c57dcf740376f67a9d88effd47ff65aa5281215917cd7fbb14de029d8ab9588
+Filename: stable-x86_64/php83-zip_8.3.36-r0_x86_64.tpkg
 
 Package: pinentry
 Version: 1.3.1-r0
@@ -9838,6 +10869,51 @@ Size: 20015
 SHA256: 9151a8ea9eac35445abe0f535b3501be04f2a8bf503372e9e129a1357c7301f9
 Filename: stable-x86_64/popt_1.19-r4_x86_64.tpkg
 
+Package: postgresql-common
+Version: 1.2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: dash-binsh
+Description: Common files for PostgreSQL
+Homepage: https://www.postgresql.org/
+License: MIT
+Origin: alpine/v3.21/main/postgresql-common
+Installed-Size: 5
+Size: 2162
+SHA256: 1398e459c9ff9dcc190ef29491dad6bbc1fbd013de8709cc92a76f176444c737
+Filename: stable-x86_64/postgresql-common_1.2-r1_x86_64.tpkg
+
+Package: postgresql17
+Version: 17.12-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: postgresql17-client, postgresql-common, tzdata, dash-binsh, musl, libcrypto3, icu-libs, libldap, lz4-libs, libpq, libssl3, libxml2, zlib, zstd-libs
+Description: A sophisticated object-relational DBMS, version 17
+Homepage: https://www.postgresql.org/
+License: PostgreSQL
+Origin: alpine/v3.21/main/postgresql17
+Installed-Size: 15649
+Size: 6296507
+SHA256: 92aa8247d745ea3c549d7baa1086b674ba3c4094f3e879b8e8bc01990f9b6c98
+Filename: stable-x86_64/postgresql17_17.12-r0_x86_64.tpkg
+
+Package: postgresql17-client
+Version: 17.12-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: postgresql-common, musl, libcrypto3, lz4-libs, libpq, readline, zlib, zstd-libs
+Description: PostgreSQL client
+Homepage: https://www.postgresql.org/
+License: PostgreSQL
+Origin: alpine/v3.21/main/postgresql17
+Installed-Size: 3124
+Size: 1328016
+SHA256: a4a6b3291cd41059986517c270a73d665e39f8d79b671da0df5790b20c338de8
+Filename: stable-x86_64/postgresql17-client_17.12-r0_x86_64.tpkg
+
 Package: prismlauncher
 Version: 9.1-r0
 Type: legacy
@@ -9867,6 +10943,21 @@ Installed-Size: 226
 Size: 79847
 SHA256: 97507d1da6d2665c3d1ff6d435eb7fcc7d842030831c276b44b335cfaffef431
 Filename: stable-x86_64/prison_6.8.0-r0_x86_64.tpkg
+
+Package: prometheus-node-exporter
+Version: 1.8.2-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dash-binsh, musl
+Description: Prometheus exporter for machine metrics
+Homepage: https://github.com/prometheus/node_exporter
+License: Apache-2.0
+Origin: alpine/v3.21/community/prometheus-node-exporter
+Installed-Size: 15884
+Size: 5935387
+SHA256: a97cd56b484ba06867c24cf0d22baaec4a2e82e9de55d65c423881d628b6dd37
+Filename: stable-x86_64/prometheus-node-exporter_1.8.2-r5_x86_64.tpkg
 
 Package: protobuf-c
 Version: 1.5.0-r2
@@ -9943,6 +11034,36 @@ Size: 400205
 SHA256: b4d6059eb23a700c4593eb916be1da1cf746dd6ecda927c4654c010dc17bdfe5
 Filename: stable-x86_64/purpose_6.8.0-r0_x86_64.tpkg
 
+Package: py3-acme
+Version: 3.0.1-r0
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: py3-cryptography, py3-josepy, py3-openssl, py3-pyrfc3339, py3-requests, py3-setuptools, py3-tz, python3
+Description: ACME protocol implementation in Python
+Homepage: https://github.com/certbot/certbot
+License: Apache-2.0
+Origin: alpine/v3.21/community/py3-acme
+Installed-Size: 274
+Size: 81393
+SHA256: 48e2a2aafe6620838b81479f381ca906af9d22a5ed66f58443c1d9c3dc039561
+Filename: stable-x86_64/py3-acme_3.0.1-r0_x86_64.tpkg
+
+Package: py3-augeas
+Version: 1.1.0-r6
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: augeas-libs, py3-cffi, python3
+Description: Pure python bindings for augeas
+Homepage: https://pypi.org/project/python-augeas
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/py3-augeas
+Installed-Size: 37
+Size: 9223
+SHA256: 97a44250977dabfac29a579b62755fb9ace77704980afe0513359e3d51fe48e5
+Filename: stable-x86_64/py3-augeas_1.1.0-r6_x86_64.tpkg
+
 Package: py3-brotli
 Version: 1.1.1-r0
 Type: legacy
@@ -9958,6 +11079,21 @@ Size: 420065
 SHA256: 5185a07747cfb7f94fc1754839037cb07c06a55f67e319fa2d6ebe3822796b8f
 Filename: stable-x86_64/py3-brotli_1.1.1-r0_x86_64.tpkg
 
+Package: py3-certifi
+Version: 2026.10.23-r0
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: ca-certificates-bundle, python3
+Description: Python3 package for providing Mozilla's CA Bundle
+Homepage: https://pypi.org/project/certifi
+License: MPL-2.0
+Origin: alpine/v3.21/main/py3-certifi
+Installed-Size: 9
+Size: 3959
+SHA256: 565e39af015f31fdf64771a759f93c0758344f9698cf3d4c29bf074fe49bc6d7
+Filename: stable-x86_64/py3-certifi_2026.10.23-r0_x86_64.tpkg
+
 Package: py3-cffi
 Version: 1.17.1-r1
 Type: legacy
@@ -9972,6 +11108,51 @@ Installed-Size: 524
 Size: 158945
 SHA256: d742cd1fb329ef9dbc32b90cdbcfebc28364db4cab136211bcc991e676283ff1
 Filename: stable-x86_64/py3-cffi_1.17.1-r1_x86_64.tpkg
+
+Package: py3-charset-normalizer
+Version: 3.4.0-r0
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3
+Description: offers you an alternative to Universal Charset Encoding Detector, also known as Chardet
+Homepage: https://github.com/ousret/charset_normalizer
+License: MIT
+Origin: alpine/v3.21/main/py3-charset-normalizer
+Installed-Size: 168
+Size: 45926
+SHA256: 46d2c30a445cfbcec6957bbc02af7c857036928319d6d1f932b6c947c557d5c3
+Filename: stable-x86_64/py3-charset-normalizer_3.4.0-r0_x86_64.tpkg
+
+Package: py3-configargparse
+Version: 1.7-r1
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3
+Description: drop-in replacement for argparse
+Homepage: https://github.com/bw2/ConfigArgParse
+License: MIT
+Origin: alpine/v3.21/community/py3-configargparse
+Installed-Size: 87
+Size: 22990
+SHA256: 14b7e177211391aabadbc0828217192005da74aa859d79a58fcd096b9b81c9f0
+Filename: stable-x86_64/py3-configargparse_1.7-r1_x86_64.tpkg
+
+Package: py3-configobj
+Version: 5.0.9-r0
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3, py3-six
+Description: Python3 library for reading and writing of configuration files (ini)
+Homepage: https://github.com/DiffSK/configobj
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/py3-configobj
+Installed-Size: 138
+Size: 34628
+SHA256: e97bbe8c5bedd619ccac7a453a7bd44ccb1ac158ff72c588c7abf9171a0930a5
+Filename: stable-x86_64/py3-configobj_5.0.9-r0_x86_64.tpkg
 
 Package: py3-cparser
 Version: 2.22-r1
@@ -10003,6 +11184,51 @@ Size: 972610
 SHA256: 23ca175e70fd4147f2fcf1f9fb1b28810346b2325017bac29d03750c6731ed9c
 Filename: stable-x86_64/py3-cryptography_44.0.0-r0_x86_64.tpkg
 
+Package: py3-distro
+Version: 1.9.0-r2
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3
+Description: A Linux OS platform information API
+Homepage: https://github.com/python-distro/distro
+License: Apache-2.0
+Origin: alpine/v3.21/community/py3-distro
+Installed-Size: 69
+Size: 18977
+SHA256: fce9b512d78de31c90cdb1961f5ad54848c3d43b59cf8f8792cec145ce76126e
+Filename: stable-x86_64/py3-distro_1.9.0-r2_x86_64.tpkg
+
+Package: py3-distutils-extra
+Version: 2.47-r3
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3
+Description: Enhanced distutils package for python
+Homepage: https://launchpad.net/python-distutils-extra
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/py3-distutils-extra
+Installed-Size: 42
+Size: 11895
+SHA256: 6987ae1981449fed99c89bf25d7923825c683c7646123168be1ecc15425304ef
+Filename: stable-x86_64/py3-distutils-extra_2.47-r3_x86_64.tpkg
+
+Package: py3-future
+Version: 1.0.0-r1
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3
+Description: Easy, clean, reliable Python 2/3 compatibility
+Homepage: https://python-future.org/
+License: MIT
+Origin: alpine/v3.21/main/py3-future
+Installed-Size: 1513
+Size: 420150
+SHA256: 4d7b537df8756390fc9a80e0d63fe338187d226d65a43acb9fd25396850b4a98
+Filename: stable-x86_64/py3-future_1.0.0-r1_x86_64.tpkg
+
 Package: py3-gobject3
 Version: 3.50.1-r0
 Type: legacy
@@ -10017,6 +11243,21 @@ Installed-Size: 636
 Size: 194666
 SHA256: de0740b929a5a48ff1dee12f24d988cd374eea7c6873bb3dcaced19d7ff9fc35
 Filename: stable-x86_64/py3-gobject3_3.50.1-r0_x86_64.tpkg
+
+Package: py3-idna
+Version: 3.10-r0
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3
+Description: IDNA 2008 and UTS #46 for Python3
+Homepage: https://github.com/kjd/idna
+License: BSD-3-Clause
+Origin: alpine/v3.21/main/py3-idna
+Installed-Size: 342
+Size: 70932
+SHA256: 96953c3415a1baec121f74d7aa00676d1358eddcb2bd840a24ecfb5bd2e68bda
+Filename: stable-x86_64/py3-idna_3.10-r0_x86_64.tpkg
 
 Package: py3-jeepney
 Version: 0.8.0-r4
@@ -10033,6 +11274,36 @@ Size: 28553
 SHA256: 8a11c9772e7cee7b0d8bd0905e920139c96eb14fc64e02418d6f6461eb6ccb32
 Filename: stable-x86_64/py3-jeepney_0.8.0-r4_x86_64.tpkg
 
+Package: py3-josepy
+Version: 1.14.0-r1
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: py3-cryptography, py3-openssl, python3
+Description: JOSE protocol implementation in Python
+Homepage: https://github.com/certbot/josepy
+License: Apache-2.0
+Origin: alpine/v3.21/community/py3-josepy
+Installed-Size: 97
+Size: 27511
+SHA256: 7531d604f0e75b4391195973478ca957e70442f2cdc6e19ef61242eec0895022
+Filename: stable-x86_64/py3-josepy_1.14.0-r1_x86_64.tpkg
+
+Package: py3-msgpack
+Version: 1.0.8-r1
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3, musl
+Description: Python3 module for MessagePack serialization/deserialization
+Homepage: https://msgpack.org/
+License: Apache-2.0
+Origin: alpine/v3.21/community/py3-msgpack
+Installed-Size: 180
+Size: 67150
+SHA256: 8ab2b3c617d91b8ae2ee668a7a285f3c15662addcb1079f8c8ce4e19bf1ddb03
+Filename: stable-x86_64/py3-msgpack_1.0.8-r1_x86_64.tpkg
+
 Package: py3-mutagen
 Version: 1.47.0-r1
 Type: legacy
@@ -10048,6 +11319,21 @@ Size: 150886
 SHA256: 990474dc58e4b52c7b76ec52de2beba5bc09f4b1d4957a455a558af9082fe2bc
 Filename: stable-x86_64/py3-mutagen_1.47.0-r1_x86_64.tpkg
 
+Package: py3-openssl
+Version: 24.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3, py3-cryptography
+Description: Python3 wrapper module around the OpenSSL library
+Homepage: https://github.com/pyca/pyopenssl
+License: Apache-2.0
+Origin: alpine/v3.21/community/py3-openssl
+Installed-Size: 226
+Size: 54752
+SHA256: be4cf4c50779a7c85dc6f5fee9fa7c692312bb29b85119e925c48ae7ead8ce0d
+Filename: stable-x86_64/py3-openssl_24.1.0-r1_x86_64.tpkg
+
 Package: py3-packaging
 Version: 24.2-r0
 Type: legacy
@@ -10062,6 +11348,21 @@ Installed-Size: 230
 Size: 59510
 SHA256: 9525bfe1c108f35feb8aa35d65974d74ddb08aa4365a9f3274e24c6149af523b
 Filename: stable-x86_64/py3-packaging_24.2-r0_x86_64.tpkg
+
+Package: py3-parsedatetime
+Version: 2.6-r6
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: py3-future, python3
+Description: Parse human-readable date/time strings
+Homepage: https://github.com/bear/parsedatetime
+License: Apache-2.0
+Origin: alpine/v3.21/community/py3-parsedatetime
+Installed-Size: 143
+Size: 31700
+SHA256: 33711757565b14f143b0de868df95f9f8862722b7e96e279b935794bae4899e5
+Filename: stable-x86_64/py3-parsedatetime_2.6-r6_x86_64.tpkg
 
 Package: py3-parsing
 Version: 3.1.4-r0
@@ -10108,6 +11409,36 @@ Size: 2083401
 SHA256: ed3f5dd47ec9c8ed789438e9931f3a211bab3c6c17adb247de456900941d5387
 Filename: stable-x86_64/py3-pycryptodomex_3.20.0-r1_x86_64.tpkg
 
+Package: py3-pyrfc3339
+Version: 1.1-r9
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: py3-tz, python3
+Description: Generate and parse RFC 3339 timestamps
+Homepage: https://pypi.org/project/pyRFC3339
+License: MIT
+Origin: alpine/v3.21/community/py3-pyrfc3339
+Installed-Size: 12
+Size: 4094
+SHA256: cff0d9706ea7464cdece6944f0980da8a95e2892447919497bd806d8c210feea
+Filename: stable-x86_64/py3-pyrfc3339_1.1-r9_x86_64.tpkg
+
+Package: py3-requests
+Version: 2.33.1-r0
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: py3-certifi, py3-charset-normalizer, py3-idna, py3-urllib3, python3
+Description: HTTP request library for Python3
+Homepage: https://requests.readthedocs.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/py3-requests
+Installed-Size: 200
+Size: 57858
+SHA256: a57cca841dff09a7f3c7bbbcd817ab5b5a28dcac2d204888afc48d964d24dbd3
+Filename: stable-x86_64/py3-requests_2.33.1-r0_x86_64.tpkg
+
 Package: py3-secretstorage
 Version: 3.3.3-r3
 Type: legacy
@@ -10137,6 +11468,51 @@ Installed-Size: 3034
 Size: 757679
 SHA256: 007c5f123a4e9e7c30c65b2263dd6046c34cd99dce003e357f71282871cf921f
 Filename: stable-x86_64/py3-setuptools_70.3.0-r0_x86_64.tpkg
+
+Package: py3-six
+Version: 1.16.0-r9
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3
+Description: Python 2 and 3 compatibility library
+Homepage: https://pypi.org/project/six
+License: MIT
+Origin: alpine/v3.21/main/py3-six
+Installed-Size: 38
+Size: 10194
+SHA256: a15896cac7177b92eb258220080a2e31eff265028631b2348e3842b570091922
+Filename: stable-x86_64/py3-six_1.16.0-r9_x86_64.tpkg
+
+Package: py3-tz
+Version: 2026.6-r0
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3
+Description: Python3 definitions of world timezone
+Homepage: https://pythonhosted.org/pytz/
+License: MIT
+Origin: alpine/v3.21/main/py3-tz
+Installed-Size: 980
+Size: 281633
+SHA256: 39c05d99c4e8147127974e7ab77392c35f321d9c553834652c1b9a3c6c786361
+Filename: stable-x86_64/py3-tz_2026.6-r0_x86_64.tpkg
+
+Package: py3-urllib3
+Version: 1.26.20-r1
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3
+Description: HTTP library with thread-safe connection pooling, file post, and more
+Homepage: https://github.com/urllib3/urllib3
+License: MIT
+Origin: alpine/v3.21/main/py3-urllib3
+Installed-Size: 444
+Size: 128912
+SHA256: 1f138af66ba514f4f844319025e0dde992a7f0f8b7b49a50067cec348847788e
+Filename: stable-x86_64/py3-urllib3_1.26.20-r1_x86_64.tpkg
 
 Package: py3-usb
 Version: 1.2.1-r3
@@ -10708,6 +12084,36 @@ Size: 119816
 SHA256: 6eca2b5ea1910cb276d10e4a95a1d03365003ed74c7ca310e6571c2dba89168d
 Filename: stable-x86_64/readline_8.2.13-r0_x86_64.tpkg
 
+Package: redis
+Version: 7.2.11-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dash-binsh, musl, libcrypto3, libssl3
+Description: Advanced key-value store
+Homepage: https://redis.io/
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/redis
+Installed-Size: 3502
+Size: 1492749
+SHA256: 4748e834762fb67e8016c21f4fbc402cbe451e17cf6f5c95894b265f02a8cd1c
+Filename: stable-x86_64/redis_7.2.11-r0_x86_64.tpkg
+
+Package: restic
+Version: 0.17.3-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl
+Description: Fast, secure, efficient backup program
+Homepage: https://restic.net/
+License: BSD-2-Clause
+Origin: alpine/v3.21/community/restic
+Installed-Size: 28742
+Size: 10135410
+SHA256: d8a87973536202f338dc6149fe906f7382b702f21905aa66e4125340763011ea
+Filename: stable-x86_64/restic_0.17.3-r5_x86_64.tpkg
+
 Package: rhash-libs
 Version: 1.4.5-r0
 Type: legacy
@@ -10783,6 +12189,50 @@ Size: 78387488
 SHA256: ffead2b21359cab9d083478bddd87651200f34e6de303bd2323aa142abfab624
 Filename: stable-x86_64/rust_1.100.1-r0_x86_64.tpkg
 
+Package: samba-client-libs
+Version: 4.20.6-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: samba-libs, libauth-samba, musl, samba-util-libs, gnutls, ldb, talloc, libtasn1, tevent
+Description: Samba libraries used by clients
+Homepage: https://www.samba.org/
+License: GPL-3.0-or-later AND LGPL-3.0-or-later
+Origin: alpine/v3.21/main/samba
+Installed-Size: 1100
+Size: 379861
+SHA256: edce3c4abdf82036b0164fe1a2a59a18dda61e797928a1d33a9ee6b4b69995fb
+Filename: stable-x86_64/samba-client-libs_4.20.6-r1_x86_64.tpkg
+
+Package: samba-common
+Version: 4.20.6-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Description: Samba common files for both client an servers
+Homepage: https://www.samba.org/
+License: GPL-3.0-or-later AND LGPL-3.0-or-later
+Origin: alpine/v3.21/main/samba
+Installed-Size: 9
+Size: 4005
+SHA256: 39cd4cfb28492861d12ccfef2e6551185131c9b1dae824efdb19b83216c3cdc9
+Filename: stable-x86_64/samba-common_4.20.6-r1_x86_64.tpkg
+
+Package: samba-common-server-libs
+Version: 4.20.6-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: samba-libs, acl-libs, libauth-samba, avahi-libs, musl, samba-util-libs, gnutls, libldap, ldb, talloc, tdb-libs, tevent
+Description: Samba libraries shared by common-tools and servers
+Homepage: https://www.samba.org/
+License: GPL-3.0-or-later AND LGPL-3.0-or-later
+Origin: alpine/v3.21/main/samba
+Installed-Size: 2775
+Size: 1044927
+SHA256: 099ce8eb0434caabcda544cb2802cf13c3bd79f0b6e953cb62642ea56cef74c0
+Filename: stable-x86_64/samba-common-server-libs_4.20.6-r1_x86_64.tpkg
+
 Package: samba-libs
 Version: 4.20.6-r1
 Type: legacy
@@ -10797,6 +12247,21 @@ Installed-Size: 18133
 Size: 5759647
 SHA256: 3cc3ce0536ca9d93c9fe2767578a3983f899d87ac7a862e323fda7fb1054f82c
 Filename: stable-x86_64/samba-libs_4.20.6-r1_x86_64.tpkg
+
+Package: samba-server
+Version: 4.20.6-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: samba-libs, samba-common, acl, samba-common-server-libs, libauth-samba, musl, samba-client-libs, cups-libs, dbus-libs, samba-util-libs, gnutls, jansson, libldap, popt, talloc, tdb-libs, tevent, liburing, libwbclient
+Description: Samba server
+Homepage: https://www.samba.org/
+License: GPL-3.0-or-later AND LGPL-3.0-or-later
+Origin: alpine/v3.21/main/samba
+Installed-Size: 5773
+Size: 1928047
+SHA256: 982698164fa019fd2ea3bf2e443284023be3b434123e011dbc50703cdb6158d7
+Filename: stable-x86_64/samba-server_4.20.6-r1_x86_64.tpkg
 
 Package: samba-util-libs
 Version: 4.20.6-r1
@@ -10827,6 +12292,21 @@ Installed-Size: 62
 Size: 27914
 SHA256: ef6524ca13c8db293524b37f733bb1a58cb671767fad13ddde154d2728a30cdd
 Filename: stable-x86_64/samurai_1.2-r6_x86_64.tpkg
+
+Package: screen
+Version: 5.0.3-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libncursesw, linux-pam
+Description: Window manager that multiplexes a physical terminal
+Homepage: https://www.gnu.org/software/screen/
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/main/screen
+Installed-Size: 610
+Size: 440392
+SHA256: e95e5f69e08cae4f16b0d86d3669676cffbb779fa438ddf55b4555fbb9e6bae5
+Filename: stable-x86_64/screen_5.0.3-r0_x86_64.tpkg
 
 Package: scudo-malloc
 Version: 19.1.4-r0
@@ -11113,6 +12593,21 @@ Size: 23751
 SHA256: 486feb82fe67fb394c5ee111f2963af765f8af31944aa77aeb481c9fe26b4ac6
 Filename: stable-x86_64/sndio-libs_1.10.0-r0_x86_64.tpkg
 
+Package: socat
+Version: 1.8.1.3-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libcrypto3, readline, libssl3
+Description: Multipurpose relay for binary protocols
+Homepage: http://www.dest-unreach.org/socat/
+License: GPL-2.0-only WITH OpenSSL-Exception
+Origin: alpine/v3.21/main/socat
+Installed-Size: 533
+Size: 218595
+SHA256: 357b3a3974a11482353c51e91905e92382231db5d8c33f0c2d811c50ce3fe114
+Filename: stable-x86_64/socat_1.8.1.3-r0_x86_64.tpkg
+
 Package: solid-libs
 Version: 6.8.0-r0
 Type: legacy
@@ -11306,6 +12801,21 @@ Installed-Size: 1550
 Size: 843138
 SHA256: da1e88017304f2b8d0ca3f879db7c27fe44e41cad42414d1f48395579bbafc1a
 Filename: stable-x86_64/sqlite-libs_3.48.0-r4_x86_64.tpkg
+
+Package: squid
+Version: 6.12-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: logrotate, dash-binsh, musl, libcap2, libcrypto3, libgcc, libssl3, libstdc++
+Description: Full-featured Web proxy cache server
+Homepage: https://www.squid-cache.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/squid
+Installed-Size: 7963
+Size: 3404893
+SHA256: 9adb2d1f6dadc677af3b65370cd1077b3d17e9fc03c4abbc068162a404ae51d0
+Filename: stable-x86_64/squid_6.12-r0_x86_64.tpkg
 
 Package: sratom
 Version: 0.6.16-r0
@@ -11635,6 +13145,36 @@ Size: 226070
 SHA256: dc328aaea53f1b1f294755606f23d86ab2994dbc958ee30ab0325c44021dc051
 Filename: stable-x86_64/udisks2-libs_2.10.1-r2_x86_64.tpkg
 
+Package: unbound
+Version: 1.22.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: dnssec-root, dash-binsh, musl, libcrypto3, libevent, libexpat, nghttp2-libs, protobuf-c, libssl3, unbound-libs
+Description: Unbound is a validating, recursive, and caching DNS resolver
+Homepage: https://nlnetlabs.nl/projects/unbound/about/
+License: BSD-3-Clause
+Origin: alpine/v3.21/main/unbound
+Installed-Size: 2211
+Size: 1042515
+SHA256: e2b75290677d706d805c725ac20532643c78ebe712ffb2cc2f25ed7f88f00f2e
+Filename: stable-x86_64/unbound_1.22.0-r1_x86_64.tpkg
+
+Package: unbound-libs
+Version: 1.22.0-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libcrypto3, libevent, nghttp2-libs, protobuf-c, libssl3
+Description: Unbound is a validating, recursive, and caching DNS resolver (libraries)
+Homepage: https://nlnetlabs.nl/projects/unbound/about/
+License: BSD-3-Clause
+Origin: alpine/v3.21/main/unbound
+Installed-Size: 879
+Size: 427111
+SHA256: deaea990e5d395b4067e9d19e0703cdc25fc422086d991698fe220d9bf242748
+Filename: stable-x86_64/unbound-libs_1.22.0-r1_x86_64.tpkg
+
 Package: unicode-character-database
 Version: 16.0.0-r0
 Type: legacy
@@ -11857,6 +13397,21 @@ Installed-Size: 674
 Size: 147933
 SHA256: d2bbe067765d3ce3a7b2e94e3dc0e68f1089a2c4dbd3c5424a54ca658e267f85
 Filename: stable-x86_64/volume_key_0.3.12-r7_x86_64.tpkg
+
+Package: vsftpd
+Version: 3.0.5-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dash-binsh, musl, libcap2, libcrypto3, linux-pam, libssl3
+Description: Very secure ftpd
+Homepage: http://vsftpd.beasts.org
+License: GPL-2.0-only
+Origin: alpine/v3.21/community/vsftpd
+Installed-Size: 137
+Size: 63614
+SHA256: 0e6dbb0d63c038a5f09d31667c8e5b7167ccf8a05a8fa473772e28c3b02825a3
+Filename: stable-x86_64/vsftpd_3.0.5-r2_x86_64.tpkg
 
 Package: vulkan-loader
 Version: 1.3.296.0-r0
