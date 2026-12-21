@@ -145,3 +145,26 @@ pipewire-pulse
 pipewire-alsa
 wireplumber
 plasma-pa
+
+# --- Java, Rust, media, Minecraft (Java 25 and Rust 1.100 are backported
+#     from Alpine v3.25: Minecraft 26.x needs Java 25, Horizon a recent Rust)
+openjdk21-jre
+openjdk25-jre@v3.25
+openjdk25-jdk@v3.25
+rust@v3.25
+cargo@v3.25
+g++
+cmake
+ninja
+vlc
+vlc-qt
+mpv
+ffmpeg
+yt-dlp
+prismlauncher
+
+# USB from user space (libusb over /dev/bus/usb): lsusb, pyusb, fingerprint readers
+usbutils
+py3-usb
+libfprint
+fprintd

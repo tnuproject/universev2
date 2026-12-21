@@ -91,6 +91,7 @@ class Builder:
     # --------------------------------------------------------------- Alpine
     def port_alpine(self, roots, only=None):
         pkgs, prov = alpine.load_index()
+        roots = alpine.backport(roots, pkgs, prov)
         names = alpine.closure(roots, pkgs, prov)
         if only: names = [n for n in names if n in only]
         total = len(names)
@@ -118,7 +119,7 @@ class Builder:
             meta = {
                 "Package": n, "Version": p.version, "Type": "legacy", "Architecture": "x86_64", "Section": section_of(p),
                 "Depends": ", ".join(deps), "Description": p.desc, "Homepage": p.url, "License": p.license,
-                "Origin": f"alpine/{ALPINE_TAG}/{p.repo}/{p.origin or n}",
+                "Origin": f"alpine/{p.branch}/{p.repo}/{p.origin or n}",
             }
             self.write_tpkg(meta, files)
 

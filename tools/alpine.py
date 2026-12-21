@@ -15,8 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.environ.get("UNIVERSE_CACHE", os.path.join(HERE, "..", ".cache"))
 
 class Pkg:
-    __slots__ = ("name", "version", "arch", "size", "isize", "desc", "url", "license", "origin", "depends", "provides", "repo", "csum")
-    def __init__(self): self.depends = []; self.provides = []; self.desc = ""; self.url = ""; self.license = ""; self.origin = ""; self.csum = ""
+    __slots__ = ("name", "version", "arch", "size", "isize", "desc", "url", "license", "origin", "depends", "provides", "repo", "csum", "branch")
+    def __init__(self): self.depends = []; self.provides = []; self.desc = ""; self.url = ""; self.license = ""; self.origin = ""; self.csum = ""; self.branch = ALPINE
     @property
     def filename(self): return f"{self.name}-{self.version}.apk"
 
@@ -31,19 +31,20 @@ def _fetch(url, dst):
             f.write(b)
     os.replace(tmp, dst)
 
-def load_index():
+def load_index(branch=ALPINE):
     pkgs, prov = {}, {}
+    sub = "index" if branch == ALPINE else os.path.join("index-" + branch)
     for repo in REPOS:
-        idx = os.path.join(CACHE, "index", repo, "APKINDEX")
+        idx = os.path.join(CACHE, sub, repo, "APKINDEX")
         if not os.path.exists(idx):
-            tgz = os.path.join(CACHE, "index", repo + ".tar.gz")
-            _fetch(f"{MIRROR}/{ALPINE}/{repo}/x86_64/APKINDEX.tar.gz", tgz)
-            with tarfile.open(tgz) as t: t.extractall(os.path.join(CACHE, "index", repo), filter="data")
+            tgz = os.path.join(CACHE, sub, repo + ".tar.gz")
+            _fetch(f"{MIRROR}/{branch}/{repo}/x86_64/APKINDEX.tar.gz", tgz)
+            with tarfile.open(tgz) as t: t.extractall(os.path.join(CACHE, sub, repo), filter="data")
         cur = Pkg()
         for line in open(idx, encoding="utf-8", errors="replace").read().split("\n") + [""]:
             if not line:
                 if getattr(cur, "name", None) and cur.name not in pkgs:
-                    cur.repo = repo; pkgs[cur.name] = cur
+                    cur.repo = repo; cur.branch = branch; pkgs[cur.name] = cur
                     for p in cur.provides + [cur.name]:
                         prov.setdefault(re.split(r"[=<>~]", p)[0], []).append(cur.name)
                 cur = Pkg(); continue
@@ -82,6 +83,45 @@ def _resolve(d, pkgs, prov):
     # prefer a provider whose name looks canonical (shortest), main repo first
     return sorted(c, key=lambda x: (pkgs[x].repo != "main", len(x)))[0]
 
+def backport(roots, pkgs, prov):
+    """Roots written NAME@BRANCH (e.g. openjdk25-jre@v3.25) come from a newer
+    Alpine branch. Their dependencies are taken from the base branch when it
+    provides them (shared libraries keep their sonames), otherwise from the
+    newer branch too; dependencies pinned to an exact version of the newer
+    package (rust -> rust-stdlib=1.x) are backported with it. Returns the
+    plain root names."""
+    plain, newer = [], {}
+    for r in roots:
+        name, _, br = r.partition("@")
+        plain.append(name)
+        if not br: continue
+        if br not in newer: newer[br] = load_index(br)
+        npk, nprov = newer[br]
+        todo = [name]
+        while todo:
+            n = todo.pop()
+            if n not in npk: raise SystemExit(f"alpine: {n} not in {br}")
+            if pkgs.get(n) is npk[n]: continue
+            pkgs[n] = npk[n]
+            for p in npk[n].provides + [n]:
+                k = re.split(r"[=<>~]", p)[0]
+                lst = prov.setdefault(k, [])
+                if n not in lst: lst.append(n)
+            for d in npk[n].depends:
+                if d.startswith("!"): continue
+                dn = dep_name(d)
+                exact = "=" in d and not any(c in d for c in "<>~")
+                if exact:
+                    want = d.split("=", 1)[1]
+                    tgt = dn if dn in npk else (nprov.get(dn) or [None])[0]
+                    if tgt and npk[tgt].version == want and (tgt not in pkgs or pkgs[tgt].version != want): todo.append(tgt)
+                    continue
+                if _resolve(d, pkgs, prov) is None:
+                    tgt = dn if dn in npk else (sorted(nprov.get(dn, []), key=len) or [None])[0]
+                    if tgt is None: raise SystemExit(f"alpine: cannot resolve '{d}' for {n} in {br}")
+                    todo.append(tgt)
+    return plain
+
 def closure(names, pkgs, prov, skip=()):
     out, todo = [], list(names)
     seen = set()
@@ -106,7 +146,7 @@ def direct_deps(name, pkgs, prov):
 def fetch_apk(p):
     dst = os.path.join(CACHE, "apk", p.filename)
     if not os.path.exists(dst):
-        _fetch(f"{MIRROR}/{ALPINE}/{p.repo}/x86_64/{p.filename}", dst)
+        _fetch(f"{MIRROR}/{p.branch}/{p.repo}/x86_64/{p.filename}", dst)
     return dst
 
 def apk_members(path):

@@ -13,6 +13,618 @@ Size: 908609
 SHA256: 5d05b5ad2b93af3fcf89fe525bd232d1ac768fc54d76c0001e777f4b511ce03e
 Filename: stable-x86_64/7zip_24.08-r0_x86_64.tpkg
 
+Package: a52dec
+Version: 0.8.0-r10
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl
+Description: A free library for decoding ATSC A/52 streams.
+Homepage: https://liba52.sourceforge.net/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/a52dec
+Installed-Size: 87
+Size: 30895
+SHA256: 2c8ce4671c8b2319abfdb033f33e37d7cd3b1f792218c2cd5a9c63a63947819f
+Filename: stable-x86_64/a52dec_0.8.0-r10_x86_64.tpkg
+
+Package: abseil-cpp-base
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-raw-logging-internal, abseil-cpp-spinlock-wait, musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-base
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 18
+Size: 7430
+SHA256: ba16a1fd1f32344fa0e5823c6a833f337d54cf6af4ccd04e1aa7986dfd153a8d
+Filename: stable-x86_64/abseil-cpp-base_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-city
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: Abseil Common C++ library: abseil-cpp-city
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 14
+Size: 4027
+SHA256: e7f0bc02875fcc8524701c557d3610c5be7b3e3275e30680c5710434e1417bbf
+Filename: stable-x86_64/abseil-cpp-city_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-cord
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-cord-internal, abseil-cpp-cordz-functions, abseil-cpp-cordz-info, abseil-cpp-crc-cord-state, abseil-cpp-raw-logging-internal, abseil-cpp-strings, musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-cord
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 78
+Size: 29815
+SHA256: 666cdba06124e552c07fd54edf05f62d7b3571649e51fc10d491283e7a51e1e2
+Filename: stable-x86_64/abseil-cpp-cord_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-cord-internal
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-crc-cord-state, abseil-cpp-raw-logging-internal, abseil-cpp-strings, musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-cord-internal
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 42
+Size: 17008
+SHA256: 5a430deaf509d811a0c6223126a7a149a04f02aa3a79a96390f52500b2cfcf67
+Filename: stable-x86_64/abseil-cpp-cord-internal_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-cordz-functions
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-exponential-biased, musl
+Description: Abseil Common C++ library: abseil-cpp-cordz-functions
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 14
+Size: 2351
+SHA256: 3f3f0fdf3573a81eef7941b6b2ab3b5860674fbed2eb67170946a7bde26dc9bc
+Filename: stable-x86_64/abseil-cpp-cordz-functions_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-cordz-handle
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-synchronization, musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-cordz-handle
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 18
+Size: 4264
+SHA256: fb630ed205d02aa2b1067f267f60d1ab6ea895c91b7cd86b832a864874146475
+Filename: stable-x86_64/abseil-cpp-cordz-handle_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-cordz-info
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-base, abseil-cpp-cord-internal, abseil-cpp-cordz-handle, abseil-cpp-stacktrace, abseil-cpp-synchronization, abseil-cpp-time, musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-cordz-info
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 18
+Size: 5556
+SHA256: 10a2f9eb0fdf8c5ecc4c06b4f1c07fee767a34629298251d3749f56f4f34215f
+Filename: stable-x86_64/abseil-cpp-cordz-info_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-crc-cord-state
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-crc32c, musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-crc-cord-state
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 30
+Size: 9776
+SHA256: e977eb27d0d709108ab9a9a278eec7816e2086bc1b84c538596dac251b7dfc4b
+Filename: stable-x86_64/abseil-cpp-crc-cord-state_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-crc-internal
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-raw-logging-internal, musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-crc-internal
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 18
+Size: 5677
+SHA256: 42576eee1bc9236f9783b2398ec619676c7f94a0c6ca074cf9ae3afafb87125b
+Filename: stable-x86_64/abseil-cpp-crc-internal_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-crc32c
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-crc-internal, musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-crc32c
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 18
+Size: 4618
+SHA256: 1956537469625a58fbebfab667e408edaef35e15b4d0c32606be0a7f79b232ba
+Filename: stable-x86_64/abseil-cpp-crc32c_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-debugging-internal
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-raw-logging-internal, musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-debugging-internal
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 18
+Size: 6506
+SHA256: 3f76fd0a8c31f2fac0bdafbc1c39574aa36f7169f4e141ac80fc92b0fc7c9dd7
+Filename: stable-x86_64/abseil-cpp-debugging-internal_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-examine-stack
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-stacktrace, abseil-cpp-symbolize, musl
+Description: Abseil Common C++ library: abseil-cpp-examine-stack
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 14
+Size: 3126
+SHA256: 32d4ab2fd5c7f2a8e59e5b02bc9efed145f2a118dff116d327bc93a94e437f23
+Filename: stable-x86_64/abseil-cpp-examine-stack_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-exponential-biased
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: Abseil Common C++ library: abseil-cpp-exponential-biased
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 14
+Size: 2183
+SHA256: 605fda5b214493c641db6600d909ff2dcffb7672489b1925a1bea342a5d3488a
+Filename: stable-x86_64/abseil-cpp-exponential-biased_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-hash
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-city, abseil-cpp-low-level-hash, musl
+Description: Abseil Common C++ library: abseil-cpp-hash
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 14
+Size: 2838
+SHA256: 534a63581baf5a3f8139a21b116d7ccb8854946f86361be695405eae5a083dfe
+Filename: stable-x86_64/abseil-cpp-hash_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-int128
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-int128
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 22
+Size: 6441
+SHA256: 9becd87a8aceefda73553580acbc14566809b21a64c594d2643ab8aab7c685e2
+Filename: stable-x86_64/abseil-cpp-int128_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-kernel-timeout-internal
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-raw-logging-internal, abseil-cpp-time, musl, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-kernel-timeout-internal
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 18
+Size: 3583
+SHA256: 58a817d8fbdf505624d212ef775e80aedd18a288e74d691ad8a8e52b8fe90d86
+Filename: stable-x86_64/abseil-cpp-kernel-timeout-internal_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-log-globals
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-hash, abseil-cpp-raw-logging-internal, musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-log-globals
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 18
+Size: 5431
+SHA256: 8a457cdac2ab927519f6d83dd7e32d765e93172b7388cbc0681564935c5640b5
+Filename: stable-x86_64/abseil-cpp-log-globals_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-log-internal-check-op
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-log-internal-nullguard, abseil-cpp-strings, musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-log-internal-check-op
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 26
+Size: 6042
+SHA256: 477c03e6fb5746b05da14eaa4573ff2953d40501605dda59658750dfbe8ff0e5
+Filename: stable-x86_64/abseil-cpp-log-internal-check-op_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-log-internal-format
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-log-internal-globals, abseil-cpp-str-format-internal, abseil-cpp-strings, abseil-cpp-time, musl
+Description: Abseil Common C++ library: abseil-cpp-log-internal-format
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 18
+Size: 4070
+SHA256: 726d0cc8ecda46cf641835d0a3d07d31a548490036f86060e04555fc893cb3d8
+Filename: stable-x86_64/abseil-cpp-log-internal-format_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-log-internal-globals
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-raw-logging-internal, musl, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-log-internal-globals
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 14
+Size: 2634
+SHA256: 00236248d242a806a40f7a8a4f40a865ef9a87a834310c8aa5f20fbebcab94d9
+Filename: stable-x86_64/abseil-cpp-log-internal-globals_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-log-internal-log-sink-set
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-log-globals, abseil-cpp-log-internal-globals, abseil-cpp-log-sink, abseil-cpp-raw-logging-internal, abseil-cpp-spinlock-wait, abseil-cpp-synchronization, musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-log-internal-log-sink-set
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 18
+Size: 5510
+SHA256: 99d1f99cb85b3c93bcb1435def05d3ab3975abe9e662583a82423967bbec2411
+Filename: stable-x86_64/abseil-cpp-log-internal-log-sink-set_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-log-internal-message
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-base, abseil-cpp-examine-stack, abseil-cpp-log-globals, abseil-cpp-log-internal-format, abseil-cpp-log-internal-globals, abseil-cpp-log-internal-log-sink-set, abseil-cpp-log-internal-proto, abseil-cpp-raw-logging-internal, abseil-cpp-strerror, abseil-cpp-time, musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-log-internal-message
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 46
+Size: 13893
+SHA256: 39afea553bd98d2eaa84107e631755263dea2c1259638e501a4830cb1a4b6317
+Filename: stable-x86_64/abseil-cpp-log-internal-message_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-log-internal-nullguard
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Description: Abseil Common C++ library: abseil-cpp-log-internal-nullguard
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 14
+Size: 1683
+SHA256: 5048b5b6aeb1ff73fc27e00351e61db03e321d6f2fd70be9417708bc81eeda6a
+Filename: stable-x86_64/abseil-cpp-log-internal-nullguard_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-log-internal-proto
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Description: Abseil Common C++ library: abseil-cpp-log-internal-proto
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 14
+Size: 3086
+SHA256: 73f860f22ce785f3efd5ce220ba5022407621c276904aca3d2e157f78a320295
+Filename: stable-x86_64/abseil-cpp-log-internal-proto_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-log-sink
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: libstdc++
+Description: Abseil Common C++ library: abseil-cpp-log-sink
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 14
+Size: 1949
+SHA256: f3940e1636a0f6fa7767dcf84a2c49828afd7b03c158f9aa06b41940b8cdf512
+Filename: stable-x86_64/abseil-cpp-log-sink_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-low-level-hash
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: Abseil Common C++ library: abseil-cpp-low-level-hash
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 14
+Size: 2729
+SHA256: 434d8fcbaad8fedb2be8687e2673316a37e0b4c9e5362c0dc9019b9edf84ae7a
+Filename: stable-x86_64/abseil-cpp-low-level-hash_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-malloc-internal
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-base, abseil-cpp-raw-logging-internal, abseil-cpp-spinlock-wait, musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-malloc-internal
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 18
+Size: 6372
+SHA256: 1f3cd80646d86c331dbe5edc800749683daefc64dfa8771c926818c1f0a6247c
+Filename: stable-x86_64/abseil-cpp-malloc-internal_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-raw-hash-set
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-hash, musl
+Description: Abseil Common C++ library: abseil-cpp-raw-hash-set
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 18
+Size: 5019
+SHA256: 66e285e8d6d8cecea6931d30186ca31f7dfa17676ccaac61e3be427ef9ca4c20
+Filename: stable-x86_64/abseil-cpp-raw-hash-set_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-raw-logging-internal
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-raw-logging-internal
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 14
+Size: 3458
+SHA256: 646d15b0eb4cc5386f2a406440a6022a632d9331fd87081b6c683f5ebc69f903
+Filename: stable-x86_64/abseil-cpp-raw-logging-internal_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-spinlock-wait
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-spinlock-wait
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 14
+Size: 2522
+SHA256: 3f47cb5a24fcf1eb02510b111feff3ebe433a0733736de243a2075d173e709d1
+Filename: stable-x86_64/abseil-cpp-spinlock-wait_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-stacktrace
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-debugging-internal, musl
+Description: Abseil Common C++ library: abseil-cpp-stacktrace
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 14
+Size: 3014
+SHA256: dcad729132cf71d58dd0eb5987824834845a36be91f7e79c5d271af950565e03
+Filename: stable-x86_64/abseil-cpp-stacktrace_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-str-format-internal
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-int128, abseil-cpp-strings, musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-str-format-internal
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 82
+Size: 30699
+SHA256: 25d46d1f083e0f1261a1213f5f212fb783580cff379950464bf43b5b868e0be2
+Filename: stable-x86_64/abseil-cpp-str-format-internal_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-strerror
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-strerror
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 14
+Size: 3046
+SHA256: 99481c7db85ff94243936ff5143ba04954d316dd7a9405e9eb68f52bc8e799ef
+Filename: stable-x86_64/abseil-cpp-strerror_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-strings
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-raw-logging-internal, abseil-cpp-strings-internal, musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-strings
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 102
+Size: 49085
+SHA256: 11288674a973fe94b8c68746bac42b0703643f934bc4b9869c606f0c01e0e919
+Filename: stable-x86_64/abseil-cpp-strings_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-strings-internal
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-raw-logging-internal, musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-strings-internal
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 18
+Size: 5356
+SHA256: f4ccc7cd1b755074d8fe977e0c2748733fbe40d96b2cf70ee4ec327403b43962
+Filename: stable-x86_64/abseil-cpp-strings-internal_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-symbolize
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Description: Abseil Common C++ library: abseil-cpp-symbolize
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 14
+Size: 1981
+SHA256: 3f3627da414617fa59874cc61c84d8c6952b54125c6d14ce45cf4a5c41bcb459
+Filename: stable-x86_64/abseil-cpp-symbolize_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-synchronization
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-base, abseil-cpp-kernel-timeout-internal, abseil-cpp-malloc-internal, abseil-cpp-raw-logging-internal, abseil-cpp-spinlock-wait, abseil-cpp-stacktrace, abseil-cpp-time, musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-synchronization
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 50
+Size: 19185
+SHA256: adf6722fd346566afb63f833ec421d9b4377a83b661ac7cc3ea2ec4bfa9eba1a
+Filename: stable-x86_64/abseil-cpp-synchronization_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-throw-delegate
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-throw-delegate
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 18
+Size: 3925
+SHA256: 27b1f91338911443cf5423e2a59a1c761cd8e7e0195dd42f67bb17bfbca9d88c
+Filename: stable-x86_64/abseil-cpp-throw-delegate_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-time
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: abseil-cpp-raw-logging-internal, abseil-cpp-strings, abseil-cpp-time-zone, musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-time
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 71
+Size: 24453
+SHA256: 079da0c20382e7e172fbc38256da7703fef7d4df70687fea4849e0dc07b73b09
+Filename: stable-x86_64/abseil-cpp-time_20240722.0-r0_x86_64.tpkg
+
+Package: abseil-cpp-time-zone
+Version: 20240722.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libgcc, libstdc++
+Description: Abseil Common C++ library: abseil-cpp-time-zone
+Homepage: https://abseil.io/
+License: Apache-2.0
+Origin: alpine/v3.21/main/abseil-cpp
+Installed-Size: 94
+Size: 37812
+SHA256: 0bbf825d865bdd9fc0f35e0639bd7a396ae2ab63de5f91c37aba594027e3c91e
+Filename: stable-x86_64/abseil-cpp-time-zone_20240722.0-r0_x86_64.tpkg
+
 Package: accounts-qml-module
 Version: 0.7_git20231028-r0
 Type: legacy
@@ -221,6 +833,21 @@ Installed-Size: 539
 Size: 162115
 SHA256: 297e212283dd5a626b10435a66478ac598e7673a8927aff28f5af54648b96a0b
 Filename: stable-x86_64/attica5_5.116.0-r0_x86_64.tpkg
+
+Package: attr
+Version: 2.5.2-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: libattr, musl
+Description: utilities for managing filesystem extended attributes
+Homepage: https://savannah.nongnu.org/projects/attr
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/main/attr
+Installed-Size: 47
+Size: 14037
+SHA256: 30fb988d018f40da022d27a623b1ef1573233638c0bed07241dd3e0e2712e37b
+Filename: stable-x86_64/attr_2.5.2-r2_x86_64.tpkg
 
 Package: avahi
 Version: 0.8-r19
@@ -550,6 +1177,21 @@ Size: 8082
 SHA256: 4ff0116113f8e829504e195312ab6c2b3059b7d688d640f51eb0fe61d4a3e576
 Filename: stable-x86_64/cairo-gobject_1.18.4-r0_x86_64.tpkg
 
+Package: cargo
+Version: 1.100.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: rust, musl, libcrypto3, libcurl, libgcc, scudo-malloc, sqlite-libs, libssh2, libssl3, zlib
+Description: The Rust package manager
+Homepage: https://doc.rust-lang.org/cargo/
+License: (Apache-2.0 OR MIT) AND UNLICENSE
+Origin: alpine/v3.25/main/rust
+Installed-Size: 22835
+Size: 9947893
+SHA256: c66a854223d0fb252673857bb54cbd0ec034ffb09deaaace7cae22d61fa9f7f9
+Filename: stable-x86_64/cargo_1.100.1-r0_x86_64.tpkg
+
 Package: cdparanoia-libs
 Version: 10.2-r14
 Type: legacy
@@ -676,8 +1318,8 @@ Architecture: x86_64
 Section: games
 Description: Configurable talking cow
 Installed-Size: 25
-Size: 11325
-SHA256: 1c31a0518d5d49f8f8035fc5aba7079e5364538a74372c87b15fa5395b55d9d5
+Size: 11328
+SHA256: 76fa797f13c1e735b38f731815d63710e752008b759367b7b8645fd7c5a650e3
 Filename: stable-x86_64/cowsay_3.8.0_x86_64.tpkg
 
 Package: cryptsetup-libs
@@ -1069,6 +1711,21 @@ Size: 864386
 SHA256: f842b3f99bec030cbecbceaab449f3080c195488a41179714cdd7bcdb5471811
 Filename: stable-x86_64/exiv2_0.28.3-r0_x86_64.tpkg
 
+Package: faad2-libs
+Version: 2.11.1-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: ISO AAC audio decoder (libraries)
+Homepage: https://github.com/knik0/faad2
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/faad2
+Installed-Size: 525
+Size: 312568
+SHA256: 2e508bfadeca775824340c33a786b461fcaa1425a57f7e613996f0f7b7cb1183
+Filename: stable-x86_64/faad2-libs_2.11.1-r0_x86_64.tpkg
+
 Package: fastfetch
 Version: 2.36.1-r0
 Type: legacy
@@ -1099,6 +1756,21 @@ Size: 50186
 SHA256: a8adb8fbd9f3d4d359e010c994dfca05018dbf0bbde83d6f53e0af11c9d6b97e
 Filename: stable-x86_64/fcft_3.1.9-r0_x86_64.tpkg
 
+Package: ffmpeg
+Version: 6.1.2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: ffmpeg-libavcodec, ffmpeg-libavdevice, ffmpeg-libavfilter, ffmpeg-libavformat, ffmpeg-libavutil, musl, ffmpeg-libpostproc, ffmpeg-libswresample, ffmpeg-libswscale
+Description: Complete and free Internet live audio and video broadcasting solution for Linux/Unix
+Homepage: https://ffmpeg.org/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/ffmpeg
+Installed-Size: 493
+Size: 211180
+SHA256: eb53c9467a6af897334d6ff8b0796400d90b3559a7ed235eeaf8a75149cd6f53
+Filename: stable-x86_64/ffmpeg_6.1.2-r1_x86_64.tpkg
+
 Package: ffmpeg-libavcodec
 Version: 6.1.2-r1
 Type: legacy
@@ -1113,6 +1785,21 @@ Installed-Size: 16071
 Size: 6981528
 SHA256: bfc79bf31f75a8c1d892c000fff5c8adf6c48ec02b4f0f762d3f84ff51f37ecc
 Filename: stable-x86_64/ffmpeg-libavcodec_6.1.2-r1_x86_64.tpkg
+
+Package: ffmpeg-libavdevice
+Version: 6.1.2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sdl2, alsa-lib, ffmpeg-libavcodec, ffmpeg-libavfilter, ffmpeg-libavformat, ffmpeg-libavutil, musl, libdrm, libpulse, v4l-utils-libs, libxcb
+Description: Complete and free Internet live audio and video broadcasting solution for Linux/Unix (libavdevice library)
+Homepage: https://ffmpeg.org/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/ffmpeg
+Installed-Size: 114
+Size: 47155
+SHA256: 9e3f9faa89878f7691ac2dc8e79e32dbf164b5db756781ff0e4869c3aad20b92
+Filename: stable-x86_64/ffmpeg-libavdevice_6.1.2-r1_x86_64.tpkg
 
 Package: ffmpeg-libavfilter
 Version: 6.1.2-r1
@@ -1203,6 +1890,111 @@ Installed-Size: 578
 Size: 186121
 SHA256: 1880a05a22827985bc922420dfd64248f6bbc7c7d36c2bf595ee40f766d846db
 Filename: stable-x86_64/ffmpeg-libswscale_6.1.2-r1_x86_64.tpkg
+
+Package: ffmpeg4-libavcodec
+Version: 4.4.5-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: aom-libs, ffmpeg4-libavutil, musl, libdav1d, lame-libs, opus, ffmpeg4-libswresample, libtheora, libva, libvorbis, libvpx, libwebp, libwebpmux, x264-libs, x265-libs, xvidcore, zlib
+Description: Complete and free Internet live audio and video broadcasting solution for Linux/Unix (libavcodec library)
+Homepage: https://ffmpeg.org/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/ffmpeg4
+Installed-Size: 14827
+Size: 6811063
+SHA256: 322566aff1b15906e099848db38822eaa7e7e0cabba7a263910c0e55a066f9cb
+Filename: stable-x86_64/ffmpeg4-libavcodec_4.4.5-r1_x86_64.tpkg
+
+Package: ffmpeg4-libavformat
+Version: 4.4.5-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: ffmpeg4-libavcodec, ffmpeg4-libavutil, libbz2, musl, gnutls, libsrt, libssh, zlib
+Description: Complete and free Internet live audio and video broadcasting solution for Linux/Unix (libavformat library)
+Homepage: https://ffmpeg.org/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/ffmpeg4
+Installed-Size: 2504
+Size: 1239414
+SHA256: 8de5fdd3e8f6115c0773a49483e9bd3728fe80d2be901deb04f7bf47bb749d77
+Filename: stable-x86_64/ffmpeg4-libavformat_4.4.5-r1_x86_64.tpkg
+
+Package: ffmpeg4-libavutil
+Version: 4.4.5-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: libx11, musl, libdrm, libva, libvdpau, vulkan-loader
+Description: Complete and free Internet live audio and video broadcasting solution for Linux/Unix (libavutil library)
+Homepage: https://ffmpeg.org/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/ffmpeg4
+Installed-Size: 611
+Size: 287236
+SHA256: cd5a110e5fa60367bd21998d6abb52b6a2cf960c56ea603dfe450da8f35070ea
+Filename: stable-x86_64/ffmpeg4-libavutil_4.4.5-r1_x86_64.tpkg
+
+Package: ffmpeg4-libpostproc
+Version: 4.4.5-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: ffmpeg4-libavutil, musl
+Description: Complete and free Internet live audio and video broadcasting solution for Linux/Unix (libpostproc library)
+Homepage: https://ffmpeg.org/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/ffmpeg4
+Installed-Size: 154
+Size: 62737
+SHA256: d81aeebd20d22b8ee70d0048315c493ba9f531c60adec15736c45839e9471776
+Filename: stable-x86_64/ffmpeg4-libpostproc_4.4.5-r1_x86_64.tpkg
+
+Package: ffmpeg4-libswresample
+Version: 4.4.5-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: ffmpeg4-libavutil, musl, soxr
+Description: Complete and free Internet live audio and video broadcasting solution for Linux/Unix (libswresample library)
+Homepage: https://ffmpeg.org/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/ffmpeg4
+Installed-Size: 118
+Size: 48625
+SHA256: 89ea37716288fc27b4aa8c00169b7268f3579e7d23b02bbb6ae8fc5cb7427d8d
+Filename: stable-x86_64/ffmpeg4-libswresample_4.4.5-r1_x86_64.tpkg
+
+Package: ffmpeg4-libswscale
+Version: 4.4.5-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: ffmpeg4-libavutil, musl
+Description: Complete and free Internet live audio and video broadcasting solution for Linux/Unix (libswscale library)
+Homepage: https://ffmpeg.org/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/ffmpeg4
+Installed-Size: 570
+Size: 180460
+SHA256: b419d99a47b2ce040e370f479085301a44fe8693dba4c028f69f967839f3c90e
+Filename: stable-x86_64/ffmpeg4-libswscale_4.4.5-r1_x86_64.tpkg
+
+Package: fftw-double-libs
+Version: 3.3.10-r6
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Discrete Fourier transform (DFT) library
+Homepage: http://www.fftw.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/fftw
+Installed-Size: 2032
+Size: 862635
+SHA256: e185a4ed70881a1aa7bdda4ead50c74986ec4f85bc028a6f97ebc503a28ceb44
+Filename: stable-x86_64/fftw-double-libs_3.3.10-r6_x86_64.tpkg
 
 Package: fftw-single-libs
 Version: 3.3.10-r6
@@ -1479,8 +2271,8 @@ Section: games
 Depends: fortune-data
 Description: Print a random, hopefully interesting, adage
 Installed-Size: 33
-Size: 15242
-SHA256: 982d29f6b2ea40364496768598547b07ba018f5e667412e42f6e50305d8e8760
+Size: 15249
+SHA256: cd87defcc4a042877e6bb89741aea43dd8e3e3b1e77e06ff71cc57662bc00ddd
 Filename: stable-x86_64/fortune_2.0.1_x86_64.tpkg
 
 Package: fortune-data
@@ -1596,6 +2388,21 @@ Installed-Size: 42
 Size: 15913
 SHA256: 979ff947906e217aef11f1c214a86441aedd3b0d6cdca06ea9d2705d04ad0ba8
 Filename: stable-x86_64/fstrm_0.6.1-r4_x86_64.tpkg
+
+Package: g++
+Version: 14.2.0-r4
+Type: legacy
+Architecture: x86_64
+Section: devel
+Depends: libstdc++-dev, gcc, musl-dev, libstdc++, musl, gmp, isl25, mpc1, mpfr4, zlib
+Description: GNU C++ standard library and compiler
+Homepage: https://gcc.gnu.org
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/main/gcc
+Installed-Size: 42425
+Size: 19275816
+SHA256: d11ffda8dd0ec6ba35f1d381c9abb3cacfae955fb623aedf55801e5546106729
+Filename: stable-x86_64/g___14.2.0-r4_x86_64.tpkg
 
 Package: gcc
 Version: 14.2.0-r4
@@ -2069,8 +2876,8 @@ Architecture: x86_64
 Section: apps
 Description: Sample FreeTNU application bundle (installs to /Applications/Hello)
 Installed-Size: 25
-Size: 11701
-SHA256: 5b7f1b1065ef8239d4828c55d2bc9f2476733bee68d079d4a19ccf7bdc7c48c3
+Size: 11697
+SHA256: 793ea8c429725eb101b5c7e10e4e605a99beee0df399fb2b048c49125cc51362
 Filename: stable-x86_64/hello_1.0.0_x86_64.tpkg
 
 Package: hicolor-icon-theme
@@ -2394,6 +3201,21 @@ Size: 6798685
 SHA256: 301a95df2deb8ac0f2074ebdfc5186888d839ae5d00da0d0c3bb0e023a0018df
 Filename: stable-x86_64/iwx-firmware_20241210_x86_64.tpkg
 
+Package: jack
+Version: 1.9.22-r4
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: alsa-lib, musl, dbus-libs, libgcc, opus, libsamplerate, libstdc++
+Description: The Jack Audio Connection Kit
+Homepage: https://jackaudio.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/jack
+Installed-Size: 1346
+Size: 480076
+SHA256: 778bff83da243578ba2e3b95f8e3fb0aeadd78ab887c60d918167eb1c1c5293a
+Filename: stable-x86_64/jack_1.9.22-r4_x86_64.tpkg
+
 Package: jansson
 Version: 2.14-r4
 Type: legacy
@@ -2408,6 +3230,36 @@ Installed-Size: 50
 Size: 23796
 SHA256: 9fb7f50e5e31568db30d3ef6bbfa9bfc1c05bceedbd9cdd46f75f2ec3fbdf7c7
 Filename: stable-x86_64/jansson_2.14-r4_x86_64.tpkg
+
+Package: java-cacerts
+Version: 1.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: p11-kit, p11-kit-trust, ca-certificates, dash-binsh
+Description: Script to update java cacerts store
+Homepage: https://git.alpinelinux.org/aports/tree/community/java-cacerts
+License: MIT
+Origin: alpine/v3.21/community/java-cacerts
+Installed-Size: 1
+Size: 576
+SHA256: 112fe2de9e14e033c2b9b1ac062208c819923283c4532c375f1340cf007fda58
+Filename: stable-x86_64/java-cacerts_1.1-r0_x86_64.tpkg
+
+Package: java-common
+Version: 0.5-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dash-binsh
+Description: Java common (updates java links)
+Homepage: https://git.alpinelinux.org/aports/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/java-common
+Installed-Size: 1
+Size: 993
+SHA256: 57ca92947b75f216fdc4658d01942c6a1b398afdcd9f15f5ac807ea923dd0cd8
+Filename: stable-x86_64/java-common_0.5-r0_x86_64.tpkg
 
 Package: jq
 Version: 1.8.2-r0
@@ -4238,6 +5090,36 @@ Size: 8977
 SHA256: 6800c0629be228760b9a8fe1b97a806577c9d4a0aa18df01fb7bdba3ddc43c96
 Filename: stable-x86_64/libatomic_14.2.0-r4_x86_64.tpkg
 
+Package: libattr
+Version: 2.5.2-r2
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: utilities for managing filesystem extended attributes (libraries)
+Homepage: https://savannah.nongnu.org/projects/attr
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/main/attr
+Installed-Size: 22
+Size: 6776
+SHA256: 4ff249dea3d14735c2e62bb513503cba34063ad31f36feaeeb710b11c13d8163
+Filename: stable-x86_64/libattr_2.5.2-r2_x86_64.tpkg
+
+Package: libavc1394
+Version: 0.5.4-r3
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libraw1394
+Description: Audio/Video Control library for IEEE-1394 devices
+Homepage: https://sourceforge.net/projects/libavc1394/
+License: GPL-2.0-or-later LGPL-2.0-or-later
+Origin: alpine/v3.21/community/libavc1394
+Installed-Size: 108
+Size: 34464
+SHA256: d425cae8a438e91926c80532bcfb18e19176928f7401ed168752f71dfff981f5
+Filename: stable-x86_64/libavc1394_0.5.4-r3_x86_64.tpkg
+
 Package: libavif
 Version: 1.0.4-r0
 Type: legacy
@@ -4358,6 +5240,21 @@ Size: 31688
 SHA256: 61f4384fef5c61350eb5b35baed18fd79e8af7203591078da5a7067d754b746a
 Filename: stable-x86_64/libbz2_1.0.8-r6_x86_64.tpkg
 
+Package: libcaca
+Version: 0.99_beta20-r4
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: libx11, musl, libncursesw, libstdc++, zlib
+Description: graphics library that outputs text instead of pixels
+Homepage: http://caca.zoy.org/wiki/libcaca
+License: WTFPL
+Origin: alpine/v3.21/community/libcaca
+Installed-Size: 828
+Size: 233510
+SHA256: 486a57348e2e4538eaccb01d0eb9c65bbd7ffd05cc0f45741225e791c8c534cf
+Filename: stable-x86_64/libcaca_0.99_beta20-r4_x86_64.tpkg
+
 Package: libcamera
 Version: 0.3.2-r0
 Type: legacy
@@ -4417,6 +5314,66 @@ Installed-Size: 48
 Size: 20181
 SHA256: 349558e35b02e1802eb12a25ca79c883973bbd80129c6c2005b753d011295d05
 Filename: stable-x86_64/libcap2_2.78-r0_x86_64.tpkg
+
+Package: libcddb
+Version: 1.3.2-r7
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Library that implements the different protocols (CDDBP, HTTP, SMTP) to access data on a CDDB server (e.g. http://freedb.org).
+Homepage: https://sourceforge.net/projects/libcddb/
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/libcddb
+Installed-Size: 92
+Size: 35086
+SHA256: c434988d6af23b2ab484d9f46416f3dca13aaf2c882badf899227dcae74cc308
+Filename: stable-x86_64/libcddb_1.3.2-r7_x86_64.tpkg
+
+Package: libcdio
+Version: 2.1.0-r3
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: GNU Compact Disc Input and Control Library
+Homepage: https://www.gnu.org/software/libcdio/
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/community/libcdio
+Installed-Size: 196
+Size: 83243
+SHA256: 277f5b1235f57c880b405e6f6ffa1ac4747c44934dfa9ed3a296743fff5174e6
+Filename: stable-x86_64/libcdio_2.1.0-r3_x86_64.tpkg
+
+Package: libcdio-paranoia
+Version: 10.2.2.0.1-r2
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libcdio
+Description: CD paranoia on top of libcdio
+Homepage: https://www.gnu.org/software/libcdio/
+License: GPL-2.0-or-later and LGPL-2.0-or-later
+Origin: alpine/v3.21/community/libcdio-paranoia
+Installed-Size: 118
+Size: 49394
+SHA256: 5a2ee5daf37e7c1c74519d5b3ae690ca27ee0c795e0b1d2d458334ed2fd1c19a
+Filename: stable-x86_64/libcdio-paranoia_10.2.2.0.1-r2_x86_64.tpkg
+
+Package: libcmark
+Version: 0.31.1-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: C reference implementation of CommonMark, a rationalized Markdown spec (libraries)
+Homepage: https://github.com/commonmark/cmark
+License: BSD-2-Clause
+Origin: alpine/v3.21/community/cmark
+Installed-Size: 134
+Size: 70212
+SHA256: aac4b69d343417e1743523cf493cda36450b22a18252cd8cafb9c4162ca2f5d2
+Filename: stable-x86_64/libcmark_0.31.1-r0_x86_64.tpkg
 
 Package: libcom_err
 Version: 1.47.1-r1
@@ -4523,6 +5480,21 @@ Size: 26249
 SHA256: 83ea1aa8a8910c1305cd2c94ac2153d085afa033dae504a49b54c70b44bacc0e
 Filename: stable-x86_64/libdbusmenu-gtk3_16.04.0-r6_x86_64.tpkg
 
+Package: libdc1394
+Version: 2.2.7-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libraw1394, libusb
+Description: High level programming interface to control IEEE 1394 based cameras
+Homepage: https://damien.douxchamps.net/ieee1394/libdc1394/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libdc1394
+Installed-Size: 209
+Size: 85183
+SHA256: 4d93b1d1988ea3bc5b79d217f489b6b72b3d22827e865868e4051f7e6e65d6b7
+Filename: stable-x86_64/libdc1394_2.2.7-r0_x86_64.tpkg
+
 Package: libde265
 Version: 1.0.15-r0
 Type: legacy
@@ -4628,6 +5600,66 @@ Size: 92432
 SHA256: 73313b591d009456e1cd6296c97628a06dc98257a769b0af975da8ce279a2de8
 Filename: stable-x86_64/libdrm-tests_2.4.123-r1_x86_64.tpkg
 
+Package: libdvbpsi
+Version: 1.3.3-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: A library decoding and generating MPEG TS and DVB PSI tables
+Homepage: http://www.videolan.org/developers/libdvbpsi.html
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libdvbpsi
+Installed-Size: 114
+Size: 46744
+SHA256: 007f4eea527a27118ccd34e607756dcd455663297743c5b05e10071d619aaebf
+Filename: stable-x86_64/libdvbpsi_1.3.3-r1_x86_64.tpkg
+
+Package: libdvdcss
+Version: 1.4.3-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Library for accessing DVDs like a block device without having to bother about the decryption
+Homepage: http://www.videolan.org/developers/libdvdcss.html
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/libdvdcss
+Installed-Size: 34
+Size: 15991
+SHA256: 88766cf161c64ab9fdec546158bc27886ea4e949becfc7cb1c60e99d8036a4f2
+Filename: stable-x86_64/libdvdcss_1.4.3-r0_x86_64.tpkg
+
+Package: libdvdnav
+Version: 6.1.1-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libdvdread
+Description: a library for sophisticated DVD navigation features
+Homepage: http://dvdnav.mplayerhq.hu/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/libdvdnav
+Installed-Size: 74
+Size: 33709
+SHA256: 4802f4dea16facc3fccf29363c0aeb8c8407f308bb91fb7247304f7e5c925f3c
+Filename: stable-x86_64/libdvdnav_6.1.1-r1_x86_64.tpkg
+
+Package: libdvdread
+Version: 6.1.3-r2
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libdvdcss
+Description: Simple foundation for reading DVD video disks
+Homepage: http://dvdnav.mplayerhq.hu/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/libdvdread
+Installed-Size: 106
+Size: 45407
+SHA256: 8126141657249d66868dbde98440a7c78814f1c74c69132a59fc7994cde2944a
+Filename: stable-x86_64/libdvdread_6.1.3-r2_x86_64.tpkg
+
 Package: libdw
 Version: 0.191-r0
 Type: legacy
@@ -4642,6 +5674,21 @@ Installed-Size: 516
 Size: 222672
 SHA256: 3b47a46967b630f702afdb8aa5d7edb009861ba6bf5c1831c2b464298f49483e
 Filename: stable-x86_64/libdw_0.191-r0_x86_64.tpkg
+
+Package: libebml
+Version: 1.4.5-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libgcc, libstdc++
+Description: C++ library to parse Extensible Binary Meta-Language files
+Homepage: https://www.matroska.org
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libebml
+Installed-Size: 110
+Size: 42835
+SHA256: fc4e2a7aa714e2271092440c4e8ef5582f8fe8a73fe864904a712dc59f4ab87b
+Filename: stable-x86_64/libebml_1.4.5-r0_x86_64.tpkg
 
 Package: libeconf
 Version: 0.6.3-r0
@@ -5243,6 +6290,21 @@ Size: 163677
 SHA256: e6012f78bb570d95010678e25d22af245939dbf6e97c83ff5828f8d2eabfd5a1
 Filename: stable-x86_64/libldap_2.6.8-r0_x86_64.tpkg
 
+Package: liblksctp
+Version: 1.0.19-r5
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: User-space access to Linux Kernel SCTP (libraries)
+Homepage: https://lksctp.sourceforge.net/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/main/lksctp-tools
+Installed-Size: 28
+Size: 6415
+SHA256: a713f62dbe75735eb921f46bd22d071421d5522756f6e758d17fef3e4e1c3fa5
+Filename: stable-x86_64/liblksctp_1.0.19-r5_x86_64.tpkg
+
 Package: libltdl
 Version: 2.4.7-r3
 Type: legacy
@@ -5258,6 +6320,21 @@ Size: 15454
 SHA256: 84c658c86d3a35383848d4306945904aa3ec17cadbb3a6962e222d646224f93f
 Filename: stable-x86_64/libltdl_2.4.7-r3_x86_64.tpkg
 
+Package: libmad
+Version: 0.15.1b-r9
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: A high-quality MPEG audio decoder
+Homepage: http://www.underbit.com/products/mad/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/libmad
+Installed-Size: 126
+Size: 58574
+SHA256: 7d7e73fd5e10a765f56531a19d3d2b5d3ce7088ee0c591938e7ef05972f6be7a
+Filename: stable-x86_64/libmad_0.15.1b-r9_x86_64.tpkg
+
 Package: libmagic
 Version: 5.46-r2
 Type: legacy
@@ -5272,6 +6349,21 @@ Installed-Size: 10239
 Size: 564371
 SHA256: d3fc4f29eb536b4af30d9fe18f2202a5fc31e5e5b771dabc6464f8392889e176
 Filename: stable-x86_64/libmagic_5.46-r2_x86_64.tpkg
+
+Package: libmatroska
+Version: 1.7.1-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libebml, libgcc, libstdc++
+Description: Extensible multimedia container format based on EBML
+Homepage: https://www.matroska.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libmatroska
+Installed-Size: 462
+Size: 119995
+SHA256: 738e492fb0354b5197b67ac14b97742a0fe4561332a9c31f19e1920d4be14d56
+Filename: stable-x86_64/libmatroska_1.7.1-r0_x86_64.tpkg
 
 Package: libmd
 Version: 1.1.0-r0
@@ -5302,6 +6394,21 @@ Installed-Size: 30
 Size: 12728
 SHA256: ab5b919a596346cee1f5f0aaf8ccf9110294831d831225d3752e8cc2cc047fd2
 Filename: stable-x86_64/libmenuw_6.5_p20241006-r3_x86_64.tpkg
+
+Package: libmicrodns
+Version: 0.2.0-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Minimal mDNS library
+Homepage: https://github.com/videolabs/libmicrodns
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libmicrodns
+Installed-Size: 26
+Size: 9513
+SHA256: cb7b64c9872dd6ecbf89290dd943f53954d3fc3c24dca6387f68764f2d08619f
+Filename: stable-x86_64/libmicrodns_0.2.0-r1_x86_64.tpkg
 
 Package: libmng
 Version: 2.0.3-r2
@@ -5347,6 +6454,21 @@ Installed-Size: 263
 Size: 122793
 SHA256: 19b9cc53a89386fe2c43f6d9722052792d7d7fdc56ef835b1bd93027d7175a9c
 Filename: stable-x86_64/libmount_2.40.4-r1_x86_64.tpkg
+
+Package: libmpeg2
+Version: 0.5.1-r11
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: A library for decoding MPEG-1 and MPEG-2 video streams
+Homepage: https://libmpeg2.sourceforge.net/
+License: GPL-2.0
+Origin: alpine/v3.21/community/libmpeg2
+Installed-Size: 164
+Size: 59689
+SHA256: 38c8e2200587718ea7caaeabd2d53983a34f5ee230e69e708fa156de16162d74
+Filename: stable-x86_64/libmpeg2_0.5.1-r11_x86_64.tpkg
 
 Package: libmtp
 Version: 1.1.22-r0
@@ -5603,6 +6725,21 @@ Size: 436734
 SHA256: 046112ba6924465b34a4796789f86dcdcefb0611cfe7881c9b22042a738a40a0
 Filename: stable-x86_64/libplacebo_6.338.2-r3_x86_64.tpkg
 
+Package: libplacebo5
+Version: 5.264.1-r6
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libgcc, glslang-libs, lcms2, shaderc, libstdc++, vulkan-loader
+Description: Reusable library for GPU-accelerated video/image rendering (v5)
+Homepage: https://code.videolan.org/videolan/libplacebo
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libplacebo5
+Installed-Size: 802
+Size: 353377
+SHA256: bea65e79eaa76cc44bb1f3e879ef328d16191624777a8d219b5d9a9ff063ac7a
+Filename: stable-x86_64/libplacebo5_5.264.1-r6_x86_64.tpkg
+
 Package: libplasma
 Version: 6.2.4-r0
 Type: legacy
@@ -5647,6 +6784,21 @@ Installed-Size: 182
 Size: 95471
 SHA256: 5638ecbd3e8a859eedba9c615c03063aa95b10055165f6c26f59bf855a8f7a58
 Filename: stable-x86_64/libpng_1.6.59-r0_x86_64.tpkg
+
+Package: libprotobuf-lite
+Version: 24.4-r4
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: abseil-cpp-cord, abseil-cpp-cord-internal, abseil-cpp-cordz-info, abseil-cpp-hash, abseil-cpp-log-internal-check-op, abseil-cpp-log-internal-message, abseil-cpp-log-internal-nullguard, abseil-cpp-raw-hash-set, abseil-cpp-strings, abseil-cpp-synchronization, abseil-cpp-throw-delegate, musl, libgcc, libstdc++
+Description: Runtime library for C++ users with 'lite runtime' setting of protocol buffers
+Homepage: https://github.com/protocolbuffers/protobuf
+License: BSD-3-Clause
+Origin: alpine/v3.21/main/protobuf
+Installed-Size: 499
+Size: 189774
+SHA256: 118352acc6e0f7b492a2f29158da1ab1c240e460c0199d2df38d25a534406ec2
+Filename: stable-x86_64/libprotobuf-lite_24.4-r4_x86_64.tpkg
 
 Package: libproxy
 Version: 0.5.9-r0
@@ -5783,6 +6935,21 @@ Size: 161424
 SHA256: ff7b41fa9838acba7d8881cfcc6505c449c954973d0cb62f27ccbc3b64763150
 Filename: stable-x86_64/libquadmath_14.2.0-r4_x86_64.tpkg
 
+Package: libquazip1-qt6
+Version: 1.4-r2
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: qt6-qtbase, qt6-qt5compat, libbz2, musl, libgcc, libstdc++, zlib
+Description: C++ wrapper for the Gilles Vollant's ZIP/UNZIP C package (qt6)
+Homepage: https://github.com/stachenov/quazip
+License: LGPL-2.1-or-later WITH custom-static-linking-exception
+Origin: alpine/v3.21/community/quazip
+Installed-Size: 183
+Size: 73294
+SHA256: 78ff5d9f742ad3ddc268835c3e3486606031ce36583d0f459e13e6a9e56d33f4
+Filename: stable-x86_64/libquazip1-qt6_1.4-r2_x86_64.tpkg
+
 Package: libraw
 Version: 0.21.3-r0
 Type: legacy
@@ -5798,6 +6965,21 @@ Size: 914769
 SHA256: 2a178ee7d5208c58e59e984f3a0a048e3c57e47d2d2b33fc82b42f1c3963709b
 Filename: stable-x86_64/libraw_0.21.3-r0_x86_64.tpkg
 
+Package: libraw1394
+Version: 2.1.2-r5
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Library to provide access to Linux 1394 subsystem
+Homepage: https://sourceforge.net/projects/libraw1394/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libraw1394
+Installed-Size: 54
+Size: 23357
+SHA256: 8624f42eab3d258a178f9b6d5b345a07bfe7b878bb26efc679deffc5ac715baf
+Filename: stable-x86_64/libraw1394_2.1.2-r5_x86_64.tpkg
+
 Package: librist
 Version: 0.2.10-r1
 Type: legacy
@@ -5812,6 +6994,36 @@ Installed-Size: 138
 Size: 67208
 SHA256: 9f3f99f6ebc6c0a34767312cc653247fd25abe843167916c9a1149e05df816e5
 Filename: stable-x86_64/librist_0.2.10-r1_x86_64.tpkg
+
+Package: librsvg
+Version: 2.59.2-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: dash-binsh, musl, cairo, libdav1d, libgcc, gdk-pixbuf, glib, pango, libxml2
+Description: SAX-based renderer for SVG files into a GdkPixbuf
+Homepage: https://wiki.gnome.org/Projects/LibRsvg
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/librsvg
+Installed-Size: 4262
+Size: 1848692
+SHA256: c5108d630858b524efc83db40603dd6f59ecbc15501b547dadb28b9a2ede36e8
+Filename: stable-x86_64/librsvg_2.59.2-r0_x86_64.tpkg
+
+Package: libsamplerate
+Version: 0.2.2-r3
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Secret Rabbit Code - aka Sample Rate Converter for audio
+Homepage: http://www.mega-nerd.com/SRC/index.html
+License: BSD-2-Clause
+Origin: alpine/v3.21/main/libsamplerate
+Installed-Size: 1459
+Size: 1338270
+SHA256: 2ad7e8835be11976530e1f27172ab8abc66ab3416222c2962c10098a1ae87990
+Filename: stable-x86_64/libsamplerate_0.2.2-r3_x86_64.tpkg
 
 Package: libsasl
 Version: 2.1.28-r8
@@ -5858,6 +7070,21 @@ Size: 45193
 SHA256: e0d4eae6fedebc69e24d46fa8e33c626a6d6f49cd39a4058d1806f15f3134536
 Filename: stable-x86_64/libseccomp_2.5.5-r1_x86_64.tpkg
 
+Package: libsecret
+Version: 0.21.7-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libgcrypt, glib
+Description: Library for storing and retrieving passwords and other secrets
+Homepage: https://wiki.gnome.org/Projects/Libsecret
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/main/libsecret
+Installed-Size: 378
+Size: 130576
+SHA256: d9aacce97bbb48957e9fd59d1dcf52a31855c86cf28541f8cdedfee691cc748f
+Filename: stable-x86_64/libsecret_0.21.7-r0_x86_64.tpkg
+
 Package: libsharpyuv
 Version: 1.4.0-r0
 Type: legacy
@@ -5872,6 +7099,36 @@ Installed-Size: 26
 Size: 11152
 SHA256: d2c310664f7439d565de2e64b0b8a9de904c85652f650a6405edfa903fd19f99
 Filename: stable-x86_64/libsharpyuv_1.4.0-r0_x86_64.tpkg
+
+Package: libshout
+Version: 2.4.6-r3
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libcrypto3, libogg, speex, libssl3, libtheora, libvorbis
+Description: Library for accessing a shoutcast/icecast server
+Homepage: https://icecast.org/
+License: GPL-2.0-only
+Origin: alpine/v3.21/main/libshout
+Installed-Size: 131
+Size: 50524
+SHA256: 9aa1d5d68d71b7e3ac6b0631f4fa08804f68ccab3bdb9b5a6b6eafd204d79d2d
+Filename: stable-x86_64/libshout_2.4.6-r3_x86_64.tpkg
+
+Package: libsixel
+Version: 1.10.3_git20221121-r2
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libjpeg-turbo, libpng
+Description: SIXEL encoder/decoder implementation
+Homepage: https://github.com/libsixel/libsixel
+License: MIT
+Origin: alpine/v3.21/community/libsixel
+Installed-Size: 238
+Size: 82597
+SHA256: 4004c779e87f2b23feeea20447341ef82d43d56360f7f2694686ab80465c32d8
+Filename: stable-x86_64/libsixel_1.10.3_git20221121-r2_x86_64.tpkg
 
 Package: libsm
 Version: 1.2.4-r4
@@ -6008,6 +7265,21 @@ Size: 945854
 SHA256: 1fc911f13d6c0504e7721da37890d0e4d6e7930ac0bce1ba59646037bdec696f
 Filename: stable-x86_64/libstdc___14.2.0-r4_x86_64.tpkg
 
+Package: libstdc++-dev
+Version: 14.2.0-r4
+Type: legacy
+Architecture: x86_64
+Section: devel
+Depends: libstdc++
+Description: GNU C++ standard runtime library (development files)
+Homepage: https://gcc.gnu.org
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/main/gcc
+Installed-Size: 21704
+Size: 3988082
+SHA256: 259df63c945d597e720b81211f0ff8028c114241e214e8c1e10b05713e7ec5d1
+Filename: stable-x86_64/libstdc__-dev_14.2.0-r4_x86_64.tpkg
+
 Package: libtag
 Version: 1.13.1-r0
 Type: legacy
@@ -6141,6 +7413,21 @@ Installed-Size: 176
 Size: 69979
 SHA256: fe3b77138bf729ac67e0e680794c02940e3db9a5605a0b8494b4eced9a0a6be6
 Filename: stable-x86_64/libunwind_1.8.1-r0_x86_64.tpkg
+
+Package: libupnp
+Version: 1.14.19-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Portable Open Source UPnP Development Kit
+Homepage: https://pupnp.github.io/pupnp/
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/libupnp
+Installed-Size: 255
+Size: 110844
+SHA256: f5f786b6ffa859a74aceae0b20d566a02c6377fe0a1a9429ba77eeb6a00badf9
+Filename: stable-x86_64/libupnp_1.14.19-r0_x86_64.tpkg
 
 Package: libusb
 Version: 1.0.27-r0
@@ -6697,6 +7984,21 @@ Size: 42085
 SHA256: 2e1ee8e2145194d04aadf160f567c0e5b9847a415ca46740bf8b5925385368b3
 Filename: stable-x86_64/libxpm_3.5.19-r0_x86_64.tpkg
 
+Package: libxpresent
+Version: 1.0.1-r3
+Type: legacy
+Architecture: x86_64
+Section: x11
+Depends: libx11, musl
+Description: A Xlib-compatible API for the Present extension
+Homepage: https://xorg.freedesktop.org/
+License: MIT
+Origin: alpine/v3.21/community/libxpresent
+Installed-Size: 14
+Size: 4447
+SHA256: 70706a0a590d4b62985c9e0c3fd9f26c297e4883c4c884c63a28f07766876ed4
+Filename: stable-x86_64/libxpresent_1.0.1-r3_x86_64.tpkg
+
 Package: libxrandr
 Version: 1.5.4-r1
 Type: legacy
@@ -6726,6 +8028,21 @@ Installed-Size: 42
 Size: 14937
 SHA256: f1f44dc1f1cf487bc2190ddcafceee95dfb4f9ac1f83633ee23eefad27dcfbb4
 Filename: stable-x86_64/libxrender_0.9.11-r5_x86_64.tpkg
+
+Package: libxscrnsaver
+Version: 1.2.4-r3
+Type: legacy
+Architecture: x86_64
+Section: x11
+Depends: libx11, libxext, musl
+Description: X.Org screen saver extension
+Homepage: https://cgit.freedesktop.org/xorg/lib/libXScrnSaver/
+License: MIT
+Origin: alpine/v3.21/community/libxscrnsaver
+Installed-Size: 14
+Size: 4298
+SHA256: 9c5e47b13bd45e5805117dafaa39f81499ca6b9edbd348039422e33e15501e12
+Filename: stable-x86_64/libxscrnsaver_1.2.4-r3_x86_64.tpkg
 
 Package: libxshmfence
 Version: 1.3.2-r6
@@ -6892,6 +8209,21 @@ Size: 189340
 SHA256: e24981ba05490958258b5abdd7e1e80f974e74dcb20e16f78edc4ee8e976ce72
 Filename: stable-x86_64/linux-pam_1.6.1-r1_x86_64.tpkg
 
+Package: live-media
+Version: 2023.01.19-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libcrypto3, libgcc, libssl3, libstdc++
+Description: A set of C++ libraries for multimedia streaming
+Homepage: http://live555.com/liveMedia
+License: LGPL-3.0-or-later
+Origin: alpine/v3.21/community/live-media
+Installed-Size: 1178
+Size: 405676
+SHA256: bca44b1a544409812efeeccaf63c802e54d358273d61bba8c8bb1759ba301df0
+Filename: stable-x86_64/live-media_2023.01.19-r0_x86_64.tpkg
+
 Package: llvm19-libs
 Version: 19.1.4-r1
 Type: legacy
@@ -6906,6 +8238,21 @@ Installed-Size: 157235
 Size: 58902693
 SHA256: 04d9b9cd144f62ade86805515522f9c4e298501a9102fa4980c6d71387609d98
 Filename: stable-x86_64/llvm19-libs_19.1.4-r1_x86_64.tpkg
+
+Package: llvm23-libs
+Version: 23.1.6-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libffi, libgcc, libstdc++, libxml2, zlib, zstd-libs
+Description: LLVM 23 runtime library
+Homepage: https://llvm.org/
+License: Apache-2.0
+Origin: alpine/v3.25/main/llvm23
+Installed-Size: 184717
+Size: 66572669
+SHA256: 536d316ab06ee581f1aa13794803c0501e7e2df1436c253c95ea651f06605da1
+Filename: stable-x86_64/llvm23-libs_23.1.6-r0_x86_64.tpkg
 
 Package: lm-sensors-libs
 Version: 3.6.0-r5
@@ -6952,6 +8299,21 @@ Size: 125782
 SHA256: e8db5b635c38e9c5f121e44083763fd48a1981710660d7ffec205a26aaa130ce
 Filename: stable-x86_64/lrzip_0.651-r1_x86_64.tpkg
 
+Package: lua5.2-libs
+Version: 5.2.4-r13
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Lua dynamic library runtime
+Homepage: https://www.lua.org/
+License: MIT
+Origin: alpine/v3.21/main/lua5.2
+Installed-Size: 166
+Size: 80663
+SHA256: 88265a545251d6d80a28fbabc26aac3c56c351d89d94ba048e457fd3ec9557d7
+Filename: stable-x86_64/lua5.2-libs_5.2.4-r13_x86_64.tpkg
+
 Package: lua5.4
 Version: 5.4.7-r0
 Type: legacy
@@ -6981,6 +8343,21 @@ Installed-Size: 214
 Size: 103658
 SHA256: 3422ac02e9a2652ef35fc775af94186ed1534b7418dc0252655f090fab18cd2b
 Filename: stable-x86_64/lua5.4-libs_5.4.7-r0_x86_64.tpkg
+
+Package: luajit
+Version: 2.1_p20240815-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libgcc
+Description: OpenResty's branch of LuaJIT
+Homepage: https://github.com/openresty/luajit2
+License: MIT
+Origin: alpine/v3.21/main/luajit
+Installed-Size: 1374
+Size: 660393
+SHA256: 992b6d29ebf81250936f5333bfbf75e282d2458812aa1761cf7268ce77ffd74d
+Filename: stable-x86_64/luajit_2.1_p20240815-r0_x86_64.tpkg
 
 Package: lynx
 Version: 2.9.2-r0
@@ -7341,6 +8718,21 @@ Installed-Size: 359
 Size: 171351
 SHA256: 56bf0669a69d1a7e28656834f4e3541e942203ad0bdd2f3c73f017952956ff73
 Filename: stable-x86_64/mpg123-libs_1.32.9-r0_x86_64.tpkg
+
+Package: mpv
+Version: 0.39.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: mesa-egl, libx11, libxext, libxpresent, libxrandr, libxscrnsaver, libxv, libarchive, alsa-lib, libass, ffmpeg-libavcodec, ffmpeg-libavdevice, ffmpeg-libavfilter, ffmpeg-libavformat, ffmpeg-libavutil, libbluray, musl, libcaca, libcdio, libcdio-paranoia, libdrm, libdvdnav, mesa-gbm, jack, libjpeg-turbo, lcms2, luajit, pipewire-libs, libplacebo, libpulse, rubberband-libs, libsixel, sndio-libs, ffmpeg-libswresample, ffmpeg-libswscale, uchardet-libs, libva, vulkan-loader, wayland-libs-client, wayland-libs-cursor, wayland-libs-egl, libxkbcommon, zlib, zimg
+Description: Video player based on MPlayer/mplayer2
+Homepage: https://mpv.io/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/mpv
+Installed-Size: 2590
+Size: 1150446
+SHA256: c73cb235a898114c6ec0bfcffb07d65eac0a8f76e9c053d58a3ce1083f790eaa
+Filename: stable-x86_64/mpv_0.39.0-r0_x86_64.tpkg
 
 Package: mtdev
 Version: 1.1.7-r0
@@ -7789,6 +9181,139 @@ Size: 578028
 SHA256: 9b51c1a2a508ac14af4840cb365508e32cfa6a9e6918f77e00c40080bfe5aff7
 Filename: stable-x86_64/openexr-libopenexrcore_3.3.2-r0_x86_64.tpkg
 
+Package: openjdk21-jre
+Version: 21.0.10_p7-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: openjdk21-jre-headless, libx11, libxext, libxi, libxrender, libxtst, alsa-lib, musl, freetype, giflib, libjpeg-turbo, lcms2, libpng
+Description: Oracle OpenJDK 21 (JRE)
+Homepage: https://github.com/openjdk/jdk21u
+License: GPL-2.0-with-classpath-exception
+Origin: alpine/v3.21/community/openjdk21
+Installed-Size: 2434
+Size: 1107238
+SHA256: 119b40fe9bc4311ed4c058699e162163b9c776b78e70b3f4d54b8855355e8acd
+Filename: stable-x86_64/openjdk21-jre_21.0.10_p7-r0_x86_64.tpkg
+
+Package: openjdk21-jre-headless
+Version: 21.0.10_p7-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: java-common, java-cacerts, musl, zlib
+Description: Oracle OpenJDK 21 (JRE headless)
+Homepage: https://github.com/openjdk/jdk21u
+License: GPL-2.0-with-classpath-exception
+Origin: alpine/v3.21/community/openjdk21
+Installed-Size: 192254
+Size: 65605216
+SHA256: a7aa02424e2d07779151c3fe78accbd63cf899134c48732c73af1771bd00a10b
+Filename: stable-x86_64/openjdk21-jre-headless_21.0.10_p7-r0_x86_64.tpkg
+
+Package: openjdk25-jdk
+Version: 25.0.5.1_p2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: openjdk25-jre, openjdk25-jmods, musl, openjdk25-jre-headless
+Description: Oracle OpenJDK 25 (JDK)
+Homepage: https://github.com/openjdk/jdk25u
+License: GPL-2.0-with-classpath-exception
+Origin: alpine/v3.25/community/openjdk25
+Installed-Size: 11160
+Size: 7590588
+SHA256: 60f0509d2394de0524671e6f672c72a4b554b642098a84b1242b7a2aa513546b
+Filename: stable-x86_64/openjdk25-jdk_25.0.5.1_p2-r1_x86_64.tpkg
+
+Package: openjdk25-jmods
+Version: 25.0.5.1_p2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Description: Oracle OpenJDK 25 (jmods)
+Homepage: https://github.com/openjdk/jdk25u
+License: GPL-2.0-with-classpath-exception
+Origin: alpine/v3.25/community/openjdk25
+Installed-Size: 89234
+Size: 86003703
+SHA256: 1fab4433e9b4937ea543d10217ef528bcf4c5e3eecd5192d3aa67e5f27933d7f
+Filename: stable-x86_64/openjdk25-jmods_25.0.5.1_p2-r1_x86_64.tpkg
+
+Package: openjdk25-jre
+Version: 25.0.5.1_p2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: openjdk25-jre-headless, libx11, libxext, libxi, libxrender, libxtst, alsa-lib, musl, freetype, giflib, libjpeg-turbo, lcms2, libpng
+Description: Oracle OpenJDK 25 (JRE)
+Homepage: https://github.com/openjdk/jdk25u
+License: GPL-2.0-with-classpath-exception
+Origin: alpine/v3.25/community/openjdk25
+Installed-Size: 2310
+Size: 1067256
+SHA256: 441faf7e44e5b2e06f0ed61c21119a8d947b8ee91d52b9b6deebedf85ea70b45
+Filename: stable-x86_64/openjdk25-jre_25.0.5.1_p2-r1_x86_64.tpkg
+
+Package: openjdk25-jre-headless
+Version: 25.0.5.1_p2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: java-common, java-cacerts, musl, zlib
+Description: Oracle OpenJDK 25 (JRE headless)
+Homepage: https://github.com/openjdk/jdk25u
+License: GPL-2.0-with-classpath-exception
+Origin: alpine/v3.25/community/openjdk25
+Installed-Size: 232866
+Size: 80111149
+SHA256: 16863b9fc33ca6071427312fb5ef3150dadb5cacc4ee6dc6860703850be340ed
+Filename: stable-x86_64/openjdk25-jre-headless_25.0.5.1_p2-r1_x86_64.tpkg
+
+Package: openjdk8-jre
+Version: 8.452.09-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: font-dejavu, libx11, libxcomposite, libxext, libxi, libxrender, libxtst, alsa-lib, musl, freetype, libgcc, giflib, libjpeg-turbo, libpng, libstdc++, openjdk8-jre-base
+Description: OpenJDK 8 Java Runtime
+Homepage: https://icedtea.classpath.org/
+License: custom
+Origin: alpine/v3.21/community/openjdk8
+Installed-Size: 892
+Size: 362703
+SHA256: 302094fb805f2ff424ed5312091a125b477b99f2caf6d15861d2935470237d88
+Filename: stable-x86_64/openjdk8-jre_8.452.09-r0_x86_64.tpkg
+
+Package: openjdk8-jre-base
+Version: 8.452.09-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: openjdk8-jre-lib, java-common, java-cacerts, nss, musl, libjpeg-turbo, krb5-libs, lcms2, pcsc-lite-libs, liblksctp, libstdc++, zlib
+Description: OpenJDK 8 Java Runtime (no GUI support)
+Homepage: https://icedtea.classpath.org/
+License: custom
+Origin: alpine/v3.21/community/openjdk8
+Installed-Size: 16656
+Size: 6450005
+SHA256: 7591ac921360cd4c7e8653010350bf76872f6deb327ffaa111d166c4ddb11847
+Filename: stable-x86_64/openjdk8-jre-base_8.452.09-r0_x86_64.tpkg
+
+Package: openjdk8-jre-lib
+Version: 8.452.09-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Description: OpenJDK 8 Java Runtime (class libraries)
+Homepage: https://icedtea.classpath.org/
+License: custom
+Origin: alpine/v3.21/community/openjdk8
+Installed-Size: 47207
+Size: 44156283
+SHA256: 48e04798392d929d366776121b0334f7f241e6f9c1caf45b04089d20f581f58e
+Filename: stable-x86_64/openjdk8-jre-lib_8.452.09-r0_x86_64.tpkg
+
 Package: openssh-client-common
 Version: 9.9_p2-r1
 Type: legacy
@@ -7879,6 +9404,21 @@ Size: 416244
 SHA256: 1e8f7e3d3bf046300b90a64cda833f25028acaedbb72d619d561b765d2da41f0
 Filename: stable-x86_64/p11-kit_0.26.2-r0_x86_64.tpkg
 
+Package: p11-kit-trust
+Version: 0.26.2-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, p11-kit, libtasn1
+Description: System trust module from p11-kit
+Homepage: https://p11-glue.freedesktop.org/
+License: BSD-3-Clause
+Origin: alpine/v3.21/main/p11-kit
+Installed-Size: 398
+Size: 145064
+SHA256: 19370be99a5d5ef02aec3f7cc6df8992aee46d54ba820d645c893ba6d8139647
+Filename: stable-x86_64/p11-kit-trust_0.26.2-r0_x86_64.tpkg
+
 Package: pango
 Version: 1.54.0-r1
 Type: legacy
@@ -7893,6 +9433,20 @@ Installed-Size: 605
 Size: 255701
 SHA256: 0b8e3ffc67731466954173147052735f9c2e365dc6c1aee512f6d72896ea0e29
 Filename: stable-x86_64/pango_1.54.0-r1_x86_64.tpkg
+
+Package: papermc
+Version: 26.3.277
+Type: legacy
+Architecture: all
+Section: games
+Depends: openjdk25-jre-headless
+Homepage: https://papermc.io
+License: GPL-3.0-only AND MIT
+Description: PaperMC 26.3 (build 277): Minecraft: Java Edition server (run: papermc [dir])
+Installed-Size: 54032
+Size: 55244543
+SHA256: 81294a77702eacfcf9a99b887bab9bbd91a6c3c6ed167a8fe19a161c595ac703
+Filename: stable-x86_64/papermc_26.3.277_x86_64.tpkg
 
 Package: parted
 Version: 3.6-r2
@@ -7938,6 +9492,21 @@ Installed-Size: 708
 Size: 286233
 SHA256: 23c24eaa6ad2a9f16ef7df7e6aad7b462e6e64ae72aec912c2c550287b595096
 Filename: stable-x86_64/pcre2_10.43-r1_x86_64.tpkg
+
+Package: pcsc-lite-libs
+Version: 2.2.3-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Middleware to access a smart card using SCard API (PC/SC) (libraries)
+Homepage: https://pcsclite.apdu.fr/
+License: BSD-3-Clause AND BSD-2-Clause AND ISC
+Origin: alpine/v3.21/main/pcsc-lite
+Installed-Size: 52
+Size: 21159
+SHA256: af91ebffd7139b743fd47a2b2ebb6491e3a8d5385281373550740ce9ebcd18e9
+Filename: stable-x86_64/pcsc-lite-libs_2.2.3-r1_x86_64.tpkg
 
 Package: perl
 Version: 5.40.4-r0
@@ -8269,6 +9838,21 @@ Size: 20015
 SHA256: 9151a8ea9eac35445abe0f535b3501be04f2a8bf503372e9e129a1357c7301f9
 Filename: stable-x86_64/popt_1.19-r4_x86_64.tpkg
 
+Package: prismlauncher
+Version: 9.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: openjdk8-jre, qt6-qtimageformats, qt6-qtsvg, dash-binsh, qt6-qtbase, qt6-qt5compat, qt6-qtbase-x11, qt6-qtnetworkauth, musl, libcmark, libgcc, libquazip1-qt6, libstdc++, tomlplusplus, zlib
+Description: A custom launcher for Minecraft that allows you to easily manage multiple installations of Minecraft at once
+Homepage: https://prismlauncher.org/
+License: GPL-3.0-only AND Apache-2.0
+Origin: alpine/v3.21/community/prismlauncher
+Installed-Size: 10043
+Size: 5372115
+SHA256: 24128a2968e6cb57a2867c2847d6de555b544d27139dad50819f7991668a642d
+Filename: stable-x86_64/prismlauncher_9.1-r0_x86_64.tpkg
+
 Package: prison
 Version: 6.8.0-r0
 Type: legacy
@@ -8359,6 +9943,66 @@ Size: 400205
 SHA256: b4d6059eb23a700c4593eb916be1da1cf746dd6ecda927c4654c010dc17bdfe5
 Filename: stable-x86_64/purpose_6.8.0-r0_x86_64.tpkg
 
+Package: py3-brotli
+Version: 1.1.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: python3, musl
+Description: Generic lossless compressor (python bindings)
+Homepage: https://github.com/google/brotli
+License: MIT
+Origin: alpine/v3.21/main/brotli
+Installed-Size: 913
+Size: 420065
+SHA256: 5185a07747cfb7f94fc1754839037cb07c06a55f67e319fa2d6ebe3822796b8f
+Filename: stable-x86_64/py3-brotli_1.1.1-r0_x86_64.tpkg
+
+Package: py3-cffi
+Version: 1.17.1-r1
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: py3-cparser, python3, musl, libffi
+Description: Foreign function interface for calling C code from Python3
+Homepage: https://cffi.readthedocs.io/
+License: MIT
+Origin: alpine/v3.21/main/py3-cffi
+Installed-Size: 524
+Size: 158945
+SHA256: d742cd1fb329ef9dbc32b90cdbcfebc28364db4cab136211bcc991e676283ff1
+Filename: stable-x86_64/py3-cffi_1.17.1-r1_x86_64.tpkg
+
+Package: py3-cparser
+Version: 2.22-r1
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3
+Description: C parser written in Python3
+Homepage: https://github.com/eliben/pycparser
+License: BSD-3-Clause
+Origin: alpine/v3.21/main/py3-cparser
+Installed-Size: 598
+Size: 110837
+SHA256: 1793d56f74716b0b2948207a9ab1f38ac4e24d37dd9eda1cda6243e263c829da
+Filename: stable-x86_64/py3-cparser_2.22-r1_x86_64.tpkg
+
+Package: py3-cryptography
+Version: 44.0.0-r0
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3, py3-cffi, musl, libcrypto3, libgcc, libssl3
+Description: Cryptographic recipes and primitives for Python
+Homepage: https://cryptography.io/
+License: Apache-2.0 OR BSD-3-Clause
+Origin: alpine/v3.21/community/py3-cryptography
+Installed-Size: 2760
+Size: 972610
+SHA256: 23ca175e70fd4147f2fcf1f9fb1b28810346b2325017bac29d03750c6731ed9c
+Filename: stable-x86_64/py3-cryptography_44.0.0-r0_x86_64.tpkg
+
 Package: py3-gobject3
 Version: 3.50.1-r0
 Type: legacy
@@ -8373,6 +10017,36 @@ Installed-Size: 636
 Size: 194666
 SHA256: de0740b929a5a48ff1dee12f24d988cd374eea7c6873bb3dcaced19d7ff9fc35
 Filename: stable-x86_64/py3-gobject3_3.50.1-r0_x86_64.tpkg
+
+Package: py3-jeepney
+Version: 0.8.0-r4
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3
+Description: Low-level, pure Python DBus protocol wrapper
+Homepage: https://gitlab.com/takluyver/jeepney
+License: MIT
+Origin: alpine/v3.21/community/py3-jeepney
+Installed-Size: 104
+Size: 28553
+SHA256: 8a11c9772e7cee7b0d8bd0905e920139c96eb14fc64e02418d6f6461eb6ccb32
+Filename: stable-x86_64/py3-jeepney_0.8.0-r4_x86_64.tpkg
+
+Package: py3-mutagen
+Version: 1.47.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: python3
+Description: Python3 library for mutagen
+Homepage: https://github.com/quodlibet/mutagen
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/mutagen
+Installed-Size: 602
+Size: 150886
+SHA256: 990474dc58e4b52c7b76ec52de2beba5bc09f4b1d4957a455a558af9082fe2bc
+Filename: stable-x86_64/py3-mutagen_1.47.0-r1_x86_64.tpkg
 
 Package: py3-packaging
 Version: 24.2-r0
@@ -8419,6 +10093,36 @@ Size: 1666093
 SHA256: 2691ca623ae29fc96b7011b36fdbb4bf1621c1cd7064883602153a46862bb579
 Filename: stable-x86_64/py3-pip_24.3.1-r0_x86_64.tpkg
 
+Package: py3-pycryptodomex
+Version: 3.20.0-r1
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: gmp, python3, musl
+Description: Self-contained cryptographic library
+Homepage: https://www.pycryptodome.org
+License: BSD-2-Clause Unlicense
+Origin: alpine/v3.21/community/py3-pycryptodome
+Installed-Size: 6170
+Size: 2083401
+SHA256: ed3f5dd47ec9c8ed789438e9931f3a211bab3c6c17adb247de456900941d5387
+Filename: stable-x86_64/py3-pycryptodomex_3.20.0-r1_x86_64.tpkg
+
+Package: py3-secretstorage
+Version: 3.3.3-r3
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3, py3-cryptography, py3-jeepney
+Description: Python bindings to Freedesktop.org Secret Service API
+Homepage: https://github.com/mitya57/secretstorage
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/py3-secretstorage
+Installed-Size: 35
+Size: 10127
+SHA256: bbbf4f7c10977f59b4b39f4d5b715b597db39732e32a0aedd62937c8b14e544e
+Filename: stable-x86_64/py3-secretstorage_3.3.3-r3_x86_64.tpkg
+
 Package: py3-setuptools
 Version: 70.3.0-r0
 Type: legacy
@@ -8433,6 +10137,36 @@ Installed-Size: 3034
 Size: 757679
 SHA256: 007c5f123a4e9e7c30c65b2263dd6046c34cd99dce003e357f71282871cf921f
 Filename: stable-x86_64/py3-setuptools_70.3.0-r0_x86_64.tpkg
+
+Package: py3-usb
+Version: 1.2.1-r3
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3, libusb
+Description: easy USB devices communication in Python3
+Homepage: https://github.com/pyusb/pyusb
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/py3-usb
+Installed-Size: 215
+Size: 43126
+SHA256: 53003a5d34448ae96006d2b564cc702d78943f7314beb2aeb4d1f1ed77d9ff4b
+Filename: stable-x86_64/py3-usb_1.2.1-r3_x86_64.tpkg
+
+Package: py3-websockets
+Version: 14.1-r0
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3, musl
+Description: An implementation of the WebSocket Protocol (RFC 6455)
+Homepage: https://websockets.readthedocs.io/
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/py3-websockets
+Installed-Size: 574
+Size: 138644
+SHA256: 260414cc1666b271c099219f97e94f0a60ed0b332f149a3040208cfe5e4d977c
+Filename: stable-x86_64/py3-websockets_14.1-r0_x86_64.tpkg
 
 Package: python3
 Version: 3.12.16-r0
@@ -8749,6 +10483,21 @@ Size: 814133
 SHA256: 326a0fbcd1fba82568dc5ceac2dbd2de08e1f2237e569c3bb0a04b131cf51dde
 Filename: stable-x86_64/qt6-qtmultimedia_6.8.2-r0_x86_64.tpkg
 
+Package: qt6-qtnetworkauth
+Version: 6.8.2-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: qt6-qtbase, qt6-qtbase-x11, musl, libstdc++
+Description: Network authentication module
+Homepage: https://qt.io/
+License: LGPL-2.1-only AND LGPL-3.0-only AND GPL-3.0-only AND Qt-GPL-exception-1.0
+Origin: alpine/v3.21/community/qt6-qtnetworkauth
+Installed-Size: 264
+Size: 80469
+SHA256: 054f7096583501fd00f094dc19e18eba94a6aa885faee828619eb80643f1ef39
+Filename: stable-x86_64/qt6-qtnetworkauth_6.8.2-r0_x86_64.tpkg
+
 Package: qt6-qtpositioning
 Version: 6.8.2-r0
 Type: legacy
@@ -9004,6 +10753,36 @@ Size: 238750
 SHA256: 2200710306629b602ec8a6ec6ddea4638490f02f5526de10de3ff20d2794c034
 Filename: stable-x86_64/rsync_3.5.2-r1_x86_64.tpkg
 
+Package: rubberband-libs
+Version: 3.3.0-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, fftw-double-libs, libgcc, libsamplerate, libstdc++
+Description: library for audio time-stretching and pitch-shifting (libraries)
+Homepage: https://www.breakfastquay.com/rubberband
+License: GPL-2.0-only
+Origin: alpine/v3.21/community/rubberband
+Installed-Size: 230
+Size: 99114
+SHA256: ac325a3f645c8d34475696fd33e854be696819224d5b2c752afdac0386dbb852
+Filename: stable-x86_64/rubberband-libs_3.3.0-r1_x86_64.tpkg
+
+Package: rust
+Version: 1.100.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: gcc, musl-dev, llvm23-libs, musl, libgcc, scudo-malloc, libstdc++
+Description: Rust Programming Language toolchain
+Homepage: https://www.rust-lang.org/
+License: Apache-2.0 OR MIT
+Origin: alpine/v3.25/main/rust
+Installed-Size: 220392
+Size: 78387488
+SHA256: ffead2b21359cab9d083478bddd87651200f34e6de303bd2323aa142abfab624
+Filename: stable-x86_64/rust_1.100.1-r0_x86_64.tpkg
+
 Package: samba-libs
 Version: 4.20.6-r1
 Type: legacy
@@ -9033,6 +10812,21 @@ Installed-Size: 613
 Size: 358300
 SHA256: adb7652a74a027031f4d811768386fc4df8012e264ef247e6c8f2d7604342251
 Filename: stable-x86_64/samba-util-libs_4.20.6-r1_x86_64.tpkg
+
+Package: samurai
+Version: 1.2-r6
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: ninja-compatible build tool written in C
+Homepage: https://github.com/michaelforney/samurai
+License: Apache-2.0
+Origin: alpine/v3.21/main/samurai
+Installed-Size: 62
+Size: 27914
+SHA256: ef6524ca13c8db293524b37f733bb1a58cb671767fad13ddde154d2728a30cdd
+Filename: stable-x86_64/samurai_1.2-r6_x86_64.tpkg
 
 Package: scudo-malloc
 Version: 19.1.4-r0
@@ -9304,6 +11098,21 @@ Size: 20683
 SHA256: 87c8b14c2359edf9619069f3aa0afdd6f5ddc4ac13c41d38aa73a8eeb84bcd53
 Filename: stable-x86_64/snappy_1.1.10-r2_x86_64.tpkg
 
+Package: sndio-libs
+Version: 1.10.0-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: alsa-lib, musl
+Description: Small audio and MIDI framework part of the OpenBSD project (libraries)
+Homepage: https://sndio.org/
+License: ISC
+Origin: alpine/v3.21/community/sndio
+Installed-Size: 59
+Size: 23751
+SHA256: 486feb82fe67fb394c5ee111f2963af765f8af31944aa77aeb481c9fe26b4ac6
+Filename: stable-x86_64/sndio-libs_1.10.0-r0_x86_64.tpkg
+
 Package: solid-libs
 Version: 6.8.0-r0
 Type: legacy
@@ -9422,6 +11231,21 @@ Installed-Size: 2901
 Size: 1098946
 SHA256: cc410784b2a74d0df688d33fc6786fc408f1442f10f434c959d41d12736af5c2
 Filename: stable-x86_64/spectacle_24.08.3-r0_x86_64.tpkg
+
+Package: speex
+Version: 1.2.1-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: an audio compression format designed for speech
+Homepage: https://www.speex.org/
+License: BSD-3-Clause
+Origin: alpine/v3.21/main/speex
+Installed-Size: 86
+Size: 47221
+SHA256: ea3ca04c4277c0434d9425b6a9eb67b716c53821c60e2bc54218f455277e645a
+Filename: stable-x86_64/speex_1.2.1-r2_x86_64.tpkg
 
 Package: speexdsp
 Version: 1.2.1-r2
@@ -9678,6 +11502,21 @@ Size: 353525
 SHA256: ef6a82cad4d19d79edbf38ba39644775d27671bf39ff78a371dae478cb1e5ba6
 Filename: stable-x86_64/tmux_3.5a-r0_x86_64.tpkg
 
+Package: tomlplusplus
+Version: 3.4.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libgcc, libstdc++
+Description: Header-only TOML config file parser and serializer for C++17.
+Homepage: https://marzer.github.io/tomlplusplus/
+License: MIT
+Origin: alpine/v3.21/community/tomlplusplus
+Installed-Size: 190
+Size: 72044
+SHA256: 7abbab54729f030fcfe7ad95829faa7ca65604b19497e570dfddef4ba1cf9013
+Filename: stable-x86_64/tomlplusplus_3.4.0-r1_x86_64.tpkg
+
 Package: tree
 Version: 2.2.1-r0
 Type: legacy
@@ -9718,8 +11557,8 @@ License: Proprietary (FreeTNU)
 Homepage: https://github.com/tnuproject/universev2
 Description: Linux subsystem manager: install Alpine/Ubuntu userlands and run Linux apps (wine, desktops...) integrated into FreeTNU
 Installed-Size: 139
-Size: 72399
-SHA256: 439c38e6627fd669e1c9749a988e47a44241911de118813e994f61d947a1e7e1
+Size: 72415
+SHA256: b078b53a4210f4235a07b72669fb1e458c90f36d9e9dae523713bb81a37ba664
 Filename: stable-x86_64/tuxjail_1.0.0_x86_64.tpkg
 
 Package: twm
@@ -9750,6 +11589,21 @@ Installed-Size: 442
 Size: 208864
 SHA256: d2f8e405340d9f1a5236e9d2130283c076dc0825dc6b7dd794972fdbc5012ed6
 Filename: stable-x86_64/tzdata_2026f-r0_x86_64.tpkg
+
+Package: uchardet-libs
+Version: 0.0.8-r2
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libgcc, libstdc++
+Description: Encoding detector library ported from Mozilla (libraries)
+Homepage: https://www.freedesktop.org/wiki/Software/uchardet
+License: MPL-1.1
+Origin: alpine/v3.21/community/uchardet
+Installed-Size: 178
+Size: 76926
+SHA256: 2771393a50fd81a5c5597d1847f4a428020aab6f33502e5dbc1d95b05552cf78
+Filename: stable-x86_64/uchardet-libs_0.0.8-r2_x86_64.tpkg
 
 Package: udisks2
 Version: 2.10.1-r2
@@ -9825,6 +11679,21 @@ Size: 138338
 SHA256: 84993af4610dd30e186804633817274f314bbb3768e0803861a9be6a4dd5d07f
 Filename: stable-x86_64/upower_1.90.5-r3_x86_64.tpkg
 
+Package: usbutils
+Version: 018-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: hwdata-usb, musl, libudev-zero, libusb
+Description: USB Device Utilities
+Homepage: https://linux-usb.sourceforge.net/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/usbutils
+Installed-Size: 203
+Size: 71311
+SHA256: ce5e87df5d7704b95aba93c10eb657f709c4f9591dd477616adea1666f75fa90
+Filename: stable-x86_64/usbutils_018-r0_x86_64.tpkg
+
 Package: utf8proc
 Version: 2.9.0-r0
 Type: legacy
@@ -9870,6 +11739,21 @@ Size: 3765
 SHA256: 70f469d052d85edbd098345ea0122b87d2393765bde18b7b5352a30024bf9d1f
 Filename: stable-x86_64/utmps-libs_0.1.2.3-r2_x86_64.tpkg
 
+Package: v4l-utils-libs
+Version: 1.28.1-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libjpeg-turbo
+Description: Collection of video4linux support libraries
+Homepage: https://linuxtv.org/
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/v4l-utils
+Installed-Size: 302
+Size: 103260
+SHA256: db89fe12f017ea20d2698074b0b510082ed831a83e874bd577c49d57a93550a3
+Filename: stable-x86_64/v4l-utils-libs_1.28.1-r1_x86_64.tpkg
+
 Package: vidstab
 Version: 1.1.1-r0
 Type: legacy
@@ -9913,6 +11797,51 @@ Installed-Size: 26030
 Size: 8033168
 SHA256: 3bbbecefc4fac17975d28109c61daedefb7230166088642c397f6408e60e6804
 Filename: stable-x86_64/vim-common_9.1.1105-r0_x86_64.tpkg
+
+Package: vlc
+Version: 3.0.21-r3
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: live-media, mesa-egl, libflac, mesa-gl, libx11, libxext, libxinerama, libxpm, a52dec, abseil-cpp-log-internal-check-op, abseil-cpp-log-internal-message, libarchive, alsa-lib, libass, avahi-libs, libavc1394, ffmpeg4-libavcodec, ffmpeg4-libavformat, ffmpeg4-libavutil, libbluray, musl, cairo, libcddb, libdav1d, dbus-libs, libdc1394, libdvbpsi, libdvdnav, libdvdread, libebml, faad2-libs, fontconfig, freetype, fribidi, libgcc, libgcrypt, gdk-pixbuf, glib, gnutls, libgpg-error, gst-plugins-base, gstreamer, gtk+3.0, harfbuzz, libupnp, libjpeg-turbo, lua5.2-libs, libmad, libmatroska, libmicrodns, libmpeg2, libncursesw, libnotify, libogg, opus, libplacebo5, libpng, ffmpeg4-libpostproc, libprotobuf-lite, libpulse, libraw1394, librsvg, libsamplerate, libsecret, libshout, libsmbclient, speex, speexdsp, libsrt, libstdc++, ffmpeg4-libswscale, libtag, libtheora, libudev-zero, libva, vlc-libs, libvorbis, libvpx, x264-libs, x265-libs, libxcb, xcb-util-keysyms, libxml2, zlib
+Description: Multi-platform MPEG, VCD/DVD, and DivX player
+Homepage: https://www.videolan.org/vlc/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/vlc
+Installed-Size: 14119
+Size: 5394287
+SHA256: bb4c83c2e033c13ca6835796f570ddd74a4d74569e3572fc936586553f4d7720
+Filename: stable-x86_64/vlc_3.0.21-r3_x86_64.tpkg
+
+Package: vlc-libs
+Version: 3.0.21-r3
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: dash-binsh, musl, dbus-libs
+Description: Multi-platform MPEG, VCD/DVD, and DivX player (libraries)
+Homepage: https://www.videolan.org/vlc/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/vlc
+Installed-Size: 1243
+Size: 570225
+SHA256: 9ed45b57e79a914873f3384df7bf5e6eea1da286a8287f2788417473785844e2
+Filename: stable-x86_64/vlc-libs_3.0.21-r3_x86_64.tpkg
+
+Package: vlc-qt
+Version: 3.0.21-r3
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: vlc, qt5-qtbase, qt5-qtbase-x11, qt5-qtsvg, qt5-qtx11extras, libx11, musl, libgcc, libstdc++, vlc-libs
+Description: Qt frontend for VLC
+Homepage: https://www.videolan.org/vlc/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/vlc
+Installed-Size: 3270
+Size: 1357123
+SHA256: 7bf57647c8d9ac15069d40ca4176450a240cc7c2dd9962d66b01ac4f38beacb6
+Filename: stable-x86_64/vlc-qt_3.0.21-r3_x86_64.tpkg
 
 Package: volume_key
 Version: 0.3.12-r7
@@ -10751,6 +12680,36 @@ Installed-Size: 106
 Size: 44365
 SHA256: 844a4e6a6142ef8992574ba223985d96ef7df3144855154edbcd4e8ac5495927
 Filename: stable-x86_64/yaml_0.2.5-r2_x86_64.tpkg
+
+Package: yt-dlp
+Version: 2025.03.31-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: attr, ca-certificates, ffmpeg, py3-brotli, py3-mutagen, py3-pycryptodomex, py3-secretstorage, py3-websockets, yt-dlp-core
+Description: Command-line program to download videos from YouTube
+Homepage: https://github.com/yt-dlp/yt-dlp
+License: Unlicense
+Origin: alpine/v3.21/community/yt-dlp
+Installed-Size: 1
+Size: 423
+SHA256: cf1d573794464789f1640735648b0b6881490917d7100d4fedad237fe639c06f
+Filename: stable-x86_64/yt-dlp_2025.03.31-r0_x86_64.tpkg
+
+Package: yt-dlp-core
+Version: 2025.03.31-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: python3
+Description: Command-line program to download videos from YouTube
+Homepage: https://github.com/yt-dlp/yt-dlp
+License: Unlicense
+Origin: alpine/v3.21/community/yt-dlp
+Installed-Size: 10075
+Size: 2569617
+SHA256: 2a329e639c0c46b388e35f7b3bfb29c5a5e24ce285daabfaf5c2403799b93c14
+Filename: stable-x86_64/yt-dlp-core_2025.03.31-r0_x86_64.tpkg
 
 Package: zimg
 Version: 3.0.5-r2
