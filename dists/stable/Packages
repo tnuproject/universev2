@@ -133,6 +133,21 @@ Size: 107526
 SHA256: f647f827f390f0d2029aa4c268971fd642b464f25d8f42146399767be2f3a05d
 Filename: stable-x86_64/appstream-qt_1.0.3-r1_x86_64.tpkg
 
+Package: ark
+Version: 24.08.3-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: 7zip, lrzip, unzip, zip, zstd, breeze-icons, kcolorscheme, kcompletion, kconfig, kconfigwidgets, kcoreaddons, kcrash, kdbusaddons, kfilemetadata, ki18n, kjobwidgets, kio, kparts, kpty, kservice, kwidgetsaddons, kwindowsystem, kxmlgui, qt6-qtbase, qt6-qtbase-x11, libarchive, musl, libgcc, libstdc++, zlib, libzip
+Description: Graphical file compression/decompression utility with support for multiple formats
+Homepage: https://kde.org/applications/utilities/org.kde.ark
+License: GPL-2.0-only
+Origin: alpine/v3.21/community/ark
+Installed-Size: 1754
+Size: 633474
+SHA256: 90ce125b067113560b6957663615275d01d0c119dddf08ee32a8b8bb045a1a6a
+Filename: stable-x86_64/ark_24.08.3-r0_x86_64.tpkg
+
 Package: at-spi2-core
 Version: 2.54.1-r0
 Type: legacy
@@ -1040,6 +1055,21 @@ Size: 6981528
 SHA256: bfc79bf31f75a8c1d892c000fff5c8adf6c48ec02b4f0f762d3f84ff51f37ecc
 Filename: stable-x86_64/ffmpeg-libavcodec_6.1.2-r1_x86_64.tpkg
 
+Package: ffmpeg-libavfilter
+Version: 6.1.2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: libass, ffmpeg-libavcodec, ffmpeg-libavformat, ffmpeg-libavutil, musl, fontconfig, freetype, fribidi, harfbuzz, lilv-libs, libplacebo, ffmpeg-libpostproc, ffmpeg-libswresample, ffmpeg-libswscale, libva, vidstab, onevpl-libs, zimg, libzmq
+Description: Complete and free Internet live audio and video broadcasting solution for Linux/Unix (libavfilter library)
+Homepage: https://ffmpeg.org/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/ffmpeg
+Installed-Size: 4631
+Size: 1941357
+SHA256: 1a0de4410f6140ba71dc33cff60ab914d89bd058539087cd629f644d13c02723
+Filename: stable-x86_64/ffmpeg-libavfilter_6.1.2-r1_x86_64.tpkg
+
 Package: ffmpeg-libavformat
 Version: 6.1.2-r1
 Type: legacy
@@ -1070,6 +1100,21 @@ Size: 409329
 SHA256: 77914ed14a655ec7b1838d3b475d7e1a170b8f848803aa770fcf9ca26c782eb8
 Filename: stable-x86_64/ffmpeg-libavutil_6.1.2-r1_x86_64.tpkg
 
+Package: ffmpeg-libpostproc
+Version: 6.1.2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: ffmpeg-libavutil, musl
+Description: Complete and free Internet live audio and video broadcasting solution for Linux/Unix (libpostproc library)
+Homepage: https://ffmpeg.org/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/ffmpeg
+Installed-Size: 82
+Size: 37676
+SHA256: 7f6cdfed6ab192b21989d3da4cdbc54c0639c1bfb74de3bd7fb96ca99412bb87
+Filename: stable-x86_64/ffmpeg-libpostproc_6.1.2-r1_x86_64.tpkg
+
 Package: ffmpeg-libswresample
 Version: 6.1.2-r1
 Type: legacy
@@ -1084,6 +1129,21 @@ Installed-Size: 126
 Size: 49616
 SHA256: 7a75f4366809794f376e1d2a46f1a718ce233ece1c08814fadfe55c2923a6387
 Filename: stable-x86_64/ffmpeg-libswresample_6.1.2-r1_x86_64.tpkg
+
+Package: ffmpeg-libswscale
+Version: 6.1.2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: ffmpeg-libavutil, musl
+Description: Complete and free Internet live audio and video broadcasting solution for Linux/Unix (libswscale library)
+Homepage: https://ffmpeg.org/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/ffmpeg
+Installed-Size: 578
+Size: 186121
+SHA256: 1880a05a22827985bc922420dfd64248f6bbc7c7d36c2bf595ee40f766d846db
+Filename: stable-x86_64/ffmpeg-libswscale_6.1.2-r1_x86_64.tpkg
 
 Package: figlet
 Version: 2.2.5-r3
@@ -1568,6 +1628,21 @@ Size: 2030964
 SHA256: cae325cb2702a76cdf18158bf928b4f47d3bb8961eb57a7093899d7bef3b1570
 Filename: stable-x86_64/glib_2.82.5-r0_x86_64.tpkg
 
+Package: glslang-libs
+Version: 1.3.296.0-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: spirv-tools, musl, libstdc++
+Description: Khronos reference front-end for GLSL, ESSL, and sample SPIR-V generator (libraries)
+Homepage: https://github.com/KhronosGroup/glslang
+License: BSD-3-Clause AND BSD-2-Clause AND MIT AND Apache-2.0 AND GPL-3.0-or-later
+Origin: alpine/v3.21/main/glslang
+Installed-Size: 2043
+Size: 776991
+SHA256: 7b2c7c525ed9814c873f1ad2068bc8f1683c3ebf44dc59568fc718c08be985e0
+Filename: stable-x86_64/glslang-libs_1.3.296.0-r0_x86_64.tpkg
+
 Package: gmp
 Version: 6.3.0-r2
 Type: legacy
@@ -1852,6 +1927,21 @@ Size: 13093
 SHA256: 8dbafc86bbc4deb5b92646c855ab5073e51b6114087a23c90439166712172075
 Filename: stable-x86_64/gtk-update-icon-cache_3.24.49-r0_x86_64.tpkg
 
+Package: gwenview
+Version: 24.08.3-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: kimageformats, qt6-qtimageformats, libkdcraw, baloo, kcolorscheme, kcompletion, kconfig, kconfigwidgets, kcoreaddons, kfilemetadata, kguiaddons, ki18n, kiconthemes, kitemmodels, kitemviews, kjobwidgets, kio, kparts, purpose, kservice, solid-libs, kwidgetsaddons, kxmlgui, plasma-activities-libs, qt6-qtbase, qt6-qtbase-x11, qt6-qtsvg, qt6-qtwayland, libx11, musl, exiv2, libgcc, libjpeg-turbo, kimageannotator, lcms2, phonon-qt6, libpng, libstdc++, tiff, wayland-libs-client
+Description: Fast and easy to use image viewer by KDE
+Homepage: https://kde.org/applications/graphics/org.kde.gwenview
+License: GPL-2.0-only
+Origin: alpine/v3.21/community/gwenview
+Installed-Size: 2936
+Size: 1067490
+SHA256: c66a59623f865b8b2a0e40b50caf260ec7c2d647846ba714cd54d1ddc6069b32
+Filename: stable-x86_64/gwenview_24.08.3-r0_x86_64.tpkg
+
 Package: gzip
 Version: 1.13-r1
 Type: legacy
@@ -2024,6 +2114,21 @@ Installed-Size: 712
 Size: 255134
 SHA256: 743dbc641bde4edd085b40c437878cb41f5b5fb705d600a8e4717a40d7e8ec77
 Filename: stable-x86_64/hwdata-usb_0.393-r0_x86_64.tpkg
+
+Package: hwloc
+Version: 2.11.2-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libudev-zero, libxml2
+Description: Portable abstraction of hierarchical hardware architectures
+Homepage: https://www.open-mpi.org/
+License: BSD-3-Clause
+Origin: alpine/v3.21/main/hwloc
+Installed-Size: 317
+Size: 152594
+SHA256: 3f49e64bd5664fd6774feacfefb1c9d0b1344fc1b5ae62ac9f9eb5389983bec4
+Filename: stable-x86_64/hwloc_2.11.2-r0_x86_64.tpkg
 
 Package: i3wm
 Version: 4.24-r0
@@ -2335,6 +2440,36 @@ Size: 100649
 SHA256: 98cc4b6f36ffd4b926ff915b37675998221fa4882ddc720bf515801d3df81107
 Filename: stable-x86_64/karchive5_5.116.0-r0_x86_64.tpkg
 
+Package: kate
+Version: 24.08.3-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: kate-common, kcoreaddons, kdbusaddons, ki18n, kwindowsystem, qt6-qtbase, qt6-qtbase-x11, musl, libstdc++
+Description: A multi-document, multi-view text editor
+Homepage: https://kde.org/applications/utilities/org.kde.kate
+License: LGPL-2.0-only AND LGPL-2.0-or-later
+Origin: alpine/v3.21/community/kate
+Installed-Size: 2753
+Size: 311602
+SHA256: 88c8b722c721b2b81416da342a0d474c482e3a7d8c3563678f8f074b14eed073
+Filename: stable-x86_64/kate_24.08.3-r0_x86_64.tpkg
+
+Package: kate-common
+Version: 24.08.3-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: kbookmarks, kcolorscheme, kcompletion, kconfig, kconfigwidgets, kcoreaddons, kcrash, kguiaddons, ki18n, kiconthemes, kio, knewstuff, kparts, kservice, syntax-highlighting, ktexteditor, ktextwidgets, kuserfeedback, kwidgetsaddons, kwindowsystem, kxmlgui, qt6-qtbase, qt6-qtbase-x11, qt6-qtdeclarative, musl, libintl, libstdc++
+Description: A multi-document, multi-view text editor
+Homepage: https://kde.org/applications/utilities/org.kde.kate
+License: LGPL-2.0-only AND LGPL-2.0-or-later
+Origin: alpine/v3.21/community/kate
+Installed-Size: 8645
+Size: 3377862
+SHA256: 7cd05ca67d1246fd1291f371b519f7dff6ef4d9b09008771e21312fea3154d18
+Filename: stable-x86_64/kate-common_24.08.3-r0_x86_64.tpkg
+
 Package: kauth
 Version: 6.8.0-r0
 Type: legacy
@@ -2395,6 +2530,21 @@ Size: 103625
 SHA256: 3acfa66b8dec47621cd202607775896d41a221ff17c7b3b1adc8668a2218bb3d
 Filename: stable-x86_64/kbookmarks5_5.116.0-r0_x86_64.tpkg
 
+Package: kcalc
+Version: 24.08.3-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: kcolorscheme, kconfig, kconfigwidgets, kcoreaddons, kcrash, kguiaddons, ki18n, knotifications, kwidgetsaddons, kxmlgui, qt6-qtbase, qt6-qtbase-x11, musl, gmp, mpfr4, libstdc++
+Description: Scientific Calculator
+Homepage: https://kde.org/applications/utilities/org.kde.kcalc
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/kcalc
+Installed-Size: 634
+Size: 219050
+SHA256: fbf10045bd0b897a0f561b7e112c64d8471067d271d28f46e4afdaac67adc3b4
+Filename: stable-x86_64/kcalc_24.08.3-r0_x86_64.tpkg
+
 Package: kcmutils
 Version: 6.8.0-r0
 Type: legacy
@@ -2439,6 +2589,21 @@ Installed-Size: 231
 Size: 102087
 SHA256: efa493104721d0ca5e3ed56cf04685db3739ae02631108ecf473f3bbed861391
 Filename: stable-x86_64/kcodecs5_5.116.0-r0_x86_64.tpkg
+
+Package: kcolorpicker
+Version: 0.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: qt6-qtbase, qt6-qtbase-x11, musl, libgcc, libstdc++
+Description: Qt based Color Picker with popup menu
+Homepage: https://github.com/ksnip/kColorPicker
+License: LGPL-3.0-or-later
+Origin: alpine/v3.21/community/kcolorpicker
+Installed-Size: 75
+Size: 21768
+SHA256: dfd9600d5c26ed9c763e334b4e5b7b98008fc46a9c2276f5c9fa9670a23488d4
+Filename: stable-x86_64/kcolorpicker_0.3.1-r0_x86_64.tpkg
 
 Package: kcolorscheme
 Version: 6.8.0-r0
@@ -2980,6 +3145,51 @@ Size: 61562
 SHA256: 94c7d2d375bf5afce9334351f7ca64c21e3a63509de1a84862ee01833a5ea65f
 Filename: stable-x86_64/kidletime_6.8.0-r0_x86_64.tpkg
 
+Package: kimageannotator
+Version: 0.7.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: qt6-qtbase, qt6-qtbase-x11, qt6-qtsvg, libx11, musl, libgcc, kcolorpicker, libstdc++
+Description: Tool for annotating images
+Homepage: https://github.com/ksnip/kImageAnnotator
+License: LGPL-3.0-or-later
+Origin: alpine/v3.21/community/kimageannotator
+Installed-Size: 1507
+Size: 435242
+SHA256: 3696bacbbf866cd4a9feca7fc2ee42ea039e385aae28a86db78c98f55de85ffc
+Filename: stable-x86_64/kimageannotator_0.7.1-r0_x86_64.tpkg
+
+Package: kimageformats
+Version: 6.8.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: openexr-libiex, imath, karchive, openexr-libopenexr, qt6-qtbase, qt6-qtbase-x11, libavif, musl, libgcc, libheif, libjxl, libraw, libstdc++
+Description: Image format plugins for Qt
+Homepage: https://community.kde.org/Frameworks
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/kimageformats
+Installed-Size: 964
+Size: 357692
+SHA256: f43ece225f2e928f9e335242d13ee13f3c1b805a2bf258b2dec591c3a670015c
+Filename: stable-x86_64/kimageformats_6.8.0-r1_x86_64.tpkg
+
+Package: kinfocenter
+Version: 6.2.4-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: kauth, kconfig, kcoreaddons, ki18n, kcmutils, kio, kservice, solid-libs, qt6-qtbase, qt6-qtbase-x11, qt6-qtdeclarative, musl, libstdc++, libusb
+Description: A utility that provides information about a computer system
+Homepage: https://kde.org/plasma-desktop/
+License: (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only)
+Origin: alpine/v3.21/community/kinfocenter
+Installed-Size: 889
+Size: 256021
+SHA256: 3a031de357dc8e90a867b9e08d1c45bc8da20ed90f88b6ebc86d25a05fda8e1f
+Filename: stable-x86_64/kinfocenter_6.2.4-r0_x86_64.tpkg
+
 Package: kio
 Version: 6.8.0-r0
 Type: legacy
@@ -3324,6 +3534,21 @@ Installed-Size: 296
 Size: 126853
 SHA256: 6bf309da5e3029e3da51833d67ba0fbc4f07acfe1da5f83c2143537356d1fc79
 Filename: stable-x86_64/kparts_6.8.0-r0_x86_64.tpkg
+
+Package: kpipewire
+Version: 6.2.4-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: pipewire, kcoreaddons, ki18n, qt6-qtbase, qt6-qtbase-x11, qt6-qtdeclarative, ffmpeg-libavcodec, ffmpeg-libavfilter, ffmpeg-libavformat, ffmpeg-libavutil, musl, libdrm, libepoxy, mesa-gbm, pipewire-libs, libstdc++, libva
+Description: Components relating to pipewire use in Plasma
+Homepage: https://kde.org/plasma-desktop/
+License: BSD-3-Clause AND CC0-1.0 AND LGPL-2.1-only AND LGPL-3.0-only AND LicenseRef-KDE-Accepted-LGPL
+Origin: alpine/v3.21/community/kpipewire
+Installed-Size: 414
+Size: 150353
+SHA256: 5078d7256f0c55a3e624bb37341583e229f576dd8187832df36ff0e62ecbf368
+Filename: stable-x86_64/kpipewire_6.2.4-r0_x86_64.tpkg
 
 Package: kpty
 Version: 6.8.0-r0
@@ -3819,6 +4044,21 @@ Size: 328590
 SHA256: 253644550e31b823d48788730aa53dcf6c4d385c729558118d00b5587851961a
 Filename: stable-x86_64/libarchive_3.8.11-r0_x86_64.tpkg
 
+Package: libass
+Version: 0.17.3-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, fontconfig, freetype, fribidi, harfbuzz, libunibreak
+Description: Portable library for SSA/ASS subtitle rendering
+Homepage: https://github.com/libass/libass
+License: ISC
+Origin: alpine/v3.21/community/libass
+Installed-Size: 190
+Size: 90558
+SHA256: d24c2d28931faf254e8b5526c45f2ec700e58e7548991c25435035c52494383a
+Filename: stable-x86_64/libass_0.17.3-r0_x86_64.tpkg
+
 Package: libassuan
 Version: 2.5.7-r0
 Type: legacy
@@ -3908,6 +4148,21 @@ Installed-Size: 26
 Size: 8977
 SHA256: 6800c0629be228760b9a8fe1b97a806577c9d4a0aa18df01fb7bdba3ddc43c96
 Filename: stable-x86_64/libatomic_14.2.0-r4_x86_64.tpkg
+
+Package: libavif
+Version: 1.0.4-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: aom-libs, musl, libdav1d, libsharpyuv
+Description: Library for encoding and decoding .avif files
+Homepage: https://aomediacodec.github.io/av1-avif/
+License: BSD-2-Clause
+Origin: alpine/v3.21/main/libavif
+Installed-Size: 154
+Size: 77755
+SHA256: d084d5d523a5aeb075c66e590729db456e267b444d561d7515af15920f09600e
+Filename: stable-x86_64/libavif_1.0.4-r0_x86_64.tpkg
 
 Package: libb2
 Version: 0.98.1-r3
@@ -4179,6 +4434,21 @@ Size: 26249
 SHA256: 83ea1aa8a8910c1305cd2c94ac2153d085afa033dae504a49b54c70b44bacc0e
 Filename: stable-x86_64/libdbusmenu-gtk3_16.04.0-r6_x86_64.tpkg
 
+Package: libde265
+Version: 1.0.15-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libgcc, libstdc++
+Description: Open h.265 video codec implementation
+Homepage: https://github.com/strukturag/libde265
+License: LGPL-3.0-or-later
+Origin: alpine/v3.21/main/libde265
+Installed-Size: 455
+Size: 217269
+SHA256: 7834c77c0084545ecc2b01074b4bd6e2d2ca9f67d86ab1e61680e0b6a34ca7f0
+Filename: stable-x86_64/libde265_1.0.15-r0_x86_64.tpkg
+
 Package: libdeflate
 Version: 1.22-r0
 Type: legacy
@@ -4223,6 +4493,21 @@ Installed-Size: 70
 Size: 37347
 SHA256: dfc57e2606711a04887050eee3dcb789e2caf76dc4c2df0e0438587416c01c0c
 Filename: stable-x86_64/libdmtx-libs_0.7.7-r1_x86_64.tpkg
+
+Package: libdovi
+Version: 3.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libgcc
+Description: Library to read & write Dolby Vision metadata
+Homepage: https://github.com/quietvoid/dovi_tool
+License: MIT
+Origin: alpine/v3.21/community/libdovi
+Installed-Size: 439
+Size: 226395
+SHA256: a3723a3286f87a3d8e796667289cedfb348975de191dc25ccbda7377156fc3a9
+Filename: stable-x86_64/libdovi_3.3.1-r0_x86_64.tpkg
 
 Package: libdrm
 Version: 2.4.123-r1
@@ -4509,6 +4794,21 @@ Size: 483236
 SHA256: 9626d90ff9390ae7fc224bdf02176b14a2460759570707038e875d42293585d6
 Filename: stable-x86_64/libgcrypt_1.10.3-r1_x86_64.tpkg
 
+Package: libgfortran
+Version: 14.2.0-r4
+Type: legacy
+Architecture: x86_64
+Section: devel
+Depends: musl, libgcc, libquadmath
+Description: Fortran runtime library for GCC
+Homepage: https://gcc.gnu.org
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/main/gcc
+Installed-Size: 3156
+Size: 1165646
+SHA256: 9ea2c64bf53ab0586b7904f299f55d6f71b0da27738cd78bfa5c39c376215ee5
+Filename: stable-x86_64/libgfortran_14.2.0-r4_x86_64.tpkg
+
 Package: libgnome-desktop-3
 Version: 44.3-r0
 Type: legacy
@@ -4583,6 +4883,21 @@ Installed-Size: 104
 Size: 38249
 SHA256: 2e49807e5d9859cdf2e801b1085b6a5ad80768dedcfb257a24f2e3cdef0b68a6
 Filename: stable-x86_64/libgusb_0.4.9-r0_x86_64.tpkg
+
+Package: libheif
+Version: 1.19.5-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: aom-libs, musl, libde265, libgcc, libsharpyuv, libstdc++, x265-libs
+Description: ISO/IEC 23008-12:2017 HEIF file format decoder and encoder
+Homepage: https://www.libde265.org/
+License: LGPL-3.0-or-later
+Origin: alpine/v3.21/community/libheif
+Installed-Size: 975
+Size: 421005
+SHA256: 9c034e0c9377d1375999b071286fdba9810d968f79b060821fcdcd405005df16
+Filename: stable-x86_64/libheif_1.19.5-r0_x86_64.tpkg
 
 Package: libhunspell
 Version: 1.7.2-r4
@@ -4734,6 +5049,21 @@ Size: 1719094
 SHA256: f52f41ca58b711907b83f15528f2799aed4119d1c3f6b1a7c570ec14f9ea6716
 Filename: stable-x86_64/libjxl_0.10.4-r0_x86_64.tpkg
 
+Package: libkdcraw
+Version: 24.08.3-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: qt6-qtbase, qt6-qtbase-x11, musl, libgcc, libraw, libstdc++
+Description: RAW image file format support for KDE
+Homepage: https://kde.org
+License: GPL-2.0-or-later AND LGPL-2.0-or-later
+Origin: alpine/v3.21/community/libkdcraw
+Installed-Size: 91
+Size: 34635
+SHA256: 31252195b4024bdc7e03abaa73423e7a5b20ebbc7a9f3c5124a3cf5ef56a8598
+Filename: stable-x86_64/libkdcraw_24.08.3-r0_x86_64.tpkg
+
 Package: libkexiv2
 Version: 24.08.3-r0
 Type: legacy
@@ -4853,6 +5183,21 @@ Installed-Size: 50
 Size: 21980
 SHA256: ab67bfdc15b21ba00e5f006a04190e6ad100f6744cac86a3d5d67c9e3dc4bf17
 Filename: stable-x86_64/libmd_1.1.0-r0_x86_64.tpkg
+
+Package: libmng
+Version: 2.0.3-r2
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libjpeg-turbo, lcms2, zlib
+Description: A collection of routines used to create and manipulate MNG format graphics files
+Homepage: http://www.libmng.com/
+License: custom
+Origin: alpine/v3.21/community/libmng
+Installed-Size: 385
+Size: 148238
+SHA256: 033c494967e8310686968b690ed1e024e90f1e024d15c878e8013348cc2cd0b5
+Filename: stable-x86_64/libmng_2.0.3-r2_x86_64.tpkg
 
 Package: libmnl
 Version: 1.0.5-r2
@@ -5004,6 +5349,36 @@ Size: 19325
 SHA256: 77fb643bdcad04c24aa247f5a90493224d9b0dbde74c8052fcdb0d4fa400a01c
 Filename: stable-x86_64/libogg_1.3.5-r5_x86_64.tpkg
 
+Package: libopencv_core
+Version: 4.10.0-r3
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: openblas, mesa-gl, musl, libgcc, libstdc++, onetbb, zlib
+Description: Open source computer vision and machine learning library (libopencv_core library)
+Homepage: https://opencv.org/
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/opencv
+Installed-Size: 4327
+Size: 1757164
+SHA256: 355a8897164f3997f29511b95e151ba4c13fe508cc0ac1fbaace7fd19f04cb09
+Filename: stable-x86_64/libopencv_core_4.10.0-r3_x86_64.tpkg
+
+Package: libopencv_imgproc
+Version: 4.10.0-r3
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libgcc, libopencv_core, libstdc++
+Description: Open source computer vision and machine learning library (libopencv_imgproc library)
+Homepage: https://opencv.org/
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/opencv
+Installed-Size: 6283
+Size: 2560248
+SHA256: 49e964d906c32b267d6f01e2f0d6ac43741f2b4c3259d63438cc27a277334838
+Filename: stable-x86_64/libopencv_imgproc_4.10.0-r3_x86_64.tpkg
+
 Package: libopenmpt
 Version: 0.7.12-r0
 Type: legacy
@@ -5093,6 +5468,21 @@ Installed-Size: 590
 Size: 240512
 SHA256: eb97058ac39cb645305488ae68be5295c96aae2f68a0b8ed419dcdf6456c935a
 Filename: stable-x86_64/libpcre2-32_10.43-r1_x86_64.tpkg
+
+Package: libplacebo
+Version: 6.338.2-r3
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libdovi, libgcc, glslang-libs, lcms2, shaderc, libstdc++, vulkan-loader
+Description: Reusable library for GPU-accelerated video/image rendering
+Homepage: https://code.videolan.org/videolan/libplacebo
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libplacebo
+Installed-Size: 1040
+Size: 436734
+SHA256: 046112ba6924465b34a4796789f86dcdcefb0611cfe7881c9b22042a738a40a0
+Filename: stable-x86_64/libplacebo_6.338.2-r3_x86_64.tpkg
 
 Package: libplasma
 Version: 6.2.4-r0
@@ -5243,6 +5633,36 @@ Installed-Size: 46
 Size: 20714
 SHA256: 3f7326eb2399c7824e2e7fa1027223cb78e20092c837a5521b51157241fe9550
 Filename: stable-x86_64/libqrencode_4.1.1-r2_x86_64.tpkg
+
+Package: libquadmath
+Version: 14.2.0-r4
+Type: legacy
+Architecture: x86_64
+Section: devel
+Depends: musl
+Description: 128-bit math library for GCC
+Homepage: https://gcc.gnu.org
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/main/gcc
+Installed-Size: 286
+Size: 161424
+SHA256: ff7b41fa9838acba7d8881cfcc6505c449c954973d0cb62f27ccbc3b64763150
+Filename: stable-x86_64/libquadmath_14.2.0-r4_x86_64.tpkg
+
+Package: libraw
+Version: 0.21.3-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libgcc, libgomp, libjpeg-turbo, lcms2, libstdc++, zlib
+Description: Library for reading RAW files obtained from digital photo cameras
+Homepage: https://www.libraw.org/
+License: CDDL-1.0 OR LGPL-2.1-only
+Origin: alpine/v3.21/community/libraw
+Installed-Size: 2455
+Size: 914769
+SHA256: 2a178ee7d5208c58e59e984f3a0a048e3c57e47d2d2b33fc82b42f1c3963709b
+Filename: stable-x86_64/libraw_0.21.3-r0_x86_64.tpkg
 
 Package: librist
 Version: 0.2.10-r1
@@ -5542,6 +5962,21 @@ Installed-Size: 30
 Size: 10371
 SHA256: e088c84821f5c46eb735fd85c292760043681ebe595e0840dc6a69af46584ac0
 Filename: stable-x86_64/libudev-zero_1.0.3-r3_x86_64.tpkg
+
+Package: libunibreak
+Version: 6.1-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Implementation of the line breaking and word breaking algorithms
+Homepage: https://github.com/adah1972/libunibreak
+License: Zlib
+Origin: alpine/v3.21/community/libunibreak
+Installed-Size: 130
+Size: 27176
+SHA256: 967213d988250893b1592f1a765c116fd8601a471afe832f50ec8e91ca08f414
+Filename: stable-x86_64/libunibreak_6.1-r0_x86_64.tpkg
 
 Package: libunistring
 Version: 1.2-r0
@@ -6263,6 +6698,21 @@ Size: 22307
 SHA256: ccacf20f2157ce5e43ce4064b61759590493cb59520e851999ead7dd3de82fa6
 Filename: stable-x86_64/libxxhash_0.8.2-r2_x86_64.tpkg
 
+Package: libzip
+Version: 1.11.2-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: libbz2, musl, libcrypto3, xz-libs, zlib, zstd-libs
+Description: C library for manipulating zip archives
+Homepage: https://libzip.org/
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/libzip
+Installed-Size: 103
+Size: 49847
+SHA256: 56402907a3f7da8524c75009a2768f17f664957a5ebc79b6cbba9e5bfde16c60
+Filename: stable-x86_64/libzip_1.11.2-r0_x86_64.tpkg
+
 Package: libzmq
 Version: 4.3.5-r2
 Type: legacy
@@ -6277,6 +6727,21 @@ Installed-Size: 722
 Size: 262391
 SHA256: 18d9296cfdf378734b9c712c59d26ed4b3945658aa530251d92604851ecb3020
 Filename: stable-x86_64/libzmq_4.3.5-r2_x86_64.tpkg
+
+Package: lilv-libs
+Version: 0.24.24-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, serd-libs, sord-libs, sratom, zix-libs
+Description: C library for simpler use of LV2 plugins (libraries)
+Homepage: https://drobilla.net/software/lilv
+License: ISC
+Origin: alpine/v3.21/community/lilv
+Installed-Size: 86
+Size: 35322
+SHA256: 2e1745d81c08dcb1d2866843d012519abc3eeb905119d6ee9d6c230d4f3e715c
+Filename: stable-x86_64/lilv-libs_0.24.24-r1_x86_64.tpkg
 
 Package: linux-pam
 Version: 1.6.1-r1
@@ -6338,6 +6803,21 @@ Size: 47662
 SHA256: 1f3f67d9ef4810b6e163c45b080d0d0ddc301988287d4c6fb5a435b3274805fd
 Filename: stable-x86_64/lmdb_0.9.33-r0_x86_64.tpkg
 
+Package: lrzip
+Version: 0.651-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: libbz2, musl, libgcc, lz4-libs, lzo, libstdc++, zlib
+Description: compression utility that excels at compressing large files
+Homepage: https://github.com/ckolivas/lrzip
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/lrzip
+Installed-Size: 260
+Size: 125782
+SHA256: e8db5b635c38e9c5f121e44083763fd48a1981710660d7ffec205a26aaa130ce
+Filename: stable-x86_64/lrzip_0.651-r1_x86_64.tpkg
+
 Package: lua5.4
 Version: 5.4.7-r0
 Type: legacy
@@ -6397,6 +6877,21 @@ Installed-Size: 146
 Size: 69856
 SHA256: dba9ac858f801fc95b7b93f57a5763db06bd636887f6c3b59d5099593bde8137
 Filename: stable-x86_64/lz4-libs_1.10.0-r0_x86_64.tpkg
+
+Package: lzo
+Version: 2.10-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: LZO -- a real-time data compression library
+Homepage: https://www.oberhumer.com/opensource/lzo
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/lzo
+Installed-Size: 218
+Size: 83620
+SHA256: b98f12181c1a26b4912e6382d64a29b80d38ab87aa4a8d7284bf5fd43e66b794
+Filename: stable-x86_64/lzo_2.10-r5_x86_64.tpkg
 
 Package: make
 Version: 4.4.1-r2
@@ -6622,6 +7117,21 @@ Installed-Size: 35
 Size: 13967
 SHA256: 60daf381fe349e201db658347e7aa35fa0e8863fb2df4abc56e3653494203960
 Filename: stable-x86_64/mkfontscale_1.2.3-r1_x86_64.tpkg
+
+Package: modemmanager-qt
+Version: 6.8.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: qt6-qtbase, musl, libstdc++
+Description: Qt wrapper for ModemManager DBus API
+Homepage: https://community.kde.org/Frameworks
+License: LGPL-2.1-only OR LGPL-3.0-only
+Origin: alpine/v3.21/community/modemmanager-qt
+Installed-Size: 801
+Size: 274342
+SHA256: 0f9f5245810906959961de274cd30b5626dd32df51e445bf777acd422637ad3f
+Filename: stable-x86_64/modemmanager-qt_6.8.0-r0_x86_64.tpkg
 
 Package: mpc1
 Version: 1.3.1-r1
@@ -6995,6 +7505,21 @@ Size: 18874
 SHA256: a0f6c5c941726f8dc27ea716c390b0ef5fa7a970460dc21d75487b149d794b9d
 Filename: stable-x86_64/numactl_2.0.18-r0_x86_64.tpkg
 
+Package: onetbb
+Version: 2022.0.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libgcc, hwloc, libstdc++
+Description: oneAPI Threading Building Blocks
+Homepage: https://github.com/oneapi-src/oneTBB
+License: GPL-2.0-only
+Origin: alpine/v3.21/community/onetbb
+Installed-Size: 426
+Size: 165556
+SHA256: cf9f48e5d088081d67b06d358ba55cadfb9aaed93dcd636d626d772a68ac1b58
+Filename: stable-x86_64/onetbb_2022.0.0-r0_x86_64.tpkg
+
 Package: onevpl-libs
 Version: 2023.3.1-r2
 Type: legacy
@@ -7024,6 +7549,21 @@ Installed-Size: 536
 Size: 185934
 SHA256: 5da856096f22d2dcb264f79de1f2ba63979b4e1f0f15f95230952603f86a9350
 Filename: stable-x86_64/oniguruma_6.9.9-r0_x86_64.tpkg
+
+Package: openblas
+Version: 0.3.28-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libgfortran
+Description: fast BSD-licensed BLAS based on gotoBLAS2, with LAPACK
+Homepage: https://www.openblas.net/
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/openblas
+Installed-Size: 32528
+Size: 10444951
+SHA256: 5d5837b8fcd201c3e71315465570e8da0716090f83ea734f304e1983b7bf3aa8
+Filename: stable-x86_64/openblas_0.3.28-r0_x86_64.tpkg
 
 Package: openexr-libiex
 Version: 3.3.2-r0
@@ -7280,6 +7820,21 @@ Size: 29923
 SHA256: 3c62eb080a828f4f5b36ec49c7e889f895729983991dab2443fe6a0d5450d723
 Filename: stable-x86_64/pinentry_1.3.1-r0_x86_64.tpkg
 
+Package: pipewire
+Version: 1.2.7-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dash-binsh, musl, pipewire-libs
+Description: Multimedia processing graphs
+Homepage: https://pipewire.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/pipewire
+Installed-Size: 368
+Size: 80109
+SHA256: 8f67ed8e1ee048144fd44febea814fcede6aea34b8ea17b9e0d6875592d12465
+Filename: stable-x86_64/pipewire_1.2.7-r0_x86_64.tpkg
+
 Package: pipewire-libs
 Version: 1.2.7-r0
 Type: legacy
@@ -7384,6 +7939,21 @@ Installed-Size: 419
 Size: 155419
 SHA256: 2562d59f321a1a4c7669f58148275409598ddf7664941a9da6e2a167a9130f66
 Filename: stable-x86_64/plasma-integration_6.2.4-r0_x86_64.tpkg
+
+Package: plasma-nm
+Version: 6.2.4-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: kirigami, networkmanager, kcolorscheme, kcompletion, kconfig, kcoreaddons, kdbusaddons, ki18n, kcmutils, kio, modemmanager-qt, networkmanager-qt, knotifications, solid-libs, kwallet, kwidgetsaddons, kwindowsystem, qcoro-qt6, qt6-qtbase, qt6-qtbase-x11, qt6-qtdeclarative, musl, glib, libnm, libqca-qt6, libstdc++
+Description: Plasma applet written in QML for managing network connections
+Homepage: https://kde.org/plasma-desktop/
+License: (LGPL-2.1-only OR LGPL-3.0-only) AND LGPL-2.0-or-later
+Origin: alpine/v3.21/community/plasma-nm
+Installed-Size: 3364
+Size: 1142341
+SHA256: cff8efae8632cd734d2d7b4eb6185d7f9700a585e7494417d206a019b3bff2e2
+Filename: stable-x86_64/plasma-nm_6.2.4-r0_x86_64.tpkg
 
 Package: plasma-workspace
 Version: 6.2.4-r0
@@ -7520,6 +8090,21 @@ Size: 12143
 SHA256: eaff64efe5b25f53a0c116637da43564f34d54e21c69089c605f9a360b9ac680
 Filename: stable-x86_64/protobuf-c_1.5.0-r2_x86_64.tpkg
 
+Package: purpose
+Version: 6.8.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: kconfig, kcoreaddons, ki18n, kio, knotifications, kservice, qt6-qtbase, qt6-qtbase-x11, qt6-qtdeclarative, musl, libstdc++
+Description: Framework for providing abstractions to get the developer's purposes fulfilled
+Homepage: https://community.kde.org/Frameworks
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/purpose
+Installed-Size: 1159
+Size: 400205
+SHA256: b4d6059eb23a700c4593eb916be1da1cf746dd6ecda927c4654c010dc17bdfe5
+Filename: stable-x86_64/purpose_6.8.0-r0_x86_64.tpkg
+
 Package: py3-gobject3
 Version: 3.50.1-r0
 Type: legacy
@@ -7609,6 +8194,21 @@ Installed-Size: 23088
 Size: 8127607
 SHA256: f1f3401789db71d91e1408fab450e91dbdb4c169a0eba60e373ff3a5a5180777
 Filename: stable-x86_64/python3_3.12.16-r0_x86_64.tpkg
+
+Package: qcoro-qt6
+Version: 0.11.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: qt6-qtbase, qt6-qtbase-x11, qt6-qtdeclarative, qt6-qtwebsockets-libs, musl, libgcc, libstdc++
+Description: C++ Coroutines for Qt
+Homepage: https://qcoro.dvratil.cz
+License: MIT
+Origin: alpine/v3.21/community/qcoro
+Installed-Size: 483
+Size: 142647
+SHA256: 24dd3764edaf1dd0aaffb6dddcfa6e1dca39c9024596bdf7eeb7eb4646df76d2
+Filename: stable-x86_64/qcoro-qt6_0.11.0-r1_x86_64.tpkg
 
 Package: qqc2-breeze-style
 Version: 6.2.4-r0
@@ -7865,6 +8465,21 @@ Size: 15644166
 SHA256: 060330c4b350a96326e291acdc0867b8401048b94349437647e9f528edb6c0a3
 Filename: stable-x86_64/qt6-qtdeclarative_6.8.2-r0_x86_64.tpkg
 
+Package: qt6-qtimageformats
+Version: 6.8.2-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: qt6-qtbase, qt6-qtbase-x11, musl, libmng, libstdc++, tiff, libwebp, libwebpdemux, libwebpmux
+Description: Plugins for additional image formats: TIFF, MNG, TGA, WBMP, WEBP
+Homepage: https://qt.io/
+License: LGPL-2.1-only AND LGPL-3.0-only AND GPL-3.0-only AND Qt-GPL-exception-1.0
+Origin: alpine/v3.21/community/qt6-qtimageformats
+Installed-Size: 182
+Size: 57670
+SHA256: 0cf7cc7bb00643fda282e773c9afada80b068d9aec6215f22fc64a66448f74cc
+Filename: stable-x86_64/qt6-qtimageformats_6.8.2-r0_x86_64.tpkg
+
 Package: qt6-qtmultimedia
 Version: 6.8.2-r0
 Type: legacy
@@ -8044,6 +8659,21 @@ Installed-Size: 247302
 Size: 112912101
 SHA256: ba5a3102680af86369ea2a66ee751eabefa7599a9ad9b62b0b63cdbfbf3a3037
 Filename: stable-x86_64/qt6-qtwebengine_6.8.2-r0_x86_64.tpkg
+
+Package: qt6-qtwebsockets-libs
+Version: 6.8.2-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: qt6-qtbase, musl, libstdc++
+Description: Provides WebSocket communication compliant with RFC 6455 (libraries)
+Homepage: https://qt.io/
+License: LGPL-2.1-only AND LGPL-3.0-only AND GPL-3.0-only AND Qt-GPL-exception-1.0
+Origin: alpine/v3.21/community/qt6-qtwebsockets
+Installed-Size: 204
+Size: 75392
+SHA256: e036e0c71497ba4e53989855c0211fa0906c0018fcad5cb33e347bb905eacd43
+Filename: stable-x86_64/qt6-qtwebsockets-libs_6.8.2-r0_x86_64.tpkg
 
 Package: rav1e-libs
 Version: 0.7.1-r0
@@ -8240,6 +8870,21 @@ Size: 3626
 SHA256: 9644f2c463d48393dbdd48c0872ce4ff477e6ba25557ee59becd5407dc4a1a15
 Filename: stable-x86_64/seatd-launch_0.9.1-r0_x86_64.tpkg
 
+Package: serd-libs
+Version: 0.32.2-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: lightweight C library for RDF syntax (libraries)
+Homepage: https://drobilla.net/software/serd
+License: ISC
+Origin: alpine/v3.21/community/serd
+Installed-Size: 62
+Size: 28588
+SHA256: f88dcefb80db0b1c2b5f9a80fa0ac8873cd9f113e037853b32f68431f17120ac
+Filename: stable-x86_64/serd-libs_0.32.2-r0_x86_64.tpkg
+
 Package: setxkbmap
 Version: 1.3.4-r0
 Type: legacy
@@ -8254,6 +8899,21 @@ Installed-Size: 23
 Size: 8599
 SHA256: 0985e42a86aac4d5ce7619f8e96c8b0f454592571d5d3200756bd465e34506be
 Filename: stable-x86_64/setxkbmap_1.3.4-r0_x86_64.tpkg
+
+Package: shaderc
+Version: 2024.0-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: spirv-tools, musl, libgcc, glslang-libs, libstdc++
+Description: Collection of tools, libraries, and tests for Vulkan shader compilation
+Homepage: https://github.com/google/shaderc
+License: Apache-2.0
+Origin: alpine/v3.21/community/shaderc
+Installed-Size: 214
+Size: 90899
+SHA256: f7c72512b9583b83a723613d0f0bc451413e55381a15504e2bbd7a4d1a60ddd7
+Filename: stable-x86_64/shaderc_2024.0-r2_x86_64.tpkg
 
 Package: shadow
 Version: 4.16.0-r1
@@ -8450,6 +9110,21 @@ Size: 270878
 SHA256: f81b684584c7242dbf64aeff2d6a543214bad0d1bcb4087a2132474380650c66
 Filename: stable-x86_64/sonnet5_5.116.0-r0_x86_64.tpkg
 
+Package: sord-libs
+Version: 0.16.16-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, serd-libs, zix-libs
+Description: C library for storing RDF data in memory (libraries)
+Homepage: https://drobilla.net/software/sord
+License: ISC
+Origin: alpine/v3.21/community/sord
+Installed-Size: 30
+Size: 10795
+SHA256: c26be6b05d77adefa6b1ccae571654a9bc5c4e1011c5acf0667e51b484d739ab
+Filename: stable-x86_64/sord-libs_0.16.16-r0_x86_64.tpkg
+
 Package: sound-theme-freedesktop
 Version: 0.8-r1
 Type: legacy
@@ -8479,6 +9154,21 @@ Size: 72993
 SHA256: a654a66919bff9ff009eb5c4c48f8911fd36681276bcd2835354122a5f189ed6
 Filename: stable-x86_64/soxr_0.1.3-r7_x86_64.tpkg
 
+Package: spectacle
+Version: 24.08.3-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: kconfig, kconfigwidgets, kcoreaddons, kdbusaddons, kglobalaccel, kguiaddons, ki18n, kjobwidgets, kio, knotifications, prison, purpose, kservice, kstatusnotifieritem, kwidgetsaddons, kwindowsystem, kxmlgui, kpipewire, kirigami-libs, layer-shell-qt, qt6-qtbase, qt6-qtbase-x11, qt6-qtdeclarative, qt6-qtwayland, musl, libgcc, libopencv_core, libopencv_imgproc, libstdc++, wayland-libs-client, xcb-util-cursor, xcb-util-image, libxcb, xcb-util
+Description: Application for capturing desktop screenshots
+Homepage: https://kde.org/applications/utilities/org.kde.spectacle
+License: GPL-2.0-only
+Origin: alpine/v3.21/community/spectacle
+Installed-Size: 2901
+Size: 1098946
+SHA256: cc410784b2a74d0df688d33fc6786fc408f1442f10f434c959d41d12736af5c2
+Filename: stable-x86_64/spectacle_24.08.3-r0_x86_64.tpkg
+
 Package: speexdsp
 Version: 1.2.1-r2
 Type: legacy
@@ -8493,6 +9183,21 @@ Installed-Size: 62
 Size: 33771
 SHA256: d04719a111c95106c892f1f50a036e3ab3a7f123d2ad108dff79665f91e5363f
 Filename: stable-x86_64/speexdsp_1.2.1-r2_x86_64.tpkg
+
+Package: spirv-tools
+Version: 1.3.296.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libstdc++
+Description: API and commands for processing SPIR-V modules
+Homepage: https://github.com/KhronosGroup/SPIRV-Tools
+License: Apache-2.0
+Origin: alpine/v3.21/main/spirv-tools
+Installed-Size: 4672
+Size: 1616313
+SHA256: c3c1f26588e2384643acccd85342a23e5a7a988b48279eb6c0f6370ea9d1e556
+Filename: stable-x86_64/spirv-tools_1.3.296.0-r0_x86_64.tpkg
 
 Package: sqlite
 Version: 3.48.0-r4
@@ -8523,6 +9228,21 @@ Installed-Size: 1550
 Size: 843138
 SHA256: da1e88017304f2b8d0ca3f879db7c27fe44e41cad42414d1f48395579bbafc1a
 Filename: stable-x86_64/sqlite-libs_3.48.0-r4_x86_64.tpkg
+
+Package: sratom
+Version: 0.6.16-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, serd-libs, sord-libs
+Description: library for serialising LV2 atoms to and from RDF
+Homepage: https://drobilla.net/software/sratom
+License: ISC
+Origin: alpine/v3.21/community/sratom
+Installed-Size: 30
+Size: 10370
+SHA256: 11d476d635a4c30cf0c559edd337a0706faa2ab42b1fc8f5e81268a34193e548
+Filename: stable-x86_64/sratom_0.6.16-r0_x86_64.tpkg
 
 Package: startup-notification
 Version: 0.12-r8
@@ -8895,6 +9615,21 @@ Installed-Size: 14
 Size: 3765
 SHA256: 70f469d052d85edbd098345ea0122b87d2393765bde18b7b5352a30024bf9d1f
 Filename: stable-x86_64/utmps-libs_0.1.2.3-r2_x86_64.tpkg
+
+Package: vidstab
+Version: 1.1.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libgomp
+Description: Video stabilization library
+Homepage: http://public.hronopik.de/vid.stab/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/vidstab
+Installed-Size: 70
+Size: 32459
+SHA256: e61f2604a50899200b44ab46a8311dd540bc417329e8e16bcfdf635d85173d15
+Filename: stable-x86_64/vidstab_1.1.1-r0_x86_64.tpkg
 
 Package: vim
 Version: 9.1.1105-r0
@@ -9748,6 +10483,21 @@ Size: 44365
 SHA256: 844a4e6a6142ef8992574ba223985d96ef7df3144855154edbcd4e8ac5495927
 Filename: stable-x86_64/yaml_0.2.5-r2_x86_64.tpkg
 
+Package: zimg
+Version: 3.0.5-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libgcc, libstdc++
+Description: Scaling, colorspace conversion and dithering library
+Homepage: https://github.com/sekrit-twc/zimg
+License: WTFPL
+Origin: alpine/v3.21/community/zimg
+Installed-Size: 795
+Size: 297996
+SHA256: c940053b730b7571f0001075461ba1bfae2dd67bbd97ecdc6d31ef6a6c6f73b3
+Filename: stable-x86_64/zimg_3.0.5-r2_x86_64.tpkg
+
 Package: zip
 Version: 3.0-r13
 Type: legacy
@@ -9762,6 +10512,21 @@ Installed-Size: 373
 Size: 185237
 SHA256: 971f6e0b16bcf39f23cc5dd410bd78f46166c3265d44f6c39fca1d51985d3bcb
 Filename: stable-x86_64/zip_3.0-r13_x86_64.tpkg
+
+Package: zix-libs
+Version: 0.4.2-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: lightweight C99 portability and data structure library (libraries)
+Homepage: http://drobilla.net/category/zix/
+License: ISC
+Origin: alpine/v3.21/community/zix
+Installed-Size: 46
+Size: 19208
+SHA256: ffb0c4214a083baa6c1d4d7fabc0abca82d9f5f1d330b7bf302611a40e10b353
+Filename: stable-x86_64/zix-libs_0.4.2-r0_x86_64.tpkg
 
 Package: zlib
 Version: 1.4-r0
