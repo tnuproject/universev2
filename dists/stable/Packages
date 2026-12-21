@@ -88,6 +88,35 @@ Size: 457486
 SHA256: 55cabddf63740fca90936b5dcf6b148935c6c7115c616b8e89d8bba2f14fa331
 Filename: stable-x86_64/alsa-lib_1.2.12-r0_x86_64.tpkg
 
+Package: alsa-ucm-conf
+Version: 1.2.12-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Description: ALSA Use Case Manager configuration
+Homepage: https://alsa-project.org
+License: BSD-3-Clause
+Origin: alpine/v3.21/main/alsa-ucm-conf
+Installed-Size: 395
+Size: 72064
+SHA256: db10c91757facb21839559b1e67cd8be3d70ba66e6702281302b72b0ee650ad9
+Filename: stable-x86_64/alsa-ucm-conf_1.2.12-r0_x86_64.tpkg
+
+Package: alsa-utils
+Version: 1.2.12-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: dialog, alsa-ucm-conf, alsa-lib, musl, fftw-single-libs, libformw, libmenuw, libncursesw, libpanelw
+Description: Advanced Linux Sound Architecture (ALSA) utilities
+Homepage: https://alsa-project.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/alsa-utils
+Installed-Size: 2089
+Size: 1195918
+SHA256: f51a8ff408784f94e18007b491520f8cbc53d6c6dc928ea8413f6094cd2c2583
+Filename: stable-x86_64/alsa-utils_1.2.12-r2_x86_64.tpkg
+
 Package: aom-libs
 Version: 3.11.0-r0
 Type: legacy
@@ -801,6 +830,21 @@ Size: 136706
 SHA256: db65c87e988041ee20c02e2a8ad1e58dc4ca096c9d90cadb8cee069e2e46ddff
 Filename: stable-x86_64/device-mapper-libs_2.03.29-r1_x86_64.tpkg
 
+Package: dialog
+Version: 1.3.20240619-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libncursesw
+Description: Script interpreter providing curses widgets
+Homepage: https://invisible-island.net/dialog/dialog.html
+License: LGPL-2.1-only
+Origin: alpine/v3.21/main/dialog
+Installed-Size: 191
+Size: 97205
+SHA256: 51722544a00a32e91cad16185ac08797d7205a917e802e35d3967fd14964e499
+Filename: stable-x86_64/dialog_1.3.20240619-r0_x86_64.tpkg
+
 Package: dmenu
 Version: 5.3-r0
 Type: legacy
@@ -1160,6 +1204,21 @@ Size: 186121
 SHA256: 1880a05a22827985bc922420dfd64248f6bbc7c7d36c2bf595ee40f766d846db
 Filename: stable-x86_64/ffmpeg-libswscale_6.1.2-r1_x86_64.tpkg
 
+Package: fftw-single-libs
+Version: 3.3.10-r6
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Discrete Fourier transform (DFT) library
+Homepage: http://www.fftw.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/fftw
+Installed-Size: 2064
+Size: 889013
+SHA256: 844fc63c3e67340b35331e6928ace0d68829d650cd5652a08ae767d078042b45
+Filename: stable-x86_64/fftw-single-libs_3.3.10-r6_x86_64.tpkg
+
 Package: figlet
 Version: 2.2.5-r3
 Type: legacy
@@ -1420,8 +1479,8 @@ Section: games
 Depends: fortune-data
 Description: Print a random, hopefully interesting, adage
 Installed-Size: 33
-Size: 15246
-SHA256: 36b3709a4a7f8ad9e82ede8a19a2c309a8d69cb1020883dce8dd9c92e554f9da
+Size: 15242
+SHA256: 982d29f6b2ea40364496768598547b07ba018f5e667412e42f6e50305d8e8760
 Filename: stable-x86_64/fortune_2.0.1_x86_64.tpkg
 
 Package: fortune-data
@@ -2010,8 +2069,8 @@ Architecture: x86_64
 Section: apps
 Description: Sample FreeTNU application bundle (installs to /Applications/Hello)
 Installed-Size: 25
-Size: 11700
-SHA256: 241740d2d177bb8a065221345c931ce5ec4100809af15ed308811c284932c75d
+Size: 11701
+SHA256: 5b7f1b1065ef8239d4828c55d2bc9f2476733bee68d079d4a19ccf7bdc7c48c3
 Filename: stable-x86_64/hello_1.0.0_x86_64.tpkg
 
 Package: hicolor-icon-theme
@@ -3580,6 +3639,21 @@ Size: 18340
 SHA256: 10e638a588c69fa5f5f98f684f07f7d6aed7863bc35663616f0a747371d0466b
 Filename: stable-x86_64/kpty_6.8.0-r0_x86_64.tpkg
 
+Package: kquickcharts
+Version: 6.8.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: qt6-qtbase, qt6-qtbase-x11, qt6-qtdeclarative, musl, libstdc++
+Description: A QtQuick plugin providing high-performance charts
+Homepage: https://community.kde.org/Frameworks
+License: LGPL-2.1-only OR LGPL-3.0-only
+Origin: alpine/v3.21/community/kquickcharts
+Installed-Size: 669
+Size: 223129
+SHA256: c73b8c6e9e3b9cc0040b8d42b392a425267f949c74aff5c6d54a8757d1bb681a
+Filename: stable-x86_64/kquickcharts_6.8.0-r0_x86_64.tpkg
+
 Package: krb5-conf
 Version: 1.0-r2
 Type: legacy
@@ -4764,6 +4838,21 @@ Size: 10260
 SHA256: 1ffc1cb1a1129ebe4120e2f1d2eff1f854d152221cf7b63cd8d0ba567e04b450
 Filename: stable-x86_64/libfontenc_1.1.10-r0_x86_64.tpkg
 
+Package: libformw
+Version: 6.5_p20241006-r3
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: ncurses-terminfo-base, musl, libncursesw
+Description: Console display library (libformw)
+Homepage: https://invisible-island.net/ncurses/
+License: X11
+Origin: alpine/v3.21/main/ncurses
+Installed-Size: 59
+Size: 26444
+SHA256: 4db539d05f08cd1bf39aca721a932f8c029a8064ddbf80bab448c7873c9cf21b
+Filename: stable-x86_64/libformw_6.5_p20241006-r3_x86_64.tpkg
+
 Package: libfprint
 Version: 1.94.8-r2
 Type: legacy
@@ -5199,6 +5288,21 @@ Size: 21980
 SHA256: ab67bfdc15b21ba00e5f006a04190e6ad100f6744cac86a3d5d67c9e3dc4bf17
 Filename: stable-x86_64/libmd_1.1.0-r0_x86_64.tpkg
 
+Package: libmenuw
+Version: 6.5_p20241006-r3
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: ncurses-terminfo-base, musl, libncursesw
+Description: Console display library (libmenuw)
+Homepage: https://invisible-island.net/ncurses/
+License: X11
+Origin: alpine/v3.21/main/ncurses
+Installed-Size: 30
+Size: 12728
+SHA256: ab5b919a596346cee1f5f0aaf8ccf9110294831d831225d3752e8cc2cc047fd2
+Filename: stable-x86_64/libmenuw_6.5_p20241006-r3_x86_64.tpkg
+
 Package: libmng
 Version: 2.0.3-r2
 Type: legacy
@@ -5588,6 +5692,21 @@ Installed-Size: 1425
 Size: 570414
 SHA256: c8f01fd72ad55dd6041b35cce8e15be9b802428c88f3e1d8c53a37fec90a7533
 Filename: stable-x86_64/libpulse_17.0-r4_x86_64.tpkg
+
+Package: libpulse-mainloop-glib
+Version: 17.0-r4
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, glib, libpulse
+Description: Pulseaudio mainloop-glib library
+Homepage: https://www.freedesktop.org/wiki/Software/PulseAudio/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/pulseaudio
+Installed-Size: 18
+Size: 5872
+SHA256: 0406a3eb73ce2e79fbdb9c58dba85bc4f4668cccc2586af7fc46411c820ff0ad
+Filename: stable-x86_64/libpulse-mainloop-glib_17.0-r4_x86_64.tpkg
 
 Package: libqaccessibilityclient
 Version: 0.6.0-r0
@@ -7880,6 +7999,21 @@ Size: 80109
 SHA256: 8f67ed8e1ee048144fd44febea814fcede6aea34b8ea17b9e0d6875592d12465
 Filename: stable-x86_64/pipewire_1.2.7-r0_x86_64.tpkg
 
+Package: pipewire-alsa
+Version: 1.2.7-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: alsa-lib, musl, pipewire-libs
+Description: ALSA support for pipewire
+Homepage: https://pipewire.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/pipewire
+Installed-Size: 128
+Size: 51907
+SHA256: 693ef8648e692485d839cb7410932f38ffb2a0de88187d1f0a6293c8a2813358
+Filename: stable-x86_64/pipewire-alsa_1.2.7-r0_x86_64.tpkg
+
 Package: pipewire-libs
 Version: 1.2.7-r0
 Type: legacy
@@ -7894,6 +8028,21 @@ Installed-Size: 5570
 Size: 2230369
 SHA256: 94aabed7a99f90f9842c7d52085950cfa89503924b3cac5ac14ede9be0b841d8
 Filename: stable-x86_64/pipewire-libs_1.2.7-r0_x86_64.tpkg
+
+Package: pipewire-pulse
+Version: 1.2.7-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: wireplumber, pulseaudio-utils, pipewire, avahi-libs, musl, dbus-libs, glib, lilv-libs, pipewire-libs, libpulse
+Description: Pulseaudio support for pipewire
+Homepage: https://pipewire.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/pipewire
+Installed-Size: 489
+Size: 211540
+SHA256: e1a0a932c1ec7e6671cf711a393d4748a1971b7d72b367167e03ce3e9bdba179
+Filename: stable-x86_64/pipewire-pulse_1.2.7-r0_x86_64.tpkg
 
 Package: pixman
 Version: 0.43.4-r1
@@ -7999,6 +8148,21 @@ Installed-Size: 3364
 Size: 1142341
 SHA256: cff8efae8632cd734d2d7b4eb6185d7f9700a585e7494417d206a019b3bff2e2
 Filename: stable-x86_64/plasma-nm_6.2.4-r0_x86_64.tpkg
+
+Package: plasma-pa
+Version: 6.2.4-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: kirigami, kquickcharts, pulseaudio, kconfig, kcoreaddons, kdbusaddons, kglobalaccel, ki18n, kcmutils, pulseaudio-qt, kstatusnotifieritem, qt6-qtbase, qt6-qtbase-x11, qt6-qtdeclarative, musl, libcanberra, glib, libpulse, libstdc++
+Description: Plasma applet for audio volume management using PulseAudio
+Homepage: https://kde.org/plasma-desktop/
+License: LGPL-2.1-only OR LGPL-3.0-only AND GPL-2.0-only
+Origin: alpine/v3.21/community/plasma-pa
+Installed-Size: 780
+Size: 268034
+SHA256: 6b2a86b7df58d25bd7a7ccfeba371c257005381d2b9bc01bfed30e62fe0fc053
+Filename: stable-x86_64/plasma-pa_6.2.4-r0_x86_64.tpkg
 
 Package: plasma-workspace
 Version: 6.2.4-r0
@@ -8134,6 +8298,51 @@ Installed-Size: 30
 Size: 12143
 SHA256: eaff64efe5b25f53a0c116637da43564f34d54e21c69089c605f9a360b9ac680
 Filename: stable-x86_64/protobuf-c_1.5.0-r2_x86_64.tpkg
+
+Package: pulseaudio
+Version: 17.0-r4
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dash-binsh, libice, libsm, libx11, libxtst, musl, libcap2, dbus-libs, fftw-single-libs, libgcc, glib, gst-plugins-base, gstreamer, libintl, libltdl, orc, libpulse, speexdsp, libudev-zero, webrtc-audio-processing-1, libxcb
+Description: featureful, general-purpose sound server
+Homepage: https://www.freedesktop.org/wiki/Software/PulseAudio/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/pulseaudio
+Installed-Size: 2306
+Size: 625571
+SHA256: dc332b623c30aa06232335d364fd048449a9cc69c58171ba30dfef04f035f312
+Filename: stable-x86_64/pulseaudio_17.0-r4_x86_64.tpkg
+
+Package: pulseaudio-qt
+Version: 1.6.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: qt6-qtbase, qt6-qtbase-x11, musl, libpulse-mainloop-glib, libpulse, libstdc++
+Description: Pulseaudio bindings for Qt
+Homepage: https://invent.kde.org/libraries/pulseaudio-qt
+License: LGPL-2.1-only OR LGPL-3.0-only
+Origin: alpine/v3.21/community/pulseaudio-qt
+Installed-Size: 476
+Size: 127952
+SHA256: 98d7f1df99e7bc70add6e7b3d763642457d171382ddb2336826af5471847eb26
+Filename: stable-x86_64/pulseaudio-qt_1.6.1-r0_x86_64.tpkg
+
+Package: pulseaudio-utils
+Version: 17.0-r4
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libintl, libpulse, libsndfile, libxcb
+Description: Pulseaudio utilities
+Homepage: https://www.freedesktop.org/wiki/Software/PulseAudio/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/pulseaudio
+Installed-Size: 177
+Size: 59649
+SHA256: 975d27f110b9f7a4356fc3829771f620bd3559b8d19275c5357018e5a1e5499e
+Filename: stable-x86_64/pulseaudio-utils_17.0-r4_x86_64.tpkg
 
 Package: purpose
 Version: 6.8.0-r0
@@ -9509,8 +9718,8 @@ License: Proprietary (FreeTNU)
 Homepage: https://github.com/tnuproject/universev2
 Description: Linux subsystem manager: install Alpine/Ubuntu userlands and run Linux apps (wine, desktops...) integrated into FreeTNU
 Installed-Size: 139
-Size: 72405
-SHA256: a14bb60a8c0af94b4e6476424dda5b655d50af5d7de703af706d3ffe71910b13
+Size: 72399
+SHA256: 439c38e6627fd669e1c9749a988e47a44241911de118813e994f61d947a1e7e1
 Filename: stable-x86_64/tuxjail_1.0.0_x86_64.tpkg
 
 Package: twm

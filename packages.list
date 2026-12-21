@@ -136,3 +136,12 @@ kcalc
 gsettings-desktop-schemas
 shared-mime-info
 firefox
+
+# --- sound (FreeTNU's HDA/ALSA driver): PipeWire with its PulseAudio and ALSA
+#     front ends, the Plasma volume applet, alsa-utils (aplay, alsamixer)
+alsa-utils
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+plasma-pa
