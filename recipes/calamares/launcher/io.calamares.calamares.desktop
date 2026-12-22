@@ -1,0 +1,11 @@
+[Desktop Entry]
+# Gives the installer's window its name and icon in the task bar (KWin looks
+# for the Wayland application id). The menu shows freetnu-installer.desktop.
+Type=Application
+Version=1.0
+Name=Install FreeTNU
+Name[it]=Installa FreeTNU
+Exec=/usr/libexec/freetnu-installer
+Icon=freetnu-installer
+Terminal=false
+NoDisplay=true

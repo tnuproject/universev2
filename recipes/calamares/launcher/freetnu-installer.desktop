@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install FreeTNU
+Name[it]=Installa FreeTNU
+GenericName=System Installer
+GenericName[it]=Installatore di sistema
+Comment=Install FreeTNU on a disk of this computer
+Comment[it]=Installa FreeTNU su un disco di questo computer
+Keywords=install;installer;calamares;disk;system;
+Keywords[it]=installa;installatore;installazione;calamares;disco;sistema;
+Exec=/usr/libexec/freetnu-installer
+TryExec=/usr/libexec/freetnu-installer
+Icon=freetnu-installer
+Terminal=false
+StartupNotify=true
+Categories=Qt;System;

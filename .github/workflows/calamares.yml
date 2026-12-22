@@ -1,0 +1,98 @@
+# Compiles and tests the installer (recipes/calamares) and publishes the
+# compiled files as the release calamares-VER-rREL, once: a release that
+# exists is never changed. Raise REL in recipes/calamares/version for a new one.
+name: calamares
+
+on:
+  push:
+    branches: [calamares]
+    paths:
+      - recipes/calamares/**
+      - .github/workflows/calamares.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: calamares-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container: alpine:3.21
+    timeout-minutes: 60
+    steps:
+      - name: Tools
+        run: apk add --no-cache git tar
+      - uses: actions/checkout@v4
+      - name: Build
+        run: sh recipes/calamares/build.sh out/calamares
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calamares-x86_64
+          path: out/calamares/
+          if-no-files-found: error
+
+  test:
+    needs: build
+    runs-on: ubuntu-24.04
+    container: alpine:3.21
+    timeout-minutes: 40
+    steps:
+      - name: Tools
+        run: apk add --no-cache git tar
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: calamares-x86_64
+          path: out/calamares
+      - name: Test
+        run: sh recipes/calamares/tests/run.sh "$(ls out/calamares/*.tar.gz)" shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: shots/
+
+  release:
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: calamares-x86_64
+          path: out
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          . recipes/calamares/version
+          tag=calamares-$VER-r$REL
+          file=$tag-x86_64.tar.gz
+          cd out
+          sha256sum -c "$file.sha256"
+          sum=$(cut -d' ' -f1 "$file.sha256")
+          echo "SHA-256 of $file: $sum" | tee -a "$GITHUB_STEP_SUMMARY"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            mkdir old
+            gh release download "$tag" -p "$file.sha256" -D old
+            if [ "$(cut -d' ' -f1 "old/$file.sha256")" = "$sum" ]; then
+              echo "$tag is published already, with the same content."
+            else
+              echo "::warning::$tag is published already with other content, which stays. Raise REL in recipes/calamares/version to publish this build."
+            fi
+            exit 0
+          fi
+          if ! grep -q '^PUBLISH=yes$' ../recipes/calamares/version; then
+            echo "::notice::not published: PUBLISH is not yes in recipes/calamares/version"
+            exit 0
+          fi
+          gh release create "$tag" --target "$GITHUB_SHA" --latest=false \
+            --title "Calamares $VER-r$REL (compiled files)" \
+            --notes "Calamares $VER with FreeTNU's modules, compiled in alpine:3.21 by .github/workflows/calamares.yml. Input of recipes/calamares; not a package: install \`calamares\` with tpkg. The source is https://codeberg.org/Calamares/calamares/releases/tag/v$VER and recipes/calamares of this tag." \
+            "$file" "$file.sha256" "${file%.tar.gz}.buildinfo"

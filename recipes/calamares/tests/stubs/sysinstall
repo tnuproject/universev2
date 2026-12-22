@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Test double of FreeTNU's sysinstall (docs/design/editions-contract.md)."""
+import os, stat, sys, time
+
+T = os.environ.get("TNU_TEST", "/tmp/tnu-test")
+mode = open(T + "/mode").read().strip() if os.path.exists(T + "/mode") else "ok"
+
+if sys.argv[1:] == ["--list", "--tsv"]:
+    if mode == "slow": time.sleep(2)
+    rows = [
+        ("/dev/sda0", 500107862016, 512, "SATA SSD", "Samsung SSD 870 EVO 500GB", "yes", "", "ESP (FAT32), Windows (NTFS), Data & Backup (NTFS)"),
+        ("/dev/nvme0", 1000204886016, 4096, "NVMe SSD", "WD_BLACK SN850X 1000GB", "yes", "", ""),
+        ("/dev/sdb0", 1073741824, 512, "SATA SSD", "Transcend TS1GSSD", "no", "Too small: FreeTNU needs at least 2 GiB", "FAT16"),
+        ("/dev/sdc0", 30765219840, 512, "USB", "Kingston DataTraveler 3.0", "no", "FreeTNU is running from this disk", "FREETNU (ISO 9660)"),
+    ]
+    for r in rows: print("\t".join(map(str, r)))
+    sys.exit(0)
+
+if len(sys.argv) != 4 or sys.argv[1] != "--config" or sys.argv[3] != "--progress":
+    print("@error wrong arguments: " + " ".join(sys.argv[1:])); sys.exit(1)
+
+path = sys.argv[2]
+st, sd = os.lstat(path), os.lstat(os.path.dirname(path))
+with open(T + "/received", "w") as f:
+    f.write(f"{path} {stat.filemode(st.st_mode)} {st.st_uid} {stat.filemode(sd.st_mode)} {sd.st_uid} {os.getuid()}\n")
+with open(T + "/received.conf", "wb") as f: f.write(open(path, "rb").read())
+
+for pct, msg in [(2, "Preparing the system configuration"), (6, "Creating GPT partition table on /dev/sda0 (SATA SSD 465.8 GiB, 512 byte sectors)"),
+                 (15, "Formatting the EFI System Partition (FAT32) and installing Limine")]:
+    print(f"@progress {pct} {msg}", flush=True); time.sleep(1)
+print("some other output", flush=True)
+if mode == "fail":
+    print("write /dev/sda0: input/output error at sector 204800", flush=True)
+    print("@error The disk /dev/sda0 cannot be written: input/output error", flush=True)
+    sys.exit(1)
+for pct in range(40, 95, 5):
+    print(f"@progress {pct} Copying the system ({pct} of 100 files)", flush=True); time.sleep(0.6)
+print("@progress 100 Done: root on /dev/sda0 (PARTUUID 0d8f8f0e)", flush=True)

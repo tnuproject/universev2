@@ -1,0 +1,3 @@
+#!/bin/sh
+# Test double of /sbin/reboot
+echo reboot >> "${TNU_TEST:-/tmp/tnu-test}/reboot"

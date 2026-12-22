@@ -1,0 +1,87 @@
+/* === FreeTNU modules for Calamares ===
+ *
+ *   SPDX-FileCopyrightText: 2026 The FreeTNU project
+ *   SPDX-License-Identifier: GPL-3.0-or-later
+ */
+#ifndef TNUDISKPAGE_H
+#define TNUDISKPAGE_H
+
+#include <QList>
+#include <QStringList>
+#include <QWidget>
+
+class QButtonGroup;
+class QCheckBox;
+class QLabel;
+class QPushButton;
+class QRadioButton;
+class QToolButton;
+
+namespace Calamares
+{
+class GlobalStorage;
+}
+namespace Tnu
+{
+class CardList;
+}
+
+class TnuDiskPage : public QWidget
+{
+    Q_OBJECT
+
+public:
+    explicit TnuDiskPage(QWidget* parent = nullptr);
+
+    void setCommand(const QStringList& command);
+    void activate();
+    void store(Calamares::GlobalStorage& gs) const;
+
+    bool isComplete() const;
+    QString summary() const;
+
+signals:
+    void completeChanged(bool complete);
+
+private:
+    struct Disk
+    {
+        QString device;
+        qint64 bytes = 0;
+        QString kind;
+        QString model;
+        bool usable = false;
+        QString reason;
+        QStringList contents;
+    };
+
+    void refresh();
+    void rebuild();
+    void retranslate();
+    void select(const QString& device);
+    void updateState();
+    const Disk* selected() const;
+    static QString title(const Disk& d);
+
+    QStringList m_command;
+    QList<Disk> m_disks;
+    QString m_device;
+    QString m_error;
+    bool m_loading = false;
+    bool m_complete = false;
+
+    QLabel* m_title;
+    QLabel* m_subtitle;
+    QPushButton* m_refresh;
+    Tnu::CardList* m_list;
+    QButtonGroup* m_group = nullptr;
+    QWidget* m_warning;
+    QLabel* m_warningText;
+    QCheckBox* m_understand;
+    QToolButton* m_advancedToggle;
+    QWidget* m_advanced;
+    QRadioButton* m_bootBoth;
+    QRadioButton* m_bootUefi;
+};
+
+#endif

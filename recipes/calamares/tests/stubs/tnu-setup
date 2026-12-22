@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Test double of `tnu-setup list apps --tsv`."""
+import os, sys
+T = os.environ.get("TNU_TEST", "/tmp/tnu-test")
+if os.path.exists(T + "/no-tools"): sys.exit(1)
+assert sys.argv[1:] == ["list", "apps", "--tsv"]
+for r in [
+    ("firefox", "Firefox", "Web browser", "yes", "yes", 0, "firefox"),
+    ("office", "LibreOffice", "Documents, spreadsheets and presentations", "yes", "no", 412, "libreoffice"),
+    ("mail", "Thunderbird", "Mail, calendar and contacts", "no", "no", 96, "thunderbird"),
+    ("media", "VLC", "Plays music and films", "yes", "no", 74, "vlc"),
+    ("graphics", "GIMP & Inkscape", "Photographs and drawings", "no", "no", 188, "gimp inkscape"),
+    ("dev", "Developer tools", "Compilers, git and debuggers", "no", "no", 530, "gcc gdb git"),
+    ("games", "Doom", "The classic, with the free Freedoom data", "no", "no", 29, "doomgeneric"),
+]: print("\t".join(map(str, r)))

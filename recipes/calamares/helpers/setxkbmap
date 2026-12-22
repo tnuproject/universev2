@@ -1,0 +1,67 @@
+#!/bin/sh
+# setxkbmap for the FreeTNU installer (only in the PATH of Calamares).
+#
+# SPDX-FileCopyrightText: 2026 The FreeTNU project
+# SPDX-License-Identifier: BSD-2-Clause
+#
+# Calamares applies the keyboard layout chosen by the user with setxkbmap, so
+# that the password is typed with it. The live desktop is a Wayland session:
+# there the layout belongs to KWin, which reads kxkbrc of the live user. This
+# script changes it as that user (the installer runs as root).
+#
+#   setxkbmap -print | -query
+#   setxkbmap [-model M] -layout L[,L2] [-variant V[,V2]] [-option O]
+state=${TNU_RUNTIME:-/run/freetnu-installer}/keyboard
+
+if [ -z "$TNU_LIVE_USER" ]; then
+	# an X11 session: the real program
+	for p in /usr/bin/setxkbmap /usr/local/bin/setxkbmap; do
+		[ -x "$p" ] && exec "$p" "$@"
+	done
+	exit 1
+fi
+
+model= layout= variant= option= action=set
+while [ $# -gt 0 ]; do
+	case "$1" in
+		-print) action=print ;;
+		-query) action=query ;;
+		-model) model=$2; shift ;;
+		-layout) layout=$2; shift ;;
+		-variant) variant=$2; shift ;;
+		-option) option=$2; shift ;;
+	esac
+	shift
+done
+
+# the names come from Calamares' tables: letters, digits and a few signs
+case "$model$layout$variant$option" in
+	*[!A-Za-z0-9_,:.+-]*) exit 2 ;;
+esac
+
+case "$action" in
+print | query)
+	l=us v=
+	# the last layout set here, else what the live session uses
+	if [ -r "$state" ]; then
+		read -r l v < "$state"
+	elif [ -n "$TNU_LIVE_LAYOUT" ]; then
+		l=${TNU_LIVE_LAYOUT%% *}
+		case "$TNU_LIVE_LAYOUT" in *" "*) v=${TNU_LIVE_LAYOUT#* } ;; esac
+	fi
+	if [ "$action" = print ]; then
+		echo "	xkb_symbols   { include \"pc+$l${v:+($v)}+inet(evdev)\"	};"
+	else
+		printf 'layout:     %s\nvariant:    %s\n' "$l" "$v"
+	fi
+	exit 0
+	;;
+esac
+
+[ -n "$layout" ] || exit 0
+echo "$layout $variant" > "$state" 2>/dev/null
+exec sudo -u "$TNU_LIVE_USER" /usr/bin/env \
+	HOME="$TNU_LIVE_HOME" USER="$TNU_LIVE_USER" \
+	XDG_RUNTIME_DIR="$TNU_LIVE_RUNTIME" \
+	DBUS_SESSION_BUS_ADDRESS="$TNU_LIVE_BUS" \
+	/usr/lib/calamares/freetnu/live-keyboard "$layout" "$variant" "$option"

@@ -1,0 +1,17 @@
+#!/bin/sh
+# live-keyboard LAYOUTS VARIANTS OPTION: change the layout of the running KWin
+# session (as its user) and tell KWin to load it.
+#
+# SPDX-FileCopyrightText: 2026 The FreeTNU project
+# SPDX-License-Identifier: BSD-2-Clause
+set_key() {
+	kwriteconfig6 --file kxkbrc --group Layout --key "$1" "$2"
+}
+command -v kwriteconfig6 >/dev/null 2>&1 || exit 0
+set_key LayoutList "$1"
+set_key VariantList "$2"
+set_key Options "$3"
+set_key ResetOldOptions true
+set_key Use true
+[ -n "$DBUS_SESSION_BUS_ADDRESS" ] || exit 0
+exec dbus-send --session --type=signal /Layouts org.kde.keyboard.reloadConfig

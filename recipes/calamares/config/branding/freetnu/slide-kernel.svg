@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 The FreeTNU project
+     SPDX-License-Identifier: CC-BY-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="26" width="44" height="44" rx="6" stroke="#7aa2f7"/><rect x="38" y="38" width="20" height="20" rx="3" stroke="#7dcfff"/><path stroke="#7aa2f7" d="M36 26v-12M48 26v-12M60 26v-12M36 82v-12M48 82v-12M60 82v-12M26 36h-12M26 48h-12M26 60h-12M82 36h-12M82 48h-12M82 60h-12"/></g></svg>
