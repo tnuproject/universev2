@@ -178,6 +178,7 @@ def italian():
     for t in ("Disco", "Grafica", "Applicazioni"):
         check(any(t == i["text"] for v in find(name="sidebarMenuApp") for i in v["items"]), f"the sidebar has the step {t!r}")
     next_("LocalePage"); shot("locale")
+    check(not find(has="I numeri e le date"), "no separate setting for numbers and dates")
     next_("KeyboardPage"); time.sleep(1); shot("keyboard")
     next_("TnuDiskPage"); shot("disk-loading")
     card("Samsung SSD 870 EVO 500GB"); shot("disk")

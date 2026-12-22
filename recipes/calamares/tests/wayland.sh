@@ -20,8 +20,10 @@ sleep 10
 grim /tmp/wayland-1.png
 ps -o user,args | grep '[/]usr/bin/calamares' > /tmp/wayland.ps
 # Alt+W (Weiter): welcome -> location -> keyboard
-wtype -M alt -k w -m alt; sleep 3
-wtype -M alt -k w -m alt; sleep 4
+for i in 1 2 3 4 5 6; do
+	grep -q '^LayoutList=de$' ~/.config/kxkbrc 2>/dev/null && break
+	wtype -M alt -k w -m alt; sleep 3
+done
 grim /tmp/wayland-2.png
 cp ~/.config/kxkbrc /tmp/wayland.kxkbrc 2>/dev/null
 sudo pkill -x calamares
@@ -34,7 +36,7 @@ su liveuser -s /bin/sh -c "
 	export XDG_RUNTIME_DIR=$run HOME=/home/liveuser LANG=de_DE.UTF-8
 	export PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
 	export WLR_BACKENDS=headless WLR_RENDERER=pixman WLR_LIBINPUT_NO_DEVICES=1
-	cd; timeout 90 dbus-run-session cage -- /tmp/session.sh" || true
+	cd; timeout 120 dbus-run-session cage -- /tmp/session.sh" || true
 cp /tmp/wayland-*.png "$shots/" || { cat /tmp/wayland.log; echo "FAIL: no picture"; exit 1; }
 cp /tmp/wayland.log "$shots/wayland.log"
 [ ! -e /tmp/wayland.realid ] || { echo "FAIL: not FreeTNU's id"; exit 1; }

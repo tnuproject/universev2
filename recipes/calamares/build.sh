@@ -30,7 +30,7 @@ umask 022
 apk add --no-cache \
 	build-base cmake samurai extra-cmake-modules gettext-dev \
 	qt6-qtbase-dev qt6-qtsvg-dev qt6-qtdeclarative-dev qt6-qttools-dev \
-	yaml-cpp-dev kcoreaddons-dev icu-dev libxkbcommon-dev tar
+	yaml-cpp-dev kcoreaddons-dev icu-dev libxkbcommon-dev patch tar
 
 mkdir -p "$out" "$work"
 out=$(cd "$out" && pwd)
@@ -46,6 +46,10 @@ echo "$SHA256  $tarball" | sha256sum -c -
 rm -rf "$work/src" "$work/build" "$work/root"
 mkdir -p "$work/src"
 tar -xzf "$tarball" -C "$work/src" --strip-components=1
+
+for p in "$here"/patches/*.patch; do
+	patch -d "$work/src" -p1 < "$p"
+done
 
 # Two mistakes in the Italian texts: a broken tag makes the whole last page a
 # heading, and "Avanti" and "Annulla" have the same shortcut, Alt+A.
