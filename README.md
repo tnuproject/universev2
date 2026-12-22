@@ -21,8 +21,18 @@ Build:
 python3 tools/build.py          # fetches Alpine packages, builds recipes, signs the index
 ```
 
-Outputs: `out/stable-x86_64/*.tpkg` (upload them as release assets) and
-`dists/stable/Packages(.sig)` (commit these). `keys/universev2.pub` is the public
+Outputs: `out/stable-x86_64*/*.tpkg` (the release assets) and
+`dists/stable/Packages(.sig)` (commit these). GitHub allows 1000 files in a
+release, so the packages are spread over the releases `stable-x86_64`,
+`stable-x86_64-2`, ...; a package stays where the index says it is.
+
+Publish, in this order, so the index never names a file that is not there:
+
+```bash
+python3 tools/publish.py        # uploads new and changed files, checks them, deletes old versions
+git add dists packages.list && git commit && git push
+```
+ `keys/universev2.pub` is the public
 key shipped in FreeTNU as `/etc/tpkg/keys/universev2.pub`. **`keys/universev2.key`
 is the secret signing key: it is git-ignored, keep it private and back it up.**
 
