@@ -250,3 +250,6 @@ elisa
 qbittorrent
 kfind
 samba-common-tools
+
+# --- Windows programs (the base of ProtonTNU)
+wine

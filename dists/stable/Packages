@@ -7037,6 +7037,21 @@ Size: 283924
 SHA256: fd3ea4d1f3dda071fcbb1cc2e4ca9717578e81376bb2ebe5ffb358af90b249ed
 Filename: stable-x86_64/libevent_2.1.13-r0_x86_64.tpkg
 
+Package: libexif
+Version: 0.6.24-r2
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: library to parse an EXIF file and read the data from those tags
+Homepage: https://sourceforge.net/projects/libexif/
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/libexif
+Installed-Size: 226
+Size: 70495
+SHA256: 957c1bc73cccaec34aad1f8d527d19da893af69d057a35892467d5f494a5dab2
+Filename: stable-x86_64-2/libexif_0.6.24-r2_x86_64.tpkg
+
 Package: libexpat
 Version: 2.11.0-r0
 Type: legacy
@@ -7276,6 +7291,21 @@ Installed-Size: 161
 Size: 70073
 SHA256: 67ac19db502b7ea845287a41aa848e4517aee60438c3444b9692dffe1ac27e2b
 Filename: stable-x86_64/libgpg-error_1.51-r0_x86_64.tpkg
+
+Package: libgphoto2
+Version: 2.5.31-r2
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: dash-binsh, musl, libexif, libjpeg-turbo, libltdl, libusb
+Description: The core library of gphoto2, designed to allow access to digital camera by external programs
+Homepage: http://www.gphoto.org
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libgphoto2
+Installed-Size: 2858
+Size: 735212
+SHA256: bca8c53dd83b701c4a37392f36332ffb611c5db2d4b303205c677b83506e96e3
+Filename: stable-x86_64-2/libgphoto2_2.5.31-r2_x86_64.tpkg
 
 Package: libgudev
 Version: 238-r0
@@ -11306,6 +11336,21 @@ Installed-Size: 32528
 Size: 10444951
 SHA256: 5d5837b8fcd201c3e71315465570e8da0716090f83ea734f304e1983b7bf3aa8
 Filename: stable-x86_64/openblas_0.3.28-r0_x86_64.tpkg
+
+Package: opencl
+Version: 2024.05.08-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl
+Description: OpenCL ICD Loader
+Homepage: https://khronos.org/opencl
+License: Apache-2.0
+Origin: alpine/v3.21/community/opencl
+Installed-Size: 51
+Size: 17034
+SHA256: ed1f6921a088beaab3b9a28658e1606b7df2bc245dcaf7b1fcd6bcf756e2e658
+Filename: stable-x86_64-2/opencl_2024.05.08-r0_x86_64.tpkg
 
 Package: openexr-libiex
 Version: 3.3.2-r0
@@ -15495,6 +15540,21 @@ Installed-Size: 408
 Size: 212820
 SHA256: 729ce83ffe372ead338d5fb2bbf372d88c7e2f8f575c61ee8fc1623973078eea
 Filename: stable-x86_64/wget_1.25.0-r0_x86_64.tpkg
+
+Package: wine
+Version: 9.17-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: libxi, libxrandr, opencl, libx11, libxext, alsa-lib, musl, libgcc, glib, libgphoto2, gst-plugins-base, gstreamer, libpcap, pcsc-lite-libs, libpulse, sane, libudev-zero, libusb, wayland-libs-client, wayland-libs-egl, libxkbcommon
+Description: Compatibility layer for running Windows programs
+Homepage: https://www.winehq.org
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/wine
+Installed-Size: 356247
+Size: 120729011
+SHA256: f0e462d8955287130ed8dab13113b5b76b17193c5e646fa117968899d932bd9b
+Filename: stable-x86_64-2/wine_9.17-r1_x86_64.tpkg
 
 Package: wireplumber
 Version: 0.5.7-r0
