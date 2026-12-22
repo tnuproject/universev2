@@ -12,7 +12,7 @@
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 recipe=$(dirname "$here")
-tarball=$1
+tarball=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 shots=$2
 mkdir -p "$shots"; shots=$(cd "$shots" && pwd)
 T=/tmp/tnu-test
