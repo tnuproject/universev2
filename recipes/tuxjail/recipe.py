@@ -4,7 +4,7 @@ import os
 def build(ctx):
     doc = open(os.path.join(ctx.dir, "README.md"), "rb").read()
     return [{
-        "meta": {"Package": "tuxjail", "Version": "1.0.0", "Type": "legacy", "Architecture": "x86_64", "Section": "admin",
+        "meta": {"Package": "tuxjail", "Version": "1.0.1", "Type": "legacy", "Architecture": "x86_64", "Section": "admin",
                  "Depends": "curl", "License": "Proprietary (FreeTNU)", "Homepage": "https://github.com/tnuproject/universev2",
                  "Description": "Linux subsystem manager: install Alpine/Ubuntu userlands and run Linux apps (wine, desktops...) integrated into FreeTNU"},
         "files": [

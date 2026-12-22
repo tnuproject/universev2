@@ -14946,7 +14946,7 @@ SHA256: 0faaac76b6c1443164d09be220d4b307f4bb09ac130e3884b896bfa0b8bb962f
 Filename: stable-x86_64/tslib_1.23-r0_x86_64.tpkg
 
 Package: tuxjail
-Version: 1.0.0
+Version: 1.0.1
 Type: legacy
 Architecture: x86_64
 Section: admin
@@ -14955,9 +14955,9 @@ License: Proprietary (FreeTNU)
 Homepage: https://github.com/tnuproject/universev2
 Description: Linux subsystem manager: install Alpine/Ubuntu userlands and run Linux apps (wine, desktops...) integrated into FreeTNU
 Installed-Size: 139
-Size: 72415
-SHA256: b078b53a4210f4235a07b72669fb1e458c90f36d9e9dae523713bb81a37ba664
-Filename: stable-x86_64/tuxjail_1.0.0_x86_64.tpkg
+Size: 73303
+SHA256: aced3bdce2659ec6c767f2ea8c8338d5c42276740490cf1abc8cc107f18a5996
+Filename: stable-x86_64/tuxjail_1.0.1_x86_64.tpkg
 
 Package: twm
 Version: 1.0.12-r3
