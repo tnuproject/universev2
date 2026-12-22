@@ -4,4 +4,4 @@
 # only builds and tests.
 VER=3.4.3
 REL=1
-PUBLISH=no
+PUBLISH=yes
