@@ -17,9 +17,9 @@ cat > /tmp/session.sh <<'S'
 sleep 10
 grim /tmp/wayland-1.png
 ps -o user,args | grep '[/]usr/bin/calamares' > /tmp/wayland.ps
-# Alt+A (Avanti): welcome -> location -> keyboard
-wtype -M alt -k a -m alt; sleep 3
-wtype -M alt -k a -m alt; sleep 4
+# Alt+W (Weiter): welcome -> location -> keyboard
+wtype -M alt -k w -m alt; sleep 3
+wtype -M alt -k w -m alt; sleep 4
 grim /tmp/wayland-2.png
 cp ~/.config/kxkbrc /tmp/wayland.kxkbrc 2>/dev/null
 sudo pkill -x calamares
@@ -29,7 +29,7 @@ rm -f /tmp/wayland-*.png /tmp/wayland.*
 rm -rf /home/liveuser/.config
 chmod 755 /tmp/session.sh
 su liveuser -s /bin/sh -c "
-	export XDG_RUNTIME_DIR=$run HOME=/home/liveuser LANG=it_IT.UTF-8
+	export XDG_RUNTIME_DIR=$run HOME=/home/liveuser LANG=de_DE.UTF-8
 	export WLR_BACKENDS=headless WLR_RENDERER=pixman WLR_LIBINPUT_NO_DEVICES=1
 	cd; timeout 90 dbus-run-session cage -- /tmp/session.sh" || true
 cp /tmp/wayland-*.png "$shots/" || { cat /tmp/wayland.log; echo "FAIL: no picture"; exit 1; }
@@ -38,6 +38,6 @@ cat /tmp/wayland.ps
 grep -q '^root' /tmp/wayland.ps || { tail -n 40 /tmp/wayland.log; echo "FAIL: not running as root"; exit 1; }
 grep -q 'eglfs\|xcb' /tmp/wayland.log && { echo "FAIL: not on Wayland"; exit 1; }
 echo "kxkbrc of the live user:"; cat /tmp/wayland.kxkbrc || { echo "FAIL: the layout was not set"; exit 1; }
-grep -q '^LayoutList=it$' /tmp/wayland.kxkbrc || { echo "FAIL: wrong layout"; exit 1; }
+grep -q '^LayoutList=de$' /tmp/wayland.kxkbrc || { echo "FAIL: wrong layout"; exit 1; }
 [ "$(stat -c %U /home/liveuser/.config/kxkbrc)" = liveuser ] || { echo "FAIL: wrong owner"; exit 1; }
 echo "ok"

@@ -27,7 +27,8 @@ class ChoiceCard;
  *
  * FreeTNU uses one driver for the display (the configuration has a single
  * `gpu_driver`), so the drivers of all the graphics processors are one group
- * of choices. A second, discrete processor can be powered off.
+ * of choices, and one that fits several processors (software rendering) is
+ * shown once. A second, discrete processor can be powered off.
  */
 class TnuGpuPage : public QWidget
 {
@@ -37,6 +38,7 @@ public:
     explicit TnuGpuPage(QWidget* parent = nullptr);
 
     void setCommand(const QStringList& command);
+    void setHardwareFile(const QString& path);
     void activate();
     void store(Calamares::GlobalStorage& gs) const;
     QString summary() const;
@@ -56,8 +58,10 @@ private:
         QString vendor;
         QString name;
         QList<Driver> drivers;
+        bool display = false;  // the firmware lit the screen with it
 
         bool usable() const;
+        QString label() const;
     };
     struct Choice
     {
@@ -66,6 +70,7 @@ private:
         bool isValid() const { return gpu >= 0 && driver >= 0; }
     };
 
+    void read(const QList<QStringList>& rows);
     void rebuild();
     void retranslate();
     void updatePowerOff();
@@ -73,6 +78,7 @@ private:
     Choice preselection() const;
 
     QStringList m_command;
+    QString m_hardwareFile;
     QList<Gpu> m_gpus;
     Choice m_choice;
     bool m_powerOff = false;

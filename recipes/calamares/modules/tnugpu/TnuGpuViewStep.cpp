@@ -59,6 +59,7 @@ void TnuGpuViewStep::onLeave()
 void TnuGpuViewStep::setConfigurationMap(const QVariantMap& map)
 {
     m_page->setCommand(Calamares::getStringList(map, "listCommand"));
+    m_page->setHardwareFile(Calamares::getString(map, "hardwareFile"));
     // ready before the user gets to this page
     m_page->activate();
 }

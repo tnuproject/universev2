@@ -17,6 +17,7 @@
 #sidebarApp QPushButton:hover { color: #c0caf5; background-color: #24283b; }
 
 /* navigation */
+#view-button-back, #view-button-next, #view-button-cancel { outline: none; }
 #view-button-back, #view-button-next, #view-button-cancel, #tnuDiskRefresh {
     min-height: 22px; min-width: 88px; padding: 5px 12px;
     color: #24283b; background-color: #ffffff;
@@ -43,8 +44,9 @@
 #tnuCard:hover { border-color: #7aa2f7; }
 #tnuCard[selected="true"] { background-color: #edf2fe; border: 1px solid #2e5fd0; }
 #tnuCard[unusable="true"] { background-color: #eceef5; border: 1px solid #dcdfe9; }
-#tnuCard #tnuCardButton { font-weight: bold; color: #24283b; background-color: transparent; }
+#tnuCard #tnuCardButton { font-weight: bold; color: #24283b; }
 #tnuCard[unusable="true"] #tnuCardButton { color: #787f9e; }
+#tnuCard #tnuGpuPowerOff { font-weight: bold; color: #24283b; }
 #tnuCard #tnuCardDetail { color: #565f89; }
 #tnuCard #tnuCardReason { color: #a3293f; }
 #tnuCard #tnuCardTrailing { color: #565f89; }
@@ -65,3 +67,5 @@
 
 /* summary */
 #summaryTitle { color: #24283b; }
+#summaryStep QScrollArea, #summaryStep QScrollArea > QWidget > QWidget { background-color: transparent; border: none; }
+#summaryItemBody { background-color: #ffffff; border: 1px solid #d5d9e8; border-radius: 8px; }

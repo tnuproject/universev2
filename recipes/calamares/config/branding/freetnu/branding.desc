@@ -28,7 +28,7 @@ strings:
 
 images:
     productIcon:         "logo.svg"
-    productLogo:         "logo.svg"
+    productLogo:         "mark.svg"
     productWelcome:      "welcome.svg"
 
 # the palette of the boot menu (boot/limine.conf)

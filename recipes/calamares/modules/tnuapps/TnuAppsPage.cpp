@@ -91,11 +91,23 @@ void TnuAppsPage::rebuild()
                            "installation with the <i>tnu-setup</i> command."),
                         "tnuPlaceholder");
     }
-    for (int i = 0; i < m_apps.size(); ++i)
+    // what can be chosen comes first
+    QList<int> order;
+    for (const bool installed : { false, true })
+    {
+        for (int i = 0; i < m_apps.size(); ++i)
+        {
+            if (m_apps.at(i).installed == installed)
+            {
+                order << i;
+            }
+        }
+    }
+    for (int i : order)
     {
         const auto& a = m_apps.at(i);
         auto* card = new Tnu::ChoiceCard(Tnu::ChoiceCard::Check, a.name.isEmpty() ? a.id : a.name);
-        card->addLine(a.description);
+        card->addLine(Tnu::engineText(a.description));
         if (a.installed)
         {
             card->setFixed(true);
@@ -162,7 +174,7 @@ QString TnuAppsPage::summary() const
         }
     }
     return names.isEmpty() ? tr("No additional applications.")
-                           : tr("Install %1 (to download: about %2).")
+                           : tr("Install <strong>%1</strong> (to download: about %2).")
                                  .arg(names.join(QStringLiteral(", ")), downloadSize(totalSize()));
 }
 

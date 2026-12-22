@@ -47,6 +47,14 @@ rm -rf "$work/src" "$work/build" "$work/root"
 mkdir -p "$work/src"
 tar -xzf "$tarball" -C "$work/src" --strip-components=1
 
+# Two mistakes in the Italian texts: a broken tag makes the whole last page a
+# heading, and "Avanti" and "Annulla" have the same shortcut, Alt+A.
+sed -i -e 's|&lt;/ h1&gt;|\&lt;/h1\&gt;|' \
+	-e 's|<translation>&amp;Annulla</translation>|<translation>A\&amp;nnulla</translation>|' \
+	-e 's|<translation>&amp;Installa</translation>|<translation>In\&amp;stalla</translation>|' \
+	-e 's|Live di %2 \.</translation>|Live di %2.</translation>|' \
+	"$work/src/lang/calamares_it_IT.ts"
+
 # FreeTNU's modules are built in the tree, like the upstream ones
 cp -R "$here"/modules/* "$work/src/src/modules/"
 

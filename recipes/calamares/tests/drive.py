@@ -196,15 +196,18 @@ def italian():
     click(one(name="tnuDiskUnderstand"), left=True); shot("disk-selected")
     click(one(name="tnuDiskRefresh")); time.sleep(3)
     check(card("Samsung SSD 870 EVO 500GB")["checked"] and next_enabled(), "refreshing keeps the choice")
-    next_("TnuGpuPage"); card("Framebuffer (software rendering)"); shot("graphics")
-    check(card("Framebuffer (software rendering)")["checked"], "the recommended driver is preselected")
-    for t in ("Intel i915 (hardware acceleration)", "NVIDIA proprietary driver", "NVIDIA open kernel modules", "nouveau (open source)"):
+    soft = "Rendering software (Mesa llvmpipe e lavapipe)"
+    next_("TnuGpuPage"); card(soft); shot("graphics")
+    check(len(find(shown=False, name="tnuCardButton", text=soft)) == 1, "software rendering is one choice for the two GPUs")
+    check(card(soft)["checked"], "the recommended driver is preselected")
+    for t in ("Intel i915 (open source, kernel Linux)", "nouveau (open source, kernel Linux)", "Moduli del kernel aperti di NVIDIA", "Driver proprietario NVIDIA"):
         c = show_card(t); check(not c["enabled"], f"{t} is disabled"); click(c)
-    check(len(find(shown=False, name="tnuCardReason", text="Richiede il kernel Linux: i suoi moduli non funzionano su FreeTNU")) == 3, "the reason is shown in Italian")
-    check(find(shown=False, name="tnuGpuPowerOff")[0]["checked"], "powering the NVIDIA GPU off is preselected")
+    check(find(shown=False, name="tnuCardReason", text="Il driver di NVIDIA (versione 580 o successiva) è un modulo binario per il kernel Linux; FreeTNU ha un kernel suo e non può caricarlo."), "the reason is shown in Italian")
+    check(find(shown=False, name="tnuGpuPowerOff", text="Spegni NVIDIA Ampere GA107 (GeForce RTX 3050)")[0]["checked"], "powering the NVIDIA GPU off is preselected")
+    show_card("Driver proprietario NVIDIA")
     shot("graphics-nvidia")
     next_("TnuAppsPage"); card("LibreOffice"); shot("apps")
-    check(card("Firefox")["checked"] and not card("Firefox")["enabled"], "Firefox is included")
+    f = show_card("Firefox"); check(f["checked"] and not f["enabled"], "Firefox is included"); shot("apps-included")
     click(show_card("VLC")); click(show_card("GIMP & Inkscape"))
     check(find(name="tnuTotal", text="Da scaricare: circa 600 MiB") or find(name="tnuTotal", text="Da scaricare: circa 600 MB"), "the size is added up")
     shot("apps-chosen")
@@ -220,7 +223,7 @@ def italian():
     compare({"disk": "/dev/sda0", "boot": "uefi", "keymap": "it", "xkb_layout": "it", "xkb_variant": "", "lang": "it_IT.UTF-8",
              "timezone": "Europe/Rome", "hostname": "analitica", "user": "ada", "fullname": "Ada Lovelace", "user_password": pw,
              "admin": "yes", "root_password": "", "autologin": "yes", "profile": "desktop", "apps": "office,graphics",
-             "firewall": "yes", "gpu_driver": "fbdev", "dgpu": "off"})
+             "firewall": "yes", "gpu_driver": "software", "dgpu": "off"})
     no_secrets(pw)
     check(one(name="restartCheckBox")["checked"], "restarting is preselected")
     click(one(name="view-button-cancel"))
@@ -228,10 +231,18 @@ def italian():
     check(open(T + "/reboot").read() == "reboot\n", "Done restarts with /sbin/reboot")
 
 def failure():
+    # here the NVIDIA GPU drives the display: it cannot be turned off
+    os.makedirs("/etc/calamares/modules", exist_ok=True)
+    conf = open("/usr/share/calamares/modules/tnugpu.conf").read()
+    open("/etc/calamares/modules/tnugpu.conf", "w").write(conf.replace("/proc/driver/gpu", "/tmp/tnu-gpu"))
+    open("/tmp/tnu-gpu", "w").write("drivers: simpledrm\ngpu: 00:02.0 vendor=intel boot_display=0 power=D0\ngpu: 01:00.0 vendor=nvidia boot_display=1 power=D0\n")
     p = start("fail")
     next_("LocalePage"); next_("KeyboardPage"); next_("TnuDiskPage")
     click(card("WD_BLACK SN850X 1000GB")); click(one(name="tnuDiskUnderstand"), left=True); shot("disk")
-    next_("TnuGpuPage"); card("Framebuffer (software rendering)"); shot("graphics")
+    next_("TnuGpuPage"); card("Software rendering (Mesa llvmpipe and lavapipe)"); shot("graphics")
+    h = [plain(w["text"]) for w in sorted(find(name="tnuHeading"), key=lambda w: w["rect"][1])]
+    check(h[0].startswith("NVIDIA Ampere GA107"), f"the GPU of the display is first: {h}")
+    check(not find(shown=False, name="tnuGpuPowerOff"), "it cannot be turned off")
     next_("TnuAppsPage"); card("LibreOffice"); shot("apps")
     next_("UsersPage"); users("Alan Turing", "alan", "bombe", "enigma#=\"1", False); shot("users")
     next_("SummaryPage"); shot("summary")
@@ -245,6 +256,8 @@ def failure():
     check(got["user_password"] == "enigma#=\"1" and got["disk"] == "/dev/nvme0" and got["boot"] == "both", "the engine got the answers")
     check(got["keymap"] == "us" and got["lang"] == "en_US.UTF-8" and got["autologin"] == "no", "in the language of the session")
     check(got["apps"] == "office,media", "with the preselected applications")
+    check(got["gpu_driver"] == "software" and "dgpu" not in got, "and the driver, without dgpu=")
+    os.remove("/etc/calamares/modules/tnugpu.conf")
     check(not os.path.exists(CONF), "the configuration file is gone")
     no_secrets("enigma#=\"1")
     b = [w for w in find(cls="QPushButton") if w["window"] == d[0]["window"]]
@@ -256,7 +269,7 @@ def notools():
     p = start("ok", tools=False)
     next_("LocalePage"); next_("KeyboardPage")
     # another layout, by typing its name in the list
-    l = one(name="listLayout"); click(l); type_("German"); time.sleep(1); shot("keyboard-german")
+    l = one(name="layoutSelector"); click(l); type_("German"); time.sleep(1); shot("keyboard-german")
     next_("TnuDiskPage"); click(card("WD_BLACK SN850X 1000GB")); click(one(name="tnuDiskUnderstand"), left=True)
     next_("TnuGpuPage"); shot("graphics-none")
     next_("TnuAppsPage"); shot("apps-none")

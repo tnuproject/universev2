@@ -65,8 +65,8 @@ inline bool isYes(const QString& s)
  *
  * It is English. The messages we know are listed in EngineMessages.h and
  * translated in the branding's .ts files (context "TnuEngine"); anything else
- * is shown unchanged. Device names and remarks in parentheses at the end do
- * not have to be part of the known message.
+ * is shown unchanged. The name of a device or of a driver branch is written
+ * %1 there, and remarks in parentheses at the end can be missing.
  */
 inline QString engineText(const QString& s)
 {
@@ -75,11 +75,12 @@ inline QString engineText(const QString& s)
     {
         return s.isEmpty() ? s : translated(s);
     }
-    static const QRegularExpression device(QStringLiteral("/dev/[A-Za-z0-9_/-]+"));
+    static const QRegularExpression variable(QStringLiteral("/dev/[A-Za-z0-9_/-]+|(?<=\\(branch )[^)]+"));
     static const QRegularExpression remark(QStringLiteral("\\s*\\([^()]*\\)\\.?$"));
-    const QString name = device.match(s).captured();
+    QString name = variable.match(s).captured();
+    name.replace(QLatin1String("or later"), translated(QStringLiteral("or later")));
     QString generic = s;
-    generic.replace(device, QStringLiteral("%1"));
+    generic.replace(variable, QStringLiteral("%1"));
     for (int i = 0; i < 2; ++i)
     {
         const QString t = translated(generic);

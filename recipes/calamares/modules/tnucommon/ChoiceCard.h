@@ -91,7 +91,7 @@ public:
         l->setTextFormat(Qt::PlainText);
         l->setText(text);
         l->setWordWrap(true);
-        l->setIndent(24);
+        l->setIndent(20);
         m_layout->addWidget(l);
     }
 

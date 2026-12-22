@@ -66,7 +66,7 @@ Presentation
     }
 
     InfoSlide {
-        picture: "logo.svg"
+        picture: "mark.svg"
         heading: qsTr("Welcome to FreeTNU")
         body: qsTr("A free operating system with a kernel written from scratch in Rust. Take a look at what it can do while it is copied to your disk.")
     }

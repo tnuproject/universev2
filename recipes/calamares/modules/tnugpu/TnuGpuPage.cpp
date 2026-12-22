@@ -13,12 +13,26 @@
 #include "utils/Retranslator.h"
 
 #include <QButtonGroup>
+#include <QFile>
 
 #include <algorithm>
 
 bool TnuGpuPage::Gpu::usable() const
 {
     return std::any_of(drivers.begin(), drivers.end(), [](const Driver& d) { return d.usable; });
+}
+
+/// "NVIDIA Ampere GA107 (GeForce RTX 3050)"
+QString TnuGpuPage::Gpu::label() const
+{
+    if (pci.isEmpty() || name.isEmpty())
+    {
+        return Tnu::engineText(name);
+    }
+    const QString v = vendor.compare(QLatin1String("intel"), Qt::CaseInsensitive) == 0 ? QStringLiteral("Intel")
+                                                                                       : vendor.toUpper();
+    return v.isEmpty() || v == QLatin1String("OTHER") || name.contains(v, Qt::CaseInsensitive) ? name
+                                                                                               : v + ' ' + name;
 }
 
 TnuGpuPage::TnuGpuPage(QWidget* parent)
@@ -37,6 +51,11 @@ TnuGpuPage::TnuGpuPage(QWidget* parent)
 void TnuGpuPage::setCommand(const QStringList& command)
 {
     m_command = command.isEmpty() ? QStringList { "invidio", "drivers", "--tsv" } : command;
+}
+
+void TnuGpuPage::setHardwareFile(const QString& path)
+{
+    m_hardwareFile = path;
 }
 
 void TnuGpuPage::activate()
@@ -60,39 +79,76 @@ void TnuGpuPage::activate()
                     {
                         cWarning() << "Detecting the graphics hardware failed:" << r.error;
                     }
-                    m_gpus.clear();
-                    for (const auto& row : r.rows)
-                    {
-                        // pci vendor name driver title state packages reason
-                        const QString pci = Tnu::field(row, 0);
-                        auto it = std::find_if(
-                            m_gpus.begin(), m_gpus.end(), [&pci](const Gpu& g) { return g.pci == pci; });
-                        if (it == m_gpus.end())
-                        {
-                            Gpu g;
-                            g.pci = pci;
-                            g.vendor = Tnu::field(row, 1);
-                            g.name = Tnu::field(row, 2);
-                            m_gpus << g;
-                            it = m_gpus.end() - 1;
-                        }
-                        Driver d;
-                        d.id = Tnu::field(row, 3);
-                        d.title = Tnu::field(row, 4);
-                        const QString state = Tnu::field(row, 5);
-                        d.recommended = state == QLatin1String("recommended");
-                        d.usable = !d.id.isEmpty() && (d.recommended || state == QLatin1String("available"));
-                        d.reason = Tnu::field(row, 7);
-                        if (!d.id.isEmpty())
-                        {
-                            it->drivers << d;
-                        }
-                    }
+                    read(r.rows);
                     m_choice = preselection();
                     const int second = discrete();
                     m_powerOff = second >= 0 && !m_gpus.at(second).usable();
                     rebuild();
                 });
+}
+
+void TnuGpuPage::read(const QList<QStringList>& rows)
+{
+    m_gpus.clear();
+    for (const auto& row : rows)
+    {
+        // pci vendor name driver title state packages reason
+        const QString pci = Tnu::field(row, 0);
+        auto it = std::find_if(m_gpus.begin(), m_gpus.end(), [&pci](const Gpu& g) { return g.pci == pci; });
+        if (it == m_gpus.end())
+        {
+            Gpu g;
+            g.pci = pci;
+            g.vendor = Tnu::field(row, 1);
+            g.name = Tnu::field(row, 2);
+            m_gpus << g;
+            it = m_gpus.end() - 1;
+        }
+        Driver d;
+        d.id = Tnu::field(row, 3);
+        d.title = Tnu::field(row, 4);
+        const QString state = Tnu::field(row, 5);
+        d.recommended = state == QLatin1String("recommended");
+        d.usable = d.recommended || state == QLatin1String("available");
+        d.reason = Tnu::field(row, 7);
+        if (!d.id.isEmpty())
+        {
+            it->drivers << d;
+        }
+    }
+
+    // the processor of the display comes first, if the kernel tells it:
+    // gpu: 00:02.0 vendor=intel ... boot_display=1 ...
+    QFile file(m_hardwareFile);
+    if (!m_hardwareFile.isEmpty() && file.open(QIODevice::ReadOnly))
+    {
+        const auto lines = QString::fromUtf8(file.readAll()).split('\n');
+        for (const auto& line : lines)
+        {
+            const auto words = line.split(' ', Qt::SkipEmptyParts);
+            if (words.value(0) == QLatin1String("gpu:") && words.contains(QLatin1String("boot_display=1")))
+            {
+                for (auto& g : m_gpus)
+                {
+                    g.display = g.display || g.pci == words.value(1);
+                }
+            }
+        }
+        std::stable_partition(m_gpus.begin(), m_gpus.end(), [](const Gpu& g) { return g.display; });
+    }
+
+    // a driver for several processors is one choice
+    QStringList seen;
+    for (auto& g : m_gpus)
+    {
+        QStringList mine;
+        for (const auto& d : std::as_const(g.drivers))
+        {
+            mine << d.id;
+        }
+        g.drivers.removeIf([&seen](const Driver& d) { return d.usable && seen.contains(d.id); });
+        seen << mine;
+    }
 }
 
 TnuGpuPage::Choice TnuGpuPage::preselection() const
@@ -117,35 +173,21 @@ TnuGpuPage::Choice TnuGpuPage::preselection() const
 }
 
 /** The secondary, discrete graphics processor of a computer with two (a
- * laptop with NVIDIA Optimus or similar), or -1.
+ * laptop with NVIDIA Optimus or similar), or -1. The one that drives the
+ * display is not secondary.
  */
 int TnuGpuPage::discrete() const
 {
-    if (m_gpus.size() < 2)
+    auto is = [this](int i, const char* vendor)
+    { return m_gpus.at(i).vendor.compare(QLatin1String(vendor), Qt::CaseInsensitive) == 0; };
+    // the first one drives the display, or is taken for it
+    for (int i = 1; i < m_gpus.size(); ++i)
     {
-        return -1;
-    }
-    auto find = [this](const char* vendor)
-    {
-        for (int i = 0; i < m_gpus.size(); ++i)
+        const bool integrated = is(0, "intel") || is(0, "amd");
+        if (!m_gpus.at(i).display && integrated && (is(i, "nvidia") || (is(i, "amd") && is(0, "intel"))))
         {
-            if (m_gpus.at(i).vendor.contains(QLatin1String(vendor), Qt::CaseInsensitive))
-            {
-                return i;
-            }
+            return i;
         }
-        return -1;
-    };
-    const int nvidia = find("nvidia");
-    const int intel = find("intel");
-    const int amd = find("amd");
-    if (nvidia >= 0 && (intel >= 0 || amd >= 0))
-    {
-        return nvidia;
-    }
-    if (amd >= 0 && intel >= 0)
-    {
-        return amd;
     }
     return -1;
 }
@@ -173,13 +215,15 @@ void TnuGpuPage::rebuild()
     for (int g = 0; g < m_gpus.size(); ++g)
     {
         const auto& gpu = m_gpus.at(g);
-        const QString name = gpu.name.isEmpty() ? gpu.vendor : gpu.name;
-        m_list->addText(QStringLiteral("%1 <small>(%2)</small>").arg(name.toHtmlEscaped(), gpu.pci.toHtmlEscaped()),
+        const QString name = gpu.label();
+        m_list->addText(gpu.pci.isEmpty() ? name.toHtmlEscaped()
+                                          : QStringLiteral("%1 <small>(PCI %2)</small>")
+                                                .arg(name.toHtmlEscaped(), gpu.pci.toHtmlEscaped()),
                         "tnuHeading");
         for (int d = 0; d < gpu.drivers.size(); ++d)
         {
             const auto& driver = gpu.drivers.at(d);
-            auto* card = new Tnu::ChoiceCard(Tnu::ChoiceCard::Radio, driver.title.isEmpty() ? driver.id : driver.title);
+            auto* card = new Tnu::ChoiceCard(Tnu::ChoiceCard::Radio, Tnu::engineText(driver.title.isEmpty() ? driver.id : driver.title));
             m_group->addButton(card->button());
             if (driver.usable)
             {
@@ -209,7 +253,7 @@ void TnuGpuPage::rebuild()
             }
             m_list->add(card);
         }
-        if (gpu.drivers.isEmpty())
+        if (gpu.drivers.isEmpty() && g == 0)
         {
             m_list->addText(tr("There is no driver for this graphics processor."), "tnuPlaceholder");
         }
@@ -261,7 +305,7 @@ QString TnuGpuPage::summary() const
     {
         const auto& gpu = m_gpus.at(m_choice.gpu);
         const auto& driver = gpu.drivers.at(m_choice.driver);
-        l << tr("Display driver: %1").arg((driver.title.isEmpty() ? driver.id : driver.title).toHtmlEscaped());
+        l << tr("Display driver: %1").arg(Tnu::engineText(driver.title.isEmpty() ? driver.id : driver.title).toHtmlEscaped());
     }
     else
     {
@@ -270,9 +314,9 @@ QString TnuGpuPage::summary() const
     const int second = discrete();
     if (second >= 0 && m_powerOff)
     {
-        l << tr("%1 will be turned off.").arg(m_gpus.at(second).name.toHtmlEscaped());
+        l << tr("%1 will be turned off.").arg(m_gpus.at(second).label().toHtmlEscaped());
     }
-    return l.join(QStringLiteral("<br/>"));
+    return QStringLiteral("<span>") + l.join(QStringLiteral("<br/>")) + QStringLiteral("</span>");
 }
 
 void TnuGpuPage::store(Calamares::GlobalStorage& gs) const

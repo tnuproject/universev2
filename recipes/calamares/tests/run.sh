@@ -84,6 +84,7 @@ if /usr/lib/calamares/freetnu/ckbcomp -layout nonsense 2>/dev/null; then echo "F
 # ---------------------------------------------------------- a FreeTNU to test
 install -D -m 755 "$here/stubs/sysinstall" /usr/sbin/sysinstall
 install -D -m 755 "$here/stubs/invidio" /usr/bin/invidio
+install -D -m 644 "$here/stubs/optimus.tsv" /usr/share/tnu-test/optimus.tsv
 install -D -m 755 "$here/stubs/tnu-setup" /usr/bin/tnu-setup
 rm -f /sbin/reboot; install -m 755 "$here/stubs/reboot" /sbin/reboot
 # GitHub's runner looks at it to choose its programs: put it back at the end

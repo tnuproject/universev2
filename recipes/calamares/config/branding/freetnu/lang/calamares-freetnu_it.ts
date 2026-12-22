@@ -36,8 +36,8 @@
         <translation>Nessuna applicazione aggiuntiva.</translation>
     </message>
     <message>
-        <source>Install %1 (to download: about %2).</source>
-        <translation>Installa %1 (da scaricare: circa %2).</translation>
+        <source>Install &lt;strong&gt;%1&lt;/strong&gt; (to download: about %2).</source>
+        <translation>Installa &lt;strong&gt;%1&lt;/strong&gt; (da scaricare: circa %2).</translation>
     </message>
 </context>
 <context>
@@ -300,16 +300,160 @@
         <translation>Questo disco è in sola lettura</translation>
     </message>
     <message>
-        <source>Needs the Linux kernel: its modules cannot run on FreeTNU</source>
-        <translation>Richiede il kernel Linux: i suoi moduli non funzionano su FreeTNU</translation>
+        <source>no display controller</source>
+        <translation>nessun controller video</translation>
     </message>
     <message>
-        <source>FreeTNU has no kernel driver for this device</source>
-        <translation>FreeTNU non ha un driver del kernel per questo dispositivo</translation>
+        <source>Software rendering (Mesa llvmpipe and lavapipe)</source>
+        <translation>Rendering software (Mesa llvmpipe e lavapipe)</translation>
     </message>
     <message>
-        <source>Works on every computer; the CPU draws the picture</source>
-        <translation>Funziona su ogni computer; le immagini sono disegnate dal processore</translation>
+        <source>AMD amdgpu (open source, Linux kernel)</source>
+        <translation>AMD amdgpu (open source, kernel Linux)</translation>
+    </message>
+    <message>
+        <source>Intel i915 (open source, Linux kernel)</source>
+        <translation>Intel i915 (open source, kernel Linux)</translation>
+    </message>
+    <message>
+        <source>Intel Xe (open source, Linux kernel)</source>
+        <translation>Intel Xe (open source, kernel Linux)</translation>
+    </message>
+    <message>
+        <source>nouveau (open source, Linux kernel)</source>
+        <translation>nouveau (open source, kernel Linux)</translation>
+    </message>
+    <message>
+        <source>NVIDIA open kernel modules</source>
+        <translation>Moduli del kernel aperti di NVIDIA</translation>
+    </message>
+    <message>
+        <source>NVIDIA proprietary driver</source>
+        <translation>Driver proprietario NVIDIA</translation>
+    </message>
+    <message>
+        <source>The amdgpu driver is part of the Linux kernel and has not been ported to FreeTNU.</source>
+        <translation>Il driver amdgpu fa parte del kernel Linux e non è stato portato su FreeTNU.</translation>
+    </message>
+    <message>
+        <source>The i915 driver is part of the Linux kernel and has not been ported to FreeTNU; Intel graphics use the firmware framebuffer.</source>
+        <translation>Il driver i915 fa parte del kernel Linux e non è stato portato su FreeTNU; la grafica Intel usa il framebuffer del firmware.</translation>
+    </message>
+    <message>
+        <source>The xe driver is part of the Linux kernel and has not been ported to FreeTNU; Intel graphics use the firmware framebuffer.</source>
+        <translation>Il driver xe fa parte del kernel Linux e non è stato portato su FreeTNU; la grafica Intel usa il framebuffer del firmware.</translation>
+    </message>
+    <message>
+        <source>The nouveau driver is part of the Linux kernel and has not been ported to FreeTNU yet.</source>
+        <translation>Il driver nouveau fa parte del kernel Linux e non è ancora stato portato su FreeTNU.</translation>
+    </message>
+    <message>
+        <source>NVIDIA's open modules (branch %1) are built for the Linux kernel and have not been ported to FreeTNU.</source>
+        <translation>I moduli aperti di NVIDIA (versione %1) sono fatti per il kernel Linux e non sono stati portati su FreeTNU.</translation>
+    </message>
+    <message>
+        <source>NVIDIA's open modules are built for the Linux kernel and have not been ported to FreeTNU.</source>
+        <translation>I moduli aperti di NVIDIA sono fatti per il kernel Linux e non sono stati portati su FreeTNU.</translation>
+    </message>
+    <message>
+        <source>NVIDIA's driver (branch %1) is a binary module for the Linux kernel; FreeTNU has its own kernel and cannot load it.</source>
+        <translation>Il driver di NVIDIA (versione %1) è un modulo binario per il kernel Linux; FreeTNU ha un kernel suo e non può caricarlo.</translation>
+    </message>
+    <message>
+        <source>NVIDIA's driver is a binary module for the Linux kernel; FreeTNU has its own kernel and cannot load it.</source>
+        <translation>Il driver di NVIDIA è un modulo binario per il kernel Linux; FreeTNU ha un kernel suo e non può caricarlo.</translation>
+    </message>
+    <message>
+        <source>Opens and creates archives: zip, tar, 7z...</source>
+        <translation>Apre e crea archivi: zip, tar, 7z...</translation>
+    </message>
+    <message>
+        <source>C and C++ compilers, make, CMake, Git, Python and the GDB debugger</source>
+        <translation>Compilatori C e C++, make, CMake, Git, Python e il debugger GDB</translation>
+    </message>
+    <message>
+        <source>Music player with a library sorted by album and artist</source>
+        <translation>Lettore musicale con la raccolta ordinata per album e artista</translation>
+    </message>
+    <message>
+        <source>Shows which folders fill the disk</source>
+        <translation>Mostra quali cartelle riempiono il disco</translation>
+    </message>
+    <message>
+        <source>Web browser</source>
+        <translation>Browser web</translation>
+    </message>
+    <message>
+        <source>Photo retouching and image editing</source>
+        <translation>Fotoritocco e modifica delle immagini</translation>
+    </message>
+    <message>
+        <source>Image viewer with simple editing</source>
+        <translation>Visualizzatore di immagini con modifiche semplici</translation>
+    </message>
+    <message>
+        <source>Vector drawings (SVG)</source>
+        <translation>Disegni vettoriali (SVG)</translation>
+    </message>
+    <message>
+        <source>Text editor with syntax highlighting, projects and split views</source>
+        <translation>Editor di testo con evidenziazione della sintassi, progetti e viste affiancate</translation>
+    </message>
+    <message>
+        <source>Scientific calculator</source>
+        <translation>Calcolatrice scientifica</translation>
+    </message>
+    <message>
+        <source>Password manager; the encrypted database is a file of yours</source>
+        <translation>Gestore di password; l'archivio cifrato è un tuo file</translation>
+    </message>
+    <message>
+        <source>Finds files by name, date and content</source>
+        <translation>Trova i file per nome, data e contenuto</translation>
+    </message>
+    <message>
+        <source>Simple painting program</source>
+        <translation>Semplice programma di disegno</translation>
+    </message>
+    <message>
+        <source>Office suite: text documents, spreadsheets, presentations, drawings</source>
+        <translation>Suite per l'ufficio: documenti, fogli di calcolo, presentazioni, disegni</translation>
+    </message>
+    <message>
+        <source>Small video player for the keyboard and the command line</source>
+        <translation>Piccolo lettore video da usare con la tastiera e la riga di comando</translation>
+    </message>
+    <message>
+        <source>Reads PDF, EPUB, DjVu and other documents; fills in forms and adds notes</source>
+        <translation>Legge PDF, EPUB, DjVu e altri documenti; compila moduli e aggiunge note</translation>
+    </message>
+    <message>
+        <source>Minecraft launcher with several instances and mods (Java included)</source>
+        <translation>Launcher di Minecraft con più istanze e mod (Java incluso)</translation>
+    </message>
+    <message>
+        <source>BitTorrent client</source>
+        <translation>Client BitTorrent</translation>
+    </message>
+    <message>
+        <source>Screenshots of the screen, a window or a region</source>
+        <translation>Cattura lo schermo, una finestra o una zona</translation>
+    </message>
+    <message>
+        <source>Processes, processor, memory and network at a glance</source>
+        <translation>Processi, processore, memoria e rete a colpo d'occhio</translation>
+    </message>
+    <message>
+        <source>E-mail, calendar and address book</source>
+        <translation>Posta elettronica, calendario e rubrica</translation>
+    </message>
+    <message>
+        <source>Plays video, music and streams in nearly every format</source>
+        <translation>Riproduce video, musica e flussi in quasi ogni formato</translation>
+    </message>
+    <message>
+        <source>or later</source>
+        <translation>o successiva</translation>
     </message>
 </context>
 <context>
