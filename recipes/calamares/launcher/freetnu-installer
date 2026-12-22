@@ -33,9 +33,16 @@ if [ ! -e "$live" ]; then
 	fail "FreeTNU is already installed on this computer. The installer only works on the live system."
 fi
 
+# FreeTNU's id has no options: uid=1000(liveuser) gid=...
+me=$(id)
+uid=${me#uid=}
+uid=${uid%%[!0-9]*}
+user=${me#*\(}
+user=${user%%\)*}
+[ -n "$uid" ] && [ -n "$user" ] || fail "cannot tell who runs this program."
+
 # ---------------------------------------------------------------- live user
-if [ "$(id -u)" != 0 ]; then
-	user=$(id -un)
+if [ "$uid" != 0 ]; then
 	xdg=${XDG_RUNTIME_DIR:-/run/user/$user}
 	platform=xcb
 	wayland=
