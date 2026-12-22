@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Make the GitHub releases equal to out/: upload what is new or different,
+then delete the files the index no longer names (old versions).
+
+    tools/publish.py [--dry-run] [--repo OWNER/NAME]
+
+Run it after tools/build.py and before pushing dists/: a pushed index must
+never name a file that is not there. One file at a time: `gh release upload`
+with several files and --clobber loses some. Needs the gh command, logged in.
+"""
+import hashlib, json, os, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "out")
+REPO = sys.argv[sys.argv.index("--repo") + 1] if "--repo" in sys.argv else "tnuproject/universev2"
+DRY = "--dry-run" in sys.argv
+
+def gh(*a, check=True):
+    r = subprocess.run(["gh", *a], capture_output=True, text=True)
+    if check and r.returncode: sys.exit(f"gh {' '.join(a[:3])}: {r.stderr.strip()[-300:]}")
+    return r
+
+def assets(tag):
+    r = gh("api", f"repos/{REPO}/releases/tags/{tag}", "-q", ".id", check=False)
+    if r.returncode: return None
+    out = gh("api", "--paginate", f"repos/{REPO}/releases/{r.stdout.strip()}/assets?per_page=100",
+             "-q", '.[] | [.name, .size, (.digest // ""), .state, .id] | @tsv').stdout
+    return {l.split("\t")[0]: l.split("\t") for l in out.splitlines()}
+
+def main():
+    index = {}
+    for block in open(os.path.join(OUT, "Packages")).read().split("\n\n"):
+        m = dict(l.split(": ", 1) for l in block.splitlines() if ": " in l)
+        if "Filename" in m: index.setdefault(m["Filename"].split("/")[0], {})[m["Filename"].split("/", 1)[1]] = m
+    if open(os.path.join(OUT, "Packages"), "rb").read() != open(os.path.join(ROOT, "dists/stable/Packages"), "rb").read():
+        sys.exit("out/Packages and dists/stable/Packages differ: run tools/build.py first")
+    bad = 0
+    for tag, want in sorted(index.items()):
+        have = assets(tag)
+        if have is None:
+            print(f"{tag}: new release")
+            if not DRY: gh("release", "create", tag, "--repo", REPO, "--title", tag, "--notes",
+                           "Packages of universev2 (the index is dists/stable/Packages; install with tpkg).")
+            have = {}
+        def ok(f):
+            a = have.get(f)
+            return bool(a) and a[3] == "uploaded" and int(a[1]) == int(want[f]["Size"]) and a[2] in ("", "sha256:" + want[f]["SHA256"])
+        todo = [f for f in sorted(want) if not ok(f)]
+        gone = [f for f in sorted(have) if f not in want]
+        print(f"{tag}: {len(want)} packages, {len(todo)} to upload, {len(gone)} to delete")
+        if DRY:
+            for f in gone: print("  delete", f)
+            continue
+        for i, f in enumerate(todo, 1):
+            p = os.path.join(OUT, tag, f)
+            if hashlib.sha256(open(p, "rb").read()).hexdigest() != want[f]["SHA256"]: sys.exit(f"{p} is not the file of the index")
+            for _ in range(3):
+                if gh("release", "upload", tag, "--repo", REPO, "--clobber", p, check=False).returncode == 0: break
+            else: print("  failed:", f)
+            if i % 20 == 0: print(f"  {i}/{len(todo)}", flush=True)
+        have = assets(tag) or {}
+        left = [f for f in want if not ok(f)]
+        if left:
+            bad += len(left); print(f"  NOT uploaded: {len(left)}: {' '.join(left[:8])}")
+            continue  # the old versions stay until the new ones are there
+        for f in gone:
+            # by id: `gh release delete-asset` does not find a file whose upload broke off
+            gh("api", "-X", "DELETE", f"repos/{REPO}/releases/assets/{have[f][4]}")
+            print("  deleted", f)
+    sys.exit(1 if bad else 0)
+
+if __name__ == "__main__":
+    main()

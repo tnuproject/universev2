@@ -19,6 +19,12 @@ sys.path.insert(0, HERE)
 import alpine, ed25519
 
 RELEASE_TAG = "stable-x86_64"
+# GitHub allows 1000 assets in a release: the packages are spread over the
+# releases stable-x86_64, stable-x86_64-2, ... A package stays in the release
+# the committed index names (its Filename starts with the tag, which is all
+# tpkg needs); a new one goes to the first release with room. The margin is
+# for the old versions that are still there while an update is uploaded.
+PER_RELEASE = 960
 SUITE = "stable"
 EPOCH = int(os.environ.get("SOURCE_DATE_EPOCH", "1765065600"))
 FREETNU = os.path.abspath(os.path.join(ROOT, ".."))
@@ -27,6 +33,9 @@ USERLAND_BIN = os.environ.get("FREETNU_USERLAND", os.path.join(FREETNU, "userlan
 def asset_name(name, version):
     """GitHub rewrites unusual characters in asset names: keep them safe."""
     return re.sub(r"[^A-Za-z0-9._-]", "_", f"{name}_{version}_x86_64.tpkg")
+
+def tag_name(n):
+    return RELEASE_TAG if n == 1 else f"{RELEASE_TAG}-{n}"
 
 def section_of(p):
     o = (p.origin or p.name).lower()
@@ -157,9 +166,31 @@ def postinst_of(name):
 class Builder:
     def __init__(self, out):
         self.out = out
-        self.assets = os.path.join(out, RELEASE_TAG)
-        os.makedirs(self.assets, exist_ok=True)
+        os.makedirs(os.path.join(out, RELEASE_TAG), exist_ok=True)
         self.index = {}
+        # package -> release tag: the committed index first, then what was built here
+        self.tag = {}
+        dist = os.path.join(ROOT, "dists", SUITE, "Packages")
+        if os.path.exists(dist):
+            for block in open(dist).read().split("\n\n"):
+                m = dict(l.split(": ", 1) for l in block.splitlines() if ": " in l)
+                if "Package" in m and "/" in m.get("Filename", ""): self.tag[m["Package"]] = m["Filename"].split("/")[0]
+
+    def tags(self):
+        """The release directories that exist in out/, in order."""
+        n, out = 1, []
+        while os.path.isdir(os.path.join(self.out, tag_name(n))): out.append(tag_name(n)); n += 1
+        return out
+
+    def assets_of(self, name):
+        """The directory of a package's release, chosen once."""
+        if name not in self.tag:
+            n = 1
+            while sum(1 for t in self.tag.values() if t == tag_name(n)) >= PER_RELEASE: n += 1
+            self.tag[name] = tag_name(n)
+        d = os.path.join(self.out, self.tag[name])
+        os.makedirs(d, exist_ok=True)
+        return d
 
     def write_tpkg(self, meta, files, scripts=None):
         """files: list of dicts {path, type: file|dir|symlink|hardlink, data, mode, link}"""
@@ -192,13 +223,14 @@ class Builder:
             g.write(raw.getvalue())
         data = buf.getvalue()
         fn = asset_name(meta["Package"], meta["Version"])
-        with open(os.path.join(self.assets, fn), "wb") as f: f.write(data)
+        assets = self.assets_of(meta["Package"])
+        with open(os.path.join(assets, fn), "wb") as f: f.write(data)
         isize = sum(len(f.get("data", b"")) for f in files)
         meta = dict(meta)
         meta.setdefault("Installed-Size", str(isize // 1024 + 1))
-        meta.update({"Size": str(len(data)), "SHA256": hashlib.sha256(data).hexdigest(), "Filename": f"{RELEASE_TAG}/{fn}"})
+        meta.update({"Size": str(len(data)), "SHA256": hashlib.sha256(data).hexdigest(), "Filename": f"{os.path.basename(assets)}/{fn}"})
         self.index[meta["Package"]] = meta
-        with open(os.path.join(self.assets, fn + ".meta"), "w") as f: f.write(repr(meta))
+        with open(os.path.join(assets, fn + ".meta"), "w") as f: f.write(repr(meta))
         return meta
 
     # --------------------------------------------------------------- Alpine
@@ -212,8 +244,9 @@ class Builder:
             p = pkgs[n]
             fn = asset_name(n, p.version)
             deps = [d for d in alpine.direct_deps(n, pkgs, prov)]
-            if os.path.exists(os.path.join(self.assets, fn)) and os.path.exists(os.path.join(self.assets, fn + ".meta")):
-                m = eval(open(os.path.join(self.assets, fn + ".meta")).read())
+            assets = self.assets_of(n)
+            if os.path.exists(os.path.join(assets, fn)) and os.path.exists(os.path.join(assets, fn + ".meta")):
+                m = eval(open(os.path.join(assets, fn + ".meta")).read())
                 # rebuilt when the dependency mapping changed (alpine.REPLACE)
                 if m.get("Depends", "") == ", ".join(deps):
                     self.index[n] = m
@@ -308,9 +341,12 @@ def main():
     only = set(a.only.split(",")) if a.only else None
     b = Builder(a.out)
     # keep packages built earlier in the index
-    for f in os.listdir(b.assets):
-        if f.endswith(".meta"):
-            m = eval(open(os.path.join(b.assets, f)).read()); b.index[m["Package"]] = m
+    for t in b.tags():
+        for f in sorted(os.listdir(os.path.join(b.out, t))):
+            if f.endswith(".meta"):
+                m = eval(open(os.path.join(b.out, t, f)).read())
+                # (a file left in another release's directory is not this package's)
+                if b.tag.setdefault(m["Package"], t) == t: b.index[m["Package"]] = m
     if not a.no_alpine:
         roots = [l.split("#")[0].strip() for l in open(os.path.join(ROOT, "packages.list"))]
         b.port_alpine([r for r in roots if r], only)
