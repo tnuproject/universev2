@@ -8,7 +8,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
     drive.py SCENARIO PICTURES     (as root, on an X display; see run.sh)
 """
-import json, os, re, shutil, socket, subprocess, sys, time
+import atexit, json, os, re, shutil, socket, subprocess, sys, time
 
 T = "/tmp/tnu-test"
 PROBE = T + "/probe"
@@ -123,6 +123,7 @@ def start(mode="ok", tools=True, live=True):
     env = dict(os.environ, TNU_TEST=T, TNU_PROBE=PROBE, QT_QPA_GENERIC_PLUGINS="tnuprobe", QT_PLUGIN_PATH="/tmp/tnu-plugins", LANG="en_US.UTF-8")
     log = open(f"{shots}/{scenario}.log", "wb")
     p = subprocess.Popen(["/usr/libexec/freetnu-installer"], env=env, stdout=log, stderr=log)
+    atexit.register(p.kill)
     one(cls="WelcomePage")
     wait("requirements", next_enabled)
     return p

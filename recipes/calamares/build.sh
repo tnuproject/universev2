@@ -96,7 +96,9 @@ done
 rm -rf "$root/usr/include" "$root/usr/lib/cmake" \
 	"$root/usr/share/calamares/branding/default" \
 	"$root/usr/share/applications" "$root/usr/share/man" \
-	"$root/usr/share/bash-completion"
+	"$root/usr/share/bash-completion" "$root/usr/share/icons"
+# messages of the Python modules, which are not built
+rm -rf "$root/usr/share/locale"
 # the development links (libcalamares.so -> libcalamares.so.3.4.3 stays only
 # as the name in NEEDED)
 find "$root/usr/lib" -maxdepth 1 -name 'libcalamares*.so' -type l -exec rm {} +

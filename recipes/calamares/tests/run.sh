@@ -86,6 +86,9 @@ install -D -m 755 "$here/stubs/sysinstall" /usr/sbin/sysinstall
 install -D -m 755 "$here/stubs/invidio" /usr/bin/invidio
 install -D -m 755 "$here/stubs/tnu-setup" /usr/bin/tnu-setup
 rm -f /sbin/reboot; install -m 755 "$here/stubs/reboot" /sbin/reboot
+# GitHub's runner looks at it to choose its programs: put it back at the end
+[ -e /tmp/os-release ] || cp -L /etc/os-release /tmp/os-release
+trap 'rm -f /etc/os-release; cp /tmp/os-release /etc/os-release' EXIT
 rm -f /etc/os-release
 cat > /etc/os-release <<'O'
 NAME="FreeTNU"

@@ -17,9 +17,9 @@ cat > /tmp/session.sh <<'S'
 sleep 10
 grim /tmp/wayland-1.png
 ps -o user,args | grep '[/]usr/bin/calamares' > /tmp/wayland.ps
-# Alt+N: welcome -> location -> keyboard; then a layout from the list
-wtype -M alt -k n -m alt; sleep 2
-wtype -M alt -k n -m alt; sleep 3
+# Alt+A (Avanti): welcome -> location -> keyboard
+wtype -M alt -k a -m alt; sleep 3
+wtype -M alt -k a -m alt; sleep 4
 grim /tmp/wayland-2.png
 cp ~/.config/kxkbrc /tmp/wayland.kxkbrc 2>/dev/null
 sudo pkill -x calamares
