@@ -231,3 +231,22 @@ ncdu
 iperf3
 nmap
 socat
+
+# --- applications and roles offered by tnu-setup and the installers
+# (freetnu: rootfs/usr/share/freetnu/{apps,roles}; tools/check_editions.py lists
+# what is missing here)
+okular
+plasma-systemmonitor
+ksystemstats
+filelight
+libreoffice
+libreoffice-qt6
+thunderbird
+keepassxc
+gimp
+inkscape
+kolourpaint
+elisa
+qbittorrent
+kfind
+samba-common-tools
