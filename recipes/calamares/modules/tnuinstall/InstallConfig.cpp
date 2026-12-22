@@ -176,6 +176,7 @@ const Keymap keymaps[] = {
     { "gb", "pl", "pl" },
     { "hr", "unicodeus", "us" },
     { "hr", "us", "us" },
+    { "jp", "dvorak", "us" },
     { "kz", "latin", "us" },
     { "latam", "dvorak", "es.dvorak" },
     { "latam", "nodeadkeys", "latinamerican" },
