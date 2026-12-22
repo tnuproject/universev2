@@ -50,6 +50,8 @@ bool TnuDiskViewStep::isNextEnabled() const
 
 void TnuDiskViewStep::onActivate()
 {
+    // the previous choice counts again when this page is left with Next
+    TnuDiskPage::forget(*Calamares::JobQueue::instance()->globalStorage());
     m_page->activate();
 }
 

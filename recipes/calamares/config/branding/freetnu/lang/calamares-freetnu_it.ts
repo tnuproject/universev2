@@ -62,6 +62,14 @@
         <translation>Nessun disco trovato. FreeTNU supporta i dischi SATA (AHCI) e NVMe. Se il tuo disco non compare, apri le impostazioni del firmware del computer, imposta la modalità SATA su AHCI e disattiva Intel VMD/RST, poi riprova.</translation>
     </message>
     <message>
+        <source>serial number %1</source>
+        <translation>numero di serie %1</translation>
+    </message>
+    <message>
+        <source>Another disk is the same model: compare the names and the contents.</source>
+        <translation>Un altro disco è dello stesso modello: confronta i nomi e il contenuto.</translation>
+    </message>
+    <message>
         <source>The disk is empty</source>
         <translation>Il disco è vuoto</translation>
     </message>
@@ -74,8 +82,8 @@
         <translation>Questo disco non può essere usato</translation>
     </message>
     <message>
-        <source>&lt;strong&gt;ALL DATA on %1 (%2, %3) will be erased.&lt;/strong&gt; Every partition, operating system and file on it is lost and cannot be recovered.</source>
-        <translation>&lt;strong&gt;TUTTI I DATI su %1 (%2, %3) saranno cancellati.&lt;/strong&gt; Ogni partizione, sistema operativo e file che contiene andrà perso e non potrà essere recuperato.</translation>
+        <source>&lt;strong&gt;ALL DATA on %1 (%2) will be erased.&lt;/strong&gt; Every partition, operating system and file on it is lost and cannot be recovered.</source>
+        <translation>&lt;strong&gt;TUTTI I DATI su %1 (%2) saranno cancellati.&lt;/strong&gt; Ogni partizione, sistema operativo e file che contiene andrà perso e non potrà essere recuperato.</translation>
     </message>
     <message>
         <source>&lt;strong&gt;ALL DATA on the disk you select will be erased.&lt;/strong&gt; Make a backup of what you want to keep before you continue.</source>
@@ -114,8 +122,8 @@
         <translation>Avvio solo su computer UEFI</translation>
     </message>
     <message>
-        <source>&lt;strong&gt;Erase %1&lt;/strong&gt; (%2, %3) and install FreeTNU on it.</source>
-        <translation>&lt;strong&gt;Cancella %1&lt;/strong&gt; (%2, %3) e installa FreeTNU.</translation>
+        <source>&lt;strong&gt;Erase %1&lt;/strong&gt; (%2) and install FreeTNU on it.</source>
+        <translation>&lt;strong&gt;Cancella %1&lt;/strong&gt; (%2) e installa FreeTNU.</translation>
     </message>
     <message>
         <source>The disk will start on UEFI computers only.</source>
@@ -543,6 +551,14 @@
     <message>
         <source>The setting "%1" contains a line break or another character that is not allowed. The disk was not changed.</source>
         <translation>L'impostazione "%1" contiene un a capo o un altro carattere non ammesso. Il disco non è stato modificato.</translation>
+    </message>
+    <message>
+        <source>The disk %1 could not be checked before the installation. The disk was not changed.</source>
+        <translation>Impossibile controllare il disco %1 prima dell'installazione. Il disco non è stato modificato.</translation>
+    </message>
+    <message>
+        <source>%1 is not the disk you chose any more: a disk was connected, removed or changed in the meantime. No disk was changed. Start the installer again and choose the disk.</source>
+        <translation>%1 non è più il disco che hai scelto: nel frattempo un disco è stato collegato, rimosso o modificato. Nessun disco è stato toccato. Avvia di nuovo l'installatore e scegli il disco.</translation>
     </message>
     <message>
         <source>The settings could not be saved (%1). The disk was not changed.</source>

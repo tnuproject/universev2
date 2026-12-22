@@ -16,7 +16,9 @@ CALAMARES_PLUGIN_FACTORY_DEFINITION(TnuAppsViewStepFactory, registerPlugin<TnuAp
 TnuAppsViewStep::TnuAppsViewStep(QObject* parent)
     : Calamares::ViewStep(parent)
     , m_page(new TnuAppsPage)
-{}
+{
+    connect(m_page, &TnuAppsPage::readyChanged, this, &TnuAppsViewStep::nextStatusChanged);
+}
 
 TnuAppsViewStep::~TnuAppsViewStep()
 {
@@ -43,7 +45,7 @@ QWidget* TnuAppsViewStep::widget()
 
 bool TnuAppsViewStep::isNextEnabled() const
 {
-    return true;
+    return m_page->isReady();
 }
 
 void TnuAppsViewStep::onActivate()

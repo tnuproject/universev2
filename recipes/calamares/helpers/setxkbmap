@@ -39,6 +39,19 @@ case "$model$layout$variant$option" in
 	*[!A-Za-z0-9_,:.+-]*) exit 2 ;;
 esac
 
+# main_layout LAYOUTS VARIANTS: sets l and v to the layout the user chose. One
+# without Latin letters is the second of the list, after "us" (Calamares looks
+# for a single name in its table, and does not know "us,ru").
+main_layout() {
+	l=${1%%,*} v=${2%%,*}
+	case "$1" in
+	us,?*)
+		l=${1#us,}; l=${l%%,*}
+		case "$2" in *,*) v=${2#*,}; v=${v%%,*} ;; *) v= ;; esac
+		;;
+	esac
+}
+
 case "$action" in
 print | query)
 	l=us v=
@@ -49,6 +62,7 @@ print | query)
 		l=${TNU_LIVE_LAYOUT%% *}
 		case "$TNU_LIVE_LAYOUT" in *" "*) v=${TNU_LIVE_LAYOUT#* } ;; esac
 	fi
+	main_layout "$l" "$v"
 	if [ "$action" = print ]; then
 		echo "	xkb_symbols   { include \"pc+$l${v:+($v)}+inet(evdev)\"	};"
 	else

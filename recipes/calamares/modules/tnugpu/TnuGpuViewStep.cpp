@@ -16,7 +16,9 @@ CALAMARES_PLUGIN_FACTORY_DEFINITION(TnuGpuViewStepFactory, registerPlugin<TnuGpu
 TnuGpuViewStep::TnuGpuViewStep(QObject* parent)
     : Calamares::ViewStep(parent)
     , m_page(new TnuGpuPage)
-{}
+{
+    connect(m_page, &TnuGpuPage::readyChanged, this, &TnuGpuViewStep::nextStatusChanged);
+}
 
 TnuGpuViewStep::~TnuGpuViewStep()
 {
@@ -43,7 +45,7 @@ QWidget* TnuGpuViewStep::widget()
 
 bool TnuGpuViewStep::isNextEnabled() const
 {
-    return true;
+    return m_page->isReady();
 }
 
 void TnuGpuViewStep::onActivate()

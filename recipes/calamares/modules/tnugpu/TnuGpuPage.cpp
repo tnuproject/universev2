@@ -67,6 +67,7 @@ void TnuGpuPage::activate()
     }
     m_started = true;
     m_loading = true;
+    emit readyChanged(false);
     rebuild();
     Tnu::runTsv(this,
                 m_command,
@@ -84,6 +85,7 @@ void TnuGpuPage::activate()
                     const int second = discrete();
                     m_powerOff = second >= 0 && !m_gpus.at(second).usable();
                     rebuild();
+                    emit readyChanged(true);
                 });
 }
 

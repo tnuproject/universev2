@@ -6,6 +6,8 @@
 #ifndef TNUDISKPAGE_H
 #define TNUDISKPAGE_H
 
+#include "../tnucommon/Disk.h"
+
 #include <QList>
 #include <QStringList>
 #include <QWidget>
@@ -36,7 +38,9 @@ public:
     void setCommand(const QStringList& command);
     void activate();
     void store(Calamares::GlobalStorage& gs) const;
+    static void forget(Calamares::GlobalStorage& gs);
 
+    /// A disk is chosen and may be erased. Never while the disks are looked for.
     bool isComplete() const;
     QString summary() const;
 
@@ -44,27 +48,16 @@ signals:
     void completeChanged(bool complete);
 
 private:
-    struct Disk
-    {
-        QString device;
-        qint64 bytes = 0;
-        QString kind;
-        QString model;
-        bool usable = false;
-        QString reason;
-        QStringList contents;
-    };
-
     void refresh();
     void rebuild();
     void retranslate();
     void select(const QString& device);
     void updateState();
-    const Disk* selected() const;
-    static QString title(const Disk& d);
+    const Tnu::Disk* selected() const { return Tnu::findDisk(m_disks, m_device); }
+    QString details(const Tnu::Disk& d) const;
 
     QStringList m_command;
-    QList<Disk> m_disks;
+    QList<Tnu::Disk> m_disks;
     QString m_device;
     QString m_error;
     bool m_loading = false;

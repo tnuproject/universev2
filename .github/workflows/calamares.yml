@@ -1,6 +1,9 @@
 # Compiles and tests the installer (recipes/calamares) and publishes the
 # compiled files as the release calamares-VER-rREL, once: a release that
 # exists is never changed. Raise REL in recipes/calamares/version for a new one.
+#
+# Everything the build uses is pinned: the actions and the container here, the
+# packages in builder-packages.txt, Calamares' source in build.sh.
 name: calamares
 
 on:
@@ -21,15 +24,15 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    container: alpine:3.21
+    container: alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
     timeout-minutes: 60
     steps:
       - name: Tools
         run: apk add --no-cache git tar
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Build
         run: sh recipes/calamares/build.sh out/calamares
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: calamares-x86_64
           path: out/calamares/
@@ -38,40 +41,58 @@ jobs:
   test:
     needs: build
     runs-on: ubuntu-24.04
-    container: alpine:3.21
+    container: alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
     timeout-minutes: 40
     steps:
       - name: Tools
         run: apk add --no-cache git tar
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: calamares-x86_64
           path: out/calamares
       - name: Test
-        run: sh recipes/calamares/tests/run.sh "$(ls out/calamares/*.tar.gz)" shots
-      - uses: actions/upload-artifact@v4
+        run: sh recipes/calamares/tests/run.sh "$(ls out/calamares/*-x86_64.tar.gz)" shots
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: screenshots
           path: shots/
 
-  release:
-    needs: test
+  # Quick, and without the build: the console keymap of every keyboard layout
+  keymaps:
     runs-on: ubuntu-24.04
+    container: alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+    timeout-minutes: 15
+    steps:
+      - name: Tools
+        run: apk add --no-cache git build-base cmake samurai qt6-qtbase-dev python3 libxkbcommon xkeyboard-config
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Compare
+        run: |
+          cmake -S recipes/calamares/tests/probe -B /tmp/probe -G Ninja
+          cmake --build /tmp/probe --target configtest
+          python3 recipes/calamares/tests/keymaps.py /tmp/probe/configtest
+
+  # This job can write to the repository: only git and gh, no actions.
+  release:
+    needs: [test, keymaps]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       contents: write
+      actions: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: calamares-x86_64
-          path: out
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          . recipes/calamares/version
+          git init -q source
+          git -C source fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git -C source checkout -q FETCH_HEAD
+          gh run download "$GITHUB_RUN_ID" -n calamares-x86_64 -D out
+          . source/recipes/calamares/version
           tag=calamares-$VER-r$REL
           file=$tag-x86_64.tar.gz
           cd out
@@ -88,11 +109,11 @@ jobs:
             fi
             exit 0
           fi
-          if ! grep -q '^PUBLISH=yes$' ../recipes/calamares/version; then
+          if [ "$PUBLISH" != yes ]; then
             echo "::notice::not published: PUBLISH is not yes in recipes/calamares/version"
             exit 0
           fi
           gh release create "$tag" --target "$GITHUB_SHA" --latest=false \
             --title "Calamares $VER-r$REL (compiled files)" \
-            --notes "Calamares $VER with FreeTNU's modules, compiled in alpine:3.21 by .github/workflows/calamares.yml. Input of recipes/calamares; not a package: install \`calamares\` with tpkg. The source is https://codeberg.org/Calamares/calamares/releases/tag/v$VER and recipes/calamares of this tag." \
-            "$file" "$file.sha256" "${file%.tar.gz}.buildinfo"
+            --notes "Calamares $VER with FreeTNU's modules, compiled in alpine:3.21 by .github/workflows/calamares.yml. Input of recipes/calamares; not a package: install \`calamares\` with tpkg. The source is calamares-$VER.tar.gz below (https://codeberg.org/Calamares/calamares/releases/tag/v$VER) and recipes/calamares of this tag." \
+            "$file" "$file.sha256" "${file%.tar.gz}.buildinfo" "calamares-$VER.tar.gz"

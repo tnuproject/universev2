@@ -41,6 +41,24 @@ user=${me#*\(}
 user=${user%%\)*}
 [ -n "$uid" ] && [ -n "$user" ] || fail "cannot tell who runs this program."
 
+# An installation goes on when Calamares is gone, for example because the user
+# logged out: tnuinstall's shell waits for sysinstall and removes these files.
+work=/run/calamares-tnu
+installing() {
+	read -r pid < "$work/pid" || return 1
+	grep -q "$work" "/proc/$pid/cmdline"
+} 2>/dev/null
+if [ "$uid" = 0 ] && [ "${1:-}" = --installing ]; then
+	installing
+	exit
+fi
+busy() {
+	if italian; then
+		fail "Un'installazione è ancora in corso. Aspetta che finisca e non spegnere il computer."
+	fi
+	fail "An installation is still running. Wait until it ends and do not turn the computer off."
+}
+
 # ---------------------------------------------------------------- live user
 if [ "$uid" != 0 ]; then
 	xdg=${XDG_RUNTIME_DIR:-/run/user/$user}
@@ -57,13 +75,14 @@ if [ "$uid" != 0 ]; then
 		fail "there is no graphical session; use 'sudo sysinstall' instead."
 	fi
 
-	# the keyboard layout in use, for the keyboard page
+	# asked here, because only the user can see a notification
+	if sudo "$self" --installing; then busy; fi
+
+	# the keyboard layouts in use, for the keyboard page (helpers/setxkbmap)
 	layout=
 	if command -v kreadconfig6 >/dev/null 2>&1; then
 		layout=$(kreadconfig6 --file kxkbrc --group Layout --key LayoutList 2>/dev/null)
-		layout=${layout%%,*}
 		variant=$(kreadconfig6 --file kxkbrc --group Layout --key VariantList 2>/dev/null)
-		variant=${variant%%,*}
 		[ -n "$layout" ] && [ -n "$variant" ] && layout="$layout $variant"
 	fi
 
@@ -86,6 +105,10 @@ fi
 
 # --------------------------------------------------------------------- root
 umask 022
+if installing; then busy; fi
+# left by an installation that was killed: a password is in it
+rm -f "$work/install.conf" "$work/output" "$work/pid"
+rmdir "$work" 2>/dev/null
 mkdir -p "$runtime" && chmod 700 "$runtime" || fail "cannot create $runtime"
 
 # started from a root shell, not by the live user
@@ -101,6 +124,8 @@ fi
 
 export HOME=/root
 export USER=root LOGNAME=root
+# the live session knows its layout better than the last run of the installer
+[ -z "${TNU_LIVE_LAYOUT:-}" ] || rm -f "$runtime/keyboard"
 export XDG_RUNTIME_DIR="$runtime" TNU_RUNTIME="$runtime"
 unset XDG_CONFIG_HOME XDG_CACHE_HOME XDG_DATA_HOME LC_ALL LANGUAGE
 # the session bus of the live user does not accept other users, not even root

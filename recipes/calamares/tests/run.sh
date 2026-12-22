@@ -74,12 +74,21 @@ keymap() { r=$(/tmp/probe-build/configtest keymap "$1" "$2"); echo "$1($2) -> $r
 keymap it "" it; keymap it winkeys it; keymap us "" us; keymap us intl us.intl.acc; keymap gb "" uk
 keymap de nodeadkeys de.noacc; keymap fr bepo fr.bepo; keymap us colemak_dh_iso colemak-dh.acc
 keymap ch fr ch-fr.acc; keymap latam "" latinamerican.acc; keymap xx yy us; keymap us dvorak us.dvorak
-keymap ru phonetic_dvorak ru.win
+keymap ru phonetic_dvorak ru.win; keymap cz "" centraleuropean; keymap sk qwerty sk; keymap hu "" hu.102
+keymap hu 101_qwerty_comma_dead hu.101; keymap de qwerty us.intl.acc; keymap pl qwertz hr
+python3 "$here/keymaps.py" /tmp/probe-build/configtest
 
 echo "== keyboard helpers"
 /usr/lib/calamares/freetnu/ckbcomp -model pc106 -layout it -compact | sed -n '16,20p;40p'
 [ "$(/usr/lib/calamares/freetnu/ckbcomp -layout it | sed -n 26p | cut -d' ' -f1-5)" = "keycode 26 = U+00e8 U+00e9" ]
 if /usr/lib/calamares/freetnu/ckbcomp -layout nonsense 2>/dev/null; then echo "FAIL"; exit 1; fi
+
+# what Calamares reads when the installer starts again: one layout, the user's
+mkdir -p /tmp/kbd
+layout() { r=$(TNU_LIVE_USER=x TNU_RUNTIME=/tmp/kbd TNU_LIVE_LAYOUT="$2" /usr/lib/calamares/freetnu/setxkbmap -print | cut -d'"' -f2); echo "'$2' -> $r"; [ "$r" = "pc+$1+inet(evdev)" ] || { echo "FAIL: expected $1"; exit 1; }; }
+layout ru "us,ru ,"; layout "ru(phonetic)" "us,ru ,phonetic"; layout it "it"; layout "de(nodeadkeys)" "de nodeadkeys"
+layout it "it,us"; layout us "us"; layout us ""
+echo "us,ru ,phonetic" > /tmp/kbd/keyboard; layout "ru(phonetic)" "it"; rm -r /tmp/kbd
 
 # ---------------------------------------------------------- a FreeTNU to test
 install -D -m 755 "$here/stubs/sysinstall" /usr/sbin/sysinstall
@@ -118,7 +127,7 @@ openbox >/dev/null 2>&1 &
 wm=$!
 sleep 1
 xdotool --version
-for s in ${SCENARIOS:-italian failure notools}; do
+for s in ${SCENARIOS:-italian failure notools changed russian killed}; do
 	echo "== scenario: $s"
 	setxkbmap us
 	if ! python3 "$here/drive.py" "$s" "$shots"; then

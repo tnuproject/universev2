@@ -111,12 +111,22 @@ def show_card(title):
         sh("xdotool", "click", "5" if down else "4"); time.sleep(0.2)
     raise SystemExit(f"FAIL: cannot scroll to {title!r}")
 
-def start(mode="ok", tools=True, live=True):
-    for f in ("received", "received.conf", "reboot", "no-tools", "mode", "probe"):
+def layout(name):
+    """Chooses a keyboard layout by typing its name in the list."""
+    click(one(name="layoutSelector")); type_(name)
+    wait(f"layout {name}", lambda: [i for i in find(name="layoutSelector")[0]["items"] if i["current"] and i["text"].startswith(name)])
+
+def flag(name, on=True, text=""):
+    if on: open(f"{T}/{name}", "w").write(text)
+    elif os.path.exists(f"{T}/{name}"): os.remove(f"{T}/{name}")
+
+def start(mode="ok", tools=True, flags=()):
+    for f in ("received", "received.conf", "reboot", "no-tools", "mode", "probe", "hold-disks", "hold-tools", "sticks", "finished"):
         if os.path.lexists(f"{T}/{f}"): os.remove(f"{T}/{f}")
     os.makedirs(T, exist_ok=True); os.chmod(T, 0o755)
     open(T + "/mode", "w").write(mode)
-    if not tools: open(T + "/no-tools", "w").close()
+    if not tools: flag("no-tools")
+    for f in flags: flag(f)
     # a file left behind by a run that was killed must not matter
     os.makedirs("/run/calamares-tnu", mode=0o755, exist_ok=True)
     open(CONF, "w").write("user_password=old\n")
@@ -224,7 +234,7 @@ def italian():
     for i in range(2, 8):  # the other slides: a click shows the next one
         click_at(x + w / 2, y - 200); shot(f"slide-{i}")
     wait("the end", lambda: find(cls="FinishedPage"), 90); shot("finished")
-    compare({"disk": "/dev/sda0", "boot": "uefi", "keymap": "it", "xkb_layout": "it", "xkb_variant": "", "lang": "it_IT.UTF-8",
+    compare({"disk": "/dev/sda", "boot": "uefi", "keymap": "it", "xkb_layout": "it", "xkb_variant": "", "lang": "it_IT.UTF-8",
              "timezone": "Europe/Rome", "hostname": "analitica", "user": "ada", "fullname": "Ada Lovelace", "user_password": pw,
              "admin": "yes", "root_password": "", "autologin": "yes", "profile": "desktop", "apps": "office,graphics",
              "firewall": "yes", "gpu_driver": "software", "dgpu": "off"})
@@ -254,10 +264,10 @@ def failure():
     d = wait("the error", lambda: [w for w in widgets() if w["window"] not in ("CalamaresWindow",) and "cannot be written" in w.get("text", "")], 60)
     shot("error")
     texts = " | ".join(plain(w["text"]) for w in widgets() if w["window"] == d[0]["window"] and w.get("text"))
-    check("The disk /dev/sda0 cannot be written: input/output error" in texts, "the error of the engine is shown")
+    check("The disk /dev/sda cannot be written: input/output error" in texts, "the error of the engine is shown")
     check("at sector 204800" in texts, "with its last messages")
     got = received()
-    check(got["user_password"] == "enigma#=\"1" and got["disk"] == "/dev/nvme0" and got["boot"] == "both", "the engine got the answers")
+    check(got["user_password"] == "enigma#=\"1" and got["disk"] == "/dev/nvme0n1" and got["boot"] == "both", "the engine got the answers")
     check(got["keymap"] == "us" and got["lang"] == "en_US.UTF-8" and got["autologin"] == "no", "in the language of the session")
     check(got["apps"] == "office,media", "with the preselected applications")
     check(got["gpu_driver"] == "software" and "dgpu" not in got, "and the driver, without dgpu=")
@@ -272,8 +282,7 @@ def notools():
     """invidio and tnu-setup fail: the pages must not block."""
     p = start("ok", tools=False)
     next_("LocalePage"); next_("KeyboardPage")
-    # another layout, by typing its name in the list
-    l = one(name="layoutSelector"); click(l); type_("German"); time.sleep(1); shot("keyboard-german")
+    layout("German"); time.sleep(1); shot("keyboard-german")
     next_("TnuDiskPage"); click(card("WD_BLACK SN850X 1000GB")); click(one(name="tnuDiskUnderstand"), left=True)
     next_("TnuGpuPage"); shot("graphics-none")
     next_("TnuAppsPage"); shot("apps-none")
@@ -281,14 +290,117 @@ def notools():
     next_("SummaryPage"); shot("summary")
     install("Install Now" if find(has="Install Now") else "Install")
     wait("the end", lambda: find(cls="FinishedPage"), 90); shot("finished")
-    compare({"disk": "/dev/nvme0", "boot": "both", "keymap": "de", "xkb_layout": "de", "xkb_variant": "", "lang": "en_US.UTF-8",
+    compare({"disk": "/dev/nvme0n1", "boot": "both", "keymap": "de", "xkb_layout": "de", "xkb_variant": "", "lang": "en_US.UTF-8",
              "timezone": "Europe/Rome", "hostname": "cobol", "user": "grace", "fullname": "Grace Hopper", "user_password": "nanosecond9",
              "admin": "yes", "root_password": "", "autologin": "no", "profile": "desktop", "apps": "", "firewall": "yes"})
     click(one(name="restartCheckBox"), left=True); click(one(name="view-button-cancel")); p.wait(30)
     check(not os.path.exists(T + "/reboot"), "no restart when it is not wanted")
 
+def changed():
+    """The disks change while the installer runs: never the wrong one."""
+    p = start()
+    flag("sticks", text="two")
+    next_("LocalePage")
+    next_("KeyboardPage"); next_("TnuDiskPage")
+    ultra = lambda: sorted(find(shown=False, name="tnuCardButton", text="SanDisk Ultra"), key=lambda w: w["rect"][1])
+    wait("the sticks", lambda: len(ultra()) == 2)
+    check(len(find(shown=False, name="tnuCardDetail", text="Another disk is the same model: compare the names and the contents.")) == 2, "disks that look alike are pointed out")
+    def choose(n):
+        for _ in range(20):
+            w = ultra()[n]
+            if w["shown"][3] >= w["rect"][3] - 1: break
+            x, y, ww, h = one(name="tnuCardList")["shown"]
+            sh("xdotool", "mousemove", str(x + ww // 2), str(y + h // 2)); sh("xdotool", "click", "5"); time.sleep(0.2)
+        click(w)
+        wait("the choice", lambda: ultra()[n]["checked"])
+        click(one(name="tnuDiskUnderstand"), left=True); check(next_enabled(), "a stick is chosen")
+    def gone(what):
+        wait("the answer", lambda: one(name="tnuDiskRefresh")["enabled"])
+        check(not any(w["checked"] for w in find(shown=False, name="tnuCardButton")) and not one(name="tnuDiskUnderstand")["checked"]
+              and not next_enabled(), what)
+    choose(1); shot("twins")
+    flag("sticks", text="two swapped"); click(one(name="tnuDiskRefresh")); time.sleep(1)
+    gone("the choice and the consent do not pass to the other stick")
+    # with serial numbers they are told apart
+    flag("sticks", text="two serial"); click(one(name="tnuDiskRefresh")); time.sleep(1); wait("sticks", lambda: len(ultra()) == 2)
+    check(not find(shown=False, name="tnuCardDetail", has="Another disk"), "serial numbers tell them apart")
+    choose(1); shot("serial")
+    check(find(name="tnuWarningText", has="(/dev/sde, 62 GB, serial number SN-EMPTY)"), "the warning has the serial number")
+    click(one(name="tnuDiskRefresh")); time.sleep(1); wait("Next", next_enabled); check(ultra()[1]["checked"], "nothing changed: the choice stays")
+    next_("TnuGpuPage")
+    # back to the disks while the list is slow
+    flag("hold-disks"); click(one(name="view-button-back")); one(cls="TnuDiskPage")
+    check(not next_enabled(), "no Next while the disks are looked for"); shot("looking")
+    click(one(name="view-button-next")); check(find(cls="TnuDiskPage"), "a click on Next does nothing")
+    flag("sticks", text="two serial swapped"); flag("hold-disks", False)
+    gone("the other stick has the name now: nothing is chosen")
+    choose(0); next_("TnuGpuPage"); next_("TnuAppsPage"); next_("UsersPage"); users("Ada Lovelace", "ada", "analytical", "enigma42x", False)
+    next_("SummaryPage"); shot("summary")
+    check(find(has="SanDisk Ultra (/dev/sdd, 62 GB, serial number SN-EMPTY)"), "the summary names the disk")
+    # ... and now they are swapped again, on the last page
+    flag("sticks", text="two serial")
+    click(one(name="view-button-next"))
+    b = wait("confirmation", lambda: [w for w in find(cls="QPushButton") if w["window"] == "QMessageBox" and "Install" in plain(w["text"])])
+    click(b[0])
+    d = wait("the error", lambda: [w for w in widgets() if w["window"] != "CalamaresWindow" and "is not the disk you chose any more" in w.get("text", "")], 30)
+    shot("refused")
+    check(not os.path.exists(T + "/received") and not os.path.exists(CONF), "sysinstall was not started")
+    no_secrets("enigma42x")
+    click([w for w in find(cls="QPushButton") if w["window"] == d[0]["window"]][0]); p.wait(30)
+
+def russian():
+    """A layout without Latin letters; pages that wait for their tools."""
+    p = start(flags=["hold-tools"])
+    next_("LocalePage"); next_("KeyboardPage")
+    # Next at once, before the layout is applied (Calamares waits 0.4 s)
+    click(one(name="layoutSelector")); x, y, w, h = one(name="view-button-next")["shown"]
+    sh("xdotool", "mousemove", str(x + w // 2), str(y + h // 2), "type", "--delay", "20", "Russian"); sh("xdotool", "click", "1")
+    one(cls="TnuDiskPage")
+    check("us,ru" in subprocess.run(["setxkbmap", "-query"], stdout=subprocess.PIPE, text=True).stdout, "the live session has us and ru")
+    click(card("WD_BLACK SN850X 1000GB")); click(one(name="tnuDiskUnderstand"), left=True)
+    next_("TnuGpuPage")
+    check(find(name="tnuPlaceholder", has="Detecting") and not next_enabled(), "no Next while the graphics hardware is detected"); shot("detecting")
+    click(one(name="view-button-back")); next_("TnuGpuPage"); check(not next_enabled(), "nor after going back")
+    flag("hold-tools", False)
+    next_("TnuAppsPage"); card("LibreOffice")
+    next_("UsersPage"); users("Mikhail", "misha", "neva", "troika77", False)
+    next_("SummaryPage"); shot("summary")
+    install("Install")
+    wait("the end", lambda: find(cls="FinishedPage"), 90)
+    compare({"disk": "/dev/nvme0n1", "boot": "both", "keymap": "ru.win", "xkb_layout": "us,ru", "xkb_variant": "", "xkb_options": "grp:alt_shift_toggle",
+             "lang": "en_US.UTF-8", "timezone": "Europe/Rome", "hostname": "neva", "user": "misha", "fullname": "Mikhail", "user_password": "troika77",
+             "admin": "yes", "root_password": "", "autologin": "no", "profile": "desktop", "apps": "office,media", "firewall": "yes",
+             "gpu_driver": "software", "dgpu": "off"})
+    click(one(name="restartCheckBox"), left=True); click(one(name="view-button-cancel")); p.wait(30)
+
+def killed():
+    """Calamares dies during the copy, as when the user logs out."""
+    p = start("slow")
+    next_("LocalePage"); next_("KeyboardPage")
+    layout("Russian"); time.sleep(1); next_("TnuDiskPage")
+    click(one(name="view-button-back")); one(cls="KeyboardPage"); layout("Italian")  # nothing of the first choice stays
+    next_("TnuDiskPage"); click(card("WD_BLACK SN850X 1000GB")); click(one(name="tnuDiskUnderstand"), left=True)
+    next_("TnuGpuPage"); next_("TnuAppsPage"); next_("UsersPage"); users("Ada Lovelace", "ada", "analytical", "enigma42x", False)
+    next_("SummaryPage")
+    install("Install")
+    wait("the copy", lambda: find(name="exec-message", has="Copying the system"), 60)
+    p.kill(); p.wait()
+    check(os.path.exists(CONF), "sysinstall still runs")
+    r = subprocess.run(["/usr/libexec/freetnu-installer"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=20)
+    check(r.returncode == 1 and "still running" in r.stdout, f"no second installer meanwhile: {r.stdout.strip()}")
+    check(os.path.exists(CONF), "which leaves the first alone")
+    wait("the end of sysinstall", lambda: os.path.exists(T + "/finished"), 90)
+    wait("the end of its shell", lambda: not os.path.exists(CONF), 5)
+    check(True, "sysinstall finished without Calamares, and the configuration file is gone")
+    got = dict(l.split("=", 1) for l in open(T + "/received.conf").read().splitlines())
+    check(got["xkb_layout"] == "it" and got["keymap"] == "it" and "xkb_options" not in got, f"only the last layout: {got['xkb_layout']}")
+    for d, _, fs in os.walk("/run/calamares-tnu"):
+        for f in fs: check("enigma42x" not in open(os.path.join(d, f)).read(), f"no password in {f}")
+    r = subprocess.run(["/usr/libexec/freetnu-installer", "--installing"]); check(r.returncode != 0, "nothing runs any more")
+    p = start(); check(not os.path.exists("/run/calamares-tnu"), "a new installer removes what was left"); p.kill(); p.wait()
+
 scenario = sys.argv[1]
 os.makedirs(shots, exist_ok=True)
-{"italian": italian, "failure": failure, "notools": notools}[scenario]()
+{"italian": italian, "failure": failure, "notools": notools, "changed": changed, "russian": russian, "killed": killed}[scenario]()
 for m in sorted(set(problems)): print("LAYOUT " + m)
 print(f"scenario {scenario}: passed")

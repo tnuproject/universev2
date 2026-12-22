@@ -15,10 +15,12 @@
 #include <QVariantMap>
 
 class InstallConfig;
+class SecretDirectory;
 
 /** Installs FreeTNU: writes the answers given in the view modules to a
  * configuration file only root can read, runs `sysinstall --config` on it and
- * reports its progress. The file is removed whatever happens.
+ * reports its progress. The file is removed whatever happens, and once
+ * sysinstall runs it finishes its work even if Calamares goes away.
  */
 class PLUGINDLLEXPORT TnuInstallJob : public Calamares::CppJob
 {
@@ -35,10 +37,13 @@ public:
 private:
     /// Fills @p config; returns a message for the user if something is missing
     QString collect(InstallConfig& config) const;
-    Calamares::JobResult run(const QString& configFile);
+    /// Is the disk still the one the user chose? Returns a message if not
+    QString checkDisk() const;
+    Calamares::JobResult run(const SecretDirectory& files);
     void report(double percent, const QString& message);
 
     QStringList m_command;
+    QStringList m_listCommand;
     QString m_directory;
     QVariantMap m_defaults;
 

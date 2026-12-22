@@ -43,6 +43,12 @@ public:
     void store(Calamares::GlobalStorage& gs) const;
     QString summary() const;
 
+    /// The tool has answered, or failed: the page shows what will be stored
+    bool isReady() const { return !m_loading; }
+
+signals:
+    void readyChanged(bool ready);
+
 private:
     struct Driver
     {

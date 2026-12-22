@@ -1,7 +1,8 @@
 # Version of Calamares and release of this package. Increase REL with every
-# change of build.sh, patches/, modules/, helpers/*.c or the translations: the
-# compiled files are published as the GitHub release calamares-VER-rREL, which
+# change of build.sh, builder-packages.txt, NOTICE, patches/, modules/,
+# helpers/*.c or the translations: the compiled files are published as the
+# GitHub release calamares-VER-rREL, which
 # is never replaced. PUBLISH=no only builds and tests.
 VER=3.4.3
-REL=2
-PUBLISH=yes
+REL=3
+PUBLISH=no

@@ -7,6 +7,7 @@
 
 #include "InstallConfig.h"
 
+#include "../tnucommon/Disk.h"
 #include "../tnucommon/Tsv.h"
 
 #include "GlobalStorage.h"
@@ -20,6 +21,7 @@
 #include <QFileInfo>
 #include <QMutexLocker>
 #include <QProcess>
+#include <QStandardPaths>
 
 #include <cerrno>
 #include <cstring>
@@ -32,55 +34,79 @@ using Calamares::JobResult;
 
 CALAMARES_PLUGIN_FACTORY_DEFINITION(TnuInstallJobFactory, registerPlugin<TnuInstallJob>();)
 
-namespace
-{
-
-/** A file in a directory only its owner can enter, created with O_EXCL and
- * mode 0600, and removed by the destructor.
+/** A directory only its owner can enter, with the files of one installation:
+ *
+ *     install.conf   the configuration, with the password of the user
+ *     output         what sysinstall prints
+ *     pid            the process that waits for sysinstall (see run())
+ *
+ * The files are created with O_EXCL and mode 0600; the destructor removes all.
  */
-class SecretFile
+class SecretDirectory
 {
 public:
-    SecretFile(const QString& directory, const QString& name)
-        : m_directory(QFile::encodeName(directory))
-        , m_path(m_directory + '/' + QFile::encodeName(name))
+    explicit SecretDirectory(const QString& path)
+        : m_path(QFile::encodeName(path))
     {
     }
 
-    ~SecretFile() { remove(); }
+    ~SecretDirectory()
+    {
+        if (m_created)
+        {
+            clean();
+            ::rmdir(m_path.constData());
+        }
+    }
 
     QString path() const { return QFile::decodeName(m_path); }
+    QString config() const { return path() + QStringLiteral("/install.conf"); }
+    QString output() const { return path() + QStringLiteral("/output"); }
 
-    /// Returns an empty string, or what went wrong
-    QString write(const QByteArray& data)
+    /// Makes the directory and its files. Returns an empty string, or what went wrong
+    QString create(const QByteArray& config)
     {
-        if (::mkdir(m_directory.constData(), 0700) != 0 && errno != EEXIST)
+        if (::mkdir(m_path.constData(), 0700) != 0 && errno != EEXIST)
         {
-            return failure(m_directory);
+            return failure(m_path);
         }
         // somebody else's directory (or a link to one) is not a safe place
         struct stat st;
-        if (::lstat(m_directory.constData(), &st) != 0)
+        if (::lstat(m_path.constData(), &st) != 0)
         {
-            return failure(m_directory);
+            return failure(m_path);
         }
         if (!S_ISDIR(st.st_mode) || st.st_uid != ::geteuid())
         {
             errno = EPERM;
-            return failure(m_directory);
+            return failure(m_path);
         }
-        if (::chmod(m_directory.constData(), 0700) != 0)
-        {
-            return failure(m_directory);
-        }
-        ::unlink(m_path.constData());  // left by a run that was killed
-
-        const int fd = ::open(m_path.constData(), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC | O_NOFOLLOW, 0600);
-        if (fd < 0)
+        if (::chmod(m_path.constData(), 0700) != 0)
         {
             return failure(m_path);
         }
         m_created = true;
+        clean();  // left by a run that was killed
+        const QString error = write(m_path + "/install.conf", config);
+        return error.isEmpty() ? write(m_path + "/output", QByteArray()) : error;
+    }
+
+private:
+    void clean() const
+    {
+        for (const char* name : { "/install.conf", "/output", "/pid" })
+        {
+            ::unlink((m_path + name).constData());
+        }
+    }
+
+    static QString write(const QByteArray& path, const QByteArray& data)
+    {
+        const int fd = ::open(path.constData(), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC | O_NOFOLLOW, 0600);
+        if (fd < 0)
+        {
+            return failure(path);
+        }
         QString error;
         qsizetype done = 0;
         while (done < data.size() && error.isEmpty())
@@ -92,36 +118,39 @@ public:
             }
             else if (n == 0 || errno != EINTR)
             {
-                error = failure(m_path);
+                error = failure(path);
             }
         }
         if (::close(fd) != 0 && error.isEmpty())
         {
-            error = failure(m_path);
+            error = failure(path);
         }
         return error;
     }
 
-    void remove()
-    {
-        if (m_created)
-        {
-            ::unlink(m_path.constData());
-            ::rmdir(m_directory.constData());
-            m_created = false;
-        }
-    }
-
-private:
     static QString failure(const QByteArray& path)
     {
         return QFile::decodeName(path) + QStringLiteral(": ") + QString::fromLocal8Bit(std::strerror(errno));
     }
 
-    QByteArray m_directory;
     QByteArray m_path;
     bool m_created = false;
 };
+
+namespace
+{
+
+/** Waits for sysinstall in Calamares' place, in a session of its own. If
+ * Calamares is gone by then (the user logged out, the compositor crashed), the
+ * password still does not stay on the live system. The launcher looks at `pid`
+ * and does not start a second installation meanwhile.
+ */
+const char waiter[] = "dir=$1; shift\n"
+                      "echo $$ > \"$dir/pid\"\n"
+                      "\"$@\"\n"
+                      "status=$?\n"
+                      "rm -f \"$dir/install.conf\" \"$dir/pid\"\n"
+                      "exit $status\n";
 
 QString yesNo(bool b)
 {
@@ -139,6 +168,7 @@ TnuInstallJob::TnuInstallJob(QObject* parent)
 void TnuInstallJob::setConfigurationMap(const QVariantMap& map)
 {
     m_command = Calamares::getStringList(map, "command", { "/usr/sbin/sysinstall" });
+    m_listCommand = Calamares::getStringList(map, "listCommand", { "/usr/sbin/sysinstall", "--list", "--tsv" });
     m_directory = Calamares::getString(map, "directory", "/run/calamares-tnu");
     bool ok = false;
     m_defaults = Calamares::getSubMap(map, "settings", ok);
@@ -193,8 +223,24 @@ QString TnuInstallJob::collect(InstallConfig& config) const
         layout = QStringLiteral("us");
     }
     config.add("keymap", consoleKeymap(layout, variant));
-    config.add("xkb_layout", layout);
-    config.add("xkb_variant", variant);
+    // A layout without Latin letters is the second of two, exactly as Calamares
+    // set it on the live desktop: the user name and the password were typed with
+    // the first, and must be typed again after the installation.
+    const QString latin = get("keyboardAdditionalLayout");
+    if (latin.isEmpty())
+    {
+        config.add("xkb_layout", layout);
+        config.add("xkb_variant", variant);
+    }
+    else
+    {
+        const QString latinVariant = get("keyboardAdditionalVariant");
+        const QString group = get("keyboardGroupSwitcher");
+        config.add("xkb_layout", latin + ',' + layout);
+        config.add("xkb_variant",
+                   latinVariant.isEmpty() && variant.isEmpty() ? QString() : latinVariant + ',' + variant);
+        config.add("xkb_options", group.isEmpty() ? QStringLiteral("grp:alt_shift_toggle") : group);
+    }
 
     // "it_IT.UTF-8", or "it_IT" when the locale page was not shown
     QString lang = Calamares::Locale::readGS(*gs, QStringLiteral("LANG"));
@@ -252,6 +298,33 @@ QString TnuInstallJob::collect(InstallConfig& config) const
     return QString();
 }
 
+QString TnuInstallJob::checkDisk() const
+{
+    auto* gs = Calamares::JobQueue::instance()->globalStorage();
+    const QStringList chosen = gs->value(QStringLiteral("tnu.diskIdentity")).toStringList();
+    const QString device = gs->value(QStringLiteral("tnu.disk")).toString();
+
+    QProcess list;
+    list.setStandardInputFile(QProcess::nullDevice());
+    list.start(m_listCommand.value(0), m_listCommand.mid(1));
+    const bool done = list.waitForFinished(60000);
+    if (!done || list.exitStatus() != QProcess::NormalExit || list.exitCode() != 0)
+    {
+        cWarning() << "Listing the disks failed:" << list.errorString() << list.readAllStandardError();
+        return tr("The disk %1 could not be checked before the installation. The disk was not changed.").arg(device);
+    }
+    const auto disks = Tnu::parseDisks(Tnu::parseTsv(QString::fromUtf8(list.readAllStandardOutput())));
+    const Tnu::Disk* now = Tnu::findDisk(disks, device);
+    if (!now || !now->usable || now->identity() != chosen)
+    {
+        cWarning() << "The chosen disk was" << chosen << "and is" << (now ? now->identity() : QStringList());
+        return tr("%1 is not the disk you chose any more: a disk was connected, removed or changed in the meantime. "
+                  "No disk was changed. Start the installer again and choose the disk.")
+            .arg(device);
+    }
+    return QString();
+}
+
 JobResult TnuInstallJob::exec()
 {
     InstallConfig config;
@@ -274,9 +347,16 @@ JobResult TnuInstallJob::exec()
                                     .arg(key));
     }
 
-    SecretFile file(m_directory, QStringLiteral("install.conf"));
+    const QString changed = checkDisk();
+    if (!changed.isEmpty())
+    {
+        config.wipe();
+        return JobResult::error(tr("FreeTNU was not installed."), changed);
+    }
+
+    SecretDirectory files(m_directory);
     QByteArray data = config.toUtf8();
-    const QString error = file.write(data);
+    const QString error = files.create(data);
     data.fill('\0');
     config.wipe();
     if (!error.isEmpty())
@@ -284,24 +364,37 @@ JobResult TnuInstallJob::exec()
         return JobResult::error(tr("FreeTNU was not installed."),
                                 tr("The settings could not be saved (%1). The disk was not changed.").arg(error));
     }
-    return run(file.path());
+    return run(files);
 }
 
-JobResult TnuInstallJob::run(const QString& configFile)
+JobResult TnuInstallJob::run(const SecretDirectory& files)
 {
-    QProcess process;
-    QStringList arguments = m_command.mid(1);
-    arguments << QStringLiteral("--config") << configFile << QStringLiteral("--progress");
-    process.setStandardInputFile(QProcess::nullDevice());
-    // one stream, so that messages stay in order for the details of an error
-    process.setProcessChannelMode(QProcess::MergedChannels);
-    cDebug() << "Starting" << m_command.value(0) << arguments;
-    process.start(m_command.value(0), arguments);
-    if (!process.waitForStarted(-1))
+    const QString program = m_command.value(0);
+    if (QStandardPaths::findExecutable(program).isEmpty())
     {
         return JobResult::error(tr("FreeTNU was not installed."),
                                 tr("The installation program %1 could not be started: %2")
-                                    .arg(m_command.value(0), process.errorString()));
+                                    .arg(program, QString::fromLocal8Bit(std::strerror(ENOENT))));
+    }
+
+    QProcess process;
+    QStringList arguments { "-c", QString::fromLatin1(waiter), "tnuinstall", files.path() };
+    arguments << m_command << QStringLiteral("--config") << files.config() << QStringLiteral("--progress");
+    process.setStandardInputFile(QProcess::nullDevice());
+    // One stream, so that messages stay in order for the details of an error. It
+    // goes to a file and not to a pipe: without a reader, the next message to a
+    // pipe would kill sysinstall in the middle of its work.
+    process.setProcessChannelMode(QProcess::MergedChannels);
+    process.setStandardOutputFile(files.output());
+    // the end of the user's session is not the end of the installation
+    process.setUnixProcessParameters(QProcess::UnixProcessFlag::CreateNewSession);
+    cDebug() << "Starting" << m_command << arguments.mid(arguments.size() - 3);
+    process.start(QStringLiteral("/bin/sh"), arguments);
+    if (!process.waitForStarted(-1))
+    {
+        return JobResult::error(
+            tr("FreeTNU was not installed."),
+            tr("The installation program %1 could not be started: %2").arg(program, process.errorString()));
     }
 
     QString failure;
@@ -338,21 +431,34 @@ JobResult TnuInstallJob::run(const QString& configFile)
         }
     };
 
+    QFile stream(files.output());
+    if (!stream.open(QIODevice::ReadOnly | QIODevice::Unbuffered))
+    {
+        cWarning() << "The progress cannot be shown:" << stream.errorString();
+    }
+    QByteArray pending;
+    auto readOutput = [&]
+    {
+        for (QByteArray part = stream.read(65536); !part.isEmpty(); part = stream.read(65536))
+        {
+            pending += part;
+        }
+        for (auto end = pending.indexOf('\n'); end >= 0; end = pending.indexOf('\n'))
+        {
+            handle(pending.left(end));
+            pending.remove(0, end + 1);
+        }
+    };
     while (process.state() != QProcess::NotRunning)
     {
-        process.waitForReadyRead(500);
-        while (process.canReadLine())
-        {
-            handle(process.readLine());
-        }
+        process.waitForFinished(200);
+        readOutput();
     }
-    const auto rest = process.readAll().split('\n');
-    for (const auto& line : rest)
-    {
-        handle(line);
-    }
+    readOutput();
+    handle(pending);
 
-    const bool crashed = process.exitStatus() != QProcess::NormalExit;
+    // the shell tells a signal with an exit status above 128
+    const bool crashed = process.exitStatus() != QProcess::NormalExit || process.exitCode() > 128;
     if (!crashed && process.exitCode() == 0 && failure.isEmpty())
     {
         return JobResult::ok();

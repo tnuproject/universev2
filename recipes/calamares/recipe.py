@@ -29,6 +29,9 @@ RUNTIME = [
     "font-dejavu",
 ]
 
+# the program, and the parts with other terms (NOTICE)
+LICENSE = "GPL-3.0-or-later AND LGPL-2.1-only AND LGPL-3.0-or-later AND MIT AND BSD-2-Clause AND CC-BY-4.0 AND CC0-1.0"
+
 def version():
     v = dict(l.strip().split("=", 1) for l in open(os.path.join(HERE, "version")) if "=" in l and not l.startswith("#"))
     return v["VER"], v["REL"]
@@ -130,7 +133,7 @@ def build(ctx):
     files = assemble(fetch(ctx))
     return [{
         "meta": {"Package": "calamares", "Version": f"{ver}-r{rel}", "Type": "legacy", "Architecture": "x86_64", "Section": "admin",
-                 "Depends": ", ".join(depends(files)), "Homepage": "https://calamares.io", "License": "GPL-3.0-or-later",
+                 "Depends": ", ".join(depends(files)), "Homepage": "https://calamares.io", "License": LICENSE,
                  "Description": "Graphical installer for the FreeTNU live desktop (Calamares with FreeTNU's pages and branding)"},
         "files": files,
     }]

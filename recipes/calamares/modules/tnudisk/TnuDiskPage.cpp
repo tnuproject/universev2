@@ -109,6 +109,7 @@ void TnuDiskPage::refresh()
     {
         rebuild();
     }
+    updateState();  // no Next until the answer is there
     Tnu::runTsv(this,
                 m_command,
                 [this](const Tnu::TsvResult& r)
@@ -120,32 +121,13 @@ void TnuDiskPage::refresh()
                     {
                         cWarning() << "Listing the disks failed:" << r.error;
                     }
-                    const Disk* old = selected();
-                    const Disk before = old ? *old : Disk();
-                    m_disks.clear();
-                    for (const auto& row : r.rows)
-                    {
-                        // dev bytes sector kind model usable reason parts
-                        Disk d;
-                        d.device = Tnu::field(row, 0);
-                        d.bytes = Tnu::field(row, 1).toLongLong();
-                        d.kind = Tnu::field(row, 3);
-                        d.model = Tnu::field(row, 4);
-                        d.usable = Tnu::isYes(Tnu::field(row, 5));
-                        d.reason = Tnu::field(row, 6);
-                        const auto parts = Tnu::field(row, 7).split(QLatin1Char(','), Qt::SkipEmptyParts);
-                        for (const auto& p : parts)
-                        {
-                            d.contents << p.trimmed();
-                        }
-                        if (!d.device.isEmpty())
-                        {
-                            m_disks << d;
-                        }
-                    }
-                    // the choice survives only if it is the very same disk
-                    const Disk* now = selected();
-                    if (!now || !now->usable || now->bytes != before.bytes || now->model != before.model)
+                    const Tnu::Disk* old = selected();
+                    const QStringList before = old ? old->identity() : QStringList();
+                    m_disks = Tnu::parseDisks(r.rows);
+                    // the choice and the consent survive only if it is the very same
+                    // disk; of two that look alike nobody can tell
+                    const Tnu::Disk* now = selected();
+                    if (!now || !now->usable || now->identity() != before || Tnu::hasTwin(m_disks, *now))
                     {
                         m_device.clear();
                         m_understand->setChecked(false);
@@ -154,27 +136,21 @@ void TnuDiskPage::refresh()
                 });
 }
 
-const TnuDiskPage::Disk* TnuDiskPage::selected() const
-{
-    for (const auto& d : m_disks)
-    {
-        if (!m_device.isEmpty() && d.device == m_device)
-        {
-            return &d;
-        }
-    }
-    return nullptr;
-}
-
-QString TnuDiskPage::title(const Disk& d)
-{
-    return d.model.isEmpty() ? d.device : d.model;
-}
-
 static QString diskSize(qint64 bytes)
 {
     // disks are sold in powers of ten
     return QLocale().formattedDataSize(bytes, bytes < 10'000'000'000LL ? 1 : 0, QLocale::DataSizeSIFormat);
+}
+
+/// "/dev/sda, 500 GB, serial number S5Y1NG0N"
+QString TnuDiskPage::details(const Tnu::Disk& d) const
+{
+    QStringList l { d.device, diskSize(d.bytes) };
+    if (!d.serial.isEmpty())
+    {
+        l << tr("serial number %1").arg(d.serial);
+    }
+    return l.join(QStringLiteral(", "));
 }
 
 void TnuDiskPage::rebuild()
@@ -201,16 +177,24 @@ void TnuDiskPage::rebuild()
 
     for (const auto& d : m_disks)
     {
-        auto* card = new Tnu::ChoiceCard(Tnu::ChoiceCard::Radio, title(d));
+        auto* card = new Tnu::ChoiceCard(Tnu::ChoiceCard::Radio, d.title());
         card->setTrailing(diskSize(d.bytes));
         QStringList what { d.device };
         if (!d.kind.isEmpty())
         {
             what << d.kind;
         }
+        if (!d.serial.isEmpty())
+        {
+            what << tr("serial number %1").arg(d.serial);
+        }
         card->addLine(what.join(QStringLiteral(" · ")));
         card->addLine(d.contents.isEmpty() ? tr("The disk is empty")
                                            : tr("Now on the disk: %1").arg(d.contents.join(QStringLiteral(", "))));
+        if (Tnu::hasTwin(m_disks, d))
+        {
+            card->addLine(tr("Another disk is the same model: compare the names and the contents."));
+        }
         m_group->addButton(card->button());
         if (d.usable)
         {
@@ -252,16 +236,16 @@ void TnuDiskPage::select(const QString& device)
 
 bool TnuDiskPage::isComplete() const
 {
-    return selected() && m_understand->isChecked();
+    return !m_loading && selected() && m_understand->isChecked();
 }
 
 void TnuDiskPage::updateState()
 {
-    const Disk* d = selected();
+    const Tnu::Disk* d = selected();
     m_warningText->setText(
-        d ? tr("<strong>ALL DATA on %1 (%2, %3) will be erased.</strong> Every partition, operating system and file on "
+        d ? tr("<strong>ALL DATA on %1 (%2) will be erased.</strong> Every partition, operating system and file on "
                "it is lost and cannot be recovered.")
-                .arg(title(*d).toHtmlEscaped(), d->device.toHtmlEscaped(), diskSize(d->bytes))
+                .arg(d->title().toHtmlEscaped(), details(*d).toHtmlEscaped())
           : tr("<strong>ALL DATA on the disk you select will be erased.</strong> Make a backup of what you want to "
                "keep before you continue."));
     m_understand->setEnabled(d != nullptr);
@@ -289,16 +273,22 @@ void TnuDiskPage::retranslate()
 
 QString TnuDiskPage::summary() const
 {
-    const Disk* d = selected();
+    const Tnu::Disk* d = selected();
     if (!d)
     {
         return QString();
     }
-    return tr("<strong>Erase %1</strong> (%2, %3) and install FreeTNU on it.")
-               .arg(title(*d).toHtmlEscaped(), d->device.toHtmlEscaped(), diskSize(d->bytes))
+    return tr("<strong>Erase %1</strong> (%2) and install FreeTNU on it.")
+               .arg(d->title().toHtmlEscaped(), details(*d).toHtmlEscaped())
         + QStringLiteral("<br/>")
         + (m_bootUefi->isChecked() ? tr("The disk will start on UEFI computers only.")
                                    : tr("The disk will start on UEFI and on BIOS computers."));
+}
+
+void TnuDiskPage::forget(Calamares::GlobalStorage& gs)
+{
+    gs.remove(QStringLiteral("tnu.disk"));
+    gs.remove(QStringLiteral("tnu.diskIdentity"));
 }
 
 void TnuDiskPage::store(Calamares::GlobalStorage& gs) const
@@ -306,10 +296,12 @@ void TnuDiskPage::store(Calamares::GlobalStorage& gs) const
     if (isComplete())
     {
         gs.insert(QStringLiteral("tnu.disk"), m_device);
+        // tnuinstall compares it with the disk of that name before it starts
+        gs.insert(QStringLiteral("tnu.diskIdentity"), selected()->identity());
     }
     else
     {
-        gs.remove(QStringLiteral("tnu.disk"));
+        forget(gs);
     }
     gs.insert(QStringLiteral("tnu.boot"),
               m_bootUefi->isChecked() ? QStringLiteral("uefi") : QStringLiteral("both"));

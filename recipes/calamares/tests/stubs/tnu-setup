@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Test double of `tnu-setup list apps --tsv`."""
-import os, sys
+import os, sys, time
 T = os.environ.get("TNU_TEST", "/tmp/tnu-test")
 if os.path.exists(T + "/no-tools"): sys.exit(1)
+for _ in range(500):  # no answer as long as the test wants
+    if not os.path.exists(T + "/hold-tools"): break
+    time.sleep(0.1)
 assert sys.argv[1:] == ["list", "apps", "--tsv"]
 for r in [
     ("firefox", "Firefox", "Web browser", "yes", "yes", 0, "firefox"),

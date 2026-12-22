@@ -42,6 +42,7 @@ void TnuAppsPage::activate()
     }
     m_started = true;
     m_loading = true;
+    emit readyChanged(false);
     rebuild();
     Tnu::runTsv(this,
                 m_command,
@@ -70,6 +71,7 @@ void TnuAppsPage::activate()
                         }
                     }
                     rebuild();
+                    emit readyChanged(true);
                 });
 }
 

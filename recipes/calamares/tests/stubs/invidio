@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Test double of `invidio drivers --tsv`: a laptop with Intel and NVIDIA
 (the output of invidio 0.2.0 for tests/proc/laptop-optimus.txt)."""
-import os, sys
+import os, sys, time
 T = os.environ.get("TNU_TEST", "/tmp/tnu-test")
 if os.path.exists(T + "/no-tools"): sys.exit("invidio: cannot read /proc/driver/gpu")
+for _ in range(500):  # no answer as long as the test wants
+    if not os.path.exists(T + "/hold-tools"): break
+    time.sleep(0.1)
 assert sys.argv[1:] == ["drivers", "--tsv"]
 print(open("/usr/share/tnu-test/optimus.tsv").read(), end="")

@@ -2,11 +2,14 @@
  *
  *     configtest check                 writer
  *     configtest keymap LAYOUT VARIANT prints the console keymap
+ *     configtest keymaps               the same for lines of LAYOUT<TAB>VARIANT
  *
  * SPDX-FileCopyrightText: 2026 The FreeTNU project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 #include "InstallConfig.h"
+
+#include <QFile>
 
 #include <cstdio>
 
@@ -23,6 +26,20 @@ int main(int argc, char** argv)
     if (argc == 4)
     {
         std::puts(consoleKeymap(QString::fromUtf8(argv[2]), QString::fromUtf8(argv[3])).toUtf8().constData());
+        return 0;
+    }
+    if (argc == 2 && QByteArray(argv[1]) == "keymaps")
+    {
+        QFile in;
+        if (!in.open(stdin, QIODevice::ReadOnly))
+        {
+            return 1;
+        }
+        const auto lines = QString::fromUtf8(in.readAll()).split('\n', Qt::SkipEmptyParts);
+        for (const auto& line : lines)
+        {
+            std::puts(consoleKeymap(line.section('\t', 0, 0), line.section('\t', 1, 1)).toUtf8().constData());
+        }
         return 0;
     }
 

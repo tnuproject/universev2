@@ -7,12 +7,24 @@ mode = open(T + "/mode").read().strip() if os.path.exists(T + "/mode") else "ok"
 
 if sys.argv[1:] == ["--list", "--tsv"]:
     if mode == "slow": time.sleep(2)
+    # "hold": no answer as long as the test wants
+    for _ in range(500):
+        if not os.path.exists(T + "/hold-disks"): break
+        time.sleep(0.1)
     rows = [
-        ("/dev/sda0", 500107862016, 512, "SATA SSD", "Samsung SSD 870 EVO 500GB", "yes", "", "ESP (FAT32), Windows (NTFS), Data & Backup (NTFS)"),
-        ("/dev/nvme0", 1000204886016, 4096, "NVMe SSD", "WD_BLACK SN850X 1000GB", "yes", "", ""),
-        ("/dev/sdb0", 1073741824, 512, "SATA SSD", "Transcend TS1GSSD", "no", "Too small: FreeTNU needs at least 2 GiB", "FAT16"),
-        ("/dev/sdc0", 30765219840, 512, "USB", "Kingston DataTraveler 3.0", "no", "FreeTNU is running from this disk", "FREETNU (ISO 9660)"),
+        ("/dev/sda", 500107862016, 512, "SATA SSD", "Samsung SSD 870 EVO 500GB", "yes", "", "ESP (FAT32), Windows (NTFS), Data & Backup (NTFS)"),
+        ("/dev/nvme0n1", 1000204886016, 4096, "NVMe SSD", "WD_BLACK SN850X 1000GB", "yes", "", ""),
+        ("/dev/sdb", 1073741824, 512, "SATA SSD", "Transcend TS1GSSD", "no", "Too small: FreeTNU needs at least 2 GiB", "FAT16"),
+        ("/dev/sdc", 30765219840, 512, "USB", "Kingston DataTraveler 3.0", "no", "FreeTNU is running from this disk", "FREETNU (ISO 9660)"),
     ]
+    # two sticks of the same model, which can swap their names; with their
+    # serial numbers if the test wants
+    a, b = ("Backup (NTFS)", "SN-BACKUP"), ("", "SN-EMPTY")
+    sticks = open(T + "/sticks").read().split() if os.path.exists(T + "/sticks") else []
+    if "swapped" in sticks: a, b = b, a
+    if sticks:
+        rows += [(f"/dev/sd{n}", 61530439680, 512, "USB", "SanDisk Ultra", "yes", "", parts) + ((serial,) if "serial" in sticks else ())
+                 for n, (parts, serial) in (("d", a), ("e", b))]
     for r in rows: print("\t".join(map(str, r)))
     sys.exit(0)
 
@@ -25,14 +37,15 @@ with open(T + "/received", "w") as f:
     f.write(f"{path} {stat.filemode(st.st_mode)} {st.st_uid} {stat.filemode(sd.st_mode)} {sd.st_uid} {os.getuid()}\n")
 with open(T + "/received.conf", "wb") as f: f.write(open(path, "rb").read())
 
-for pct, msg in [(2, "Preparing the system configuration"), (6, "Creating GPT partition table on /dev/sda0 (SATA SSD 465.8 GiB, 512 byte sectors)"),
+for pct, msg in [(2, "Preparing the system configuration"), (6, "Creating GPT partition table on /dev/sda (SATA SSD 465.8 GiB, 512 byte sectors)"),
                  (15, "Formatting the EFI System Partition (FAT32) and installing Limine")]:
     print(f"@progress {pct} {msg}", flush=True); time.sleep(1)
 print("some other output", flush=True)
 if mode == "fail":
-    print("write /dev/sda0: input/output error at sector 204800", flush=True)
-    print("@error The disk /dev/sda0 cannot be written: input/output error", flush=True)
+    print("write /dev/sda: input/output error at sector 204800", flush=True)
+    print("@error The disk /dev/sda cannot be written: input/output error", flush=True)
     sys.exit(1)
 for pct in range(40, 95, 5):
     print(f"@progress {pct} Copying the system ({pct} of 100 files)", flush=True); time.sleep(2.5 if mode == "slow" else 0.6)
-print("@progress 100 Done: root on /dev/sda0 (PARTUUID 0d8f8f0e)", flush=True)
+open(T + "/finished", "w").close()
+print("@progress 100 Done: root on /dev/sda (PARTUUID 0d8f8f0e)", flush=True)
