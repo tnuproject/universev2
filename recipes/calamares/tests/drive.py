@@ -219,6 +219,9 @@ def italian():
     time.sleep(1); shot("install-1")
     wait("progress", lambda: find(name="exec-message", has="Copia del sistema"), 60)
     v = one(name="exec-progress"); check(0 < v["value"] < v["maximum"], "the progress bar moves"); shot("install-2")
+    x, y, w, h = one(name="exec-progress")["shown"]
+    for i in range(2, 8):  # the other slides: a click shows the next one
+        click_at(x + w / 2, y - 200); shot(f"slide-{i}")
     wait("the end", lambda: find(cls="FinishedPage"), 90); shot("finished")
     compare({"disk": "/dev/sda0", "boot": "uefi", "keymap": "it", "xkb_layout": "it", "xkb_variant": "", "lang": "it_IT.UTF-8",
              "timezone": "Europe/Rome", "hostname": "analitica", "user": "ada", "fullname": "Ada Lovelace", "user_password": pw,

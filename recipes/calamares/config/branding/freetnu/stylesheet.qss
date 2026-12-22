@@ -9,7 +9,6 @@
 
 /* sidebar */
 #sidebarApp { background-color: #16161e; }
-#logoApp { margin-top: 12px; margin-bottom: 8px; }
 #sidebarMenuApp { background-color: #16161e; border: none; }
 #sidebarApp QPushButton {
     color: #a9b1d6; background-color: transparent; border: none; padding: 8px;

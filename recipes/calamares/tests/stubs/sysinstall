@@ -34,5 +34,5 @@ if mode == "fail":
     print("@error The disk /dev/sda0 cannot be written: input/output error", flush=True)
     sys.exit(1)
 for pct in range(40, 95, 5):
-    print(f"@progress {pct} Copying the system ({pct} of 100 files)", flush=True); time.sleep(0.6)
+    print(f"@progress {pct} Copying the system ({pct} of 100 files)", flush=True); time.sleep(2.5 if mode == "slow" else 0.6)
 print("@progress 100 Done: root on /dev/sda0 (PARTUUID 0d8f8f0e)", flush=True)
