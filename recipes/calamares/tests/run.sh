@@ -76,7 +76,7 @@ keymap de nodeadkeys de.noacc; keymap fr bepo fr.bepo; keymap us colemak_dh_iso 
 keymap ch fr ch-fr.acc; keymap latam "" latinamerican.acc; keymap xx yy us; keymap us dvorak us.dvorak
 keymap ru phonetic_dvorak ru.win; keymap cz "" centraleuropean; keymap sk qwerty sk; keymap hu "" hu.102
 keymap hu 101_qwerty_comma_dead hu.101; keymap de qwerty us.intl.acc; keymap pl qwertz hr
-python3 "$here/keymaps.py" /tmp/probe-build/configtest
+# every layout: tests/keymaps.py, in its own job
 
 echo "== keyboard helpers"
 /usr/lib/calamares/freetnu/ckbcomp -model pc106 -layout it -compact | sed -n '16,20p;40p'
