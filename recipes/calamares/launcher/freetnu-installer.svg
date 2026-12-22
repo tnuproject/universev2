@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 The FreeTNU project
+     SPDX-License-Identifier: CC-BY-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<title>Install FreeTNU</title>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24283b"/><stop offset="1" stop-color="#101018"/></linearGradient></defs>
+<rect x="4" y="4" width="120" height="120" rx="26.4" fill="url(#bg)"/>
+<polygon fill="#8a68cf" points="26,79 64,98 64,107 26,88"/><polygon fill="#7553b8" points="64,98 102,79 102,88 64,107"/><polygon fill="#bb9af7" points="64,60 102,79 64,98 26,79"/><polygon fill="#4f78d6" points="26,61 64,80 64,89 26,70"/><polygon fill="#3f64bb" points="64,80 102,61 102,70 64,89"/><polygon fill="#7aa2f7" points="64,42 102,61 64,80 26,61"/><polygon fill="#46a6df" points="26,43 64,62 64,71 26,52"/><polygon fill="#358dc2" points="64,62 102,43 102,52 64,71"/><polygon fill="#7dcfff" points="64,24 102,43 64,62 26,43"/>
+<circle cx="98" cy="98" r="22" fill="#9ece6a"/><path d="M98 85v20M88.500 96.500l9.500 9.500l9.500 -9.500" fill="none" stroke="#101018" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

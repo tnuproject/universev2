@@ -1,0 +1,25 @@
+FreeTNU has one setting for the language and the formats (lang= of sysinstall):
+do not offer, or announce, a separate one for numbers and dates.
+
+--- a/src/modules/locale/Config.cpp
++++ b/src/modules/locale/Config.cpp
+@@ -429,7 +429,7 @@
+ QString
+ Config::prettyStatus() const
+ {
+-    QStringList l { currentLocationStatus(), currentLanguageStatus(), currentLCStatus() };
++    QStringList l { currentLocationStatus(), currentLanguageStatus() };
+     return l.join( QStringLiteral( "<br/>" ) );
+ }
+ 
+--- a/src/modules/locale/LocalePage.cpp
++++ b/src/modules/locale/LocalePage.cpp
+@@ -79,6 +79,8 @@
+     m_formatsChangeButton = new QPushButton( this );
+     m_formatsChangeButton->setSizePolicy( QSizePolicy::Preferred, QSizePolicy::Preferred );
+     formatsLayout->addWidget( m_formatsChangeButton );
++    m_formatsLabel->hide();
++    m_formatsChangeButton->hide();
+ 
+     mainLayout->addLayout( tzwLayout );
+     mainLayout->addStretch();

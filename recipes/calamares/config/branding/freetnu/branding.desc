@@ -1,0 +1,48 @@
+# FreeTNU branding for Calamares
+# SPDX-FileCopyrightText: 2026 The FreeTNU project
+# SPDX-License-Identifier: CC0-1.0
+---
+componentName:  freetnu
+
+welcomeStyleCalamares:   false
+welcomeExpandingLogo:    true
+
+windowExpanding:    normal
+windowSize:         960px,620px
+windowPlacement:    center
+
+sidebar:    widget
+navigation: widget
+
+# ${...} is taken from /etc/os-release
+strings:
+    productName:         "${NAME}"
+    shortProductName:    "${NAME}"
+    version:             "${VERSION}"
+    shortVersion:        "${VERSION_ID}"
+    versionedName:       "${PRETTY_NAME}"
+    shortVersionedName:  "${NAME} ${VERSION_ID}"
+    bootloaderEntryName: "FreeTNU"
+    productUrl:          "https://github.com/tnuproject/freetnu"
+    supportUrl:          "https://github.com/tnuproject/freetnu/issues"
+
+images:
+    productIcon:         "logo.svg"
+    productLogo:         "mark.svg"
+    productWelcome:      "welcome.svg"
+
+# the palette of the boot menu (boot/limine.conf)
+style:
+    SidebarBackground:        "#16161e"
+    SidebarText:              "#a9b1d6"
+    SidebarTextCurrent:       "#16161e"
+    SidebarBackgroundCurrent: "#7aa2f7"
+
+slideshow:    "show.qml"
+slideshowAPI: 2
+
+# the log stays on the computer
+uploadServer:
+    type:      "none"
+    url:       ""
+    sizeLimit: 0

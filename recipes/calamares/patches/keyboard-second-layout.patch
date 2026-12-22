@@ -1,0 +1,53 @@
+Layouts without Latin letters are used together with "us":
+
+* the pages after this one, and tnuinstall, must see the second layout of the
+  last choice, not of an earlier one or none (Next within the delay after which
+  a choice is applied);
+* Cancel restores the original layout with its own second layout, not with that
+  of the last choice;
+* two more layouts need it.
+
+--- a/src/modules/keyboard/Config.cpp
++++ b/src/modules/keyboard/Config.cpp
+@@ -651,7 +651,8 @@
+ void
+ Config::cancel()
+ {
+-    const auto extra = getAdditionalLayoutInfo( m_original.selectedLayout );
++    m_applyTimer.stop();
++    m_additionalLayoutInfo = getAdditionalLayoutInfo( m_original.selectedLayout );
+     if ( m_configureXkb )
+     {
+         applyXkb( m_original, m_additionalLayoutInfo );
+@@ -841,7 +842,19 @@
+ void
+ Config::finalize()
+ {
++    if ( m_applyTimer.isActive() )
++    {
++        // Next was faster than the timer: the layout is not applied yet,
++        // and the additional layout is still that of the previous choice
++        apply();
++    }
++
+     Calamares::GlobalStorage* gs = Calamares::JobQueue::instance()->globalStorage();
++    // left by an earlier visit to this page
++    gs->remove( "keyboardAdditionalLayout" );
++    gs->remove( "keyboardAdditionalVariant" );
++    gs->remove( "keyboardGroupSwitcher" );
++    gs->remove( "keyboardVConsoleKeymap" );
+     if ( !m_current.selectedLayout.isEmpty() )
+     {
+         gs->insert( "keyboardLayout", m_current.selectedLayout );
+--- a/src/modules/keyboard/non-ascii-layouts
++++ b/src/modules/keyboard/non-ascii-layouts
+@@ -10,6 +10,9 @@
+ he        us                  -                    he
+ ar        us                  -                    ar
+ ir        us                  -                    fa
++# not in $nonlatin, but without Latin letters all the same
++iq        us                  -                    iq
++np        us                  -                    np
+ 
+ # This list is from /usr/share/X11/xkb/rules/base, all the non-latin
+ # layouts are collected in $nonlatin . Add us (English) to all of them.

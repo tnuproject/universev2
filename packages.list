@@ -123,6 +123,9 @@ xdg-desktop-portal-kde
 plasma-nm
 networkmanager-cli
 
+# --- graphical installer (recipes/calamares)
+yaml-cpp
+
 # --- invidio (graphics): Vulkan on the CPU (lavapipe), tools, backlight
 mesa-vulkan-swrast
 vulkan-tools

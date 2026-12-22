@@ -1,0 +1,70 @@
+/* FreeTNU branding for Calamares: style of the widgets.
+ *
+ * SPDX-FileCopyrightText: 2026 The FreeTNU project
+ * SPDX-License-Identifier: CC0-1.0
+ *
+ * Dark sidebar with the palette of the boot menu, light pages.
+ */
+#mainApp, #viewManager, #viewManagerStack { background-color: #f4f5fa; color: #24283b; }
+
+/* sidebar */
+#sidebarApp { background-color: #16161e; }
+#sidebarMenuApp { background-color: #16161e; border: none; }
+#sidebarApp QPushButton {
+    color: #a9b1d6; background-color: transparent; border: none; padding: 8px;
+}
+#sidebarApp QPushButton:hover { color: #c0caf5; background-color: #24283b; }
+
+/* navigation */
+#view-button-back, #view-button-next, #view-button-cancel { outline: none; }
+#view-button-back, #view-button-next, #view-button-cancel, #tnuDiskRefresh {
+    min-height: 22px; min-width: 88px; padding: 5px 12px;
+    color: #24283b; background-color: #ffffff;
+    border: 1px solid #c4c8da; border-radius: 6px;
+}
+#view-button-back:hover, #view-button-cancel:hover, #tnuDiskRefresh:hover { background-color: #e6e9f5; }
+#view-button-back:disabled, #view-button-cancel:disabled, #tnuDiskRefresh:disabled {
+    color: #a0a4b8; background-color: #eef0f6; border-color: #dcdfe9;
+}
+#view-button-next { color: #ffffff; background-color: #2e5fd0; border-color: #2e5fd0; font-weight: bold; }
+#view-button-next:hover { background-color: #3f70e0; }
+#view-button-next:disabled { color: #ffffff; background-color: #b3bdd6; border-color: #b3bdd6; }
+#view-button-back:focus, #view-button-cancel:focus, #tnuDiskRefresh:focus { border: 2px solid #7aa2f7; }
+#view-button-next:focus { border: 2px solid #16161e; }
+
+/* FreeTNU's own pages */
+#tnuTitle { font-size: 16pt; font-weight: bold; color: #24283b; }
+#tnuSubtitle { color: #565f89; }
+#tnuHeading { font-weight: bold; color: #24283b; margin-top: 4px; }
+#tnuPlaceholder { color: #565f89; padding: 24px; }
+#tnuTotal { color: #24283b; font-weight: bold; }
+#tnuCardList, #tnuCardListContents { background-color: transparent; }
+#tnuCard { background-color: #ffffff; border: 1px solid #d5d9e8; border-radius: 8px; }
+#tnuCard:hover { border-color: #7aa2f7; }
+#tnuCard[selected="true"] { background-color: #edf2fe; border: 1px solid #2e5fd0; }
+#tnuCard[unusable="true"] { background-color: #eceef5; border: 1px solid #dcdfe9; }
+#tnuCard #tnuCardButton { font-weight: bold; color: #24283b; }
+#tnuCard[unusable="true"] #tnuCardButton { color: #787f9e; }
+#tnuCard #tnuGpuPowerOff { font-weight: bold; color: #24283b; }
+#tnuCard #tnuCardDetail { color: #565f89; }
+#tnuCard #tnuCardReason { color: #a3293f; }
+#tnuCard #tnuCardTrailing { color: #565f89; }
+#tnuCard[selected="true"] #tnuCardTrailing { color: #2e5fd0; }
+#tnuWarning { background-color: #fdeef0; border: 1px solid #f7768e; border-radius: 8px; }
+#tnuWarningText { color: #8c2138; }
+#tnuDiskUnderstand { color: #24283b; font-weight: bold; }
+#tnuDiskUnderstand:disabled { color: #9a7d85; }
+#tnuDiskAdvanced { border: none; color: #2e5fd0; }
+
+/* installation */
+#exec-progress {
+    min-height: 12px; max-height: 12px; border: none; border-radius: 6px;
+    background-color: #d5d9e8; color: transparent; text-align: center;
+}
+#exec-progress::chunk { background-color: #2e5fd0; border-radius: 6px; }
+#exec-message { color: #24283b; }
+
+/* summary */
+#summaryTitle { color: #24283b; }
+#summaryStep QScrollArea, #summaryStep QScrollArea > QWidget > QWidget { background-color: transparent; border: none; }
+#summaryItemBody { background-color: #ffffff; border: 1px solid #d5d9e8; border-radius: 8px; }

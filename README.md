@@ -29,3 +29,8 @@ is the secret signing key: it is git-ignored, keep it private and back it up.**
 Contents: `packages.list` (ported Alpine packages and their dependencies:
 xorg, nano, git, curl, wget, bash, python3, gcc, firefox, ...) and `recipes/`
 (native packages: doomgeneric + freedoom, tuxjail, sample apps).
+
+`recipes/calamares` (the graphical installer) needs compiled files that GitHub
+Actions builds and tests in an Alpine container (`.github/workflows/calamares.yml`)
+and publishes as the release `calamares-VERSION-rREL`; the recipe downloads them
+and checks their SHA-256.

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 The FreeTNU project
+     SPDX-License-Identifier: CC-BY-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="240" viewBox="0 0 560 240">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24283b"/><stop offset="1" stop-color="#101018"/></linearGradient></defs>
+<rect x="0" y="0" width="560" height="240" rx="18" fill="url(#bg)"/>
+<g fill="none" stroke="#7aa2f7" stroke-width="2" opacity="0.16"><path d="M20 120l120 -60l120 60l-120 60z"/><path d="M300 120l120 -60l120 60l-120 60z"/><path d="M20 152l120 60l120 -60"/><path d="M300 152l120 60l120 -60"/></g>
+<polygon fill="#8a68cf" points="213.5,147 280,180.25 280,196 213.5,162.75"/><polygon fill="#7553b8" points="280,180.25 346.5,147 346.5,162.75 280,196"/><polygon fill="#bb9af7" points="280,113.75 346.5,147 280,180.25 213.5,147"/><polygon fill="#4f78d6" points="213.5,115.5 280,148.75 280,164.5 213.5,131.25"/><polygon fill="#3f64bb" points="280,148.75 346.5,115.5 346.5,131.25 280,164.5"/><polygon fill="#7aa2f7" points="280,82.25 346.5,115.5 280,148.75 213.5,115.5"/><polygon fill="#46a6df" points="213.5,84 280,117.25 280,133 213.5,99.75"/><polygon fill="#358dc2" points="280,117.25 346.5,84 346.5,99.75 280,133"/><polygon fill="#7dcfff" points="280,50.75 346.5,84 280,117.25 213.5,84"/>
+</svg>

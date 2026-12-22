@@ -1,0 +1,142 @@
+#!/bin/sh
+# freetnu-installer: starts the graphical installer (Calamares) from the
+# FreeTNU live desktop.
+#
+# SPDX-FileCopyrightText: 2026 The FreeTNU project
+# SPDX-License-Identifier: BSD-2-Clause
+#
+# The user of the live session starts it from the menu. It runs itself again
+# as root with sudo (which asks no password on the live system) and shows
+# Calamares on the user's Wayland (or X11) display. On an installed system it
+# does nothing: the installer is only for the live medium, which is marked by
+# the file /etc/freetnu/live.
+set -u
+
+runtime=/run/freetnu-installer
+self=/usr/libexec/freetnu-installer
+live=/etc/freetnu/live
+
+italian() { case "${LC_ALL:-${LANG:-}}" in it*) return 0 ;; *) return 1 ;; esac; }
+
+fail() {
+	echo "freetnu-installer: $1" >&2
+	if command -v notify-send >/dev/null 2>&1; then
+		notify-send -i freetnu-installer -a "FreeTNU" "FreeTNU" "$1" 2>/dev/null
+	fi
+	exit 1
+}
+
+if [ ! -e "$live" ]; then
+	if italian; then
+		fail "FreeTNU è già installato su questo computer. L'installatore funziona solo dal sistema live."
+	fi
+	fail "FreeTNU is already installed on this computer. The installer only works on the live system."
+fi
+
+# FreeTNU's id has no options: uid=1000(liveuser) gid=...
+me=$(id)
+uid=${me#uid=}
+uid=${uid%%[!0-9]*}
+user=${me#*\(}
+user=${user%%\)*}
+[ -n "$uid" ] && [ -n "$user" ] || fail "cannot tell who runs this program."
+
+# An installation goes on when Calamares is gone, for example because the user
+# logged out: tnuinstall's shell waits for sysinstall and removes these files.
+work=/run/calamares-tnu
+installing() {
+	read -r pid < "$work/pid" || return 1
+	grep -q "$work" "/proc/$pid/cmdline"
+} 2>/dev/null
+if [ "$uid" = 0 ] && [ "${1:-}" = --installing ]; then
+	installing
+	exit
+fi
+busy() {
+	if italian; then
+		fail "Un'installazione è ancora in corso. Aspetta che finisca e non spegnere il computer."
+	fi
+	fail "An installation is still running. Wait until it ends and do not turn the computer off."
+}
+
+# ---------------------------------------------------------------- live user
+if [ "$uid" != 0 ]; then
+	xdg=${XDG_RUNTIME_DIR:-/run/user/$user}
+	platform=xcb
+	wayland=
+	if [ -n "${WAYLAND_DISPLAY:-}" ]; then
+		platform=wayland
+		# root has another XDG_RUNTIME_DIR: name the socket with its path
+		case "$WAYLAND_DISPLAY" in
+		/*) wayland=$WAYLAND_DISPLAY ;;
+		*) wayland=$xdg/$WAYLAND_DISPLAY ;;
+		esac
+	elif [ -z "${DISPLAY:-}" ]; then
+		fail "there is no graphical session; use 'sudo sysinstall' instead."
+	fi
+
+	# asked here, because only the user can see a notification
+	if sudo "$self" --installing; then busy; fi
+
+	# the keyboard layouts in use, for the keyboard page (helpers/setxkbmap)
+	layout=
+	if command -v kreadconfig6 >/dev/null 2>&1; then
+		layout=$(kreadconfig6 --file kxkbrc --group Layout --key LayoutList 2>/dev/null)
+		variant=$(kreadconfig6 --file kxkbrc --group Layout --key VariantList 2>/dev/null)
+		[ -n "$layout" ] && [ -n "$variant" ] && layout="$layout $variant"
+	fi
+
+	exec sudo env \
+		TNU_INSTALLER_ROOT=1 \
+		TNU_LIVE_USER="$user" \
+		TNU_LIVE_HOME="${HOME:-/home/$user}" \
+		TNU_LIVE_RUNTIME="$xdg" \
+		TNU_LIVE_BUS="${DBUS_SESSION_BUS_ADDRESS:-}" \
+		TNU_LIVE_LAYOUT="$layout" \
+		LANG="${LC_ALL:-${LANG:-en_US.UTF-8}}" \
+		WAYLAND_DISPLAY="$wayland" \
+		DISPLAY="${DISPLAY:-}" \
+		XAUTHORITY="${XAUTHORITY:-}" \
+		QT_QPA_PLATFORM="$platform" \
+		XCURSOR_THEME="${XCURSOR_THEME:-breeze_cursors}" \
+		XCURSOR_SIZE="${XCURSOR_SIZE:-24}" \
+		"$self" "$@"
+fi
+
+# --------------------------------------------------------------------- root
+umask 022
+if installing; then busy; fi
+# left by an installation that was killed: a password is in it
+rm -f "$work/install.conf" "$work/output" "$work/pid"
+rmdir "$work" 2>/dev/null
+mkdir -p "$runtime" && chmod 700 "$runtime" || fail "cannot create $runtime"
+
+# started from a root shell, not by the live user
+if [ -z "${TNU_INSTALLER_ROOT:-}" ]; then
+	[ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ] ||
+		fail "there is no graphical session; use 'sysinstall' instead."
+fi
+[ -n "${WAYLAND_DISPLAY:-}" ] || unset WAYLAND_DISPLAY
+[ -n "${DISPLAY:-}" ] || unset DISPLAY
+[ -n "${XAUTHORITY:-}" ] || unset XAUTHORITY
+# the keyboard helper talks to KWin only when there is one
+[ "${QT_QPA_PLATFORM:-}" = wayland ] || unset TNU_LIVE_USER
+
+export HOME=/root
+export USER=root LOGNAME=root
+# the live session knows its layout better than the last run of the installer
+[ -z "${TNU_LIVE_LAYOUT:-}" ] || rm -f "$runtime/keyboard"
+export XDG_RUNTIME_DIR="$runtime" TNU_RUNTIME="$runtime"
+unset XDG_CONFIG_HOME XDG_CACHE_HOME XDG_DATA_HOME LC_ALL LANGUAGE
+# the session bus of the live user does not accept other users, not even root
+export DBUS_SESSION_BUS_ADDRESS=disabled:
+
+# FreeTNU draws with the CPU
+export QT_QUICK_BACKEND=software LIBGL_ALWAYS_SOFTWARE=1
+# the look comes from the branding, not from the desktop's theme
+export QT_STYLE_OVERRIDE=Fusion
+unset QT_QPA_PLATFORMTHEME
+
+export PATH="/usr/lib/calamares/freetnu:/usr/sbin:/usr/bin:/sbin:/bin:/Applications/.bin"
+cd /
+exec /usr/bin/calamares "$@"

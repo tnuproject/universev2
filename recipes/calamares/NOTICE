@@ -1,0 +1,50 @@
+FreeTNU's calamares package @VERSION@
+
+Calamares is free software, with ABSOLUTELY NO WARRANTY. The program as a whole
+is distributed under the GNU General Public License, version 3 or later. This
+file lists the parts with other terms; the texts of all the licences are in this
+directory (/usr/share/licenses/calamares).
+
+Source code
+
+    Calamares @VER@
+        @URL@
+        SHA-256 @SHA256@
+        also attached to the release below
+    Build script, patches, FreeTNU's modules, branding and scripts
+        https://github.com/tnuproject/universev2, tag @TAG@, recipes/calamares
+        https://github.com/tnuproject/universev2/releases/tag/@TAG@
+
+GPL-3.0-or-later
+    Calamares: Copyright (C) 2014-2026 Teo Mrnjavac, Adriaan de Groot and the
+        other authors of Calamares (AUTHORS and the headers of the source files)
+    The modules tnudisk, tnugpu, tnuapps and tnuinstall, and the slideshow
+        show.qml: Copyright (C) 2026 The FreeTNU project
+
+MIT
+    KDSingleApplication (in usr/bin/calamares):
+        Copyright (C) 2019-2021 Klarälvdalens Datakonsult AB, a KDAB Group company
+    WaitingSpinnerWidget (in libcalamaresui):
+        Copyright (C) 2012-2014 Alexander Turkin, 2014 William Hallatt,
+        2015 Jacob Dawid, 2018 huxingyi
+
+LGPL-2.1-only
+    Presentation.qml and Slide.qml (usr/share/calamares/qml/calamares/slideshow):
+        Copyright (C) 2017 Adriaan de Groot, 2016 The Qt Company Ltd.,
+        2012 Digia Plc and/or its subsidiary(-ies)
+
+LGPL-3.0-or-later
+    The power management code of libcalamares: Copyright (C) 2019 Matthieu Gallien
+    Pictures of Calamares: Copyright (C) 2014 Uri Herrera and others
+
+BSD-2-Clause
+    ckbcomp, setxkbmap and live-keyboard (usr/lib/calamares/freetnu), and
+        usr/libexec/freetnu-installer: Copyright (C) 2026 The FreeTNU project
+
+CC-BY-4.0
+    The FreeTNU logo, icons and slides (*.svg and the icons in
+        usr/share/calamares/branding/freetnu, freetnu-installer.svg):
+        Copyright (C) 2026 The FreeTNU project
+
+CC0-1.0
+    Configuration files, and data tables of Calamares (countries, time zones)
