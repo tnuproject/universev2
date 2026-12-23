@@ -47,6 +47,14 @@ FILES = {
     "brcm/brcmfmac4350c2-pcie.bin": "brcmfmac4350c2-pcie.bin", "brcm/brcmfmac4350-pcie.bin": "brcmfmac4350-pcie.bin",
     "brcm/brcmfmac43602-pcie.bin": "brcmfmac43602-pcie.bin", "brcm/brcmfmac4371-pcie.bin": "brcmfmac4371-pcie.bin",
     "cypress/cyfmac4356-pcie.bin": "brcmfmac4356-pcie.bin", "cypress/cyfmac4356-pcie.clm_blob": "brcmfmac4356-pcie.clm_blob",
+    # bwfm on USB
+    "brcm/brcmfmac43143.bin": "brcmfmac43143.bin", "brcm/brcmfmac43236b.bin": "brcmfmac43236b.bin",
+    "brcm/brcmfmac43242a.bin": "brcmfmac43242a.bin", "brcm/brcmfmac43569.bin": "brcmfmac43569.bin",
+    # USB adapters: athn (AR9271, AR7010), otus (AR9170), uath (AR5523), mtw (MT7601U, MT7610U)
+    "ath9k_htc/htc_9271-1.4.0.fw": "athn-open-ar9271", "ath9k_htc/htc_7010-1.4.0.fw": "athn-open-ar7010",
+    "ar9170-2.fw": "otus-init", "ar9170-1.fw": "otus-main", "ar5523.bin": "uath-ar5523",
+    "mediatek/mt7601u.bin": "mtw-mt7601u", "mediatek/mt7610u.bin": "mtw-mt7610u",
+    "mediatek/mt7662u.bin": "mtw-mt7662u", "mediatek/mt7662u_rom_patch.bin": "mtw-mt7662u_rom_patch",
     # ice: Intel E800 Ethernet
     "intel/ice/ddp/ice-1.3.43.0.pkg": "ice-ddp",
 }
@@ -58,7 +66,8 @@ for d, names, dirs in (("ath11k/WCN6855/hw2.0", ("amss", "board-2", "m3", "regdb
                        ("ath12k/WCN7850/hw2.0", ("amss", "board-2", "m3"), ("qwz-wcn7850-hw2.0",))):
     for n in names: FILES[f"{d}/{n}.bin"] = [f"{x}-{n}" for x in dirs]
 LICENCES = ["LICENSES/" + x for x in ("LICENCE.iwlwifi_firmware", "LICENCE.mediatek", "LICENSE.QualcommAtheros_ath10k",
-            "LICENCE.broadcom_bcm43xx", "LICENCE.cypress", "LICENSE.ice")] + ["ath11k/WCN6855/hw2.0/Notice.txt", "ath11k/QCA6390/hw2.0/Notice.txt", "ath11k/QCN9074/hw1.0/Notice.txt",
+            "LICENCE.broadcom_bcm43xx", "LICENCE.cypress", "LICENSE.ice",
+            "LICENCE.atheros_firmware", "LICENCE.ralink_a_mediatek_company_firmware", "LICENCE.open-ath9k-htc-firmware")] + ["ath11k/WCN6855/hw2.0/Notice.txt", "ath11k/QCA6390/hw2.0/Notice.txt", "ath11k/QCN9074/hw1.0/Notice.txt",
             "ath11k/QCA2066/hw2.1/Notice.txt", "ath12k/WCN7850/hw2.0/Notice.txt"]
 
 def sums():
@@ -89,7 +98,7 @@ def build(ctx):
             else: files.append({"path": "lib/firmware/" + n, "type": "symlink", "link": names[0]})
     for p in LICENCES: files.append({"path": f"{doc}/{p.removeprefix('LICENSES/').replace('/', '-')}", "data": data[p]})
     return [{
-        "meta": {"Package": "wifi-firmware", "Version": TAG, "Type": "legacy", "Architecture": "all", "Section": "kernel",
+        "meta": {"Package": "wifi-firmware", "Version": TAG + "-r1", "Type": "legacy", "Architecture": "all", "Section": "kernel",
                  "License": "redistributable firmware licences, see " + "/" + doc,
                  "Homepage": "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git",
                  "Description": "Firmware for Intel, MediaTek, Qualcomm and Broadcom Wi-Fi cards and Intel E800 Ethernet"},
