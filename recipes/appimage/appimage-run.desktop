@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=AppImage
+Name[it]=AppImage
+Comment=Run an AppImage program
+Comment[it]=Avvia un programma AppImage
+Exec=/usr/bin/appimage-run %f
+Icon=application-x-executable
+NoDisplay=true
+MimeType=application/vnd.appimage;application/x-iso9660-appimage;

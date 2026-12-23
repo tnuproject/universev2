@@ -1,0 +1,44 @@
+#!/bin/sh
+# appimage-run FILE [ARGUMENTS]: run an AppImage.
+#   appimage-run --clean      forget the unpacked copies
+C="${XDG_CACHE_HOME:-$HOME/.cache}/appimage"
+die() {
+    echo "appimage-run: $*" >&2
+    # started by a double click: nobody sees a terminal
+    [ -t 2 ] || { command -v kdialog > /dev/null && kdialog --error "$*"; } 2> /dev/null
+    exit 1
+}
+[ "$1" = --clean ] && { rm -rf "$C"; exit 0; }
+[ -n "$1" ] || { echo "usage: appimage-run FILE [ARGUMENTS]" >&2; exit 2; }
+f=$1; shift
+case "$f" in /*) ;; *) f="$(pwd)/$f" ;; esac
+[ -r "$f" ] || die "$f: cannot read it"
+set_bytes() { h=$(head -c 64 "$f" | xxd | cut -c11-49 | tr -d ' \n'); }
+set_bytes
+byte() { printf '%s' "$h" | cut -c$(($1 * 2 + 1))-$(($1 * 2 + 2)); }
+le() { # OFFSET SIZE: a little-endian number
+    v=; i=$2
+    while [ "$i" -gt 0 ]; do i=$((i - 1)); v="$v$(byte $(($1 + i)))"; done
+    echo $((0x$v))
+}
+[ "$(byte 0)$(byte 1)$(byte 2)$(byte 3)" = 7f454c46 ] && [ "$(byte 8)$(byte 9)" = 4149 ] || die "$f: not an AppImage"
+[ "$(le 18 2)" = 62 ] || die "$f: made for another processor"
+# one copy for each version of the file
+key=$(printf '%s %s' "$f" "$(stat -c '%s %Y' "$f")" | sha256sum | cut -c1-24)
+dir="$C/$key"
+if [ ! -e "$dir/.ready" ]; then
+    mkdir -p "$C"; rm -rf "$dir"
+    echo "Unpacking $(basename "$f")..." >&2
+    if [ "$(byte 10)" = 02 ]; then
+        off=$(($(le 40 8) + $(le 58 2) * $(le 60 2)))
+        unsquashfs -no-progress -no-xattrs -o $off -d "$dir" "$f" > "$C/$key.log" 2>&1 || { rm -rf "$dir"; die "$f: cannot unpack it, see $C/$key.log"; }
+    else
+        command -v xorriso > /dev/null || die "old AppImages (type 1) need xorriso: sudo tpkg install xorriso"
+        xorriso -osirrox on -indev "$f" -extract / "$dir" > "$C/$key.log" 2>&1 || { rm -rf "$dir"; die "$f: cannot unpack it, see $C/$key.log"; }
+    fi
+    rm -f "$C/$key.log"
+    : > "$dir/.ready"
+fi
+[ -x "$dir/AppRun" ] || die "$f: there is no AppRun in it"
+export APPIMAGE="$f" APPDIR="$dir" ARGV0="$f" OWD="$(pwd)"
+exec glibc-run "$dir/AppRun" "$@"

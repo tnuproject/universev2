@@ -71,6 +71,20 @@ def dep_name(d):
 # libudev-zero implements the same ABI straight from sysfs.
 REPLACE = {"eudev-libs": "libudev-zero"}
 
+# Parts Alpine splits off and installs by itself where their conditions hold
+# (install_if), which tpkg does not have: plain dependencies here.
+PARTS = {
+    "kitty": ["kitty-wayland", "kitty-x11"],
+    "sway": ["swaybar", "swaynag", "sway-wallpapers", "sway-portalsconf"],
+    "dbus": ["dbus-daemon-launch-helper"],
+    "git": ["git-init-template"],
+    "inkscape": ["inkscape-icon-theme-hicolor", "inkscape-minwaita"],
+    "enchant2-libs": ["enchant2-hunspell"],
+    "libcanberra": ["libcanberra-pulse"],
+    "qt6-qtmultimedia": ["qt6-qtmultimedia-ffmpeg"],
+    "xdg-desktop-portal": ["xdg-document-portal"],
+}
+
 def resolve_one(d, pkgs, prov):
     n = _resolve(d, pkgs, prov)
     return REPLACE.get(n, n)
@@ -132,12 +146,12 @@ def closure(names, pkgs, prov, skip=()):
         if n is None: raise SystemExit(f"alpine: cannot resolve '{d}'")
         if n in seen or n in skip: continue
         seen.add(n); out.append(n)
-        todo += pkgs[n].depends
+        todo += pkgs[n].depends + PARTS.get(n, [])
     return out
 
 def direct_deps(name, pkgs, prov):
     res = []
-    for d in pkgs[name].depends:
+    for d in pkgs[name].depends + PARTS.get(name, []):
         if d.startswith("!"): continue
         n = resolve_one(d, pkgs, prov)
         if n and n != name and n not in res: res.append(n)

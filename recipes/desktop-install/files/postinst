@@ -1,0 +1,6 @@
+grep -q '^greetd:' /etc/group || echo 'greetd:x:144:' >> /etc/group
+grep -q '^greetd:' /etc/passwd || echo 'greetd:x:144:144:greetd:/var/lib/greetd:/bin/false' >> /etc/passwd
+grep -q '^greetd:' /etc/shadow || echo 'greetd:!:0:0:99999:7:::' >> /etc/shadow
+mkdir -p /var/lib/greetd /var/cache/tuigreet
+chown greetd /var/lib/greetd /var/cache/tuigreet
+test -e /etc/greetd/freetnu.toml || cp /usr/share/desktop-install/greetd.toml /etc/greetd/freetnu.toml

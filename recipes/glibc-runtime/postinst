@@ -1,0 +1,6 @@
+# caches Ubuntu's install scripts would make
+R=/usr/lib/glibc-runtime/usr
+bwrap --bind $R /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --dev /dev --tmpfs /tmp /usr/bin/bash -c '
+glib-compile-schemas /usr/share/glib-2.0/schemas
+/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/gdk-pixbuf-query-loaders --update-cache
+' 2>/dev/null || echo "glibc-runtime: the caches were not made (pictures in GTK programs may be missing)"

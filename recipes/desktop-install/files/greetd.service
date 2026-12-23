@@ -1,0 +1,6 @@
+[Service]
+Description=Login screen (greetd)
+Type=simple
+Restart=on-failure
+Exec=/bin/tsh /etc/bootd/scripts/greetd.sh
+Enabled=no

@@ -685,6 +685,21 @@ Size: 13127
 SHA256: bf59ce8549c773928f91a7bb15c747fc08a550f84ce84532664907e735104872
 Filename: stable-x86_64/acl-libs_2.3.2-r1_x86_64.tpkg
 
+Package: acpi
+Version: 1.7-r7
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: ACPI client for battery, power, and thermal readings
+Homepage: https://sourceforge.net/projects/acpiclient/files/acpiclient/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/acpi
+Installed-Size: 24
+Size: 7832
+SHA256: 71397ebb07994de48f86c1db187ef859a57631783462bcf9caf6b1401c38a127
+Filename: stable-x86_64-2/acpi_1.7-r7_x86_64.tpkg
+
 Package: ada-libs
 Version: 2.9.2-r1
 Type: legacy
@@ -699,6 +714,36 @@ Installed-Size: 479
 Size: 169742
 SHA256: eaa9ed1ba5d9e87c746dccf2edaef0c09f783fafd898f626c4f4a6d4a81e8583
 Filename: stable-x86_64/ada-libs_2.9.2-r1_x86_64.tpkg
+
+Package: adwaita-icon-theme
+Version: 47.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: librsvg
+Description: Adwaita icon theme
+Homepage: https://gitlab.gnome.org/GNOME/adwaita-icon-theme
+License: LGPL-3.0-or-later OR CC-BY-SA-3.0
+Origin: alpine/v3.21/community/adwaita-icon-theme
+Installed-Size: 11461
+Size: 1164055
+SHA256: 46df5472826d94e4685a7b08bb369ca01eee31552656aaaa53e4768e2f310a4c
+Filename: stable-x86_64-2/adwaita-icon-theme_47.0-r0_x86_64.tpkg
+
+Package: alacritty
+Version: 0.14.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: ncurses-terminfo-base, wayland-libs-egl, libxi, libxcursor, libxkbcommon-x11, musl, fontconfig, freetype, libgcc
+Description: cross-platform, GPU-accelerated terminal emulator
+Homepage: https://github.com/alacritty/alacritty
+License: Apache-2.0
+Origin: alpine/v3.21/community/alacritty
+Installed-Size: 4796
+Size: 2134279
+SHA256: 93ad91a07de7ba0eafad084082ef2b0c518bf75985d351bd4a22a057d4b4737c
+Filename: stable-x86_64-2/alacritty_0.14.0-r0_x86_64.tpkg
 
 Package: alsa-lib
 Version: 1.2.12-r0
@@ -832,6 +877,20 @@ Size: 61659
 SHA256: 972923961b92f38410b6f37e45105f0edde0ac3451bc972bcd4512f1918a6389
 Filename: stable-x86_64/apache2-utils_2.4.71-r0_x86_64.tpkg
 
+Package: appimage
+Version: 1.0.0-r0
+Type: legacy
+Architecture: all
+Section: utils
+Depends: squashfs-tools, glibc-runtime
+License: BSD-2-Clause
+Homepage: https://github.com/tnuproject/universev2
+Description: Runs AppImage programs (double click, or ./NAME.AppImage)
+Installed-Size: 3
+Size: 1752
+SHA256: fbdc01f12dc1ffe5c709d41741a590cb38bdd9c141379cfbc280de686eaadc17
+Filename: stable-x86_64-2/appimage_1.0.0-r0_x86_64.tpkg
+
 Package: appstream
 Version: 1.0.3-r1
 Type: legacy
@@ -892,6 +951,21 @@ Size: 78291
 SHA256: fc93a7daeda3edfceede593c71bb4eac3ac42ee419489d0ec7a0d234418a40ff
 Filename: stable-x86_64/apr-util_1.6.4-r0_x86_64.tpkg
 
+Package: aquamarine
+Version: 0.4.4-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: mesa-egl, mesa-gl, musl, libdisplay-info, libdrm, mesa-gbm, libgcc, hyprutils, libinput-libs, libseat, libstdc++, libudev-zero, wayland-libs-client
+Description: Aquamarine is a very light linux rendering backend library
+Homepage: https://github.com/hyprwm/aquamarine
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/aquamarine
+Installed-Size: 1376
+Size: 470584
+SHA256: 4ff543d14a3c8fb3535c2d428648d25b6e1fdf3be0b25b22ca5b24961728ddbb
+Filename: stable-x86_64-2/aquamarine_0.4.4-r1_x86_64.tpkg
+
 Package: argon2-libs
 Version: 20190702-r5
 Type: legacy
@@ -906,6 +980,21 @@ Installed-Size: 38
 Size: 18776
 SHA256: 7877fadee9bdab055d4e048f14030f217773e51fcd0e97bb1bc85ff50bd27650
 Filename: stable-x86_64/argon2-libs_20190702-r5_x86_64.tpkg
+
+Package: aria2
+Version: 1.37.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: ca-certificates, musl, c-ares, libexpat, libgcc, gmp, gnutls, nettle, sqlite-libs, libstdc++, zlib
+Description: Download utility for HTTP(S), (S)FTP, Bittorrent, and Metalink
+Homepage: https://aria2.github.io/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/aria2
+Installed-Size: 2055
+Size: 908931
+SHA256: 1e77e03fe169aa1fb820c788a2038d5dd303d0e02c4a13bce50747929dbad4a0
+Filename: stable-x86_64-2/aria2_1.37.0-r0_x86_64.tpkg
 
 Package: ark
 Version: 24.08.3-r0
@@ -1101,6 +1190,36 @@ Installed-Size: 1244
 Size: 444857
 SHA256: fb3e82d9eb8f6051ef3cfe5423912e6aa87749facad4808236b5fb392031b2b2
 Filename: stable-x86_64/bash_5.2.37-r0_x86_64.tpkg
+
+Package: basu
+Version: 0.2.1-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl
+Description: The sd-bus library, extracted from systemd
+Homepage: https://sr.ht/~emersion/basu/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/basu
+Installed-Size: 459
+Size: 209716
+SHA256: 5899cb62569a9dcd9e1dbd961c97669ec40455931577e2ec02cc4029e08474f3
+Filename: stable-x86_64-2/basu_0.2.1-r2_x86_64.tpkg
+
+Package: bat
+Version: 0.24.0-r3
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: less, musl, libgcc, libgit2, oniguruma
+Description: cat(1) clone with wings
+Homepage: https://github.com/sharkdp/bat
+License: Apache-2.0
+Origin: alpine/v3.21/community/bat
+Installed-Size: 3189
+Size: 1960726
+SHA256: 02028f778fe4a2c6de4b795997af2173fda67fa6c498c7201b76ca772c63404a
+Filename: stable-x86_64-2/bat_0.24.0-r3_x86_64.tpkg
 
 Package: bc
 Version: 1.07.1-r5
@@ -1384,6 +1503,36 @@ Size: 629479
 SHA256: 593dd4cea078df053a25f0fcad972974adb0decac5542421660c5469862fa7a4
 Filename: stable-x86_64-2/bsd-firmware_20261216_x86_64.tpkg
 
+Package: bspwm
+Version: 0.9.10-r4
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, xcb-util-wm, xcb-util-keysyms, libxcb, xcb-util
+Description: Tiling window manager based on binary space partitioning
+Homepage: https://github.com/baskerville/bspwm
+License: BSD-2-Clause
+Origin: alpine/v3.21/community/bspwm
+Installed-Size: 164
+Size: 74832
+SHA256: b88ea4e91665a9ccdff070cffe1f35cf3af7e50bea786b6d1011134683452682
+Filename: stable-x86_64-2/bspwm_0.9.10-r4_x86_64.tpkg
+
+Package: btop
+Version: 1.4.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libgcc, libstdc++
+Description: Resource monitor
+Homepage: https://github.com/aristocratos/btop
+License: Apache-2.0
+Origin: alpine/v3.21/community/btop
+Installed-Size: 1526
+Size: 644924
+SHA256: 1d946eef5b535e21316585c018fe2049a1415607e63cb7f97633222f2abc45c0
+Filename: stable-x86_64-2/btop_1.4.0-r0_x86_64.tpkg
+
 Package: bubblewrap
 Version: 0.12.0-r0
 Type: legacy
@@ -1413,6 +1562,21 @@ Installed-Size: 75
 Size: 29467
 SHA256: 5ffd745c79c5ba058c447512f263f5b97952f075d872e6322fd38f5ad12d0fa4
 Filename: stable-x86_64/busctl_252.24-r0_x86_64.tpkg
+
+Package: bzip2
+Version: 1.0.8-r6
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: A high-quality data compression program
+Homepage: https://sourceware.org/bzip2/
+License: bzip2-1.0.6
+Origin: alpine/v3.21/main/bzip2
+Installed-Size: 311
+Size: 134808
+SHA256: cfa7367875a90149867cf5ba795e8891eb8ab66b97d2ac3c2834b5d0ab12776a
+Filename: stable-x86_64-2/bzip2_1.0.8-r6_x86_64.tpkg
 
 Package: c-ares
 Version: 1.34.9-r0
@@ -1533,6 +1697,21 @@ Size: 41381
 SHA256: dd8b7632fb512b5f95b1e6d6497818d521019878861382187587a5e3c85074ab
 Filename: stable-x86_64-2/cairomm1.14_1.14.5-r0_x86_64.tpkg
 
+Package: cairomm1.16
+Version: 1.16.2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, cairo, libgcc, libsigc++3, libstdc++
+Description: C++ bindings to Cairo vector graphics library
+Homepage: https://www.cairographics.org
+License: LGPL-2.0-or-later AND MPL-1.1
+Origin: alpine/v3.21/community/cairomm1.16
+Installed-Size: 154
+Size: 43484
+SHA256: d7350f392641f6aa2a09192d2fa72860979fe74b5b502e19a15d646c822d9178
+Filename: stable-x86_64-2/cairomm1.16_1.16.2-r1_x86_64.tpkg
+
 Package: calamares
 Version: 3.4.3-r3
 Type: legacy
@@ -1636,6 +1815,21 @@ Installed-Size: 30
 Size: 11820
 SHA256: 094786db656ebeef3baddd4fe7d88a83fbc672666e8e18f17f9fdf6eaec723be
 Filename: stable-x86_64/cjson_1.7.19-r0_x86_64.tpkg
+
+Package: clang19
+Version: 19.1.4-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: clang19-headers, clang19-libs, fortify-headers, gcc, libstdc++-dev, llvm19-linker-tools, musl-dev, llvm19-libs, musl, libgcc, libstdc++
+Description: C language family front-end for LLVM
+Homepage: https://llvm.org/
+License: Apache-2.0 WITH LLVM-exception
+Origin: alpine/v3.21/main/clang19
+Installed-Size: 1487
+Size: 632523
+SHA256: 3506727f3ddd1ae2b0c46b52947240bd82913cd2e7b85e6cf79923d7ab5b935c
+Filename: stable-x86_64-2/clang19_19.1.4-r0_x86_64.tpkg
 
 Package: clang19-headers
 Version: 19.1.4-r0
@@ -1741,6 +1935,20 @@ Size: 21520444
 SHA256: 5ba2ea24a20e49a21d26d5a1bce130d0eaf2febe9d7c6b0fdfa6c48dcc9dc5c7
 Filename: stable-x86_64/cmake_3.31.1-r0_x86_64.tpkg
 
+Package: cmake-vim
+Version: 3.31.1-r0
+Type: legacy
+Architecture: x86_64
+Section: devel
+Description: Cross-platform, open-source make system (vim files)
+Homepage: https://www.cmake.org/
+License: BSD-3-Clause
+Origin: alpine/v3.21/main/cmake
+Installed-Size: 165
+Size: 25661
+SHA256: 9714e27dc18426eab4b57dce24e0850d1dcfc4fde2c98b2ef866afdd976355ce
+Filename: stable-x86_64-2/cmake-vim_3.31.1-r0_x86_64.tpkg
+
 Package: cmatrix
 Version: 2.0-r2
 Type: legacy
@@ -1755,6 +1963,20 @@ Installed-Size: 22
 Size: 7308
 SHA256: 609d5c7837d84df692cd07e4b5458044069217e7f0e36d4acb2a1c3c17b638a2
 Filename: stable-x86_64/cmatrix_2.0-r2_x86_64.tpkg
+
+Package: code
+Version: 1.143.17232-r0
+Type: legacy
+Architecture: x86_64
+Section: editors
+Depends: glibc-runtime
+License: MIT
+Homepage: https://vscodium.com
+Description: Visual Studio Code, the free build (VSCodium)
+Installed-Size: 617730
+Size: 214913894
+SHA256: acaacb45aeee74056f72d8c6e4f42aef3b7099a2d0a65e40d368704b6bdd0a4f
+Filename: stable-x86_64-2/code_1.143.17232-r0_x86_64.tpkg
 
 Package: composer
 Version: 2.8.9-r0
@@ -1771,16 +1993,46 @@ Size: 750860
 SHA256: 9b12cf2aaea16c9c9335d23b7dd1fbb9e003f0ff77c4c7cf47dbe63e0b3ec6ac
 Filename: stable-x86_64/composer_2.8.9-r0_x86_64.tpkg
 
+Package: confuse
+Version: 3.3-r4
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: C library for parsing configuration files
+Homepage: https://github.com/libconfuse/libconfuse
+License: ISC
+Origin: alpine/v3.21/main/confuse
+Installed-Size: 46
+Size: 21294
+SHA256: a154275b8bbe31f6828ee6674eab54657acf074d5efdd4f8d1cba8e5036388c6
+Filename: stable-x86_64-2/confuse_3.3-r4_x86_64.tpkg
+
 Package: cowsay
 Version: 3.8.0
 Type: legacy
 Architecture: x86_64
 Section: games
 Description: Configurable talking cow
-Installed-Size: 25
-Size: 11328
-SHA256: 76fa797f13c1e735b38f731815d63710e752008b759367b7b8645fd7c5a650e3
+Installed-Size: 33
+Size: 13392
+SHA256: d0ad94de48ae536bdfec4b538ec7b206234c3a25ee8eefa62b5acc24872a7ad6
 Filename: stable-x86_64/cowsay_3.8.0_x86_64.tpkg
+
+Package: cpio
+Version: 2.15-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl
+Description: tool to copy files into or out of a cpio or tar archive
+Homepage: https://www.gnu.org/software/cpio
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/community/cpio
+Installed-Size: 134
+Size: 66361
+SHA256: f87a3260b6b4c386a516087a612daa5b41b080e2deaf6c4e33f9c908e7f3a297
+Filename: stable-x86_64-2/cpio_2.15-r0_x86_64.tpkg
 
 Package: cronie
 Version: 1.7.2-r0
@@ -1887,6 +2139,21 @@ Size: 110321
 SHA256: b885a79a7fe8352f703e8295e560d84c20cccdc93b2c48a3bb83ea0ff8386b14
 Filename: stable-x86_64/dbus_1.14.10-r4_x86_64.tpkg
 
+Package: dbus-daemon-launch-helper
+Version: 1.14.10-r4
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, dbus-libs, libexpat
+Description: DBus SUID launch helper for autospawning
+Homepage: https://www.freedesktop.org/Software/dbus
+License: AFL-2.1 OR GPL-2.0-or-later
+Origin: alpine/v3.21/main/dbus
+Installed-Size: 30
+Size: 10277
+SHA256: d474e811d2691fe9b54aca0d6e2d198c7d044fc0fc42d5667d9c28a57c4d9e97
+Filename: stable-x86_64-2/dbus-daemon-launch-helper_1.14.10-r4_x86_64.tpkg
+
 Package: dbus-libs
 Version: 1.14.10-r4
 Type: legacy
@@ -1931,6 +2198,147 @@ Installed-Size: 212
 Size: 84520
 SHA256: 96b91341c79b09fe80680837d3ffce631942f79855edd1d9053468aced388778
 Filename: stable-x86_64/dconf_0.40.0-r5_x86_64.tpkg
+
+Package: ddrescue
+Version: 1.28-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libgcc, libstdc++
+Description: Data recovery tool for block devices with errors
+Homepage: https://www.gnu.org/s/ddrescue/ddrescue.html
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/community/ddrescue
+Installed-Size: 183
+Size: 85517
+SHA256: b7210b89e3e0421a2a4835634d88f8ec7faa9bcce4837bf7396ad5db8af89635
+Filename: stable-x86_64-2/ddrescue_1.28-r0_x86_64.tpkg
+
+Package: desktop-bspwm
+Version: 1.0.0-r0
+Type: legacy
+Architecture: all
+Section: admin
+Depends: desktop-session, dbus, dbus-x11, font-dejavu, font-jetbrains-mono-nerd, font-awesome, adwaita-icon-theme, shared-mime-info, mesa-dri-gallium, mesa-egl, mesa-gbm, xdg-desktop-portal-gtk, pipewire, wireplumber, pipewire-pulse, pavucontrol, bspwm, sxhkd, polybar, rofi, picom, dunst, alacritty, xorg-server, xinit, xf86-video-fbdev, xf86-input-evdev, xf86-input-libinput, xterm, feh, xsetroot
+License: BSD-2-Clause
+Homepage: https://github.com/tnuproject/universev2
+Description: bspwm desktop: Window manager for X11 that keeps windows as the leaves of a tree
+Installed-Size: 1
+Size: 694
+SHA256: 71ee9efbc8c69754c8061f8ebabe5322f7eb62b4b22c44b033826cc7dbef306a
+Filename: stable-x86_64-2/desktop-bspwm_1.0.0-r0_x86_64.tpkg
+
+Package: desktop-file-utils
+Version: 0.28-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dash-binsh, musl, glib, libintl
+Description: Command line utilities for working with desktop entries
+Homepage: https://www.freedesktop.org/wiki/Software/desktop-file-utils
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/desktop-file-utils
+Installed-Size: 159
+Size: 48399
+SHA256: 9f383e5ba43207fcdc4a48018c6effdd9110c822c040bfa1e41d5ffc4d0e6160
+Filename: stable-x86_64-2/desktop-file-utils_0.28-r0_x86_64.tpkg
+
+Package: desktop-hyprland
+Version: 1.0.0-r0
+Type: legacy
+Architecture: all
+Section: admin
+Depends: desktop-session, dbus, dbus-x11, font-dejavu, font-jetbrains-mono-nerd, font-awesome, adwaita-icon-theme, shared-mime-info, mesa-dri-gallium, mesa-egl, mesa-gbm, xdg-desktop-portal-gtk, pipewire, wireplumber, pipewire-pulse, pavucontrol, hyprland, hyprland-wallpapers, waybar, wofi, kitty, mako, swww, xwayland, wl-clipboard, grim, slurp, foot
+License: BSD-2-Clause
+Homepage: https://github.com/tnuproject/universev2
+Description: Hyprland desktop: Tiling Wayland compositor with animations; Super+Q opens a terminal
+Installed-Size: 1
+Size: 678
+SHA256: 68bcdb37dbaff48a075440ee61154d29fdba81f2cfa6b462187a5a33ab54f241
+Filename: stable-x86_64-2/desktop-hyprland_1.0.0-r0_x86_64.tpkg
+
+Package: desktop-i3
+Version: 1.0.0-r0
+Type: legacy
+Architecture: all
+Section: admin
+Depends: desktop-session, dbus, dbus-x11, font-dejavu, font-jetbrains-mono-nerd, font-awesome, adwaita-icon-theme, shared-mime-info, mesa-dri-gallium, mesa-egl, mesa-gbm, xdg-desktop-portal-gtk, pipewire, wireplumber, pipewire-pulse, pavucontrol, i3wm, i3status, dmenu, dunst, alacritty, xorg-server, xinit, xf86-video-fbdev, xf86-input-evdev, xf86-input-libinput, xterm, feh, xsetroot
+License: BSD-2-Clause
+Homepage: https://github.com/tnuproject/universev2
+Description: i3 desktop: Tiling window manager for X11
+Installed-Size: 1
+Size: 659
+SHA256: e7b4c4ed603555be286c1d1778a444132a4e3747c922d9074f389d948d440a83
+Filename: stable-x86_64-2/desktop-i3_1.0.0-r0_x86_64.tpkg
+
+Package: desktop-install
+Version: 1.0.0-r0
+Type: legacy
+Architecture: all
+Section: admin
+License: BSD-2-Clause
+Homepage: https://github.com/tnuproject/universev2
+Description: Guided installation and removal of desktop environments (KDE Plasma, Hyprland, Sway, i3, bspwm, Xfce, LXQt)
+Installed-Size: 6
+Size: 2703
+SHA256: 0d66d1c672cec6223cde02f16907590308ccaa415389f5543d31116126c16704
+Filename: stable-x86_64-2/desktop-install_1.0.0-r0_x86_64.tpkg
+
+Package: desktop-lxqt
+Version: 1.0.0-r0
+Type: legacy
+Architecture: all
+Section: admin
+Depends: desktop-session, dbus, dbus-x11, font-dejavu, font-jetbrains-mono-nerd, font-awesome, adwaita-icon-theme, shared-mime-info, mesa-dri-gallium, mesa-egl, mesa-gbm, xdg-desktop-portal-gtk, pipewire, wireplumber, pipewire-pulse, pavucontrol, lxqt-desktop, openbox, qterminal, pcmanfm-qt, papirus-icon-theme, xorg-server, xinit, xf86-video-fbdev, xf86-input-evdev, xf86-input-libinput, xterm, feh, xsetroot
+License: BSD-2-Clause
+Homepage: https://github.com/tnuproject/universev2
+Description: LXQt desktop: Light Qt desktop
+Installed-Size: 1
+Size: 668
+SHA256: 47a022334e6d1772976453fbe31d98a4f525a9e9ce1a55b2c83315d4702230c6
+Filename: stable-x86_64-2/desktop-lxqt_1.0.0-r0_x86_64.tpkg
+
+Package: desktop-session
+Version: 1.0.0-r0
+Type: legacy
+Architecture: all
+Section: admin
+Depends: greetd, greetd-tuigreet, dbus
+License: BSD-2-Clause
+Homepage: https://github.com/tnuproject/universev2
+Description: Login screen and session start for the desktops of desktop-install
+Installed-Size: 270
+Size: 262544
+SHA256: 3b332a4f1f6a8ec4c4a1d5d4ead6d191a3fd4adf167f44892a7ba51fd05f25a0
+Filename: stable-x86_64-2/desktop-session_1.0.0-r0_x86_64.tpkg
+
+Package: desktop-sway
+Version: 1.0.0-r0
+Type: legacy
+Architecture: all
+Section: admin
+Depends: desktop-session, dbus, dbus-x11, font-dejavu, font-jetbrains-mono-nerd, font-awesome, adwaita-icon-theme, shared-mime-info, mesa-dri-gallium, mesa-egl, mesa-gbm, xdg-desktop-portal-gtk, pipewire, wireplumber, pipewire-pulse, pavucontrol, sway, swaybg, swaynag, swaylock, swayidle, waybar, wofi, mako, xdg-desktop-portal-wlr, xwayland, wl-clipboard, grim, slurp, foot
+License: BSD-2-Clause
+Homepage: https://github.com/tnuproject/universev2
+Description: Sway desktop: Tiling Wayland compositor that reads i3's configuration
+Installed-Size: 1
+Size: 664
+SHA256: 30e2e958e63898c4e356947f12e5dd313304ff5a9f6b6b9b751e0948ceb4e09f
+Filename: stable-x86_64-2/desktop-sway_1.0.0-r0_x86_64.tpkg
+
+Package: desktop-xfce
+Version: 1.0.0-r0
+Type: legacy
+Architecture: all
+Section: admin
+Depends: desktop-session, dbus, dbus-x11, font-dejavu, font-jetbrains-mono-nerd, font-awesome, adwaita-icon-theme, shared-mime-info, mesa-dri-gallium, mesa-egl, mesa-gbm, xdg-desktop-portal-gtk, pipewire, wireplumber, pipewire-pulse, pavucontrol, xfce4, xfce4-terminal, xfce4-notifyd, xfce4-pulseaudio-plugin, xfce4-whiskermenu-plugin, xfce4-screenshooter, xfce4-taskmanager, thunar-archive-plugin, thunar-volman, mousepad, ristretto, papirus-icon-theme, xorg-server, xinit, xf86-video-fbdev, xf86-input-evdev, xf86-input-libinput, xterm, feh, xsetroot
+License: BSD-2-Clause
+Homepage: https://github.com/tnuproject/universev2
+Description: Xfce desktop: Light classic desktop with a panel and a menu
+Installed-Size: 1
+Size: 746
+SHA256: 00cf0bca11a578e04c6d4b7ada75c951c7c7ad303b3fe7d3c296a3a438ef8008
+Filename: stable-x86_64-2/desktop-xfce_1.0.0-r0_x86_64.tpkg
 
 Package: device-mapper-libs
 Version: 2.03.29-r1
@@ -2036,6 +2444,21 @@ Size: 10834
 SHA256: f6efdf2e50a0f4896ec27f5a4020e47a58a79b71b7d8a9b9daa8c0cd9c29dc5c
 Filename: stable-x86_64/dnsmasq-common_2.90-r3_x86_64.tpkg
 
+Package: dnsmasq-dnssec-dbus
+Version: 2.90-r3
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: dnsmasq-common, dash-binsh, musl, dbus-libs, gmp, nettle
+Description: A lightweight DNS, DHCP, RA, TFTP and PXE server with DNSSEC and D-Bus support
+Homepage: https://www.thekelleys.org.uk/dnsmasq/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/dnsmasq
+Installed-Size: 358
+Size: 190648
+SHA256: 088e6593888acc3663100ff431c6a1d4163cd6e883d7a10f40b7800e800d851d
+Filename: stable-x86_64-2/dnsmasq-dnssec-dbus_2.90-r3_x86_64.tpkg
+
 Package: dnssec-root
 Version: 20190225-r2
 Type: legacy
@@ -2140,6 +2563,21 @@ Size: 242698
 SHA256: 9386c0d56070b14d12118a7ce6739548566fc8c2dc5875ceb2a2e23c0e5bf7d3
 Filename: stable-x86_64/doomgeneric_0.1.0_gite257a09_x86_64.tpkg
 
+Package: dosfstools
+Version: 4.2-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: DOS filesystem utilities
+Homepage: https://github.com/dosfstools/dosfstools
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/main/dosfstools
+Installed-Size: 163
+Size: 69799
+SHA256: baaae8f8f8cbfa79d16331fbcdcbf065149f12cc82881e2e1995ad87f22844b2
+Filename: stable-x86_64-2/dosfstools_4.2-r2_x86_64.tpkg
+
 Package: double-conversion
 Version: 3.3.0-r0
 Type: legacy
@@ -2170,6 +2608,51 @@ Size: 302756
 SHA256: 7e402ebd3f950fc51599807740578e907d0a7835f1f7f670647c2d68333fab70
 Filename: stable-x86_64/duktape_2.7.0-r1_x86_64.tpkg
 
+Package: dunst
+Version: 1.11.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dunstify, libx11, libxext, libxinerama, libxrandr, libxscrnsaver, musl, cairo, gdk-pixbuf, glib, pango, wayland-libs-client, wayland-libs-cursor
+Description: Customizable and lightweight notification-daemon
+Homepage: https://dunst-project.org/
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/dunst
+Installed-Size: 194
+Size: 79391
+SHA256: b15f52144120461b7b042389384bf2b9239ca4c9297ad87225fd13fe75f58034
+Filename: stable-x86_64-2/dunst_1.11.0-r0_x86_64.tpkg
+
+Package: dunstify
+Version: 1.11.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, gdk-pixbuf, glib, libnotify
+Description: notify-send compatible command with additional features
+Homepage: https://dunst-project.org/
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/dunst
+Installed-Size: 19
+Size: 5204
+SHA256: dbcf8ee393d321668bc18185e04fa830fdc9e0c762b0e4793a032e227b51bf6b
+Filename: stable-x86_64-2/dunstify_1.11.0-r0_x86_64.tpkg
+
+Package: e2fsprogs
+Version: 1.47.1-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: libblkid, musl, libcom_err, e2fsprogs-libs, libuuid
+Description: Standard Ext2/3/4 filesystem utilities
+Homepage: https://e2fsprogs.sourceforge.net/
+License: GPL-2.0-or-later AND LGPL-2.0-or-later AND BSD-3-Clause AND MIT
+Origin: alpine/v3.21/main/e2fsprogs
+Installed-Size: 388
+Size: 178966
+SHA256: 7a4bdc92a51b6cf5b8a9951d77b575baf26b77b09f165900092a91da13543811
+Filename: stable-x86_64-2/e2fsprogs_1.47.1-r1_x86_64.tpkg
+
 Package: e2fsprogs-libs
 Version: 1.47.1-r1
 Type: legacy
@@ -2199,6 +2682,21 @@ Installed-Size: 66
 Size: 22336
 SHA256: 8a8286d3df0c809df70708ed0a397fbc361b2f66a380cf071ffc970b48403dd9
 Filename: stable-x86_64-2/ebook-tools_0.2.2-r5_x86_64.tpkg
+
+Package: ed
+Version: 1.20.2-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: Line-oriented text editor used to create, display, modify and otherwise manipulate text files
+Homepage: https://www.gnu.org/software/ed/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/ed
+Installed-Size: 47
+Size: 23728
+SHA256: 679018b0d0ef49bc6d1fbe6d02f2a704a0238555321b2120283588720159baec
+Filename: stable-x86_64-2/ed_1.20.2-r0_x86_64.tpkg
 
 Package: elisa
 Version: 24.08.3-r0
@@ -2245,6 +2743,35 @@ Size: 488822
 SHA256: e2fff3f6504fb96b512c1f980a98652ce1d4f5e9af347e1efd08fb5109d01a25
 Filename: stable-x86_64/elogind-common_252.24-r0_x86_64.tpkg
 
+Package: enchant2-data
+Version: 2.8.2-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Description: wrapper library for generic spell checking (v2)
+Homepage: https://abiword.github.io/enchant/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/enchant2
+Installed-Size: 1
+Size: 527
+SHA256: 631f3815e90aafd24a6d8710ed430ef2b02978e37f29e68c025b2a12e8b72a94
+Filename: stable-x86_64-2/enchant2-data_2.8.2-r0_x86_64.tpkg
+
+Package: enchant2-hunspell
+Version: 2.8.2-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: enchant2-data, musl, enchant2-libs, libgcc, glib, libhunspell, libstdc++
+Description: wrapper library for generic spell checking (v2)
+Homepage: https://abiword.github.io/enchant/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/enchant2
+Installed-Size: 26
+Size: 9828
+SHA256: 8c82c27519ffcf600cb09b8d78eb3b43f66655f0b735555929bb6cd925cc205e
+Filename: stable-x86_64-2/enchant2-hunspell_2.8.2-r0_x86_64.tpkg
+
 Package: enchant2-libs
 Version: 2.8.2-r0
 Type: legacy
@@ -2289,6 +2816,21 @@ Size: 25256
 SHA256: 5220f59f66ca1f3cc9b7fff287de086345235eaf6c039e410cee94c7514038a5
 Filename: stable-x86_64/eudev-libs_3.2.14-r5_x86_64.tpkg
 
+Package: exfatprogs
+Version: 1.2.6-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl
+Description: exfat filesystem userspace tools, mkfs and fsck
+Homepage: https://github.com/exfatprogs/exfatprogs
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/exfatprogs
+Installed-Size: 218
+Size: 106993
+SHA256: 38e771b594f7128e13ca10d7e4e03ea26e44c5934e6878ac0c8e6637c18eb743
+Filename: stable-x86_64-2/exfatprogs_1.2.6-r0_x86_64.tpkg
+
 Package: exiv2
 Version: 0.28.3-r0
 Type: legacy
@@ -2303,6 +2845,36 @@ Installed-Size: 2419
 Size: 864386
 SHA256: f842b3f99bec030cbecbceaab449f3080c195488a41179714cdd7bcdb5471811
 Filename: stable-x86_64/exiv2_0.28.3-r0_x86_64.tpkg
+
+Package: exo
+Version: 4.18.0-r3
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: hicolor-icon-theme, musl, cairo, exo-libs, gtk+3.0, gdk-pixbuf, glib, libxfce4ui, libxfce4util
+Description: Extensions to Xfce by os-cillation
+Homepage: https://docs.xfce.org/xfce/exo/start
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/exo
+Installed-Size: 89
+Size: 30018
+SHA256: 8cb2fd30a38a866c222b3910699f0adf5c5a0b96c1a450f01e2707d41fd5831e
+Filename: stable-x86_64-2/exo_4.18.0-r3_x86_64.tpkg
+
+Package: exo-libs
+Version: 4.18.0-r3
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: libatk-1.0, musl, cairo, gtk+3.0, gdk-pixbuf, glib, libintl, libxfce4util
+Description: Extensions to Xfce by os-cillation (libraries)
+Homepage: https://docs.xfce.org/xfce/exo/start
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/exo
+Installed-Size: 194
+Size: 76717
+SHA256: e95018357acb947b9351d33504b5a4274e78f09031053141a34fd192c2b5e413
+Filename: stable-x86_64-2/exo-libs_4.18.0-r3_x86_64.tpkg
 
 Package: faac
 Version: 1.30-r5
@@ -2364,6 +2936,21 @@ Size: 50186
 SHA256: a8adb8fbd9f3d4d359e010c994dfca05018dbf0bbde83d6f53e0af11c9d6b97e
 Filename: stable-x86_64/fcft_3.1.9-r0_x86_64.tpkg
 
+Package: fd
+Version: 10.2.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libgcc
+Description: Simple, fast, user-friendly alternative to find
+Homepage: https://github.com/sharkdp/fd
+License: MIT Apache-2.0
+Origin: alpine/v3.21/community/fd
+Installed-Size: 2321
+Size: 995661
+SHA256: a271994502ef225aa261638f10a40f7565432078666233a5bd7adebc0cbb07be
+Filename: stable-x86_64-2/fd_10.2.0-r0_x86_64.tpkg
+
 Package: fdk-aac
 Version: 2.0.2-r4
 Type: legacy
@@ -2378,6 +2965,21 @@ Installed-Size: 587
 Size: 330587
 SHA256: ccad875168fc47c4112f9b8f452c843ac2d404239ab29914283900d480b6f4d6
 Filename: stable-x86_64-2/fdk-aac_2.0.2-r4_x86_64.tpkg
+
+Package: feh
+Version: 3.10.3-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: imlib2, libx11, libxinerama, musl, libcurl, libmagic, libpng
+Description: Fast, lightweight image viewer which uses imlib2
+Homepage: https://feh.finalrewind.org
+License: MIT-feh
+Origin: alpine/v3.21/community/feh
+Installed-Size: 228
+Size: 113088
+SHA256: 735b1cf2dc8889bbe652955371517ce281c84a031791d7de210272e702a2e75b
+Filename: stable-x86_64-2/feh_3.10.3-r0_x86_64.tpkg
 
 Package: ffmpeg
 Version: 6.1.2-r1
@@ -2604,6 +3206,21 @@ Size: 180460
 SHA256: b419d99a47b2ce040e370f479085301a44fe8693dba4c028f69f967839f3c90e
 Filename: stable-x86_64/ffmpeg4-libswscale_4.4.5-r1_x86_64.tpkg
 
+Package: ffmpegthumbnailer
+Version: 2.2.2-r7
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: ffmpeg-libavcodec, ffmpeg-libavfilter, ffmpeg-libavformat, ffmpeg-libavutil, musl, libgcc, libjpeg-turbo, libpng, libstdc++
+Description: Lightweight video thumbnailer that can be used by file managers
+Homepage: https://github.com/dirkvdb/ffmpegthumbnailer
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/ffmpegthumbnailer
+Installed-Size: 262
+Size: 85381
+SHA256: 7ec2fb0ce18cb3c5f335346a37ffa55402921a608683f00420400cadb1b26365
+Filename: stable-x86_64-2/ffmpegthumbnailer_2.2.2-r7_x86_64.tpkg
+
 Package: fftw-double-libs
 Version: 3.3.10-r6
 Type: legacy
@@ -2724,6 +3341,21 @@ Size: 13769643
 SHA256: a47ab6dfee56d831acb89991145825f7dc0ac1b7052eb62b19bdeb9066631161
 Filename: stable-x86_64/flite_2.2-r3_x86_64.tpkg
 
+Package: fmt
+Version: 10.2.1-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libgcc, libstdc++
+Description: Open-source formatting library for C++
+Homepage: https://fmt.dev/latest/index.html
+License: MIT
+Origin: alpine/v3.21/main/fmt
+Installed-Size: 102
+Size: 48442
+SHA256: e4e17d656c5cc57b87312cc95b6de09364ffdb8c35c96d8ed5423f4c6fbb3e22
+Filename: stable-x86_64-2/fmt_10.2.1-r2_x86_64.tpkg
+
 Package: font-alias
 Version: 1.0.5-r0
 Type: legacy
@@ -2737,6 +3369,51 @@ Installed-Size: 16
 Size: 2587
 SHA256: 278a25fab7642a041c26762c770abb3677f28a5d99f97311e902c836e0ea7ae2
 Filename: stable-x86_64/font-alias_1.0.5-r0_x86_64.tpkg
+
+Package: font-awesome
+Version: 6.4.2-r1
+Type: legacy
+Architecture: x86_64
+Section: x11
+Depends: font-awesome-brands, font-awesome-free
+Description: Iconic font set
+Homepage: https://fontawesome.com
+License: OFL-1.1
+Origin: alpine/v3.21/community/font-awesome
+Installed-Size: 1
+Size: 322
+SHA256: 40d07d4add09ee79a7c0c56c2a24c2b903587b4cc4086f0f0e1765f8b9992970
+Filename: stable-x86_64-2/font-awesome_6.4.2-r1_x86_64.tpkg
+
+Package: font-awesome-brands
+Version: 6.4.2-r1
+Type: legacy
+Architecture: x86_64
+Section: x11
+Depends: fontconfig, font-awesome-free
+Description: The Font Awesome 6 Brands icons font (OTF)
+Homepage: https://fontawesome.com
+License: OFL-1.1
+Origin: alpine/v3.21/community/font-awesome
+Installed-Size: 523
+Size: 279461
+SHA256: 91bad18b3e71bbd0e6f896c3704c0a8111f368520b74e64bdb59128ef3878bc9
+Filename: stable-x86_64-2/font-awesome-brands_6.4.2-r1_x86_64.tpkg
+
+Package: font-awesome-free
+Version: 6.4.2-r1
+Type: legacy
+Architecture: x86_64
+Section: x11
+Depends: fontconfig
+Description: The Font Awesome 6 Free icons font (OTF)
+Homepage: https://fontawesome.com
+License: OFL-1.1
+Origin: alpine/v3.21/community/font-awesome
+Installed-Size: 1195
+Size: 420099
+SHA256: 1da0d96facb1b2229f4d48a81dc2643ed41015d18a33d5a8e40a6d3b21654153
+Filename: stable-x86_64-2/font-awesome-free_6.4.2-r1_x86_64.tpkg
 
 Package: font-cursor-misc
 Version: 1.0.4-r1
@@ -2782,6 +3459,21 @@ Installed-Size: 1236
 Size: 613174
 SHA256: 06dec6ba0c96e1356ef66c46b10d420eec0e0c50299104e73ffd3851446a22d4
 Filename: stable-x86_64/font-hack_3.003-r5_x86_64.tpkg
+
+Package: font-jetbrains-mono-nerd
+Version: 3.2.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: fontconfig
+Description: JetBrainsMono Nerd Font (modified JetBrains Mono Font)
+Homepage: https://nerdfonts.com
+License: MIT AND OFL-1.1 AND Apache-2.0
+Origin: alpine/v3.21/community/nerd-fonts
+Installed-Size: 209149
+Size: 117886020
+SHA256: 6ec2a6dbbe1cf29b9d6976d3791d9da173af9447e19dd567c937f1326305b293
+Filename: stable-x86_64-2/font-jetbrains-mono-nerd_3.2.1-r0_x86_64.tpkg
 
 Package: font-misc-misc
 Version: 1.1.3-r1
@@ -2901,6 +3593,20 @@ Size: 219151
 SHA256: 3a8a15bbf4cb9495e6b25b9e7a863088b45c5ef54ee6604ff61aca173d4f8d0b
 Filename: stable-x86_64/foot_1.19.0-r0_x86_64.tpkg
 
+Package: fortify-headers
+Version: 1.1-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Description: standalone fortify source implementation
+Homepage: http://git.2f30.org/fortify-headers/
+License: 0BSD
+Origin: alpine/v3.21/main/fortify-headers
+Installed-Size: 32
+Size: 5081
+SHA256: 34432426f66737d880c7258e63c6cf44cd65a63d21675a1354d51fb75415a5d1
+Filename: stable-x86_64-2/fortify-headers_1.1-r5_x86_64.tpkg
+
 Package: fortune
 Version: 2.0.1
 Type: legacy
@@ -2908,9 +3614,9 @@ Architecture: x86_64
 Section: games
 Depends: fortune-data
 Description: Print a random, hopefully interesting, adage
-Installed-Size: 33
-Size: 15416
-SHA256: 6d7c42ca30b39347a38f3d0cc1c129f0cd8a6fa2e59c1cb41667710ffaa17ec2
+Installed-Size: 37
+Size: 17717
+SHA256: aa922a2c3fd7f19a28cdb1309bb3702448bccfd157a32981607bad1b027428d6
 Filename: stable-x86_64/fortune_2.0.1_x86_64.tpkg
 
 Package: fortune-data
@@ -3027,6 +3733,65 @@ Size: 15913
 SHA256: 979ff947906e217aef11f1c214a86441aedd3b0d6cdca06ea9d2705d04ad0ba8
 Filename: stable-x86_64/fstrm_0.6.1-r4_x86_64.tpkg
 
+Package: fuse-common
+Version: 3.16.2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Description: Common files for fuse2 and fuse3
+Homepage: https://github.com/libfuse/libfuse
+License: GPL-2.0-only AND LGPL-2.1-only
+Origin: alpine/v3.21/main/fuse3
+Installed-Size: 1
+Size: 507
+SHA256: 001ecffda3c5aa896cc680dc5cb249a017a951faa30c01d53eaf85eb030d5147
+Filename: stable-x86_64-2/fuse-common_3.16.2-r1_x86_64.tpkg
+
+Package: fuse3
+Version: 3.16.2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: fuse-common, musl, fuse3-libs
+Description: Reference implementation of the Linux FUSE (Filesystem in Userspace) interface
+Homepage: https://github.com/libfuse/libfuse
+License: GPL-2.0-only AND LGPL-2.1-only
+Origin: alpine/v3.21/main/fuse3
+Installed-Size: 49
+Size: 16814
+SHA256: 75aa51f2552146ddcefe48a11dc9572bdae4b21763dffeb0cdfd9b96cd391080
+Filename: stable-x86_64-2/fuse3_3.16.2-r1_x86_64.tpkg
+
+Package: fuse3-libs
+Version: 3.16.2-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Reference implementation of the Linux FUSE (Filesystem in Userspace) interface (libraries)
+Homepage: https://github.com/libfuse/libfuse
+License: GPL-2.0-only AND LGPL-2.1-only
+Origin: alpine/v3.21/main/fuse3
+Installed-Size: 222
+Size: 66857
+SHA256: cc31a3f86c039fe798d61d3ad9312ea770dd9ef4e3741cc78d86b7f063b4e410
+Filename: stable-x86_64-2/fuse3-libs_3.16.2-r1_x86_64.tpkg
+
+Package: fzf
+Version: 0.56.3-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dash-binsh, musl
+Description: A command-line fuzzy finder
+Homepage: https://github.com/junegunn/fzf
+License: MIT
+Origin: alpine/v3.21/community/fzf
+Installed-Size: 4490
+Size: 1781391
+SHA256: 0e49c030648b5262b83590ff95ad065f61449efe430787acca7caba231d257ea
+Filename: stable-x86_64-2/fzf_0.56.3-r5_x86_64.tpkg
+
 Package: g++
 Version: 14.2.0-r4
 Type: legacy
@@ -3041,6 +3806,21 @@ Installed-Size: 42425
 Size: 19275816
 SHA256: d11ffda8dd0ec6ba35f1d381c9abb3cacfae955fb623aedf55801e5546106729
 Filename: stable-x86_64/g___14.2.0-r4_x86_64.tpkg
+
+Package: garcon
+Version: 4.18.2-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, gtk+3.0, glib, libintl, libxfce4ui, libxfce4util
+Description: a freedesktop.org compliant menu implementation based on GLib and GIO
+Homepage: https://xfce.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/garcon
+Installed-Size: 257
+Size: 90094
+SHA256: 3ddd4602f685c4e9715736d2403e8c14d8ebca961efcf944e2652adb19816a6c
+Filename: stable-x86_64-2/garcon_4.18.2-r0_x86_64.tpkg
 
 Package: gc
 Version: 8.2.8-r0
@@ -3071,6 +3851,21 @@ Installed-Size: 140727
 Size: 55001256
 SHA256: 6328a79037def2c5b5607a8cca92298dfa1fa32be64f055b885cffa6b19d9819
 Filename: stable-x86_64/gcc_14.2.0-r4_x86_64.tpkg
+
+Package: gcc-gdb
+Version: 14.2.0-r4
+Type: legacy
+Architecture: x86_64
+Section: devel
+Depends: binutils, libgomp
+Description: The GNU Compiler Collection (gdb printers)
+Homepage: https://gcc.gnu.org
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/main/gcc
+Installed-Size: 141
+Size: 28050
+SHA256: 314907060602e9cc877b4223fb3cdfeef2b222f7c09ac434847b87ff29d3ae71
+Filename: stable-x86_64-2/gcc-gdb_14.2.0-r4_x86_64.tpkg
 
 Package: gdb
 Version: 15.2-r0
@@ -3207,6 +4002,50 @@ Size: 3380087
 SHA256: bf974b40a7842718779937742f7ff3db1e4e9472eb9b3307a7c70ff257eaf57b
 Filename: stable-x86_64/git_2.47.3-r0_x86_64.tpkg
 
+Package: git-init-template
+Version: 2.47.3-r0
+Type: legacy
+Architecture: x86_64
+Section: devel
+Description: Git init template directory
+Homepage: https://www.git-scm.com/
+License: GPL-2.0-only
+Origin: alpine/v3.21/main/git
+Installed-Size: 21
+Size: 8283
+SHA256: 0aca02b674b6c857799dac8e9373f5e15350a7754663c18e2a7c7d88e2cfda63
+Filename: stable-x86_64-2/git-init-template_2.47.3-r0_x86_64.tpkg
+
+Package: git-lfs
+Version: 3.6.0-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: git, dash-binsh, musl
+Description: Git extension for versioning large files
+Homepage: https://git-lfs.github.io/
+License: MIT
+Origin: alpine/v3.21/community/git-lfs
+Installed-Size: 13210
+Size: 5145989
+SHA256: b34be7006bec751d08e6da6a07e35bde98e3352fb6084a63936e339f146d732f
+Filename: stable-x86_64-2/git-lfs_3.6.0-r5_x86_64.tpkg
+
+Package: git-perl
+Version: 2.47.3-r0
+Type: legacy
+Architecture: x86_64
+Section: devel
+Depends: git, perl-git, perl
+Description: Additional Git commands that requires perl
+Homepage: https://www.git-scm.com/
+License: GPL-2.0-only
+Origin: alpine/v3.21/main/git
+Installed-Size: 41
+Size: 13862
+SHA256: 5048c33084b6e82c5b02e5c51832134ef1276045c51ca3476d99448ee1cd5acf
+Filename: stable-x86_64-2/git-perl_2.47.3-r0_x86_64.tpkg
+
 Package: glib
 Version: 2.82.5-r0
 Type: legacy
@@ -3221,6 +4060,50 @@ Installed-Size: 5191
 Size: 2030964
 SHA256: cae325cb2702a76cdf18158bf928b4f47d3bb8961eb57a7093899d7bef3b1570
 Filename: stable-x86_64/glib_2.82.5-r0_x86_64.tpkg
+
+Package: glib-networking
+Version: 2.80.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: ca-certificates, gsettings-desktop-schemas, musl, glib, gnutls, libintl, libproxy
+Description: Networking support for GLib
+Homepage: https://gitlab.gnome.org/GNOME/glib-networking
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/glib-networking
+Installed-Size: 160
+Size: 54221
+SHA256: c3a351b2a636ac9b1896ee6e5b11492cae79024b484454b6f3571076f5e065a5
+Filename: stable-x86_64-2/glib-networking_2.80.1-r0_x86_64.tpkg
+
+Package: glibc-runtime
+Version: 24.04.4-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: bubblewrap
+License: LGPL-2.1-or-later and others, see /usr/lib/glibc-runtime/usr/share/doc
+Homepage: https://packages.ubuntu.com/noble/
+Description: GNU C library and desktop libraries for programs built for glibc distributions (glibc-run PROGRAM)
+Installed-Size: 550072
+Size: 183423118
+SHA256: 2efde9e9faa826edf491923d8cdbe70124d4ebc8c89eca757496e96896f16f15
+Filename: stable-x86_64-2/glibc-runtime_24.04.4-r0_x86_64.tpkg
+
+Package: glibmm
+Version: 2.82.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libgcc, glib, libsigc++3, libstdc++
+Description: C++ wrapper for the GLib toolkit
+Homepage: https://www.gtkmm.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/glibmm
+Installed-Size: 2523
+Size: 719081
+SHA256: a75c7acfb59388b70de0f2acd8567815684758ea72669879d3714d7a9b699ab4
+Filename: stable-x86_64-2/glibmm_2.82.0-r0_x86_64.tpkg
 
 Package: glibmm2.66
 Version: 2.66.7-r0
@@ -3372,6 +4255,21 @@ Size: 981156
 SHA256: a94a9ab5dc1c81732d593fec6b6e1087ffda7236c03b3c1a4f0ac4505dea296a
 Filename: stable-x86_64/gnutls_3.8.14-r0_x86_64.tpkg
 
+Package: go
+Version: 1.23.9-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: binutils, gcc, musl-dev
+Description: Go programming language compiler
+Homepage: https://go.dev/
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/go
+Installed-Size: 187157
+Size: 63675551
+SHA256: a0004ab4e09a1c1ffbbdc941e1cf9b04fda3d31bff80a30557eaabaf042513f9
+Filename: stable-x86_64-2/go_1.23.9-r0_x86_64.tpkg
+
 Package: gobject-introspection
 Version: 1.82.0-r2
 Type: legacy
@@ -3507,6 +4405,36 @@ Size: 475963
 SHA256: 2c7e6bfe239dc8c71624585787b6855c9420255a08f670bd06bd251565fb192b
 Filename: stable-x86_64/gpsd_3.25-r2_x86_64.tpkg
 
+Package: gptfdisk
+Version: 1.0.10-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libgcc, libncursesw, libstdc++, libuuid
+Description: Text-mode partitioning tool that works on Globally Unique Identifier (GUID) Partition Table (GPT) disks
+Homepage: https://www.rodsbooks.com/gdisk
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/gptfdisk
+Installed-Size: 591
+Size: 261659
+SHA256: caaff3f39acfea22b79740cc7b55e4c165f5b1f0016144edff85bf874bbf9d54
+Filename: stable-x86_64-2/gptfdisk_1.0.10-r1_x86_64.tpkg
+
+Package: granite
+Version: 6.2.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: gsettings-desktop-schemas, hicolor-icon-theme, musl, cairo-gobject, cairo, gtk+3.0, gdk-pixbuf, libgee, glib, libintl, pango
+Description: Library that extends GTK with common widgets and utilities
+Homepage: https://github.com/elementary/granite
+License: LGPL-3.0-or-later
+Origin: alpine/v3.21/community/granite
+Installed-Size: 685
+Size: 235499
+SHA256: 79f80f768b0ab9e4b9a6ee7e88de8417f4d6570e18219499056d56507ee73bde
+Filename: stable-x86_64-2/granite_6.2.0-r1_x86_64.tpkg
+
 Package: graphene
 Version: 1.10.8-r5
 Type: legacy
@@ -3567,6 +4495,51 @@ Size: 62504
 SHA256: 8105643bfb7e2288dbe89637c47e006facb41143f20967f2e348036445676013
 Filename: stable-x86_64/graphite2_1.3.14-r6_x86_64.tpkg
 
+Package: greetd
+Version: 0.10.3-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dash-binsh, musl, libgcc, linux-pam
+Description: Minimal and flexible login manager daemon
+Homepage: https://git.sr.ht/~kennylevinsen/greetd
+License: GPL-3.0-only
+Origin: alpine/v3.21/community/greetd
+Installed-Size: 644
+Size: 324990
+SHA256: 1c9fa189294f14a2d160000593ab46b71f021a549c9303c246862b3b88d05356
+Filename: stable-x86_64-2/greetd_0.10.3-r1_x86_64.tpkg
+
+Package: greetd-tuigreet
+Version: 0.9.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: greetd, musl, libgcc
+Description: Graphical console greeter for greetd
+Homepage: https://github.com/apognu/tuigreet
+License: GPL-3.0
+Origin: alpine/v3.21/community/greetd-tuigreet
+Installed-Size: 2383
+Size: 1037259
+SHA256: 33ec8879385e4c7d76856d9e25ec5c9afd7e70b402642217c4e1032c215cc7c5
+Filename: stable-x86_64-2/greetd-tuigreet_0.9.1-r0_x86_64.tpkg
+
+Package: grim
+Version: 1.4.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libjpeg-turbo, pixman, libpng, wayland-libs-client
+Description: Grabs images from Wayland compositors
+Homepage: https://wayland.emersion.fr/grim/
+License: MIT
+Origin: alpine/v3.21/community/grim
+Installed-Size: 35
+Size: 12475
+SHA256: 3445cdbfbae293c2dbbe176d05c1f6d50045ddd7d2fa0c7bdc512e4c7123bedf
+Filename: stable-x86_64-2/grim_1.4.1-r0_x86_64.tpkg
+
 Package: gsettings-desktop-schemas
 Version: 47.1-r0
 Type: legacy
@@ -3625,6 +4598,21 @@ Installed-Size: 150
 Size: 51388
 SHA256: 3480179d928c49d9a13af42d640b24248a99da9969ba5e38119ea6eac5acf50b
 Filename: stable-x86_64-2/gspell_1.12.2-r2_x86_64.tpkg
+
+Package: gst-plugin-pipewire
+Version: 1.2.7-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: wireplumber, gst-plugins-base, musl, glib, gstreamer, pipewire-libs
+Description: Multimedia graph framework - PipeWire plugin
+Homepage: https://pipewire.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/pipewire
+Installed-Size: 134
+Size: 56690
+SHA256: e1b198624d941b0a21fd83a61b26144c0a84741b2af9961d57660967fab52f77
+Filename: stable-x86_64-2/gst-plugin-pipewire_1.2.7-r0_x86_64.tpkg
 
 Package: gst-plugins-bad
 Version: 1.24.11-r1
@@ -3701,6 +4689,21 @@ Size: 3905211
 SHA256: 62571d62c787e5787f61f744d8e4720cea0ac0095c8ad6671a7efcb036208cde
 Filename: stable-x86_64/gtk_3.0_3.24.49-r0_x86_64.tpkg
 
+Package: gtk-layer-shell
+Version: 0.9.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, gtk+3.0, glib, wayland-libs-client
+Description: Create panels and other desktop components in Wayland using the Layer Shell protocol
+Homepage: https://github.com/wmww/gtk-layer-shell
+License: LGPL-3.0-or-later AND MIT
+Origin: alpine/v3.21/community/gtk-layer-shell
+Installed-Size: 199
+Size: 59936
+SHA256: d5bcfe838d06ddd40feb4b05578627c0a766b6f41488a80a305dbfee55c8ffde
+Filename: stable-x86_64-2/gtk-layer-shell_0.9.0-r0_x86_64.tpkg
+
 Package: gtk-update-icon-cache
 Version: 3.24.49-r0
 Type: legacy
@@ -3745,6 +4748,36 @@ Installed-Size: 4152
 Size: 1066835
 SHA256: dd8a704cc622e9d84d090929c7e84509c4308012cf4b710994b077fc776cf6a8
 Filename: stable-x86_64-2/gtkmm3_3.24.10-r0_x86_64.tpkg
+
+Package: gtkmm4
+Version: 4.16.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, cairo-gobject, cairomm1.16, libgcc, gdk-pixbuf, glib, glibmm, graphene, gtk4.0, pangomm, libsigc++3, libstdc++
+Description: C++ wrappers for GTK 4
+Homepage: https://www.gtkmm.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/gtkmm4
+Installed-Size: 5426
+Size: 1281821
+SHA256: 707653c9b81af596c8f42e92403afd57ba2003e8bd74ef5454be28b800d3278c
+Filename: stable-x86_64-2/gtkmm4_4.16.0-r1_x86_64.tpkg
+
+Package: gtksourceview
+Version: 3.24.11-r3
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: libatk-1.0, musl, cairo, gtk+3.0, gdk-pixbuf, glib, libintl, pango, libxml2
+Description: A text widget adding syntax highlighting and more to GNOME
+Homepage: https://wiki.gnome.org/action/show/Projects/GtkSourceView
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/gtksourceview
+Installed-Size: 2328
+Size: 511160
+SHA256: 5b475831db8a81288d8ed4682e742e164037f59aacc0f74c9648480f73af4df5
+Filename: stable-x86_64-2/gtksourceview_3.24.11-r3_x86_64.tpkg
 
 Package: gwenview
 Version: 24.08.3-r0
@@ -3836,6 +4869,21 @@ Size: 560263
 SHA256: 805ea3049618d799a91b2ee3f40d5e380b53694db8780aa6d09118f9cd670d37
 Filename: stable-x86_64/harfbuzz-subset_9.0.0-r1_x86_64.tpkg
 
+Package: hdparm
+Version: 9.65-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: Utility for manipulating IDE device parameters
+Homepage: https://sourceforge.net/projects/hdparm/
+License: BSD-2-Clause OR GPL-2.0-only
+Origin: alpine/v3.21/main/hdparm
+Installed-Size: 114
+Size: 52240
+SHA256: 4014194ffa7353a2b28e501e8b85a959fe8907cb4676c12a825171b832d990a1
+Filename: stable-x86_64-2/hdparm_9.65-r2_x86_64.tpkg
+
 Package: hello
 Version: 1.0.0
 Type: app
@@ -3843,9 +4891,9 @@ App-Name: Hello
 Architecture: x86_64
 Section: apps
 Description: Sample FreeTNU application bundle (installs to /Applications/Hello)
-Installed-Size: 25
-Size: 11860
-SHA256: 3937be120d127c0c476c3f72950fe6cf5b34a72c6639af31765317a987e548d9
+Installed-Size: 33
+Size: 14213
+SHA256: f44e373fb0086c684be51c5a2f99fa5d5185d3532471e14990e95d01f80a517e
 Filename: stable-x86_64/hello_1.0.0_x86_64.tpkg
 
 Package: hicolor-icon-theme
@@ -3994,6 +5042,95 @@ Size: 8900
 SHA256: 0d00376bead0a5b79eddd989f9b94e9cb0723f51d84847a2a9e3e7fdca885a56
 Filename: stable-x86_64-2/hyphen_2.8.8-r3_x86_64.tpkg
 
+Package: hyprcursor
+Version: 0.1.10-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, cairo, libgcc, hyprlang, librsvg, libstdc++, tomlplusplus, libzip
+Description: The hyprland cursor format, library and utilities.
+Homepage: https://github.com/hyprwm/Hyprcursor
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/hyprcursor
+Installed-Size: 391
+Size: 162631
+SHA256: abd47479b652ec5078f7a23d84af67f0c2b3307cba1fdb49b16543fc79956d11
+Filename: stable-x86_64-2/hyprcursor_0.1.10-r0_x86_64.tpkg
+
+Package: hyprland
+Version: 0.45.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: mesa-egl, mesa-gl, libxcursor, aquamarine, musl, cairo, libdrm, mesa-gbm, libgcc, glib, hyprcursor, hyprlang, hyprutils, libinput-libs, pango, pixman, libstdc++, tomlplusplus, udis86-git, libuuid, wayland-libs-server, libxcb, xcb-util-errors, xcb-util-wm, libxkbcommon
+Description: Independent, highly customizable, dynamic tiling Wayland compositor that doesn't sacrifice on its looks.
+Homepage: https://hyprland.org
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/hyprland
+Installed-Size: 6827
+Size: 2499159
+SHA256: d2698f31d92b12985b9eb6b152be7b454548cc10d257311c8439f79af80f5e69
+Filename: stable-x86_64-2/hyprland_0.45.0-r0_x86_64.tpkg
+
+Package: hyprland-wallpapers
+Version: 0.45.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Description: Wallpapers for Hyprland
+Homepage: https://hyprland.org
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/hyprland
+Installed-Size: 47465
+Size: 47147068
+SHA256: 12fd1880ef5442b66d7cff09c820713a0ca9d2710cc3a528bc0df330a441dd51
+Filename: stable-x86_64-2/hyprland-wallpapers_0.45.0-r0_x86_64.tpkg
+
+Package: hyprlang
+Version: 0.5.3-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: pkgconf, musl, libgcc, hyprutils, libstdc++
+Description: The official implementation library for the hypr config language.
+Homepage: https://hyprland.org/hyprlang/
+License: LGPL-3.0-only
+Origin: alpine/v3.21/community/hyprlang
+Installed-Size: 244
+Size: 103575
+SHA256: b4b95f9c80bbcdd82b6d1f1545303df0587545a1c76bcd657a794a1cbf1a5cb8
+Filename: stable-x86_64-2/hyprlang_0.5.3-r0_x86_64.tpkg
+
+Package: hyprutils
+Version: 0.2.4-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libgcc, pixman, libstdc++
+Description: Hyprland utilities library used across the ecosystem
+Homepage: https://github.com/hyprwm/hyprutils
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/hyprutils
+Installed-Size: 210
+Size: 92102
+SHA256: 392925ad713e7a3e8ebdbcf4db7c67f9c704ea1b2c13b0a71a1650d2ce5c8452
+Filename: stable-x86_64-2/hyprutils_0.2.4-r0_x86_64.tpkg
+
+Package: i3status
+Version: 2.14-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: alsa-lib, musl, confuse, libnl3, yajl
+Description: Generates status bar for dzen2, xmobar or similar
+Homepage: https://i3wm.org/i3status/
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/i3status
+Installed-Size: 80
+Size: 35689
+SHA256: 882e4a803e56e5337342b078c1814c00a8d04a866c5706645a0b1e4257d3f847
+Filename: stable-x86_64-2/i3status_2.14-r1_x86_64.tpkg
+
 Package: i3wm
 Version: 4.24-r0
 Type: legacy
@@ -4052,6 +5189,36 @@ Size: 14528281
 SHA256: 08c85d30752a2f6312a0a17449a419df59d91fd879dca189118ef8b3036d6a77
 Filename: stable-x86_64/ibus-emoji_1.5.31-r0_x86_64.tpkg
 
+Package: ibus-gtk4
+Version: 1.5.31-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dconf, hicolor-icon-theme, iso-codes, dbus, py3-gobject3, musl, glib, graphene, gtk4.0, ibus, pango
+Description: Next Generation Input Bus for Linux
+Homepage: https://github.com/ibus/ibus/wiki
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/ibus
+Installed-Size: 34
+Size: 11963
+SHA256: 44fa139cefcf6c05561d02323c305ae759025fded0f2155de593418cdfd6c93f
+Filename: stable-x86_64-2/ibus-gtk4_1.5.31-r0_x86_64.tpkg
+
+Package: iceauth
+Version: 1.0.10-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: libice, musl
+Description: X.Org ICE authority file utility
+Homepage: https://xorg.freedesktop.org/
+License: MIT
+Origin: alpine/v3.21/community/iceauth
+Installed-Size: 34
+Size: 11389
+SHA256: 09edc1243780f9d6c02bd6260fedc800a0e2c0fb53188829b51695ebb76609f1
+Filename: stable-x86_64-2/iceauth_1.0.10-r0_x86_64.tpkg
+
 Package: icu-data-en
 Version: 74.2-r1
 Type: legacy
@@ -4096,6 +5263,51 @@ Size: 1835995
 SHA256: 1d3bcb50bbb1ec5d6bc40b68df6b74bcfd6eab10945b3bda89f630bb64bb6b94
 Filename: stable-x86_64/icu-libs_74.2-r1_x86_64.tpkg
 
+Package: iftop
+Version: 0.17-r11
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libncursesw, libpcap
+Description: A tool to display bandwidth usage on an interface
+Homepage: https://www.ex-parrot.com/~pdw/iftop/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/iftop
+Installed-Size: 43
+Size: 20445
+SHA256: 5c68712ccb335936d4044a1e51b64c9902fa9ee8532234094ce2c4190200d6ee
+Filename: stable-x86_64-2/iftop_0.17-r11_x86_64.tpkg
+
+Package: imagemagick
+Version: 7.1.1.41-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dash-binsh, imagemagick-libs, libx11, libbz2, musl, libgcc, libgomp, xz-libs, libpng, libxml2, zlib
+Description: Collection of tools and libraries for many image formats
+Homepage: https://imagemagick.org/
+License: ImageMagick
+Origin: alpine/v3.21/community/imagemagick
+Installed-Size: 3640
+Size: 1092691
+SHA256: dfb53b550a9624d5fdae28004cad8588fd227d9ae3c86da518fc8bbd268ec261
+Filename: stable-x86_64-2/imagemagick_7.1.1.41-r0_x86_64.tpkg
+
+Package: imagemagick-libs
+Version: 7.1.1.41-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: libx11, libxext, libbz2, musl, fftw-double-libs, fontconfig, freetype, libgcc, libgomp, lcms2, libltdl, libxml2, zlib
+Description: Collection of tools and libraries for many image formats (libraries)
+Homepage: https://imagemagick.org/
+License: ImageMagick
+Origin: alpine/v3.21/community/imagemagick
+Installed-Size: 4234
+Size: 1648694
+SHA256: 24aa704eb43408ca29ddceac38eeb1ec5153baed2b6c0ed6270b440372cc793c
+Filename: stable-x86_64-2/imagemagick-libs_7.1.1.41-r0_x86_64.tpkg
+
 Package: imath
 Version: 3.1.12-r0
 Type: legacy
@@ -4111,6 +5323,36 @@ Size: 86141
 SHA256: d307de7c42e5bb0a6c661c5619cd48c39d67f1dfbe5ddb3153ae505896c0e6d3
 Filename: stable-x86_64/imath_3.1.12-r0_x86_64.tpkg
 
+Package: imlib2
+Version: 1.12.3-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: libx11, libxext, libbz2, musl, freetype, giflib, libid3tag, libjpeg-turbo, libpng, tiff, libwebpdemux, libxcb, zlib
+Description: Image manipulation library
+Homepage: https://sourceforge.net/projects/enlightenment/
+License: Imlib2
+Origin: alpine/v3.21/main/imlib2
+Installed-Size: 1208
+Size: 554659
+SHA256: af33584443392dc9f2b930c0a0e60c342744b400d0b92e68a3b04fdc4af393cc
+Filename: stable-x86_64-2/imlib2_1.12.3-r1_x86_64.tpkg
+
+Package: inih
+Version: 58-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: Simple .INI file parser for embedded systems
+Homepage: https://github.com/benhoyt/inih
+License: BSD-3-Clause
+Origin: alpine/v3.21/main/inih
+Installed-Size: 14
+Size: 2975
+SHA256: 65bf7bb9383a3d2bf8777dafd99ac3fba233c6363025e47ab641d80f50097fde
+Filename: stable-x86_64-2/inih_58-r0_x86_64.tpkg
+
 Package: inkscape
 Version: 1.4-r0
 Type: legacy
@@ -4125,6 +5367,64 @@ Installed-Size: 19111
 Size: 7737128
 SHA256: 55bce48d82f9c55d12776ace14e06ed0f378ccf4c6f495df19f8c0d074013fe8
 Filename: stable-x86_64-2/inkscape_1.4-r0_x86_64.tpkg
+
+Package: inkscape-icon-theme-hicolor
+Version: 1.4-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Description: Vector-based drawing program - svg compliant (hicolor icon theme)
+Homepage: https://inkscape.org/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/inkscape
+Installed-Size: 5099
+Size: 1327188
+SHA256: 21d04eed588049d4bf736caf6a4cb7a7b0e8eda07d2c72bf74149a4b2f19f818
+Filename: stable-x86_64-2/inkscape-icon-theme-hicolor_1.4-r0_x86_64.tpkg
+
+Package: inkscape-minwaita
+Version: 1.4-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Description: Vector-based drawing program - svg compliant (minwaita theme)
+Homepage: https://inkscape.org/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/inkscape
+Installed-Size: 561
+Size: 226420
+SHA256: f42e963fbc81bc4cec0b801a34e3fa25c45f002446b29d4abd0d03206153b2df
+Filename: stable-x86_64-2/inkscape-minwaita_1.4-r0_x86_64.tpkg
+
+Package: inotify-tools
+Version: 4.23.9.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, inotify-tools-libs
+Description: C library and CLI tools providing a simple interface to inotify
+Homepage: https://github.com/inotify-tools/inotify-tools
+License: GPL-2.0-only
+Origin: alpine/v3.21/main/inotify-tools
+Installed-Size: 112
+Size: 25815
+SHA256: d78a8752280f1d19f53614e6587906e27d345ad0ab828841b92b9d3109ae9426
+Filename: stable-x86_64-2/inotify-tools_4.23.9.0-r0_x86_64.tpkg
+
+Package: inotify-tools-libs
+Version: 4.23.9.0-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: C library and CLI tools providing a simple interface to inotify (libraries)
+Homepage: https://github.com/inotify-tools/inotify-tools
+License: GPL-2.0-only
+Origin: alpine/v3.21/main/inotify-tools
+Installed-Size: 38
+Size: 16705
+SHA256: 18f1fd54f00a733725eca5ee92c2ce372337db7c5f27f28bd3532eab260e1cc7
+Filename: stable-x86_64-2/inotify-tools-libs_4.23.9.0-r0_x86_64.tpkg
 
 Package: intel-gmmlib
 Version: 22.5.4-r0
@@ -4156,6 +5456,19 @@ Size: 11707255
 SHA256: 7518c6738ea6123383fef48f01bd8e95d6639c0087a42db7fdffd8dfdd1fcd66
 Filename: stable-x86_64-2/intel-media-driver_24.4.3-r0_x86_64.tpkg
 
+Package: invidio
+Version: 0.3.0-r0
+Type: legacy
+Architecture: x86_64
+Section: admin
+License: BSD-2-Clause
+Homepage: https://github.com/tnuproject/invidio
+Description: Graphics hardware manager: finds GPUs, chooses drivers, backlight, discrete GPU power
+Installed-Size: 173
+Size: 83541
+SHA256: 50b6c2e735b061cb520e43435c3fa8cce7a3601974fac5d94d5bfdee1554f56f
+Filename: stable-x86_64-2/invidio_0.3.0-r0_x86_64.tpkg
+
 Package: iperf3
 Version: 3.17.1-r0
 Type: legacy
@@ -4171,6 +5484,21 @@ Size: 74516
 SHA256: cd944e2b8d609234448cab609d373b2b9ff1700d801140b4b0bbcfccc03e337e
 Filename: stable-x86_64/iperf3_3.17.1-r0_x86_64.tpkg
 
+Package: iproute2
+Version: 6.11.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: iproute2-minimal, iproute2-tc, iproute2-ss, dash-binsh, musl, libcap2, libmnl
+Description: IP Routing Utilities
+Homepage: https://wiki.linuxfoundation.org/networking/iproute2
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/iproute2
+Installed-Size: 405
+Size: 155137
+SHA256: 34b39cf68bc754c631cfb89fe9351cae219a69b4ce8d90af44a16cd7f5abfd49
+Filename: stable-x86_64-2/iproute2_6.11.0-r0_x86_64.tpkg
+
 Package: iproute2-minimal
 Version: 6.11.0-r0
 Type: legacy
@@ -4185,6 +5513,36 @@ Installed-Size: 594
 Size: 272273
 SHA256: 2f74a5ecce7cd7f5a904cc7b1a07fb4c4dc22ed83fbbeb32bd32ae2eb454a5e9
 Filename: stable-x86_64/iproute2-minimal_6.11.0-r0_x86_64.tpkg
+
+Package: iproute2-ss
+Version: 6.11.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libcap2, libmnl
+Description: IP Routing Utilities (socket statistics tool)
+Homepage: https://wiki.linuxfoundation.org/networking/iproute2
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/iproute2
+Installed-Size: 97
+Size: 46228
+SHA256: 42796ea5e2c1de7890a30c755c21b7df8d16de612c55c6afed1d1d926be8316f
+Filename: stable-x86_64-2/iproute2-ss_6.11.0-r0_x86_64.tpkg
+
+Package: iproute2-tc
+Version: 6.11.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libcap2, libelf, libmnl, libxtables
+Description: IP Routing Utilities (traffic control and XDP support)
+Homepage: https://wiki.linuxfoundation.org/networking/iproute2
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/iproute2
+Installed-Size: 571
+Size: 255884
+SHA256: f0c6864b3cf4b86ef57b016dc393c0dd8945c3dd5fd0393e01cf4522f581e61e
+Filename: stable-x86_64-2/iproute2-tc_6.11.0-r0_x86_64.tpkg
 
 Package: isl25
 Version: 0.25-r2
@@ -4362,6 +5720,21 @@ Size: 64736
 SHA256: 650fb774e00d9d9e80c4abb3843ef3dc0e8305adf67f2186e6176675fac3ce8a
 Filename: stable-x86_64/json-glib_1.10.6-r0_x86_64.tpkg
 
+Package: jsoncpp
+Version: 1.9.6-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libgcc, libstdc++
+Description: JSON C++ library
+Homepage: https://github.com/open-source-parsers/jsoncpp
+License: Public-Domain
+Origin: alpine/v3.21/community/jsoncpp
+Installed-Size: 190
+Size: 72233
+SHA256: ccda265d38f303a3deaa3eee18292e1b191601e512b10b2d1f640899f787d837
+Filename: stable-x86_64-2/jsoncpp_1.9.6-r1_x86_64.tpkg
+
 Package: kaccounts-integration
 Version: 24.08.3-r0
 Type: legacy
@@ -4482,6 +5855,35 @@ Size: 82111
 SHA256: 5e85075369dc396a64f9182c748fa53868e06190f103d677a24af68debddfdce
 Filename: stable-x86_64/kauth5_5.116.0-r0_x86_64.tpkg
 
+Package: kbd
+Version: 2.6.4-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: kbd-misc, musl
+Description: Tools for configuring the console (keyboard, virtual terminals, etc.)
+Homepage: https://kbd-project.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/kbd
+Installed-Size: 606
+Size: 176890
+SHA256: dbd4f5ca969811f9a0a6e0a311b0e1cf939aba5e31313e83a487961120d3e1bd
+Filename: stable-x86_64-2/kbd_2.6.4-r2_x86_64.tpkg
+
+Package: kbd-misc
+Version: 2.6.4-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Description: kbd keymaps and console data
+Homepage: https://kbd-project.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/kbd
+Installed-Size: 3257
+Size: 2448266
+SHA256: 92fd460f5936195cbd7bf607cd6b2411ec847207e1ec4eabf408fb9a36f8312a
+Filename: stable-x86_64-2/kbd-misc_2.6.4-r2_x86_64.tpkg
+
 Package: kbookmarks
 Version: 6.8.0-r0
 Type: legacy
@@ -4526,6 +5928,20 @@ Installed-Size: 634
 Size: 219050
 SHA256: fbf10045bd0b897a0f561b7e112c64d8471067d271d28f46e4afdaac67adc3b4
 Filename: stable-x86_64/kcalc_24.08.3-r0_x86_64.tpkg
+
+Package: kcm-freetnu-update
+Version: 1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: kde
+License: BSD-2-Clause
+Homepage: https://github.com/tnuproject/universev2
+Depends: kcmutils, systemsettings
+Description: FreeTNU system updates in KDE's System Settings
+Installed-Size: 47
+Size: 16209
+SHA256: f13990a0accae8fc792235b2606e034a85ca4b548eb1fac3e2a94d8954c62c59
+Filename: stable-x86_64-2/kcm-freetnu-update_1.0-r1_x86_64.tpkg
 
 Package: kcmutils
 Version: 6.8.0-r0
@@ -4962,6 +6378,36 @@ Size: 4360236
 SHA256: c07c26d5a39d50fb521a5450566b3e2464b9b1c776e025001bdf335e26769d3e
 Filename: stable-x86_64-2/keepassxc_2.7.9-r1_x86_64.tpkg
 
+Package: keepassxc-autotype
+Version: 2.7.9-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: qt5-qtbase, qt5-qtbase-x11, qt5-qtx11extras, libx11, libxtst, botan3-libs, musl, libgcc, libstdc++
+Description: KeePassXC Auto-Type feature for X11
+Homepage: https://keepassxc.org/
+License: GPL-2.0-only OR GPL-3.0-only
+Origin: alpine/v3.21/community/keepassxc
+Installed-Size: 43
+Size: 15213
+SHA256: 0dbd25e723ec33526f6e3ff569165e191ba00fa4c86cfa1305007d176384f495
+Filename: stable-x86_64-2/keepassxc-autotype_2.7.9-r1_x86_64.tpkg
+
+Package: keybinder3
+Version: 0.3.2-r4
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: libx11, musl, gtk+3.0, glib
+Description: Library for registering global key bindings, for gtk-based applications. GTK3 version
+Homepage: https://github.com/kupferlauncher/keybinder
+License: MIT
+Origin: alpine/v3.21/community/keybinder3
+Installed-Size: 19
+Size: 5255
+SHA256: 99e4a5b87a98b81695df261454fc1704f880a06fc72fc2ce9a88dc2e0a86ef2f
+Filename: stable-x86_64-2/keybinder3_0.3.2-r4_x86_64.tpkg
+
 Package: keyutils-libs
 Version: 1.6.3-r4
 Type: legacy
@@ -5381,6 +6827,65 @@ Installed-Size: 265
 Size: 93913
 SHA256: f95d269404703131c5ccc499a93d2bc6c79d4e66bc66d142e316e3b28171f7af
 Filename: stable-x86_64/kitemviews5_5.116.0-r0_x86_64.tpkg
+
+Package: kitty
+Version: 0.37.0-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: less, ncurses, py3-pygments, kitty-terminfo, dash-binsh, musl, libcrypto3, harfbuzz, lcms2, libpng, python3, libxxhash, zlib
+Description: Modern, hackable, featureful, OpenGL based terminal emulator
+Homepage: https://sw.kovidgoyal.net/kitty/
+License: GPL-3.0-only
+Origin: alpine/v3.21/community/kitty
+Installed-Size: 4851
+Size: 2185370
+SHA256: 821efc5dd732bf692c67061fe9888cc5b95d445e5df9575a29be2b1c8e5b8eef
+Filename: stable-x86_64-2/kitty_0.37.0-r5_x86_64.tpkg
+
+Package: kitty-terminfo
+Version: 0.37.0-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Description: Modern, hackable, featureful, OpenGL based terminal emulator
+Homepage: https://sw.kovidgoyal.net/kitty/
+License: GPL-3.0-only
+Origin: alpine/v3.21/community/kitty
+Installed-Size: 4
+Size: 2364
+SHA256: 76a53a59c17204d4d70256a43367d9221e60fdf039d6af443bb2d82bda35af31
+Filename: stable-x86_64-2/kitty-terminfo_0.37.0-r5_x86_64.tpkg
+
+Package: kitty-wayland
+Version: 0.37.0-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: kitty, wayland-libs-egl, musl, dbus-libs, wayland-libs-client, libxkbcommon
+Description: Kitty GLFW backend for Wayland
+Homepage: https://sw.kovidgoyal.net/kitty/
+License: GPL-3.0-only
+Origin: alpine/v3.21/community/kitty
+Installed-Size: 296
+Size: 96234
+SHA256: 5862e3df6d073d8d6aef6956ee00c6981424dd718314c41d6752175cda854df1
+Filename: stable-x86_64-2/kitty-wayland_0.37.0-r5_x86_64.tpkg
+
+Package: kitty-x11
+Version: 0.37.0-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: kitty, libx11, libxcursor, musl, dbus-libs, libxkbcommon-x11, libxkbcommon
+Description: Kitty GLFW backend for X11
+Homepage: https://sw.kovidgoyal.net/kitty/
+License: GPL-3.0-only
+Origin: alpine/v3.21/community/kitty
+Installed-Size: 270
+Size: 84186
+SHA256: 1330c6bb7d282853bd04ab6df3bd82ca40a301b17e04025ad940cfb95ec07ef7
+Filename: stable-x86_64-2/kitty-x11_0.37.0-r5_x86_64.tpkg
 
 Package: kjobwidgets
 Version: 6.8.0-r0
@@ -6071,6 +7576,21 @@ Size: 97964
 SHA256: 487064170f5fd2e6c8186c0faa20ff7ad1463539cd8b073f236670e7ac63394c
 Filename: stable-x86_64/less_668-r0_x86_64.tpkg
 
+Package: lftp
+Version: 4.9.2-r7
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libcrypto3, libncursesw, readline, libssl3, libstdc++, zlib
+Description: Sophisticated ftp/http client
+Homepage: https://lftp.tech
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/main/lftp
+Installed-Size: 1872
+Size: 780973
+SHA256: 525f855dce7f678f24539b8fb12a343dc68efdb7b635ef11786b0f4218d1aa41
+Filename: stable-x86_64-2/lftp_4.9.2-r7_x86_64.tpkg
+
 Package: lib2geom
 Version: 1.4-r0
 Type: legacy
@@ -6145,6 +7665,21 @@ Installed-Size: 147
 Size: 50234
 SHA256: dd64f4ba2233e4057533ee2776192878fc7ca3d96cf59587b1c92b34fc2eeec4
 Filename: stable-x86_64/libaccounts-qt6_1.17-r2_x86_64.tpkg
+
+Package: libaccountsservice
+Version: 23.13.9-r2
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libelogind, glib
+Description: D-Bus interface for user account query and manipulation (libraries)
+Homepage: https://www.freedesktop.org/software/accountsservice/
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/community/accountsservice
+Installed-Size: 170
+Size: 56610
+SHA256: 185fa789244ba178ae96866223bacf80cded1d56181cab8ce5d953f97f1821c9
+Filename: stable-x86_64-2/libaccountsservice_23.13.9-r2_x86_64.tpkg
 
 Package: libaio
 Version: 0.3.113-r2
@@ -6416,6 +7951,21 @@ Size: 29396
 SHA256: 4d9c22d677bd38ef032aaf10e5c334a86c4d3649395b05daecc19b697ee5447b
 Filename: stable-x86_64/libbsd_0.12.2-r0_x86_64.tpkg
 
+Package: libburn
+Version: 1.5.6-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Library for reading, mastering and writing optical discs
+Homepage: https://dev.lovelyhq.com/libburnia/web/wiki
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/libburn
+Installed-Size: 387
+Size: 191321
+SHA256: 7990b07b5668db04892a189052fc05db77f08962fb124f16b5b45d8fd5fcb579
+Filename: stable-x86_64-2/libburn_1.5.6-r0_x86_64.tpkg
+
 Package: libbytesize
 Version: 2.11-r0
 Type: legacy
@@ -6505,6 +8055,51 @@ Installed-Size: 100
 Size: 30616
 SHA256: 3d5ee384ed4572af54f3cdc4537dbf0324b38ff60da4464698f98de7c8d01ff6
 Filename: stable-x86_64/libcanberra_0.30-r11_x86_64.tpkg
+
+Package: libcanberra-gstreamer
+Version: 0.30-r11
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: libcanberra, musl, glib, gstreamer
+Description: GStreamer backend for libcanberra
+Homepage: https://0pointer.de/lennart/projects/libcanberra/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libcanberra
+Installed-Size: 22
+Size: 6509
+SHA256: bb77cb528dec5ba686c4c97ab3f15cc288b73b55a19c23d3c2b2f1b96a9cdbae
+Filename: stable-x86_64-2/libcanberra-gstreamer_0.30-r11_x86_64.tpkg
+
+Package: libcanberra-pulse
+Version: 0.30-r11
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: libcanberra, musl, libpulse
+Description: Pulseaudio backend for libcanberra
+Homepage: https://0pointer.de/lennart/projects/libcanberra/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libcanberra
+Installed-Size: 30
+Size: 10355
+SHA256: 01a254372ab510d50089530a1e467f5b0b276f5b6e8491512eda9a5eb124a1a9
+Filename: stable-x86_64-2/libcanberra-pulse_0.30-r11_x86_64.tpkg
+
+Package: libcap-ng
+Version: 0.8.5-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: POSIX capabilities library
+Homepage: https://people.redhat.com/sgrubb/libcap-ng/index.html
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/main/libcap-ng
+Installed-Size: 40
+Size: 10097
+SHA256: 1ba48bb759707e2b9777bb6c049592c6575b041c240b93e43b8722438ebd3719
+Filename: stable-x86_64-2/libcap-ng_0.8.5-r0_x86_64.tpkg
 
 Package: libcap2
 Version: 2.78-r0
@@ -6611,6 +8206,21 @@ Size: 4870
 SHA256: 5465d1049e1a599136cb39f2a357887b022246a3fabb4a501b2e125a8944ab60
 Filename: stable-x86_64/libcom_err_1.47.1-r1_x86_64.tpkg
 
+Package: libconfig
+Version: 1.7.3-r3
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: A simple library for manipulating structured configuration files
+Homepage: https://www.hyperrealm.com/libconfig/libconfig.html
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/main/libconfig
+Installed-Size: 46
+Size: 19134
+SHA256: f0193037c8261754ed21cdbad94c12cf4cde0ec820e6f98caf8594a2111d7b4e
+Filename: stable-x86_64-2/libconfig_1.7.3-r3_x86_64.tpkg
+
 Package: libcrypto3
 Version: 3.3.7-r2
 Type: legacy
@@ -6715,6 +8325,21 @@ Installed-Size: 70
 Size: 26249
 SHA256: 83ea1aa8a8910c1305cd2c94ac2153d085afa033dae504a49b54c70b44bacc0e
 Filename: stable-x86_64/libdbusmenu-gtk3_16.04.0-r6_x86_64.tpkg
+
+Package: libdbusmenu-lxqt
+Version: 0.2.0-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: qt6-qtbase, qt6-qtbase-x11, musl, libgcc, libstdc++
+Description: library to export QMenu over DBusMenu protocol
+Homepage: https://github.com/lxqt/libdbusmenu-lxqt
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libdbusmenu-lxqt
+Installed-Size: 201
+Size: 78234
+SHA256: 5ebdd863a9bc547f31521e685fdcabecbe4431a9c1ea9e5bb56abc0c94f661e5
+Filename: stable-x86_64-2/libdbusmenu-lxqt_0.2.0-r1_x86_64.tpkg
 
 Package: libdc1394
 Version: 2.2.7-r0
@@ -7196,6 +8821,36 @@ Size: 201283
 SHA256: e98483865e546842d0191545532c862b518600fff9f501b8074519bee4ea1556
 Filename: stable-x86_64/libflac_1.4.3-r1_x86_64.tpkg
 
+Package: libfm-extra
+Version: 1.3.2-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, glib
+Description: Library for file management
+Homepage: https://github.com/lxde/libfm
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/libfm-extra
+Installed-Size: 30
+Size: 10158
+SHA256: caab33fbb9e7c0f60ae1a905c8ca1bb61c0125b84e787fe9a2b92217ace7bf23
+Filename: stable-x86_64-2/libfm-extra_1.3.2-r1_x86_64.tpkg
+
+Package: libfm-qt
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: lxqt-menu-data, qt6-qtbase, qt6-qtbase-x11, musl, libexif, glib, libintl, menu-cache, libstdc++, libxcb
+Description: Qt port of libfm
+Homepage: https://github.com/lxqt/libfm-qt
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/libfm-qt
+Installed-Size: 1550
+Size: 594704
+SHA256: 92c1caf3667d9ecb323c7167d151d57c7c8780b88bc1a4e6ef0b4697e770f45d
+Filename: stable-x86_64-2/libfm-qt_2.1.0-r1_x86_64.tpkg
+
 Package: libfontenc
 Version: 1.1.10-r0
 Type: legacy
@@ -7301,6 +8956,36 @@ Size: 483236
 SHA256: 9626d90ff9390ae7fc224bdf02176b14a2460759570707038e875d42293585d6
 Filename: stable-x86_64/libgcrypt_1.10.3-r1_x86_64.tpkg
 
+Package: libgee
+Version: 0.20.6-r2
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, glib
+Description: GObject collection library
+Homepage: https://wiki.gnome.org/Projects/Libgee
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libgee
+Installed-Size: 737
+Size: 255121
+SHA256: ec4c67f936b5beeb9b659776d0d0f51d3dd08f361f12ed5f5f50b6a7d4fff903
+Filename: stable-x86_64-2/libgee_0.20.6-r2_x86_64.tpkg
+
+Package: libgepub
+Version: 0.7.1-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: libarchive, musl, glib, webkit2gtk-4.1, libxml2
+Description: GObject based library for handling epub documents
+Homepage: https://gitlab.gnome.org/GNOME/libgepub
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libgepub
+Installed-Size: 53
+Size: 18609
+SHA256: 11b629ee7a7f39494a801b964787afe77922a84b62d21a9d43926e5369a49e3d
+Filename: stable-x86_64-2/libgepub_0.7.1-r1_x86_64.tpkg
+
 Package: libgfortran
 Version: 14.2.0-r4
 Type: legacy
@@ -7315,6 +9000,21 @@ Installed-Size: 3156
 Size: 1165646
 SHA256: 9ea2c64bf53ab0586b7904f299f55d6f71b0da27738cd78bfa5c39c376215ee5
 Filename: stable-x86_64/libgfortran_14.2.0-r4_x86_64.tpkg
+
+Package: libgit2
+Version: 1.8.4-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libcrypto3, pcre2, libssh2, libssl3, zlib
+Description: linkable library for Git
+Homepage: https://libgit2.org/
+License: GPL-2.0-only WITH GCC-exception-2.0
+Origin: alpine/v3.21/community/libgit2
+Installed-Size: 974
+Size: 488037
+SHA256: 777487377176c98ca659d6575bcb7b2ac634705b190546a35c535c0ea9ad5c5e
+Filename: stable-x86_64-2/libgit2_1.8.4-r0_x86_64.tpkg
 
 Package: libgnome-desktop-3
 Version: 44.3-r0
@@ -7376,6 +9076,36 @@ Size: 735212
 SHA256: bca8c53dd83b701c4a37392f36332ffb611c5db2d4b303205c677b83506e96e3
 Filename: stable-x86_64-2/libgphoto2_2.5.31-r2_x86_64.tpkg
 
+Package: libgsf
+Version: 1.14.53-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: libbz2, musl, glib, libintl, libxml2, zlib
+Description: Utility library for reading and writing structured file formats
+Homepage: https://gitlab.gnome.org/GNOME/libgsf
+License: LGPL-2.1-only
+Origin: alpine/v3.21/community/libgsf
+Installed-Size: 313
+Size: 121335
+SHA256: 8b3ece66cace1020a06cff5f98f49e16a9c420af6749e38c525dca513b8c5b8b
+Filename: stable-x86_64-2/libgsf_1.14.53-r1_x86_64.tpkg
+
+Package: libgtop
+Version: 2.41.3-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: libxau, musl, glib, libintl
+Description: GNOME top library
+Homepage: https://www.gnome.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libgtop
+Installed-Size: 74
+Size: 28891
+SHA256: ff20e402f9f8700e69fd47fd8214743636c36ba9094211ab9ee4d0aff73ef069
+Filename: stable-x86_64-2/libgtop_2.41.3-r0_x86_64.tpkg
+
 Package: libgudev
 Version: 238-r0
 Type: legacy
@@ -7405,6 +9135,21 @@ Installed-Size: 104
 Size: 38249
 SHA256: 2e49807e5d9859cdf2e801b1085b6a5ad80768dedcfb257a24f2e3cdef0b68a6
 Filename: stable-x86_64/libgusb_0.4.9-r0_x86_64.tpkg
+
+Package: libhandy1
+Version: 1.8.3-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: libatk-1.0, musl, cairo, fribidi, gtk+3.0, gdk-pixbuf, glib, libintl, pango
+Description: Library full of GTK+ widgets for mobile phones
+Homepage: https://gitlab.gnome.org/GNOME/libhandy
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/libhandy1
+Installed-Size: 609
+Size: 239621
+SHA256: 4c3daba114f737c232f4cf6c23dd706f4b95f5fb7ab9cef431b5d46d543faeaa
+Filename: stable-x86_64-2/libhandy1_1.8.3-r0_x86_64.tpkg
 
 Package: libheif
 Version: 1.19.5-r0
@@ -7465,6 +9210,21 @@ Installed-Size: 87
 Size: 38145
 SHA256: 7208557a063fe5ac413b278b53f46318e7135e4c9328c57e963fae7596287221
 Filename: stable-x86_64/libice_1.1.1-r6_x86_64.tpkg
+
+Package: libid3tag
+Version: 0.16.3-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, zlib
+Description: MAD ID3 tagger for MP3 audio files
+Homepage: https://codeberg.org/tenacityteam/libid3tag
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/libid3tag
+Installed-Size: 74
+Size: 27693
+SHA256: eb9dc82b8efcb4467d54e26c66daa11c3b00f7029d7e430d9103c8f9625ae91b
+Filename: stable-x86_64-2/libid3tag_0.16.3-r0_x86_64.tpkg
 
 Package: libidn2
 Version: 2.3.7-r0
@@ -7555,6 +9315,36 @@ Installed-Size: 66
 Size: 30003
 SHA256: 68395b9f0bd89a50c0db7c75d2a61a54629c6222e77c3bcfd02f3e2d23749ed8
 Filename: stable-x86_64/libintl_0.22.5-r0_x86_64.tpkg
+
+Package: libisoburn
+Version: 1.5.6-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: libburn, musl, libedit, libisofs
+Description: Library to enable creation and expansion of ISO-9660 filesystems
+Homepage: https://dev.lovelyhq.com/libburnia/libisoburn
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/libisoburn
+Installed-Size: 820
+Size: 357376
+SHA256: c45e9aa4ca893c3c3acf9f73db4556f2977703b2059f6db89d77dfa5244ec051
+Filename: stable-x86_64-2/libisoburn_1.5.6-r0_x86_64.tpkg
+
+Package: libisofs
+Version: 1.5.6-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: acl-libs, musl, zlib
+Description: Library to pack up hard disk files and directories into a ISO 9660 disk image
+Homepage: https://dev.lovelyhq.com/libburnia/libisofs
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/libisofs
+Installed-Size: 377
+Size: 192633
+SHA256: 6fc2217e3903bb2baa830883e65d7aa61251a210c9334361c5090942725db28d
+Filename: stable-x86_64-2/libisofs_1.5.6-r0_x86_64.tpkg
 
 Package: libixion
 Version: 0.19.0-r1
@@ -7766,6 +9556,36 @@ Size: 15454
 SHA256: 84c658c86d3a35383848d4306945904aa3ec17cadbb3a6962e222d646224f93f
 Filename: stable-x86_64/libltdl_2.4.7-r3_x86_64.tpkg
 
+Package: libluv
+Version: 1.45.0.0-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libuv
+Description: Bare libuv bindings for Lua (shared library)
+Homepage: https://github.com/luvit/luv
+License: Apache-2.0
+Origin: alpine/v3.21/community/lua-luv
+Installed-Size: 154
+Size: 54590
+SHA256: 9cb84cd6d9a68c15f1239d3e7a7a06d18bb7143b451d93782969b97b4b30f05c
+Filename: stable-x86_64-2/libluv_1.45.0.0-r0_x86_64.tpkg
+
+Package: liblxqt
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: kwindowsystem, qt6-qtbase, qt6-qtbase-x11, libqtxdg, libx11, libxscrnsaver, musl, libstdc++
+Description: Common base library for LXQt components
+Homepage: https://github.com/lxqt/liblxqt
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/liblxqt
+Installed-Size: 406
+Size: 149244
+SHA256: f81955a8b9af36a9cd18ed2bc527bef8589e5189d9fcccf2e0b66955c0ff4481
+Filename: stable-x86_64-2/liblxqt_2.1.0-r1_x86_64.tpkg
+
 Package: libmad
 Version: 0.15.1b-r9
 Type: legacy
@@ -7795,6 +9615,21 @@ Installed-Size: 10239
 Size: 564371
 SHA256: d3fc4f29eb536b4af30d9fe18f2202a5fc31e5e5b771dabc6464f8392889e176
 Filename: stable-x86_64/libmagic_5.46-r2_x86_64.tpkg
+
+Package: libmanette
+Version: 0.2.9-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libevdev, glib, libgudev
+Description: Simple GObject game controller library
+Homepage: https://gnome.pages.gitlab.gnome.org/libmanette/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libmanette
+Installed-Size: 288
+Size: 42696
+SHA256: 02963ae881b3a0b2aaa443a528a4f39629a0cfa5e0518f15d65b273c747c7348
+Filename: stable-x86_64-2/libmanette_0.2.9-r0_x86_64.tpkg
 
 Package: libmatroska
 Version: 1.7.1-r0
@@ -7915,6 +9750,21 @@ Installed-Size: 263
 Size: 122793
 SHA256: 19b9cc53a89386fe2c43f6d9722052792d7d7fdc56ef835b1bd93027d7175a9c
 Filename: stable-x86_64/libmount_2.40.4-r1_x86_64.tpkg
+
+Package: libmpdclient
+Version: 2.22-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: An asynchronous API library for interfacing MPD in the C, C++ & Objective C languages
+Homepage: https://www.musicpd.org/libs/libmpdclient
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/libmpdclient
+Installed-Size: 122
+Size: 47185
+SHA256: 6ad5dcac0aea0a8c67a6cd1f3c625959b20317083b45708063bed614de6d4410
+Filename: stable-x86_64-2/libmpdclient_2.22-r0_x86_64.tpkg
 
 Package: libmpeg2
 Version: 0.5.1-r11
@@ -8111,6 +9961,21 @@ Size: 63690
 SHA256: 9d2e838ce80775b3d40b7d8fa001d187775963883bc297377c638394dfb9b4bb
 Filename: stable-x86_64/libnvme_1.11.1-r0_x86_64.tpkg
 
+Package: libnvmemi
+Version: 1.11.1-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: C Library for NVM Express on Linux
+Homepage: https://github.com/linux-nvme/libnvme/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/main/libnvme
+Installed-Size: 30
+Size: 12623
+SHA256: 90114618502e4a4f1de817114c2e062cb3b93dbb4f4719f605abeec78ad5de8d
+Filename: stable-x86_64-2/libnvmemi_1.11.1-r0_x86_64.tpkg
+
 Package: libodfgen
 Version: 0.1.8-r8
 Type: legacy
@@ -8185,6 +10050,21 @@ Installed-Size: 1231
 Size: 607647
 SHA256: 3752c4d9bb1975cb8e465a1e8fa4afbe4a5ae8d4c55b222a06fbfe8fc25bc3f8
 Filename: stable-x86_64/libopenmpt_0.7.12-r0_x86_64.tpkg
+
+Package: libopenraw
+Version: 0.3.7-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libgcc, gdk-pixbuf, glib, libjpeg-turbo, libstdc++
+Description: Desktop agnostic effort to support digital camera RAW files
+Homepage: https://libopenraw.freedesktop.org/
+License: LGPL-3.0-or-later
+Origin: alpine/v3.21/community/libopenraw
+Installed-Size: 1321
+Size: 619187
+SHA256: 88e3c6914bcd091563f8687863c003248cc527c7b9dc7714ec24ba7aac79f63e
+Filename: stable-x86_64-2/libopenraw_0.3.7-r1_x86_64.tpkg
 
 Package: liborcus
 Version: 0.19.2-r0
@@ -8396,6 +10276,21 @@ Size: 143706
 SHA256: 2e805b5b71e786cea54d33ce3cdf8c796e2e54c2fef0c707b2013fd0866d61d7
 Filename: stable-x86_64/libpq_17.12-r0_x86_64.tpkg
 
+Package: libproc2
+Version: 4.0.4-r2
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Library for monitoring system and processes
+Homepage: https://gitlab.com/procps-ng/procps
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/main/procps-ng
+Installed-Size: 139
+Size: 49118
+SHA256: adc531ed9b20d5d2f5ca7a6e6268c94b5577146612c957d39a2577841cb97aaa
+Filename: stable-x86_64-2/libproc2_4.0.4-r2_x86_64.tpkg
+
 Package: libprotobuf-lite
 Version: 24.4-r4
 Type: legacy
@@ -8530,6 +10425,21 @@ Installed-Size: 46
 Size: 20714
 SHA256: 3f7326eb2399c7824e2e7fa1027223cb78e20092c837a5521b51157241fe9550
 Filename: stable-x86_64/libqrencode_4.1.1-r2_x86_64.tpkg
+
+Package: libqtxdg
+Version: 4.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: gtk+3.0, qt6-qtbase, qt6-qtbase-x11, qt6-qtsvg, musl, glib, libstdc++
+Description: Qt implementation of freedesktop.org xdg specifications
+Homepage: https://github.com/lxqt/libqtxdg
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/libqtxdg
+Installed-Size: 409
+Size: 169620
+SHA256: 8925ef5ffcfec83929b7519be6dbdf66dda79410e3fc316f8d5619838f4d43a0
+Filename: stable-x86_64-2/libqtxdg_4.1.0-r1_x86_64.tpkg
 
 Package: libquadmath
 Version: 14.2.0-r4
@@ -8696,6 +10606,21 @@ Size: 256194
 SHA256: 9d57ec5493a4ac3f0dbb11e65f8bf77e15d3cfebc169b53933c3af83b2692a1b
 Filename: stable-x86_64-2/libreoffice-draw_7.6.7.2-r2_x86_64.tpkg
 
+Package: libreoffice-gtk
+Version: 7.6.7.2-r2
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: libreoffice-common, libx11, libatk-1.0, musl, cairo-gobject, cairo, libepoxy, libgcc, gtk+3.0, gdk-pixbuf, glib, gtk4.0, pango, libstdc++
+Description: LibreOffice - GTK integration
+Homepage: https://www.libreoffice.org/
+License: MPL-2.0
+Origin: alpine/v3.21/community/libreoffice
+Installed-Size: 3612
+Size: 1116518
+SHA256: 68b56209d4e3735b7d7b8c97416d4f8cd49ea7baf5aec9d541f883b95cea9c4f
+Filename: stable-x86_64-2/libreoffice-gtk_7.6.7.2-r2_x86_64.tpkg
+
 Package: libreoffice-impress
 Version: 7.6.7.2-r2
 Type: legacy
@@ -8710,6 +10635,21 @@ Installed-Size: 1260
 Size: 372219
 SHA256: a56097bbdc91e0cac640e35e5695dc7929413d687f1ae03b4c62930fee36b681
 Filename: stable-x86_64-2/libreoffice-impress_7.6.7.2-r2_x86_64.tpkg
+
+Package: libreoffice-kf5
+Version: 7.6.7.2-r2
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: libreoffice-common, kconfig5, kio5, qt5-qtbase, qt5-qtbase-x11, libx11, libatk-1.0, boost1.84-filesystem, musl, cairo, libepoxy, libgcc, gtk+3.0, gdk-pixbuf, glib, pango, libstdc++, libreoffice-qt5
+Description: LibreOffice - KDE integration
+Homepage: https://www.libreoffice.org/
+License: MPL-2.0
+Origin: alpine/v3.21/community/libreoffice
+Installed-Size: 1884
+Size: 583239
+SHA256: 37640a509f1af9cba6ec438777862d67762bed34dd84b8377fea67d52ad74906
+Filename: stable-x86_64-2/libreoffice-kf5_7.6.7.2-r2_x86_64.tpkg
 
 Package: libreoffice-lang-en_us
 Version: 7.6.7.2-r2
@@ -8739,6 +10679,21 @@ Installed-Size: 1853
 Size: 688308
 SHA256: bd0e7fc1e0d2c723c09f53494bcccde9e37bb6d1f916b902c7372c025c3e1f04
 Filename: stable-x86_64-2/libreoffice-math_7.6.7.2-r2_x86_64.tpkg
+
+Package: libreoffice-qt5
+Version: 7.6.7.2-r2
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: libreoffice-common, qt5-qtbase, qt5-qtbase-x11, qt5-qtx11extras, musl, cairo, libepoxy, libgcc, glib, harfbuzz, libstdc++, xcb-util-wm, libxcb
+Description: LibreOffice - Qt5 integration
+Homepage: https://www.libreoffice.org/
+License: MPL-2.0
+Origin: alpine/v3.21/community/libreoffice
+Installed-Size: 643
+Size: 245123
+SHA256: d0546d8f96e13ad9b641416f225cf1b4a779d1fd586da998cfa57da233b5f320
+Filename: stable-x86_64-2/libreoffice-qt5_7.6.7.2-r2_x86_64.tpkg
 
 Package: libreoffice-qt6
 Version: 7.6.7.2-r2
@@ -8950,6 +10905,21 @@ Size: 8110
 SHA256: ea059707f511c0cc725aa93391ba56eb36a7908d1d6560699a508810eaa349d5
 Filename: stable-x86_64-2/libsigc___2.12.1-r0_x86_64.tpkg
 
+Package: libsigc++3
+Version: 3.6.0-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libgcc, libstdc++
+Description: Typesafe callback system for standard C++
+Homepage: https://github.com/libsigcplusplus/libsigcplusplus
+License: LGPL-3.0-or-later
+Origin: alpine/v3.21/community/libsigc++3
+Installed-Size: 38
+Size: 12391
+SHA256: 8a6aad0efc4fc326130698986a329db58e7b1eb11bc268a886be8332ffd0a9c2
+Filename: stable-x86_64-2/libsigc__3_3.6.0-r0_x86_64.tpkg
+
 Package: libsixel
 Version: 1.10.3_git20221121-r2
 Type: legacy
@@ -9024,6 +10994,21 @@ Installed-Size: 340
 Size: 168041
 SHA256: 94ffa1f1eb3f39254a648ff1d80dc3761e0b6028ff568202091b5f3a6677e959
 Filename: stable-x86_64/libsodium_1.0.20-r1_x86_64.tpkg
+
+Package: libsoup3
+Version: 3.6.5-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: glib-networking, gsettings-desktop-schemas, brotli-libs, musl, glib, libintl, nghttp2-libs, libpsl, sqlite-libs, zlib
+Description: Gnome HTTP client/server Library
+Homepage: https://wiki.gnome.org/Projects/libsoup
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/libsoup3
+Installed-Size: 572
+Size: 240168
+SHA256: 543d58515cc8acfa440b92fa84da186c04054b9e351bb59fa99eb45feade0bfb
+Filename: stable-x86_64-2/libsoup3_3.6.5-r0_x86_64.tpkg
 
 Package: libspectre
 Version: 0.2.12-r1
@@ -9130,6 +11115,21 @@ Size: 783513
 SHA256: d17d45c85200faac35f6b4a2280581aec00f1341940683eb9fc0e5c5350c645a
 Filename: stable-x86_64-2/libstaroffice_0.0.7-r8_x86_64.tpkg
 
+Package: libstatgrab
+Version: 0.92.1-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libncursesw
+Description: Cross platform library for accessing system statistics
+Homepage: https://libstatgrab.org/
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/libstatgrab
+Installed-Size: 118
+Size: 43003
+SHA256: cee1cb6c99a8a9169da9d14f7c54e3d7d8788239a9db8b2efeb635baffc10288
+Filename: stable-x86_64-2/libstatgrab_0.92.1-r1_x86_64.tpkg
+
 Package: libstdc++
 Version: 14.2.0-r4
 Type: legacy
@@ -9159,6 +11159,21 @@ Installed-Size: 21704
 Size: 3988082
 SHA256: 259df63c945d597e720b81211f0ff8028c114241e214e8c1e10b05713e7ec5d1
 Filename: stable-x86_64/libstdc__-dev_14.2.0-r4_x86_64.tpkg
+
+Package: libsysstat
+Version: 1.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: qt6-qtbase, musl, libstdc++
+Description: Library used to query system info and statistics
+Homepage: https://github.com/lxqt/libsysstat
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libsysstat
+Installed-Size: 88
+Size: 32430
+SHA256: 65997008b215fab6db5bf511a67a42f7b2ae3d391bec65f194572199de0b8503
+Filename: stable-x86_64-2/libsysstat_1.1.0-r1_x86_64.tpkg
 
 Package: libtag
 Version: 1.13.1-r0
@@ -9248,6 +11263,21 @@ Installed-Size: 5176
 Size: 2109978
 SHA256: e0c1101101765d20066808d7b24fce0ef0cd9fe7bba661b4d0340571d3491398
 Filename: stable-x86_64-2/libtorrent-rasterbar_2.0.10-r2_x86_64.tpkg
+
+Package: libucontext
+Version: 1.3.2-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: ucontext function implementations
+Homepage: https://github.com/kaniini/libucontext
+License: ISC
+Origin: alpine/v3.21/main/libucontext
+Installed-Size: 28
+Size: 3223
+SHA256: d77afaa2e5e36eb59c5c0ede946665bccad4e699886bd6d985738dc5e355760a
+Filename: stable-x86_64-2/libucontext_1.3.2-r0_x86_64.tpkg
 
 Package: libudev-zero
 Version: 1.0.3-r3
@@ -9519,6 +11549,21 @@ Size: 1347867
 SHA256: 9be270613135bb7f94aba1c9d5aeb13b46c1ffa112156804aee9619262085267
 Filename: stable-x86_64/libvpx_1.15.0-r0_x86_64.tpkg
 
+Package: libvterm
+Version: 0.3.3-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Abstract library implementation of a VT220/xterm/ECMA-48 terminal emulator
+Homepage: https://www.leonerd.org.uk/code/libvterm/
+License: MIT
+Origin: alpine/v3.21/community/libvterm
+Installed-Size: 105
+Size: 39094
+SHA256: 6c51458666e7ea7d80eea8858725f71b712ac94a333f8d0c275f2a8e2c4b9920
+Filename: stable-x86_64-2/libvterm_0.3.3-r0_x86_64.tpkg
+
 Package: libwbclient
 Version: 4.20.6-r1
 Type: legacy
@@ -9623,6 +11668,51 @@ Installed-Size: 91
 Size: 42152
 SHA256: 4e418350b6f12a84c4c2932c1b54ee2672558cc53eecfc4f96d2c276d73e0f5c
 Filename: stable-x86_64-2/libwmflite_0.2.13-r1_x86_64.tpkg
+
+Package: libwnck3
+Version: 43.1-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: libx11, libxres, libxrender, libatk-1.0, musl, cairo, gtk+3.0, gdk-pixbuf, glib, libintl, pango, startup-notification
+Description: Window Navigator Construction Kit
+Homepage: https://gitlab.gnome.org/GNOME/libwnck
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/libwnck3
+Installed-Size: 321
+Size: 119597
+SHA256: d13bdf3f885def00fd4f155b703fc3bccc9619553d8f422349087168e19bf3f3
+Filename: stable-x86_64-2/libwnck3_43.1-r0_x86_64.tpkg
+
+Package: libwoff2common
+Version: 1.0.2-r4
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libgcc, libstdc++
+Description: Web Open Font Format 2 reference implementation (common library)
+Homepage: https://github.com/google/woff2
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/community/woff2
+Installed-Size: 14
+Size: 4055
+SHA256: 8ab7bb7b5190d2e537eb0cfe6f2cc6a95d3be321bafb0d5676d9bf8996b5f127
+Filename: stable-x86_64-2/libwoff2common_1.0.2-r4_x86_64.tpkg
+
+Package: libwoff2enc
+Version: 1.0.2-r4
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: brotli-libs, musl, libgcc, libstdc++, libwoff2common
+Description: Web Open Font Format 2 reference implementation (decoder library)
+Homepage: https://github.com/google/woff2
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/community/woff2
+Installed-Size: 50
+Size: 22283
+SHA256: 2511aafeb7148807836e93df910f959445483e9e8f6d5e2277a6c0ea5adfe0c7
+Filename: stable-x86_64-2/libwoff2enc_1.0.2-r4_x86_64.tpkg
 
 Package: libwpd
 Version: 0.10.3-r1
@@ -9819,6 +11909,51 @@ Size: 24292
 SHA256: b8ccb762675a74c435e03bde54d8fb9566b2e567a0b15242cc81a166af031ab9
 Filename: stable-x86_64/libxext_1.3.6-r2_x86_64.tpkg
 
+Package: libxfce4panel
+Version: 4.18.6-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, cairo, gtk+3.0, gdk-pixbuf, glib, libintl, libxfce4util
+Description: Panel for the Xfce desktop environment (libraries)
+Homepage: https://xfce.org/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/xfce4-panel
+Installed-Size: 78
+Size: 27469
+SHA256: 49fec88cf74f10ab2994336d78c9274026a0214f042026cd24761d86ed16aed1
+Filename: stable-x86_64-2/libxfce4panel_4.18.6-r0_x86_64.tpkg
+
+Package: libxfce4ui
+Version: 4.18.6-r0
+Type: legacy
+Architecture: x86_64
+Section: x11
+Depends: libice, libsm, libx11, libatk-1.0, musl, libepoxy, gtk+3.0, gdk-pixbuf, glib, libgtop, libintl, startup-notification, libxfce4util, xfconf
+Description: Widgets library for the Xfce desktop environment
+Homepage: https://xfce.org/
+License: GPL-2.0-only
+Origin: alpine/v3.21/community/libxfce4ui
+Installed-Size: 371
+Size: 140383
+SHA256: e0c5477927d5f59edee1d08f6bb7f81dc5d59cabaaa8ad62cc3d901b59aad4b0
+Filename: stable-x86_64-2/libxfce4ui_4.18.6-r0_x86_64.tpkg
+
+Package: libxfce4util
+Version: 4.18.2-r0
+Type: legacy
+Architecture: x86_64
+Section: x11
+Depends: musl, glib, libintl
+Description: Basic utility non-GUI functions for Xfce
+Homepage: https://xfce.org/
+License: GPL-2.0-only
+Origin: alpine/v3.21/community/libxfce4util
+Installed-Size: 81
+Size: 30554
+SHA256: 53551f9d7d2c61e9e5f0c49037899a67b1740c26b0ccef1871beddb5d41762f9
+Filename: stable-x86_64-2/libxfce4util_4.18.2-r0_x86_64.tpkg
+
 Package: libxfixes
 Version: 6.0.1-r4
 Type: legacy
@@ -9938,6 +12073,21 @@ Installed-Size: 119
 Size: 57706
 SHA256: 3b306259729f03dd6af849f65b6d092f3ff42708e1ffe18e91a403dbf3176df4
 Filename: stable-x86_64/libxkbfile_1.1.3-r0_x86_64.tpkg
+
+Package: libxklavier
+Version: 5.4-r8
+Type: legacy
+Architecture: x86_64
+Section: x11
+Depends: xkeyboard-config, iso-codes, libx11, libxi, musl, glib, libintl, libxkbfile, libxml2
+Description: High-level API for X Keyboard Extension
+Homepage: https://gswitchit.sourceforge.net/
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/libxklavier
+Installed-Size: 112
+Size: 44592
+SHA256: be4171fb1a9b52d1bfb3dadbedb6aeaa5dd26f5544ec7161c219107b6d0278c3
+Filename: stable-x86_64-2/libxklavier_5.4-r8_x86_64.tpkg
 
 Package: libxml2
 Version: 2.13.9-r2
@@ -10059,6 +12209,21 @@ Size: 14937
 SHA256: f1f44dc1f1cf487bc2190ddcafceee95dfb4f9ac1f83633ee23eefad27dcfbb4
 Filename: stable-x86_64/libxrender_0.9.11-r5_x86_64.tpkg
 
+Package: libxres
+Version: 1.2.2-r3
+Type: legacy
+Architecture: x86_64
+Section: x11
+Depends: libx11, libxext, musl
+Description: X11 Resource extension library
+Homepage: https://xorg.freedesktop.org/
+License: custom
+Origin: alpine/v3.21/community/libxres
+Installed-Size: 14
+Size: 4132
+SHA256: 77e26573fc9091cf554280d1a17c0b124ab2424468fc437676acf35f749f5b8f
+Filename: stable-x86_64-2/libxres_1.2.2-r3_x86_64.tpkg
+
 Package: libxscrnsaver
 Version: 1.2.4-r3
 Type: legacy
@@ -10118,6 +12283,21 @@ Installed-Size: 348
 Size: 153573
 SHA256: 2efaf3a5ed18eb782b37c68584364bf296cf73159cace5465ccd06629c3a635e
 Filename: stable-x86_64/libxt_1.3.1-r0_x86_64.tpkg
+
+Package: libxtables
+Version: 1.8.11-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Linux kernel firewall, NAT and packet mangling tools (xtables library)
+Homepage: https://www.netfilter.org/projects/iptables/index.html
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/iptables
+Installed-Size: 54
+Size: 23666
+SHA256: f488e8bea02fb6bebf90f0e6776c70af6a11931b57bbefde1907d88c40260b36
+Filename: stable-x86_64-2/libxtables_1.8.11-r1_x86_64.tpkg
 
 Package: libxtst
 Version: 1.2.5-r0
@@ -10299,6 +12479,36 @@ Size: 405676
 SHA256: bca44b1a544409812efeeccaf63c802e54d358273d61bba8c8bb1759ba301df0
 Filename: stable-x86_64/live-media_2023.01.19-r0_x86_64.tpkg
 
+Package: lld
+Version: 19.1.4-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: llvm19-libs, musl, libgcc, lld-libs, scudo-malloc, libstdc++
+Description: The LLVM Linker
+Homepage: https://llvm.org/
+License: Apache-2.0
+Origin: alpine/v3.21/main/lld
+Installed-Size: 120
+Size: 10363
+SHA256: 54d56210778bc0e7818cdad553ce817034f94ca57d80610056aa4cef203bb5b8
+Filename: stable-x86_64-2/lld_19.1.4-r0_x86_64.tpkg
+
+Package: lld-libs
+Version: 19.1.4-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: llvm19-libs, musl, libgcc, libstdc++, zlib, zstd-libs
+Description: The LLVM Linker (libraries)
+Homepage: https://llvm.org/
+License: Apache-2.0
+Origin: alpine/v3.21/main/lld
+Installed-Size: 6810
+Size: 2526767
+SHA256: 6b1de8edd11afa652d243406933acdc733400b0808ca4b5c89ea8dd56bece00d
+Filename: stable-x86_64-2/lld-libs_19.1.4-r0_x86_64.tpkg
+
 Package: llvm19-libs
 Version: 19.1.4-r1
 Type: legacy
@@ -10314,6 +12524,21 @@ Size: 58902693
 SHA256: 04d9b9cd144f62ade86805515522f9c4e298501a9102fa4980c6d71387609d98
 Filename: stable-x86_64/llvm19-libs_19.1.4-r1_x86_64.tpkg
 
+Package: llvm19-linker-tools
+Version: 19.1.4-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: llvm19-libs, musl, libgcc, libstdc++
+Description: Low Level Virtual Machine compiler system, version 19 (linker plugins)
+Homepage: https://llvm.org/
+License: Apache-2.0
+Origin: alpine/v3.21/main/llvm19
+Installed-Size: 197
+Size: 78157
+SHA256: ab964b1ee963b974df3186182c2905bf0a65923d07895cec7ac39362e81de2fd
+Filename: stable-x86_64-2/llvm19-linker-tools_19.1.4-r1_x86_64.tpkg
+
 Package: llvm23-libs
 Version: 23.1.6-r0
 Type: legacy
@@ -10328,6 +12553,21 @@ Installed-Size: 184717
 Size: 66572669
 SHA256: 536d316ab06ee581f1aa13794803c0501e7e2df1436c253c95ea651f06605da1
 Filename: stable-x86_64/llvm23-libs_23.1.6-r0_x86_64.tpkg
+
+Package: lm-sensors
+Version: 3.6.0-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: sysfsutils, dash-binsh, musl, lm-sensors-libs
+Description: Collection of user space tools for general SMBus access and hardware monitoring.
+Homepage: https://github.com/lm-sensors/lm-sensors
+License: LGPL-2.1-or-later AND GPL-2.0-or-later
+Origin: alpine/v3.21/main/lm-sensors
+Installed-Size: 61
+Size: 16474
+SHA256: 16db3ba3dad1a4335ca4dc036e94ea353e1e981c8e5fa9e48a31b4740b9b67e7
+Filename: stable-x86_64-2/lm-sensors_3.6.0-r5_x86_64.tpkg
 
 Package: lm-sensors-libs
 Version: 3.6.0-r5
@@ -10389,6 +12629,66 @@ Size: 125782
 SHA256: e8db5b635c38e9c5f121e44083763fd48a1981710660d7ffec205a26aaa130ce
 Filename: stable-x86_64/lrzip_0.651-r1_x86_64.tpkg
 
+Package: lsof
+Version: 4.99.4-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: LiSt Open Files
+Homepage: https://github.com/lsof-org/lsof
+License: custom
+Origin: alpine/v3.21/main/lsof
+Installed-Size: 260
+Size: 91980
+SHA256: a24d396049d90fff475dbfe1e62e368dfa9cf52849994f21685767809d57bb23
+Filename: stable-x86_64-2/lsof_4.99.4-r0_x86_64.tpkg
+
+Package: lua5.1
+Version: 5.1.5-r13
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, lua5.1-libs
+Description: A powerful light-weight programming language designed for extending applications.
+Homepage: https://www.lua.org/
+License: MIT
+Origin: alpine/v3.21/main/lua5.1
+Installed-Size: 108
+Size: 53543
+SHA256: 8330b3f35dbdcbe95691a7239126ab16d186689d97e22a1ac3aa56f69e3b47d5
+Filename: stable-x86_64-2/lua5.1_5.1.5-r13_x86_64.tpkg
+
+Package: lua5.1-libs
+Version: 5.1.5-r13
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Lua dynamic library runtime
+Homepage: https://www.lua.org/
+License: MIT
+Origin: alpine/v3.21/main/lua5.1
+Installed-Size: 150
+Size: 71074
+SHA256: e2de720a6c58ba6cdb52f8f560a9021d4ba0ce3e0b84f31e2d7b616ee3959266
+Filename: stable-x86_64-2/lua5.1-libs_5.1.5-r13_x86_64.tpkg
+
+Package: lua5.1-lpeg
+Version: 1.1.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: lua5.1, musl
+Description: Pattern-matching library for Lua 5.1
+Homepage: http://www.inf.puc-rio.br/~roberto/lpeg
+License: MIT
+Origin: alpine/v3.21/community/lua-lpeg
+Installed-Size: 53
+Size: 24897
+SHA256: 83e04175301a8df30d77d548a10c2562c3f1db5d843781d48051abcf758d8127
+Filename: stable-x86_64-2/lua5.1-lpeg_1.1.0-r0_x86_64.tpkg
+
 Package: lua5.2-libs
 Version: 5.2.4-r13
 Type: legacy
@@ -10449,6 +12749,259 @@ Size: 660393
 SHA256: 992b6d29ebf81250936f5333bfbf75e282d2458812aa1761cf7268ce77ffd74d
 Filename: stable-x86_64/luajit_2.1_p20240815-r0_x86_64.tpkg
 
+Package: lxqt-about
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: qt6-qtbase, qt6-qtbase-x11, libqtxdg, musl, liblxqt, libstdc++
+Description: Information provider about LXQt and the system
+Homepage: https://github.com/lxqt/lxqt-about
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/lxqt-about
+Installed-Size: 141
+Size: 50454
+SHA256: 21ee1b44ec7015d4c00b63240f2a0bf849a483b64dbec488f0e87d4cff91e42d
+Filename: stable-x86_64-2/lxqt-about_2.1.0-r1_x86_64.tpkg
+
+Package: lxqt-admin
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: qt6-qtbase, qt6-qtbase-x11, musl, liblxqt, libstdc++
+Description: LXQt system administration tool
+Homepage: https://github.com/lxqt/lxqt-admin
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/lxqt-admin
+Installed-Size: 236
+Size: 83119
+SHA256: 125e12a3938b776146480e22bbf83712d7cf0ae138f9a9032bb72e94532ccede
+Filename: stable-x86_64-2/lxqt-admin_2.1.0-r1_x86_64.tpkg
+
+Package: lxqt-archiver
+Version: 1.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: tar, qt6-qtbase, qt6-qtbase-x11, musl, libfm-qt, glib, json-glib, libstdc++
+Description: Simple and lightweight desktop-agnostic Qt file archiver
+Homepage: https://github.com/lxqt/lxqt-archiver
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/lxqt-archiver
+Installed-Size: 483
+Size: 193705
+SHA256: eb1a75b535039905d2989acb8339698ec7b1026bd8f88f221d8e9968d17d27ca
+Filename: stable-x86_64-2/lxqt-archiver_1.1.0-r1_x86_64.tpkg
+
+Package: lxqt-config
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: lxqt-menu-data, libkscreen, qt6-qtbase, qt6-qtbase-x11, qt6-qtsvg, libqtxdg, libx11, libxcursor, libxfixes, libxi, musl, liblxqt, libstdc++, libudev-zero, libxcb, zlib
+Description: Tools to configure LXQt and the underlying operating system
+Homepage: https://github.com/lxqt/lxqt-config
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/lxqt-config
+Installed-Size: 2503
+Size: 755189
+SHA256: 71bc3a7ff9a86e9e2b8faf1c7ebc32831746159bff5f5e469ad6e0b4989f2813
+Filename: stable-x86_64-2/lxqt-config_2.1.0-r1_x86_64.tpkg
+
+Package: lxqt-desktop
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: libqtxdg, libsysstat, liblxqt, libfm-qt, lxqt-themes, libdbusmenu-lxqt, lxqt-about, lxqt-admin, lxqt-config, lxqt-globalkeys, lxqt-powermanagement, lxqt-session, lxqt-panel, lxqt-runner, pcmanfm-qt, xscreensaver, lxqt-qtplugin, lxqt-notificationd, lxqt-archiver, lxqt-policykit, lxqt-openssh-askpass, lxqt-sudo, pm-utils, qtermwidget, qterminal, openbox, xdg-utils
+Description: LXQt Desktop
+Homepage: https://lxqt-project.org/
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/community/lxqt-desktop
+Installed-Size: 1
+Size: 509
+SHA256: 11b0e5e46be2a3173b3b915942cfcf24e1caa309f91d9ea243ad895c3a4f2b24
+Filename: stable-x86_64-2/lxqt-desktop_2.1.0-r1_x86_64.tpkg
+
+Package: lxqt-globalkeys
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: qt6-qtbase, qt6-qtbase-x11, libx11, musl, libgcc, liblxqt, libstdc++
+Description: Daemon used to register global keyboard shortcuts
+Homepage: https://github.com/lxqt/lxqt-globalkeys
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/lxqt-globalkeys
+Installed-Size: 941
+Size: 330903
+SHA256: 1307fba6a6b9e27a9a2d98256098c513eed7101b9a3f4a214130d73dbd4bb50c
+Filename: stable-x86_64-2/lxqt-globalkeys_2.1.0-r1_x86_64.tpkg
+
+Package: lxqt-menu-data
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Description: Freedesktop.org desktop menus for LXQt
+Homepage: https://lxqt-project.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/lxqt-menu-data
+Installed-Size: 168
+Size: 56042
+SHA256: b6b534f170726df6356321a029a8f901c3c7f2fb24a82d8573ee676b619ea986
+Filename: stable-x86_64-2/lxqt-menu-data_2.1.0-r1_x86_64.tpkg
+
+Package: lxqt-notificationd
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: kwindowsystem, layer-shell-qt, qt6-qtbase, qt6-qtbase-x11, libqtxdg, musl, liblxqt, libstdc++
+Description: LXQt notification daemon
+Homepage: https://github.com/lxqt/lxqt-notificationd
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/lxqt-notificationd
+Installed-Size: 386
+Size: 113029
+SHA256: 944ccd8a2bc242c6ab2366c90800cd2efaaf8b0e1020c1fe665a035574affb86
+Filename: stable-x86_64-2/lxqt-notificationd_2.1.0-r1_x86_64.tpkg
+
+Package: lxqt-openssh-askpass
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: qt6-qtbase, qt6-qtbase-x11, musl, liblxqt, libstdc++
+Description: GUI to query passwords on behalf of SSH agents
+Homepage: https://github.com/lxqt/lxqt-openssh-askpass
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/lxqt-openssh-askpass
+Installed-Size: 23
+Size: 7666
+SHA256: 217a5f3ce7a924757ae4146bbe73876867cbb4820fe64c7b20f7668797129ddd
+Filename: stable-x86_64-2/lxqt-openssh-askpass_2.1.0-r1_x86_64.tpkg
+
+Package: lxqt-panel
+Version: 2.1.1-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: lxqt-menu-data, solid-libs, kwindowsystem, layer-shell-qt, qt6-qtbase, qt6-qtbase-x11, qt6-qtsvg, qt6-qtwayland, libqtxdg, libx11, libxtst, alsa-lib, musl, libdbusmenu-lxqt, lxqt-globalkeys, liblxqt, libpulse, lm-sensors-libs, libstatgrab, libstdc++, libsysstat, wayland-libs-client, libxcb, xcb-util-image, xcb-util, libxkbcommon-x11, libxkbcommon
+Description: The LXQt desktop panel
+Homepage: https://github.com/lxqt/lxqt-panel
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/lxqt-panel
+Installed-Size: 3005
+Size: 1133832
+SHA256: 5708b749bff396bacc6e85c47d6646b84b66a15e75c0479e32e613b27b8d7dfd
+Filename: stable-x86_64-2/lxqt-panel_2.1.1-r1_x86_64.tpkg
+
+Package: lxqt-policykit
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: qt6-qtbase, qt6-qtbase-x11, musl, liblxqt, polkit-qt6, libstdc++
+Description: LXQt PolicyKit agent
+Homepage: https://github.com/lxqt/lxqt-policykit
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/lxqt-policykit
+Installed-Size: 53
+Size: 18554
+SHA256: 370f01a04f0fb2646f56c6bd76752526b2fd971dda9374d84e168bbe2626ae8a
+Filename: stable-x86_64-2/lxqt-policykit_2.1.0-r1_x86_64.tpkg
+
+Package: lxqt-powermanagement
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: kidletime, solid-libs, kwindowsystem, qt6-qtbase, qt6-qtbase-x11, qt6-qtsvg, libqtxdg, musl, lxqt-globalkeys, liblxqt, libstdc++, libxcb
+Description: Power management module for LXQt
+Homepage: https://github.com/lxqt/lxqt-powermanagement
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/lxqt-powermanagement
+Installed-Size: 532
+Size: 154850
+SHA256: 96ba26b81094c99deb9665023d78fd99db642dbdf4e6985e636536e20f405c48
+Filename: stable-x86_64-2/lxqt-powermanagement_2.1.0-r1_x86_64.tpkg
+
+Package: lxqt-qtplugin
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: qt6-qtbase, qt6-qtbase-x11, libqtxdg, musl, libdbusmenu-lxqt, libstdc++
+Description: Qt-LXQt plugin integration
+Homepage: https://github.com/lxqt/lxqt-qtplugin
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/lxqt-qtplugin
+Installed-Size: 136
+Size: 48948
+SHA256: 8792379c9231e43807d00bdb1d5676ce7ccf44b8ac56458c0c60d96bf89aa29c
+Filename: stable-x86_64-2/lxqt-qtplugin_2.1.0-r1_x86_64.tpkg
+
+Package: lxqt-runner
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: kwindowsystem, layer-shell-qt, qt6-qtbase, qt6-qtbase-x11, libqtxdg, musl, libgcc, lxqt-globalkeys, liblxqt, muparser, libstdc++
+Description: Tool used to launch programs quickly by typing their names
+Homepage: https://github.com/lxqt/lxqt-runner
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/lxqt-runner
+Installed-Size: 427
+Size: 227699
+SHA256: 0c8b04caab51d42c045217b927f1555b228699578e303401cc3b4cdca38f41b6
+Filename: stable-x86_64-2/lxqt-runner_2.1.0-r1_x86_64.tpkg
+
+Package: lxqt-session
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: xdg-user-dirs, kwindowsystem, layer-shell-qt, qt6-qtbase, qt6-qtbase-x11, libqtxdg, libx11, musl, liblxqt, libproc2, libstdc++, libudev-zero
+Description: The LXQt session manager
+Homepage: https://github.com/lxqt/lxqt-session
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/lxqt-session
+Installed-Size: 727
+Size: 205113
+SHA256: f8183bcf6d8861a89301df343532a65b8eda7ed40caee195ee23ea0aab5a708c
+Filename: stable-x86_64-2/lxqt-session_2.1.0-r1_x86_64.tpkg
+
+Package: lxqt-sudo
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: qt6-qtbase, qt6-qtbase-x11, musl, liblxqt, libstdc++
+Description: Tools to sudoure LXQt and the underlying operating system
+Homepage: https://github.com/lxqt/lxqt-sudo
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/lxqt-sudo
+Installed-Size: 63
+Size: 22351
+SHA256: 2a2ffd01b809d0471a0944fc9106c62e84c3ac53b43e806505e4a548f1cf3be5
+Filename: stable-x86_64-2/lxqt-sudo_2.1.0-r1_x86_64.tpkg
+
+Package: lxqt-themes
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Description: Themes for LXQt
+Homepage: https://github.com/lxqt/lxqt-themes
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/lxqt-themes
+Installed-Size: 26866
+Size: 26785686
+SHA256: 5a5163cce2e51c85bef1d961ce25b2b29a68a05644c34db9bf1ab36cf65f6c6d
+Filename: stable-x86_64-2/lxqt-themes_2.1.0-r1_x86_64.tpkg
+
 Package: lynx
 Version: 2.9.2-r0
 Type: legacy
@@ -10508,6 +13061,35 @@ Installed-Size: 227
 Size: 116653
 SHA256: 2c6e84af086eed295de403d96038949321793b61fd87e69cfdf1525e9af2030c
 Filename: stable-x86_64/make_4.4.1-r2_x86_64.tpkg
+
+Package: maketnu
+Version: 1.0.1-r0
+Type: legacy
+Architecture: all
+Section: admin
+Depends: xorriso
+License: BSD-2-Clause
+Homepage: https://github.com/tnuproject/maketnu
+Description: Build your own bootable distribution (ISO image) from FreeTNU
+Installed-Size: 29
+Size: 11173
+SHA256: e2e03185fb431430a594287b87cc15169e4e61bf628af8fa57313982ff899906
+Filename: stable-x86_64-2/maketnu_1.0.1-r0_x86_64.tpkg
+
+Package: mako
+Version: 1.9.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: basu, musl, cairo, gdk-pixbuf, glib, pango, wayland-libs-client, wayland-libs-cursor
+Description: A lightweight notification daemon for Wayland
+Homepage: https://wayland.emersion.fr/mako/
+License: MIT
+Origin: alpine/v3.21/community/mako
+Installed-Size: 92
+Size: 37438
+SHA256: 5973e55fe7042ff5e480489d7d434e6308bac300f092eb12b60aee536c3b2476
+Filename: stable-x86_64-2/mako_1.9.0-r0_x86_64.tpkg
 
 Package: mariadb
 Version: 11.4.14-r0
@@ -10613,6 +13195,21 @@ Installed-Size: 257
 Size: 131000
 SHA256: 4f7a7c464c6a33efd7aed72d6b4e30bacc7f1f33db0553d1d0d84fe5e81c88fd
 Filename: stable-x86_64/memcached_1.6.32-r0_x86_64.tpkg
+
+Package: menu-cache
+Version: 1.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libfm-extra, glib
+Description: Caching mechanism for freedesktop.org compliant menus
+Homepage: https://lxde.org/
+License: GPL-2.0+
+Origin: alpine/v3.21/community/menu-cache
+Installed-Size: 111
+Size: 40312
+SHA256: 9fb8126951798e62d69fd9f490179f07b285cf4a076b4eaccfda7e1c381dd33b
+Filename: stable-x86_64-2/menu-cache_1.1.0-r1_x86_64.tpkg
 
 Package: mesa
 Version: 24.2.8-r0
@@ -10809,6 +13406,21 @@ Size: 2333164
 SHA256: 690bdb6e4172b63eea7c25b572f12b43d6a246adace1ca9bad60c73ba85d28d6
 Filename: stable-x86_64/mesa-vulkan-swrast_24.2.8-r0_x86_64.tpkg
 
+Package: meson
+Version: 1.6.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: samurai, python3
+Description: Fast and user friendly build system
+Homepage: https://mesonbuild.com
+License: Apache-2.0
+Origin: alpine/v3.21/main/meson
+Installed-Size: 3652
+Size: 836422
+SHA256: cbbcb759bb72411d74aa381ad1019a8cb57a20c8392ad7de115cea17861e8b94
+Filename: stable-x86_64-2/meson_1.6.1-r0_x86_64.tpkg
+
 Package: micro
 Version: 2.0.14-r6
 Type: legacy
@@ -10914,6 +13526,21 @@ Size: 42766
 SHA256: b680fe6a04da0669a9343a913ade7c675cf3890196388cc01f63676fd66e02e9
 Filename: stable-x86_64/mosquitto-libs_2.0.20-r0_x86_64.tpkg
 
+Package: mousepad
+Version: 0.6.3-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: desktop-file-utils, musl, gtk+3.0, glib, gspell, gtksourceview, libintl, pango, libxfce4ui
+Description: Simple Text Editor for Xfce4
+Homepage: https://gitlab.xfce.org/apps/mousepad
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/mousepad
+Installed-Size: 541
+Size: 179988
+SHA256: 5dc45037bd52d599981a9aa2d8e449e9ead932636c5aa6baa7f3fed3024af785
+Filename: stable-x86_64-2/mousepad_0.6.3-r0_x86_64.tpkg
+
 Package: mpc1
 Version: 1.3.1-r1
 Type: legacy
@@ -10989,6 +13616,21 @@ Size: 1150446
 SHA256: c73cb235a898114c6ec0bfcffb07d65eac0a8f76e9c053d58a3ce1083f790eaa
 Filename: stable-x86_64/mpv_0.39.0-r0_x86_64.tpkg
 
+Package: msgpack-c
+Version: 6.1.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl
+Description: An efficient object serialization library for C
+Homepage: https://msgpack.org
+License: BSL-1.0
+Origin: alpine/v3.21/community/msgpack-c
+Installed-Size: 34
+Size: 11848
+SHA256: f107d405eed38ce8d912e2272ce7f307107ea07c7ba7fd50d588ce7606ea41e2
+Filename: stable-x86_64-2/msgpack-c_6.1.0-r0_x86_64.tpkg
+
 Package: mtdev
 Version: 1.1.7-r0
 Type: legacy
@@ -11003,6 +13645,51 @@ Installed-Size: 18
 Size: 8315
 SHA256: ee313a00b1fba4509222fe4c7a2a3d2ffa754f056cd76cc314b1eacd9198aac5
 Filename: stable-x86_64/mtdev_1.1.7-r0_x86_64.tpkg
+
+Package: mtools
+Version: 4.0.46-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: collection of utilities to access MS-DOS disks from Unix without mounting them
+Homepage: https://www.gnu.org/software/mtools/
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/main/mtools
+Installed-Size: 182
+Size: 91836
+SHA256: 8f86e91f86333140afb6c79fd361238bd63545e13f77a6ae8e5cee157a02f7ff
+Filename: stable-x86_64-2/mtools_4.0.46-r0_x86_64.tpkg
+
+Package: mtr
+Version: 0.95-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, jansson, libncursesw
+Description: Full screen ncurses traceroute tool
+Homepage: https://www.bitwizard.nl/mtr/
+License: GPL-2.0-only
+Origin: alpine/v3.21/community/mtr
+Installed-Size: 102
+Size: 42149
+SHA256: 225caaeb11bd83a304ba01e542e1c741e3a32e41fac027382523c28316b1c7e5
+Filename: stable-x86_64-2/mtr_0.95-r2_x86_64.tpkg
+
+Package: muparser
+Version: 2.3.4-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libgcc, libgomp, libstdc++
+Description: Fast math parser library
+Homepage: https://beltoforion.de/en/muparser/
+License: BSD-2-Clause
+Origin: alpine/v3.21/community/muparser
+Installed-Size: 551
+Size: 198158
+SHA256: 7c7e70a1d6ac3326dfa2373dc18d2f2a380bcfd4fb6d544f88aae79c287054b4
+Filename: stable-x86_64-2/muparser_2.3.4-r1_x86_64.tpkg
 
 Package: musl
 Version: 1.2.5-r12
@@ -11122,6 +13809,21 @@ Size: 34413
 SHA256: 192f709f5e67e15a139c3c57b13e97553944f6a0b1e9759656d5c7f9cbbcf09c
 Filename: stable-x86_64/ncdu_1.21-r0_x86_64.tpkg
 
+Package: ncurses
+Version: 6.5_p20241006-r3
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libncursesw
+Description: Console display library
+Homepage: https://invisible-island.net/ncurses/
+License: X11
+Origin: alpine/v3.21/main/ncurses
+Installed-Size: 222
+Size: 80880
+SHA256: ed2d95ae0fff09668dac1b59d74ea341ac6212ad4ac6ed267c992fa694c2fd67
+Filename: stable-x86_64-2/ncurses_6.5_p20241006-r3_x86_64.tpkg
+
 Package: ncurses-terminfo
 Version: 6.5_p20241006-r3
 Type: legacy
@@ -11180,6 +13882,21 @@ Installed-Size: 150
 Size: 66839
 SHA256: 082471efec33e292e6b3954d4a5b931e39226db129a047da85b31acf14250580
 Filename: stable-x86_64-2/neon_0.33.0-r0_x86_64.tpkg
+
+Package: neovim
+Version: 0.10.4-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: lua5.1-lpeg, musl, libintl, luajit, libluv, msgpack-c, tree-sitter, unibilium, libuv, libvterm
+Description: Vim-fork focused on extensibility and agility
+Homepage: https://neovim.io/
+License: Apache-2.0 AND Vim
+Origin: alpine/v3.21/community/neovim
+Installed-Size: 18178
+Size: 5478958
+SHA256: 2a9cffaa4a53953705c283f731a1ec8b35e82ecd7b14054941e95f1bf27ec9af
+Filename: stable-x86_64-2/neovim_0.10.4-r0_x86_64.tpkg
 
 Package: nethack
 Version: 3.6.7-r1
@@ -11241,6 +13958,21 @@ Size: 258775
 SHA256: 5d145e79b7ac56d4bd0c116f87ab7f6011968c8e049c0820fb50274db13611a4
 Filename: stable-x86_64/networkmanager-cli_1.50.2-r0_x86_64.tpkg
 
+Package: networkmanager-dnsmasq
+Version: 1.50.2-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dnsmasq-dnssec-dbus
+Description: Support for NetworkManager dnsmasq features
+Homepage: https://wiki.gnome.org/Projects/NetworkManager
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/networkmanager
+Installed-Size: 1
+Size: 367
+SHA256: 3ed59e327efbf67d561db5cce2bdbfa6285ead0118bd1309466c241103b03ae6
+Filename: stable-x86_64-2/networkmanager-dnsmasq_1.50.2-r0_x86_64.tpkg
+
 Package: networkmanager-qt
 Version: 6.8.0-r0
 Type: legacy
@@ -11285,6 +14017,20 @@ Installed-Size: 1006
 Size: 449129
 SHA256: cccb3ece3544689b39e0652c1432eb7c08a55982bd6c46c85fa8c87e0c64a3d7
 Filename: stable-x86_64/nginx_1.26.3-r6_x86_64.tpkg
+
+Package: nginx-vim
+Version: 1.26.3-r6
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Description: HTTP and reverse proxy server (stable version) (vim syntax)
+Homepage: https://www.nginx.org/
+License: BSD-2-Clause
+Origin: alpine/v3.21/main/nginx
+Installed-Size: 112
+Size: 13960
+SHA256: 0dd6c887fe1be2bf5575d65e07777e956075bf916a474d80786834e50170430c
+Filename: stable-x86_64-2/nginx-vim_1.26.3-r6_x86_64.tpkg
 
 Package: nmap
 Version: 7.95-r1
@@ -11376,6 +14122,51 @@ Size: 1669986
 SHA256: c7427e2ebbdaaf2e82f653419939afb1c223515729c85f98f122c2be9ec83bf1
 Filename: stable-x86_64/nss_3.109-r0_x86_64.tpkg
 
+Package: ntfs-3g
+Version: 2026.2.25-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, ntfs-3g-libs
+Description: Stable, full-featured, read-write NTFS (driver)
+Homepage: https://www.tuxera.com/company/open-source/
+License: GPL-2.0-only
+Origin: alpine/v3.21/main/ntfs-3g
+Installed-Size: 214
+Size: 96279
+SHA256: 514ac476cbfbfacb62a6fba802d8f75ca1e0d6d6cb3529d3624069827e243a9a
+Filename: stable-x86_64-2/ntfs-3g_2026.2.25-r0_x86_64.tpkg
+
+Package: ntfs-3g-libs
+Version: 2026.2.25-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Stable, full-featured, read-write NTFS (libraries)
+Homepage: https://www.tuxera.com/company/open-source/
+License: GPL-2.0-only
+Origin: alpine/v3.21/main/ntfs-3g
+Installed-Size: 271
+Size: 137759
+SHA256: 575b89b31db4c271618677c44895108849c6623d1cbb2478931165af67c2ec19
+Filename: stable-x86_64-2/ntfs-3g-libs_2026.2.25-r0_x86_64.tpkg
+
+Package: ntfs-3g-progs
+Version: 2026.2.25-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, ntfs-3g-libs, libuuid
+Description: Stable, full-featured, read-write NTFS (utilities)
+Homepage: https://www.tuxera.com/company/open-source/
+License: GPL-2.0-only
+Origin: alpine/v3.21/main/ntfs-3g
+Installed-Size: 551
+Size: 219281
+SHA256: ccddf14ed70243233a3799bed706d46939b91f3af77e26f6eca3323dff718fd5
+Filename: stable-x86_64-2/ntfs-3g-progs_2026.2.25-r0_x86_64.tpkg
+
 Package: numactl
 Version: 2.0.18-r0
 Type: legacy
@@ -11390,6 +14181,21 @@ Installed-Size: 47
 Size: 18874
 SHA256: a0f6c5c941726f8dc27ea716c390b0ef5fa7a970460dc21d75487b149d794b9d
 Filename: stable-x86_64/numactl_2.0.18-r0_x86_64.tpkg
+
+Package: nvme-cli
+Version: 2.11-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, json-c, libnvmemi, libnvme
+Description: NVM-Express user space tooling for Linux
+Homepage: https://github.com/linux-nvme/nvme-cli
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/nvme-cli
+Installed-Size: 1027
+Size: 436639
+SHA256: 9c543d46960ea5b659dbb4a2677e23be996acb3962b079f6fe5d354a70aade3d
+Filename: stable-x86_64-2/nvme-cli_2.11-r0_x86_64.tpkg
 
 Package: okular
 Version: 24.08.3-r0
@@ -11495,6 +14301,36 @@ Installed-Size: 32528
 Size: 10444951
 SHA256: 5d5837b8fcd201c3e71315465570e8da0716090f83ea734f304e1983b7bf3aa8
 Filename: stable-x86_64/openblas_0.3.28-r0_x86_64.tpkg
+
+Package: openbox
+Version: 3.6.1-r8
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: libice, libsm, libx11, libxcursor, libxext, libxinerama, libxrandr, musl, glib, libintl, openbox-libs, startup-notification
+Description: A highly configurable and standards-compliant X11 window manager
+Homepage: http://openbox.org
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/openbox
+Installed-Size: 423
+Size: 180381
+SHA256: 2b26135e504bc43eca5fc203fdd1fc6730e1b63728636c045c6bd0452ada8b9c
+Filename: stable-x86_64-2/openbox_3.6.1-r8_x86_64.tpkg
+
+Package: openbox-libs
+Version: 3.6.1-r8
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: imlib2, libx11, libxext, libxft, libxinerama, libxrandr, musl, cairo, glib, pango, librsvg, libxml2
+Description: Shared libraries for openbox
+Homepage: http://openbox.org
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/openbox
+Installed-Size: 152
+Size: 60641
+SHA256: c090accb605c39d77fca583624a8c77204af715b39a74856119fc4102e044e36
+Filename: stable-x86_64-2/openbox-libs_3.6.1-r8_x86_64.tpkg
 
 Package: opencl
 Version: 2024.05.08-r0
@@ -11734,6 +14570,20 @@ Size: 136369
 SHA256: 71f049b0dad6b16ac5715fb8a9bf2802b1cdd1698a306b97c764a77227aaa6a5
 Filename: stable-x86_64-2/openjpeg_2.5.4-r1_x86_64.tpkg
 
+Package: openresolv
+Version: 3.13.2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Description: A framework for managing DNS information
+Homepage: https://roy.marples.name/projects/openresolv
+License: BSD-2-Clause
+Origin: alpine/v3.21/main/openresolv
+Installed-Size: 53
+Size: 13498
+SHA256: 6b56b1816dc5c33dbc187415a395343b5ed9eacc4cc960d70675a68a7c090e7e
+Filename: stable-x86_64-2/openresolv_3.13.2-r1_x86_64.tpkg
+
 Package: openssh
 Version: 9.9_p2-r1
 Type: legacy
@@ -11853,6 +14703,21 @@ Size: 329872
 SHA256: cd5ca1f31e8ba533b1d9d31d44b4fbeee36a01f242e1ee54635a806800b4426d
 Filename: stable-x86_64/openssl_3.3.7-r2_x86_64.tpkg
 
+Package: openvpn
+Version: 2.6.23-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: iproute2-minimal, dash-binsh, musl, libcap-ng, libcrypto3, lz4-libs, lzo, libssl3
+Description: Robust, and highly configurable VPN (Virtual Private Network)
+Homepage: https://openvpn.net/
+License: GPL-2.0-only WITH openvpn-openssl-exception
+Origin: alpine/v3.21/main/openvpn
+Installed-Size: 728
+Size: 336785
+SHA256: bdd10ab6c4e644502e6cde0cfb2a31c3f381d482ecefec93ea5f4eac1593797f
+Filename: stable-x86_64-2/openvpn_2.6.23-r0_x86_64.tpkg
+
 Package: opus
 Version: 1.5.2-r1
 Type: legacy
@@ -11928,6 +14793,21 @@ Size: 255701
 SHA256: 0b8e3ffc67731466954173147052735f9c2e365dc6c1aee512f6d72896ea0e29
 Filename: stable-x86_64/pango_1.54.0-r1_x86_64.tpkg
 
+Package: pangomm
+Version: 2.50.1-r4
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, cairomm1.16, libgcc, glibmm, glib, pango, libsigc++3, libstdc++
+Description: C++ bindings for pango
+Homepage: https://www.gtkmm.org/
+License: LGPL-2.1-or-later AND GPL-2.0-or-later
+Origin: alpine/v3.21/community/pangomm
+Installed-Size: 226
+Size: 64102
+SHA256: fe50e3b4b13c1fcedf8b39674217891f7e0fbc9cd30a1f9a7c6b97ab23c01645
+Filename: stable-x86_64-2/pangomm_2.50.1-r4_x86_64.tpkg
+
 Package: pangomm2.46
 Version: 2.46.4-r1
 Type: legacy
@@ -11957,6 +14837,20 @@ Size: 55244543
 SHA256: 81294a77702eacfcf9a99b887bab9bbd91a6c3c6ed167a8fe19a161c595ac703
 Filename: stable-x86_64/papermc_26.3.277_x86_64.tpkg
 
+Package: papirus-icon-theme
+Version: 20231201-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Description: papirus icon theme
+Homepage: https://github.com/PapirusDevelopmentTeam/papirus-icon-theme
+License: GPL-3.0-only
+Origin: alpine/v3.21/community/papirus-icon-theme
+Installed-Size: 116817
+Size: 33330323
+SHA256: 642dd10decba1eb5f9bdc0309edea13ad2c7cdb04602ee98952b111bd01a0b04
+Filename: stable-x86_64-2/papirus-icon-theme_20231201-r0_x86_64.tpkg
+
 Package: parted
 Version: 3.6-r2
 Type: legacy
@@ -11972,6 +14866,51 @@ Size: 224554
 SHA256: 94e51e3365d85cd5c242e933e1604cedf25bc2201782ed368d59cd461eda9757
 Filename: stable-x86_64/parted_3.6-r2_x86_64.tpkg
 
+Package: patch
+Version: 2.7.6-r10
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: Utility to apply diffs to files
+Homepage: https://www.gnu.org/software/patch/patch.html
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/main/patch
+Installed-Size: 155
+Size: 80953
+SHA256: a0a73dbf8b38adb2062c9f3663dda619282c7b703e04c123d6f9f56a10227bef
+Filename: stable-x86_64-2/patch_2.7.6-r10_x86_64.tpkg
+
+Package: pavucontrol
+Version: 6.1-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libcanberra, libgcc, glib, glibmm, gtk4.0, gtkmm4, libintl, json-glib, libpulse-mainloop-glib, libpulse, libsigc++3, libstdc++
+Description: Pulseaudio Volume Control, GTK based mixer for Pulseaudio
+Homepage: https://www.freedesktop.org/software/pulseaudio/pavucontrol/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/pavucontrol
+Installed-Size: 346
+Size: 99661
+SHA256: af1740858576226fc73cad9074deb7e072fe4ee0f26976ad221f8478a4048115
+Filename: stable-x86_64-2/pavucontrol_6.1-r1_x86_64.tpkg
+
+Package: pciutils
+Version: 3.13.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: hwdata-pci, musl, pciutils-libs
+Description: PCI bus configuration space access library and tools
+Homepage: http://mj.ucw.cz/pciutils.html
+License: GPL-2.0-only
+Origin: alpine/v3.21/main/pciutils
+Installed-Size: 165
+Size: 63601
+SHA256: 72bccee13efab590af595de2e1b0d22cfd805aaef3ad2eae2ece599e8959da68
+Filename: stable-x86_64-2/pciutils_3.13.0-r1_x86_64.tpkg
+
 Package: pciutils-libs
 Version: 3.13.0-r1
 Type: legacy
@@ -11986,6 +14925,21 @@ Installed-Size: 67
 Size: 29997
 SHA256: 2516d17536e0731d144e7ba9fbf16522f8b92233ba825b7d21e7512d7c4905a2
 Filename: stable-x86_64/pciutils-libs_3.13.0-r1_x86_64.tpkg
+
+Package: pcmanfm-qt
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: desktop-file-utils, lxqt-menu-data, layer-shell-qt, qt6-qtbase, qt6-qtbase-x11, musl, libfm-qt, glib, libstdc++, libxcb
+Description: Qt port of pcmanfm
+Homepage: https://github.com/lxqt/pcmanfm-qt
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/pcmanfm-qt
+Installed-Size: 804
+Size: 307271
+SHA256: 92aefb7e0785576f79d6c9022233ea96b97e898d6d9a8c79fb9c51beb848b6f2
+Filename: stable-x86_64-2/pcmanfm-qt_2.1.0-r1_x86_64.tpkg
 
 Package: pcre
 Version: 8.45-r3
@@ -12046,6 +15000,36 @@ Installed-Size: 37246
 Size: 9701198
 SHA256: 9c7a2b0915e22ec5db65e478e6c0b7f738398978b0c02cf3ae1e6c43719755d6
 Filename: stable-x86_64/perl_5.40.4-r0_x86_64.tpkg
+
+Package: perl-error
+Version: 0.17029-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: perl
+Description: Perl module error/exception handling in an OO-ish way
+Homepage: https://metacpan.org/release/Error
+License: GPL-1.0-or-later OR Artistic-1.0-Perl
+Origin: alpine/v3.21/main/perl-error
+Installed-Size: 34
+Size: 10583
+SHA256: 9c9bab4477a32814ddfb5f53c86327df129789e8ed03a0d515028c658f6bb314
+Filename: stable-x86_64-2/perl-error_0.17029-r2_x86_64.tpkg
+
+Package: perl-git
+Version: 2.47.3-r0
+Type: legacy
+Architecture: x86_64
+Section: devel
+Depends: git, perl-error
+Description: Perl interface to Git
+Homepage: https://www.git-scm.com/
+License: GPL-2.0-only
+Origin: alpine/v3.21/main/git
+Installed-Size: 90
+Size: 31096
+SHA256: 7e997dc75e39604a08c9912c04a2bce8b6be331a2a3b180eb3d8366160f7f708
+Filename: stable-x86_64-2/perl-git_2.47.3-r0_x86_64.tpkg
 
 Package: phonon-qt6
 Version: 4.12.0-r0
@@ -12376,6 +15360,21 @@ Size: 27885
 SHA256: 6c57dcf740376f67a9d88effd47ff65aa5281215917cd7fbb14de029d8ab9588
 Filename: stable-x86_64/php83-zip_8.3.36-r0_x86_64.tpkg
 
+Package: picom
+Version: 11.2-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: libx11, musl, libconfig, dbus-libs, libepoxy, libev, pcre2, pixman, libxcb, xcb-util-image, xcb-util-renderutil
+Description: X Compositor (a fork of compton)
+Homepage: https://github.com/yshui/picom
+License: MIT AND MPL-2.0
+Origin: alpine/v3.21/community/picom
+Installed-Size: 382
+Size: 175827
+SHA256: ade8e7edcc10a72a068c40744400952f0ef19ef770b2b328c9168fa671079b98
+Filename: stable-x86_64-2/picom_11.2-r0_x86_64.tpkg
+
 Package: pinentry
 Version: 1.3.1-r0
 Type: legacy
@@ -12616,6 +15615,21 @@ Size: 1048774
 SHA256: a7ae8bb6fbf241b8fd9fbf7ffbe8a842bb9864be428b399dec3331fe44be7758
 Filename: stable-x86_64/plasma-workspace-libs_6.2.4-r0_x86_64.tpkg
 
+Package: plasma-workspace-x11
+Version: 6.2.4-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: xorg-server, kcolorscheme, kconfig, kcoreaddons, kdbusaddons, kguiaddons, kcmutils, kio, knotifications, kpackage, kservice, qt6-qtbase, qt6-qtbase-x11, libx11, musl, libcanberra, plasma-workspace, plasma-workspace-libs, libstdc++
+Description: X11 desktop launcher for plasma-workspace
+Homepage: https://kde.org/plasma-desktop/
+License: (GPL-2.0-only OR GPL-3.0-only) AND LGPL-2.1-or-later AND GPL-2.0-or-later AND MIT AND LGPL-2.1-only AND LGPL-2.0-or-later AND (LGPL-2.1-only OR LGPL-3.0-only) AND LGPL-2.0-only
+Origin: alpine/v3.21/community/plasma-workspace
+Installed-Size: 224
+Size: 86232
+SHA256: 8fe407fc147b0a7d6b7cc60addde5590b470db31a6977c5a4223fcce02a0c081
+Filename: stable-x86_64-2/plasma-workspace-x11_6.2.4-r0_x86_64.tpkg
+
 Package: plasma5support
 Version: 6.2.4-r0
 Type: legacy
@@ -12631,6 +15645,66 @@ Size: 281702
 SHA256: a88d416d8cad3e58b196b387597c7d9b86ad2c1a8ec157de01bf3983df28b6b6
 Filename: stable-x86_64/plasma5support_6.2.4-r0_x86_64.tpkg
 
+Package: playerctl
+Version: 2.4.1-r3
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, glib
+Description: MPRIS command-line controller for music players
+Homepage: https://github.com/altdesktop/playerctl
+License: LGPL-3.0-or-later
+Origin: alpine/v3.21/community/playerctl
+Installed-Size: 253
+Size: 82450
+SHA256: e657d8649fa842b3df5fb8c1fce67947205a557e0d6855c4bb0f2cb361600539
+Filename: stable-x86_64-2/playerctl_2.4.1-r3_x86_64.tpkg
+
+Package: pm-utils
+Version: 1.4.1-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: bash, kbd, musl
+Description: small collection of scripts that handle suspend and resume on behalf of HAL
+Homepage: https://pm-utils.freedesktop.org/wiki/
+License: GPL-2.0-only
+Origin: alpine/v3.21/main/pm-utils
+Installed-Size: 99
+Size: 29253
+SHA256: 9f2e270c15c318824eb185cf9ace3e7308c760b696ce5014204a29dd980d7d81
+Filename: stable-x86_64-2/pm-utils_1.4.1-r5_x86_64.tpkg
+
+Package: polkit
+Version: 125-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: polkit-common, polkit-noelogind-libs, musl, duktape, libexpat, glib, polkit-elogind-libs
+Description: Application development toolkit for controlling system-wide privileges
+Homepage: https://github.com/polkit-org/polkit
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/polkit
+Installed-Size: 107
+Size: 40767
+SHA256: 4ec72256a3710f9653181e61b9500fea09c2c0a82a63e8f67541049655a71dcd
+Filename: stable-x86_64-2/polkit_125-r0_x86_64.tpkg
+
+Package: polkit-common
+Version: 125-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dash-binsh, musl, glib, libintl, linux-pam, polkit-elogind-libs
+Description: Common files for polkit and polkit-elogind
+Homepage: https://github.com/polkit-org/polkit
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/polkit
+Installed-Size: 126
+Size: 33715
+SHA256: 6b99f4bbeadbd6b06e76c2f654ff810ad24de86d86a4c0143bd5787535f9d9a3
+Filename: stable-x86_64-2/polkit-common_125-r0_x86_64.tpkg
+
 Package: polkit-elogind-libs
 Version: 125-r0
 Type: legacy
@@ -12645,6 +15719,21 @@ Installed-Size: 156
 Size: 51921
 SHA256: 9305ef6dc98fe64a4bf0f5486c66bb92d161d7394eeb082dd14f51612a955b66
 Filename: stable-x86_64/polkit-elogind-libs_125-r0_x86_64.tpkg
+
+Package: polkit-noelogind-libs
+Version: 125-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, glib
+Description: Application development toolkit for controlling system-wide privileges (libraries)
+Homepage: https://github.com/polkit-org/polkit
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/polkit
+Installed-Size: 152
+Size: 51659
+SHA256: dc04e5e68219bb3f57fd6b091257a800ce6cacacbfff7c22e9e95ce654e35f0a
+Filename: stable-x86_64-2/polkit-noelogind-libs_125-r0_x86_64.tpkg
 
 Package: polkit-qt5
 Version: 0.200.0-r0
@@ -12675,6 +15764,21 @@ Installed-Size: 241
 Size: 79489
 SHA256: c8b5cfdbbfb73b05d413ee83a7288ef3e5a96ef419fb9e9712b5b2c99f4ab58c
 Filename: stable-x86_64/polkit-qt6_0.200.0-r0_x86_64.tpkg
+
+Package: polybar
+Version: 3.7.2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dash-binsh, alsa-lib, musl, cairo, libcurl, fontconfig, freetype, libgcc, jsoncpp, libmpdclient, libnl3, libpulse, libstdc++, libuv, libxcb, xcb-util-cursor, xcb-util-wm, xcb-util, xcb-util-xrm
+Description: fast and easy-to-use tool for creating status bars
+Homepage: https://polybar.github.io/
+License: MIT
+Origin: alpine/v3.21/community/polybar
+Installed-Size: 1782
+Size: 702848
+SHA256: eac869a80156dcb39059e8a4481c77c6e897d798982e91e62d0446a564d47694
+Filename: stable-x86_64-2/polybar_3.7.2-r1_x86_64.tpkg
 
 Package: poppler
 Version: 24.02.0-r2
@@ -12826,6 +15930,21 @@ Size: 79847
 SHA256: 97507d1da6d2665c3d1ff6d435eb7fcc7d842030831c276b44b335cfaffef431
 Filename: stable-x86_64/prison_6.8.0-r0_x86_64.tpkg
 
+Package: procps-ng
+Version: 4.0.4-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libintl, libncursesw, libproc2
+Description: Utilities for monitoring your system and processes on your system
+Homepage: https://gitlab.com/procps-ng/procps
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/main/procps-ng
+Installed-Size: 522
+Size: 184630
+SHA256: 9f61e8af9be92a574cb53deed2e3bd61bd126a2e02c836395106b2a6bdcbf551
+Filename: stable-x86_64-2/procps-ng_4.0.4-r2_x86_64.tpkg
+
 Package: prometheus-node-exporter
 Version: 1.8.2-r5
 Type: legacy
@@ -12855,6 +15974,21 @@ Installed-Size: 30
 Size: 12143
 SHA256: eaff64efe5b25f53a0c116637da43564f34d54e21c69089c605f9a360b9ac680
 Filename: stable-x86_64/protobuf-c_1.5.0-r2_x86_64.tpkg
+
+Package: psmisc
+Version: 23.7-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libintl, libncursesw
+Description: set of some small useful utilities that use the proc filesystem
+Homepage: https://gitlab.com/psmisc/psmisc
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/psmisc
+Installed-Size: 121
+Size: 36725
+SHA256: 3c735d111d6de504c44d2fe183a5bf2ed8858d72d9ce90f7fefc077a81b5c78c
+Filename: stable-x86_64-2/psmisc_23.7-r0_x86_64.tpkg
 
 Package: pulseaudio
 Version: 17.0-r4
@@ -13290,6 +16424,21 @@ Installed-Size: 6170
 Size: 2083401
 SHA256: ed3f5dd47ec9c8ed789438e9931f3a211bab3c6c17adb247de456900941d5387
 Filename: stable-x86_64/py3-pycryptodomex_3.20.0-r1_x86_64.tpkg
+
+Package: py3-pygments
+Version: 2.18.0-r0
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3
+Description: Syntax highlighting package written in Python
+Homepage: https://pygments.org/
+License: BSD-2-Clause
+Origin: alpine/v3.21/main/py3-pygments
+Installed-Size: 4328
+Size: 1055028
+SHA256: be384cf19674c7a61fa878173f7d2d48b2d75b30152d7fb662178cd7347de02a
+Filename: stable-x86_64-2/py3-pygments_2.18.0-r0_x86_64.tpkg
 
 Package: py3-pyrfc3339
 Version: 1.1-r9
@@ -13756,6 +16905,21 @@ Size: 814133
 SHA256: 326a0fbcd1fba82568dc5ceac2dbd2de08e1f2237e569c3bb0a04b131cf51dde
 Filename: stable-x86_64/qt6-qtmultimedia_6.8.2-r0_x86_64.tpkg
 
+Package: qt6-qtmultimedia-ffmpeg
+Version: 6.8.2-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: mesa-egl, mesa-gl, qt6-qtbase, qt6-qtbase-x11, qt6-qtmultimedia, qt6-qtdeclarative, libx11, libxext, libxrandr, ffmpeg-libavcodec, ffmpeg-libavformat, ffmpeg-libavutil, musl, libgcc, libstdc++, ffmpeg-libswresample, ffmpeg-libswscale
+Description: Classes for audio, video, radio and camera functionality (ffmpeg plugin)
+Homepage: https://qt.io/
+License: LGPL-2.1-only AND LGPL-3.0-only AND GPL-3.0-only AND Qt-GPL-exception-1.0
+Origin: alpine/v3.21/community/qt6-qtmultimedia
+Installed-Size: 563
+Size: 232208
+SHA256: bfe82af929e32198fc44ce20f9386099dd3cf9574fbe66d5dcf9ff5a18e74f79
+Filename: stable-x86_64-2/qt6-qtmultimedia-ffmpeg_6.8.2-r0_x86_64.tpkg
+
 Package: qt6-qtnetworkauth
 Version: 6.8.2-r0
 Type: legacy
@@ -13951,6 +17115,36 @@ Size: 75392
 SHA256: e036e0c71497ba4e53989855c0211fa0906c0018fcad5cb33e347bb905eacd43
 Filename: stable-x86_64/qt6-qtwebsockets-libs_6.8.2-r0_x86_64.tpkg
 
+Package: qterminal
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: layer-shell-qt, qt6-qtbase, qt6-qtbase-x11, libx11, musl, qtermwidget, libstdc++
+Description: Lightweight Qt-based terminal emulator
+Homepage: https://github.com/lxqt/qterminal
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/qterminal
+Installed-Size: 550
+Size: 205168
+SHA256: 5020c6064e61eae5191e62973337f0cc3527537aecdccd0fa99fba1c3050ee68
+Filename: stable-x86_64-2/qterminal_2.1.0-r1_x86_64.tpkg
+
+Package: qtermwidget
+Version: 2.1.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: qt6-qtbase, qt6-qtbase-x11, musl, libstdc++
+Description: Terminal widget for QTerminal
+Homepage: https://github.com/lxqt/qtermwidget
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/qtermwidget
+Installed-Size: 659
+Size: 259695
+SHA256: 388dc6231d4fb66ce41f806810693e4578a9fefb8620dfab9c9d7c3d37e88844
+Filename: stable-x86_64-2/qtermwidget_2.1.0-r1_x86_64.tpkg
+
 Package: radeon-firmware
 Version: 20261124-r0
 Type: legacy
@@ -14084,6 +17278,36 @@ Size: 137627
 SHA256: 5e242e8371cc0f815d8a3db9409b060766acd39eb4e12a8c233bf7d2ebbb4b6f
 Filename: stable-x86_64/rhash-libs_1.4.5-r0_x86_64.tpkg
 
+Package: ripgrep
+Version: 14.1.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libgcc, pcre2
+Description: ripgrep combines the usability of The Silver Searcher with the raw speed of grep
+Homepage: https://github.com/BurntSushi/ripgrep
+License: MIT OR Unlicense
+Origin: alpine/v3.21/community/ripgrep
+Installed-Size: 3337
+Size: 1429186
+SHA256: 0617cf4aacc2a37cdcb10905545e727dfb39e63a4e7c6b2a51c8529df70d8c5b
+Filename: stable-x86_64-2/ripgrep_14.1.1-r0_x86_64.tpkg
+
+Package: ristretto
+Version: 0.13.2-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: desktop-file-utils, hicolor-icon-theme, libx11, musl, cairo, libexif, gtk+3.0, gdk-pixbuf, glib, libintl, libmagic, pango, libxfce4ui, libxfce4util, xfconf
+Description: Image viewer for Xfce
+Homepage: https://docs.xfce.org/apps/ristretto/start
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/ristretto
+Installed-Size: 286
+Size: 123418
+SHA256: 20871d607f634707f72d429f61ac2817a9aba71a5b4eddb3b5a7386e09ff483d
+Filename: stable-x86_64-2/ristretto_0.13.2-r0_x86_64.tpkg
+
 Package: roc-toolkit-libs
 Version: 0.4.0-r0
 Type: legacy
@@ -14098,6 +17322,50 @@ Installed-Size: 1330
 Size: 348028
 SHA256: d0d6a3711f2d2a6db605eb032f678b7cb84b5107698fe7ae24b8ee30ae5e744d
 Filename: stable-x86_64/roc-toolkit-libs_0.4.0-r0_x86_64.tpkg
+
+Package: rofi
+Version: 1.7.5-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: rofi-themes, musl, cairo, gdk-pixbuf, glib, pango, startup-notification, xcb-util-cursor, xcb-util-wm, libxcb, xcb-util, libxkbcommon-x11, libxkbcommon
+Description: Window switcher, application launcher and dmenu replacement
+Homepage: https://github.com/davatorium/rofi
+License: MIT
+Origin: alpine/v3.21/community/rofi
+Installed-Size: 401
+Size: 179056
+SHA256: dd6061e9a34b6fa62d392f66be9024018b7d21862679a102a751f8a5741d9d52
+Filename: stable-x86_64-2/rofi_1.7.5-r1_x86_64.tpkg
+
+Package: rofi-themes
+Version: 1.7.5-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Description: Window switcher, application launcher and dmenu replacement (themes)
+Homepage: https://github.com/davatorium/rofi
+License: MIT
+Origin: alpine/v3.21/community/rofi
+Installed-Size: 105
+Size: 10692
+SHA256: 73fa6247dbada021ebb1572c9cdfbea1c462b597970b76fbdf95d18308ac3320
+Filename: stable-x86_64-2/rofi-themes_1.7.5-r1_x86_64.tpkg
+
+Package: rofi-wayland
+Version: 1.7.5_p3-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: rofi-themes, musl, cairo, gdk-pixbuf, glib, pango, wayland-libs-client, wayland-libs-cursor, libxkbcommon
+Description: Window switcher, run dialog and dmenu replacement - fork with wayland support
+Homepage: https://github.com/lbonn/rofi
+License: MIT
+Origin: alpine/v3.21/community/rofi-wayland
+Installed-Size: 411
+Size: 182462
+SHA256: 15109f57f72da5cab5630537f5c93a93dbfc1e12b3e562f774e0599351b27ee7
+Filename: stable-x86_64-2/rofi-wayland_1.7.5_p3-r0_x86_64.tpkg
 
 Package: rsync
 Version: 3.5.2-r1
@@ -14128,6 +17396,36 @@ Installed-Size: 230
 Size: 99114
 SHA256: ac325a3f645c8d34475696fd33e854be696819224d5b2c752afdac0386dbb852
 Filename: stable-x86_64/rubberband-libs_3.3.0-r1_x86_64.tpkg
+
+Package: ruby
+Version: 3.3.14-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: ca-certificates, dash-binsh, musl, gmp, ruby-libs, libucontext, zlib
+Description: An object-oriented language for quick and easy programming
+Homepage: https://www.ruby-lang.org/
+License: Ruby AND BSD-2-Clause AND MIT
+Origin: alpine/v3.21/main/ruby
+Installed-Size: 16
+Size: 3005
+SHA256: 7b43e6a102f266164589f8795df1b61848398d91df54570900f37edae7cdfb04
+Filename: stable-x86_64-2/ruby_3.3.14-r0_x86_64.tpkg
+
+Package: ruby-libs
+Version: 3.3.14-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libcrypto3, libffi, libgcc, gmp, libssl3, yaml, zlib
+Description: Libraries necessary to run Ruby
+Homepage: https://www.ruby-lang.org/
+License: Ruby AND BSD-2-Clause AND MIT
+Origin: alpine/v3.21/main/ruby
+Installed-Size: 16638
+Size: 5766149
+SHA256: edb3935d7002f62c1c14d9a1c9e8bf94c3d90f0d6baac72c4acd144fa9f5ffb2
+Filename: stable-x86_64-2/ruby-libs_3.3.14-r0_x86_64.tpkg
 
 Package: rust
 Version: 1.100.1-r0
@@ -14428,6 +17726,21 @@ Size: 8599
 SHA256: 0985e42a86aac4d5ce7619f8e96c8b0f454592571d5d3200756bd465e34506be
 Filename: stable-x86_64/setxkbmap_1.3.4-r0_x86_64.tpkg
 
+Package: sgdisk
+Version: 1.0.10-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libgcc, popt, libstdc++, libuuid
+Description: Command-line GUID partition table (GPT) manipulator
+Homepage: https://www.rodsbooks.com/gdisk
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/gptfdisk
+Installed-Size: 239
+Size: 106822
+SHA256: 7fda9b1a1447b78f1dba9058bfbfca5526681d9c3cd1157a1490a0aea5c31e36
+Filename: stable-x86_64-2/sgdisk_1.0.10-r1_x86_64.tpkg
+
 Package: shaderc
 Version: 2024.0-r2
 Type: legacy
@@ -14562,6 +17875,36 @@ Installed-Size: 26
 Size: 6133
 SHA256: 920cc1259c71684fda5106aa863e5fd61de25421c3300bcdc5cff7507d811b17
 Filename: stable-x86_64/sl_5.02-r1_x86_64.tpkg
+
+Package: slurp
+Version: 1.5.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, cairo, wayland-libs-client, wayland-libs-cursor, libxkbcommon
+Description: Interaction screen selection on Wayland compositors
+Homepage: https://wayland.emersion.fr/slurp/
+License: MIT
+Origin: alpine/v3.21/community/slurp
+Installed-Size: 39
+Size: 13219
+SHA256: d4ba8325dcee598f84656870afd9d203aa60200a92bafce034f33ace84c2c0f7
+Filename: stable-x86_64-2/slurp_1.5.0-r0_x86_64.tpkg
+
+Package: smartmontools
+Version: 7.4-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libgcc, libstdc++
+Description: Control and monitor S.M.A.R.T. enabled hard drives
+Homepage: https://www.smartmontools.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/smartmontools
+Installed-Size: 1521
+Size: 573844
+SHA256: df733e5baedba372b005f89961ef2c337027332494951268870e9534b5b58360
+Filename: stable-x86_64-2/smartmontools_7.4-r1_x86_64.tpkg
 
 Package: snappy
 Version: 1.1.10-r2
@@ -14742,6 +18085,21 @@ Size: 287451
 SHA256: 28eaeffc1dd0dbca2629f2214c5419dae9aa61fcae14b2fdd79f62e0a8423ea5
 Filename: stable-x86_64-2/spandsp_0.0.6-r5_x86_64.tpkg
 
+Package: spdlog
+Version: 1.15.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, fmt, libgcc, libstdc++
+Description: Fast C++ logging library
+Homepage: https://github.com/gabime/spdlog
+License: MIT
+Origin: alpine/v3.21/community/spdlog
+Installed-Size: 383
+Size: 105944
+SHA256: a72bf32fd412fc943269d567a0be25149e8a2f2e7d03d70c3374dd2e12e661f1
+Filename: stable-x86_64-2/spdlog_1.15.0-r0_x86_64.tpkg
+
 Package: spectacle
 Version: 24.08.3-r0
 Type: legacy
@@ -14832,6 +18190,21 @@ Size: 843138
 SHA256: da1e88017304f2b8d0ca3f879db7c27fe44e41cad42414d1f48395579bbafc1a
 Filename: stable-x86_64/sqlite-libs_3.48.0-r4_x86_64.tpkg
 
+Package: squashfs-tools
+Version: 4.6.1-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, lz4-libs, xz-libs, lzo, zlib, zstd-libs
+Description: Tools for squashfs, a highly compressed read-only filesystem for Linux
+Homepage: https://github.com/plougher/squashfs-tools
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/squashfs-tools
+Installed-Size: 422
+Size: 195201
+SHA256: 801aedbbb036b628f147de9c2f3efbd5d41ceda39aa06def22f58ddea415b5b4
+Filename: stable-x86_64-2/squashfs-tools_4.6.1-r1_x86_64.tpkg
+
 Package: squid
 Version: 6.12-r0
 Type: legacy
@@ -14862,6 +18235,21 @@ Size: 10370
 SHA256: 11d476d635a4c30cf0c559edd337a0706faa2ab42b1fc8f5e81268a34193e548
 Filename: stable-x86_64/sratom_0.6.16-r0_x86_64.tpkg
 
+Package: starship
+Version: 1.20.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, dbus-libs, libgcc, zlib-ng
+Description: Minimal, blazing-fast and infinitely customizable prompt for any shell
+Homepage: https://starship.rs
+License: ISC
+Origin: alpine/v3.21/community/starship
+Installed-Size: 5102
+Size: 2194272
+SHA256: fa555561154851328f69f8f9e5a473a854ca043969204d1c45fe2f78fdd637c7
+Filename: stable-x86_64-2/starship_1.20.1-r0_x86_64.tpkg
+
 Package: startup-notification
 Version: 0.12-r8
 Type: legacy
@@ -14891,6 +18279,170 @@ Installed-Size: 1229
 Size: 460734
 SHA256: 37ab6dceb4e8cec6e29e8ce2ddd8b1ac87b74dd8b1720d2e3156030fd36015dc
 Filename: stable-x86_64/strace_6.12-r0_x86_64.tpkg
+
+Package: sway
+Version: 1.10.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, cairo, libdrm, libevdev, glib, libinput-libs, json-c, pango, pcre2, pixman, libudev-zero, wayland-libs-server, wlroots, xcb-util-wm, libxcb, libxkbcommon
+Description: i3-compatible window manager for Wayland
+Homepage: https://swaywm.org/
+License: MIT
+Origin: alpine/v3.21/community/sway
+Installed-Size: 484
+Size: 215957
+SHA256: b7390d4146d02ed4cd475d65031c98786bb69e9dcbe802cb1050ea355c5a486e
+Filename: stable-x86_64-2/sway_1.10.1-r0_x86_64.tpkg
+
+Package: sway-portalsconf
+Version: 1.10.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dash-binsh
+Description: xdg-desktop-portal configuration of compatible portals for Sway
+Homepage: https://swaywm.org/
+License: MIT
+Origin: alpine/v3.21/community/sway
+Installed-Size: 1
+Size: 461
+SHA256: e657695385655d8b6481bfb9594febe12d007946095f1a0f2dd44388e25ad2ed
+Filename: stable-x86_64-2/sway-portalsconf_1.10.1-r0_x86_64.tpkg
+
+Package: sway-wallpapers
+Version: 1.10.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Description: Wallpapers for Sway
+Homepage: https://swaywm.org/
+License: CC0-1.0
+Origin: alpine/v3.21/community/sway
+Installed-Size: 4913
+Size: 4979720
+SHA256: 3a9f6f7f5017de3e20e6ef0763c43a9cad0d832860cc455ffdb30056297813f3
+Filename: stable-x86_64-2/sway-wallpapers_1.10.1-r0_x86_64.tpkg
+
+Package: swaybar
+Version: 1.10.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: basu, musl, cairo, gdk-pixbuf, glib, json-c, pango, wayland-libs-client, wayland-libs-cursor
+Description: Standard bar for Sway
+Homepage: https://swaywm.org/
+License: MIT
+Origin: alpine/v3.21/community/sway
+Installed-Size: 99
+Size: 43330
+SHA256: 6a3bf1ea36454ffc520954c1def7baa385357387216b0ea878525cc2ef56c2f2
+Filename: stable-x86_64-2/swaybar_1.10.1-r0_x86_64.tpkg
+
+Package: swaybg
+Version: 1.2.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, cairo, gdk-pixbuf, glib, wayland-libs-client
+Description: Wallpaper daemon for Wayland
+Homepage: https://swaywm.org/
+License: MIT
+Origin: alpine/v3.21/community/swaybg
+Installed-Size: 31
+Size: 11195
+SHA256: 2b5a90d1dd29b8ed3200c3f6b8d17d4c42fad909e7d240efac86df70740e1612
+Filename: stable-x86_64-2/swaybg_1.2.1-r0_x86_64.tpkg
+
+Package: swayidle
+Version: 1.8.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libelogind, wayland-libs-client, wayland-libs-server
+Description: Idle management daemon for Wayland
+Homepage: https://swaywm.org/
+License: MIT
+Origin: alpine/v3.21/community/swayidle
+Installed-Size: 35
+Size: 11139
+SHA256: 96ab586704ef6a3be826b3bf45ec3ccedf21cd012c7d3275c4e8305b1d1b9565
+Filename: stable-x86_64-2/swayidle_1.8.0-r1_x86_64.tpkg
+
+Package: swaylock
+Version: 1.8.2-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, cairo, gdk-pixbuf, glib, linux-pam, wayland-libs-client, libxkbcommon
+Description: Screen locker for Wayland
+Homepage: https://swaywm.org/
+License: MIT
+Origin: alpine/v3.21/community/swaylock
+Installed-Size: 65
+Size: 23641
+SHA256: d861784feb6dd5c02c1624d56481d5192d00fa383b561e8b7ad3c4572587c69c
+Filename: stable-x86_64-2/swaylock_1.8.2-r0_x86_64.tpkg
+
+Package: swaynag
+Version: 1.10.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, cairo, glib, pango, wayland-libs-client, wayland-libs-cursor
+Description: CLI to show a warning or error message with buttons in Sway
+Homepage: https://swaywm.org/
+License: MIT
+Origin: alpine/v3.21/community/sway
+Installed-Size: 51
+Size: 18570
+SHA256: 3f55e32a7c016022523959080a11d9eb8e5e574050d712a390660e00160bf9e3
+Filename: stable-x86_64-2/swaynag_1.10.1-r0_x86_64.tpkg
+
+Package: swaync
+Version: 0.10.1-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dbus, musl, cairo, gtk+3.0, gdk-pixbuf, libgee, glib, granite, gtk-layer-shell, libhandy1, json-glib, pango, libpulse-mainloop-glib, libpulse
+Description: Notification daemon with a GTK GUI for notifications and the control center
+Homepage: https://github.com/ErikReider/SwayNotificationCenter
+License: GPL-3.0-only
+Origin: alpine/v3.21/community/swaync
+Installed-Size: 550
+Size: 184739
+SHA256: 5a75a1ad68665d644b2cc967af8272b9aa0505b59f5f2f913e1dcd9e7e35b3f1
+Filename: stable-x86_64-2/swaync_0.10.1-r1_x86_64.tpkg
+
+Package: swww
+Version: 0.9.5-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libgcc, lz4-libs
+Description: Efficient animated wallpaper daemon for Wayland compositors
+Homepage: https://github.com/LGFae/swww
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/community/swww
+Installed-Size: 3384
+Size: 1343453
+SHA256: be45a8ab4bcfc53dc73356fa54f45d83d0680221631190d5e81e73314e649afb
+Filename: stable-x86_64-2/swww_0.9.5-r0_x86_64.tpkg
+
+Package: sxhkd
+Version: 0.6.2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, xcb-util-keysyms, libxcb
+Description: Simple X hotkey daemon
+Homepage: https://github.com/baskerville/sxhkd
+License: BSD-2-Clause
+Origin: alpine/v3.21/community/sxhkd
+Installed-Size: 87
+Size: 27049
+SHA256: 7f94b280fda0f80ec21a545538127feffd02ccd74cfdd37fbbcfff20c00773f0
+Filename: stable-x86_64-2/sxhkd_0.6.2-r1_x86_64.tpkg
 
 Package: syndication
 Version: 6.8.0-r0
@@ -14937,6 +18489,21 @@ Size: 1424426
 SHA256: a3a0593754b62129a65b7e4b526791fee4c9b19e8b097f174562beae8d93fcd3
 Filename: stable-x86_64/syntax-highlighting_6.8.0-r0_x86_64.tpkg
 
+Package: sysfsutils
+Version: 2.1.1-r3
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: System Utilities Based on Sysfs
+Homepage: https://github.com/linux-ras/sysfsutils
+License: GPL-2.0-only AND LGPL-2.1-only
+Origin: alpine/v3.21/main/sysfsutils
+Installed-Size: 64
+Size: 22215
+SHA256: 90d638ed8ac7f70fd5e29b18b02665bee5816374670136d137fcd81acda8e8b8
+Filename: stable-x86_64-2/sysfsutils_2.1.1-r3_x86_64.tpkg
+
 Package: systemsettings
 Version: 6.2.4-r0
 Type: legacy
@@ -14966,6 +18533,21 @@ Installed-Size: 38
 Size: 16694
 SHA256: c80673b632be28cc61b2e430819dc7635dfc247a22f5089d8d8fcef39210d0a2
 Filename: stable-x86_64/talloc_2.4.2-r1_x86_64.tpkg
+
+Package: tar
+Version: 1.35-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: acl-libs, musl
+Description: Utility used to store, backup, and transport files
+Homepage: https://www.gnu.org/software/tar/
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/main/tar
+Installed-Size: 404
+Size: 211245
+SHA256: ed4e30275ac209d00f049b9f23a155a95be85d7ef64d264a8664b44cf37fbe2a
+Filename: stable-x86_64-2/tar_1.35-r2_x86_64.tpkg
 
 Package: tcpdump
 Version: 4.99.5-r0
@@ -15026,6 +18608,51 @@ Installed-Size: 192
 Size: 65937
 SHA256: 683b771a3807dd6912a3e2c851dbfd09db9c971bb54a483dba0c8fb5c7e75f03
 Filename: stable-x86_64-2/threadweaver_6.8.0-r0_x86_64.tpkg
+
+Package: thunar
+Version: 4.18.11-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: desktop-file-utils, hicolor-icon-theme, shared-mime-info, dash-binsh, libice, libsm, libx11, libatk-1.0, musl, cairo, libexif, exo-libs, gtk+3.0, gdk-pixbuf, glib, libgudev, libintl, libnotify, pango, pcre2, libxfce4ui, libxfce4panel, libxfce4util, xfconf
+Description: File manager for Xfce
+Homepage: https://docs.xfce.org/xfce/thunar/start
+License: GPL-2.0-or-later LGPL-2.0-only
+Origin: alpine/v3.21/community/thunar
+Installed-Size: 1139
+Size: 449769
+SHA256: 41b657fb93060e15f0507670b0cea8ae8b7166c9a7658f6c7f16003b11bd93fa
+Filename: stable-x86_64-2/thunar_4.18.11-r0_x86_64.tpkg
+
+Package: thunar-archive-plugin
+Version: 0.5.2-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, gtk+3.0, glib, libintl, thunar
+Description: Create and deflate archives in Thunar
+Homepage: https://goodies.xfce.org/projects/thunar-plugins/thunar-archive-plugin
+License: GPL-2.0-only
+Origin: alpine/v3.21/community/thunar-archive-plugin
+Installed-Size: 35
+Size: 11630
+SHA256: 0567445c1ff43b77b9adf91902c9b48583dd734886b6a99da8c9269fa0f6fe5e
+Filename: stable-x86_64-2/thunar-archive-plugin_0.5.2-r0_x86_64.tpkg
+
+Package: thunar-volman
+Version: 4.18.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: thunar, musl, glib, gtk+3.0, libgudev, libnotify, pango, libxfce4ui, libxfce4util, xfconf
+Description: Thunar extension for volumes management
+Homepage: https://goodies.xfce.org/projects/thunar-plugins/thunar-volman
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/thunar-volman
+Installed-Size: 109
+Size: 37509
+SHA256: 011eee9d9403f2b96e7fe4ec5264643107ecdfc33638e829b933a96c063eb155
+Filename: stable-x86_64-2/thunar-volman_4.18.0-r0_x86_64.tpkg
 
 Package: thunderbird
 Version: 128.14.0-r0
@@ -15102,6 +18729,21 @@ Size: 29283
 SHA256: 992c5367b55ceeeb33eba97795f966f82ee3ccda5f897f532d4cf68906ae1bf5
 Filename: stable-x86_64/tree_2.2.1-r0_x86_64.tpkg
 
+Package: tree-sitter
+Version: 0.22.2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl
+Description: Incremental parsing system for programming tools
+Homepage: https://tree-sitter.github.io/
+License: MIT
+Origin: alpine/v3.21/community/tree-sitter
+Installed-Size: 130
+Size: 67093
+SHA256: c964474f96aa5ff46677d90330b30a530bea394ba160ebf787f8f088de99a22b
+Filename: stable-x86_64-2/tree-sitter_0.22.2-r1_x86_64.tpkg
+
 Package: tslib
 Version: 1.23-r0
 Type: legacy
@@ -15117,6 +18759,21 @@ Size: 85287
 SHA256: 0faaac76b6c1443164d09be220d4b307f4bb09ac130e3884b896bfa0b8bb962f
 Filename: stable-x86_64/tslib_1.23-r0_x86_64.tpkg
 
+Package: tumbler
+Version: 4.18.2-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, cairo, libcurl, ffmpegthumbnailer, freetype, gdk-pixbuf, libgepub, glib, libgsf, gstreamer, gst-plugins-base, libintl, libjpeg-turbo, libopenraw, libpng, poppler-glib, libxfce4util
+Description: D-Bus thumbnail service
+Homepage: https://gitlab.xfce.org/xfce/tumbler
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/tumbler
+Installed-Size: 459
+Size: 127148
+SHA256: 02116046423906be7bf1fb4167728b244c3deafa5929d880e9596fbc9d80b8dd
+Filename: stable-x86_64-2/tumbler_4.18.2-r1_x86_64.tpkg
+
 Package: tuxjail
 Version: 1.0.1
 Type: legacy
@@ -15126,9 +18783,9 @@ Depends: curl
 License: Proprietary (FreeTNU)
 Homepage: https://github.com/tnuproject/universev2
 Description: Linux subsystem manager: install Alpine/Ubuntu userlands and run Linux apps (wine, desktops...) integrated into FreeTNU
-Installed-Size: 139
-Size: 72593
-SHA256: 66f310b8e15373a499945cb0e829e757a24b1411fd6f456f6981438a4e2baf90
+Installed-Size: 143
+Size: 73625
+SHA256: 2d26300a1810764fcc98e3df0056e65ab1e30bfb7e4709c41245884127b7d47d
 Filename: stable-x86_64/tuxjail_1.0.1_x86_64.tpkg
 
 Package: twm
@@ -15174,6 +18831,21 @@ Installed-Size: 178
 Size: 76926
 SHA256: 2771393a50fd81a5c5597d1847f4a428020aab6f33502e5dbc1d95b05552cf78
 Filename: stable-x86_64/uchardet-libs_0.0.8-r2_x86_64.tpkg
+
+Package: udis86-git
+Version: 1.7.2_git20221013-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl
+Description: Disassembler Library for x86 and x86-64
+Homepage: https://github.com/canihavesomecoffee/udis86
+License: BSD-2-Clause
+Origin: alpine/v3.21/community/udis86-git
+Installed-Size: 866
+Size: 56601
+SHA256: 4ee0449c7caf3a04ee3cf2edfc319f89137cfa8d0dd6bf4d700b02d89b05d3d2
+Filename: stable-x86_64-2/udis86-git_1.7.2_git20221013-r1_x86_64.tpkg
 
 Package: udisks2
 Version: 2.10.1-r2
@@ -15234,6 +18906,21 @@ Installed-Size: 879
 Size: 427111
 SHA256: deaea990e5d395b4067e9d19e0703cdc25fc422086d991698fe220d9bf242748
 Filename: stable-x86_64/unbound-libs_1.22.0-r1_x86_64.tpkg
+
+Package: unibilium
+Version: 2.1.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl
+Description: Terminfo parsing library
+Homepage: https://github.com/neovim/unibilium/
+License: LGPL-3.0-or-later
+Origin: alpine/v3.21/community/unibilium
+Installed-Size: 50
+Size: 18681
+SHA256: d196b218698877e5eff1e93124747fbac93ca603778c11341099e99ae537cf8c
+Filename: stable-x86_64-2/unibilium_2.1.1-r0_x86_64.tpkg
 
 Package: unicode-character-database
 Version: 16.0.0-r0
@@ -15503,6 +19190,21 @@ Size: 63614
 SHA256: 0e6dbb0d63c038a5f09d31667c8e5b7167ccf8a05a8fa473772e28c3b02825a3
 Filename: stable-x86_64/vsftpd_3.0.5-r2_x86_64.tpkg
 
+Package: vte3
+Version: 0.78.5-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: libatk-1.0, musl, cairo-gobject, cairo, fribidi, libgcc, gtk+3.0, gdk-pixbuf, glib, gnutls, icu-libs, libintl, lz4-libs, pango, pcre2, libstdc++
+Description: Virtual Terminal Emulator library
+Homepage: https://gitlab.gnome.org/GNOME/vte
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/vte3
+Installed-Size: 738
+Size: 315288
+SHA256: b8a6afda2b5f05539888bb20e00af54b83aa88775cb5d770060eaa15af8021de
+Filename: stable-x86_64-2/vte3_0.78.5-r0_x86_64.tpkg
+
 Package: vulkan-loader
 Version: 1.3.296.0-r0
 Type: legacy
@@ -15532,6 +19234,21 @@ Installed-Size: 1317
 Size: 322342
 SHA256: 06ea71a6a43fff41bc8c5775ad22b45dc2241b5549da92ac9f47e3c4ffd8748f
 Filename: stable-x86_64/vulkan-tools_1.3.296.0-r0_x86_64.tpkg
+
+Package: waybar
+Version: 0.11.0-r4
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: tzdata, atkmm2.28, musl, cairomm1.14, libdbusmenu-gtk3, fmt, libgcc, gtk+3.0, gtkmm3, glib, glibmm2.66, gtk-layer-shell, jsoncpp, libmpdclient, libnl3, pipewire-libs, playerctl, libpulse, libsigc++, sndio-libs, spdlog, libstdc++, libudev-zero, upower, wayland-libs-client, wireplumber-libs, libxkbcommon
+Description: Highly customizable Wayland bar for Sway and Wlroots based compositors
+Homepage: https://github.com/Alexays/Waybar/
+License: MIT
+Origin: alpine/v3.21/community/waybar
+Installed-Size: 1697
+Size: 695910
+SHA256: 24d99c87bbb52a740d105271a4101b5626f86d7d3638e2238f2412d545eb0f93
+Filename: stable-x86_64-2/waybar_0.11.0-r4_x86_64.tpkg
 
 Package: wayland-libs-client
 Version: 1.23.1-r0
@@ -15607,6 +19324,21 @@ Installed-Size: 39
 Size: 13119
 SHA256: 0444adb21e64a9db8e9d6d5cfa55dfa2cd812fbb06462291f2fd85117e2afb63
 Filename: stable-x86_64/wayland-utils_1.2.0-r0_x86_64.tpkg
+
+Package: webkit2gtk-4.1
+Version: 2.46.3-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: bubblewrap, xdg-dbus-proxy, kwallet, libx11, libatk-1.0, libatomic, libavif, musl, cairo, libdrm, enchant2-libs, libepoxy, flite, fontconfig, freetype, mesa-gbm, libgcc, libgcrypt, gtk+3.0, glib, gst-plugins-base, gstreamer, gst-plugins-bad, harfbuzz-icu, harfbuzz, hyphen, icu-libs, libintl, libjpeg-turbo, libjxl, lcms2, libmanette, pango, libpng, libseccomp, libsecret, libsoup3, sqlite-libs, libstdc++, libtasn1, wayland-libs-client, wayland-libs-server, libwebp, libwebpdemux, libwebpmux, libwoff2enc, libxml2, libxslt, zlib
+Description: Portable web rendering engine WebKit for GTK+ - GTK+3 libsoup3 version
+Homepage: https://webkitgtk.org/
+License: LGPL-2.0-or-later AND BSD-2-Clause
+Origin: alpine/v3.21/community/webkit2gtk-4.1
+Installed-Size: 123845
+Size: 47980624
+SHA256: cf473cbb2044a2a847e5bf3be78980497a84bb47d25c62f96c82f74d74a02787
+Filename: stable-x86_64-2/webkit2gtk-4.1_2.46.3-r0_x86_64.tpkg
 
 Package: webrtc-audio-processing-1
 Version: 1.3-r1
@@ -15714,17 +19446,17 @@ SHA256: 729ce83ffe372ead338d5fb2bbf372d88c7e2f8f575c61ee8fc1623973078eea
 Filename: stable-x86_64/wget_1.25.0-r0_x86_64.tpkg
 
 Package: wifi-firmware
-Version: 20261124-r1
+Version: 20261124
 Type: legacy
 Architecture: all
 Section: kernel
 License: redistributable firmware licences, see /usr/share/doc/wifi-firmware
 Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
 Description: Firmware for Intel, MediaTek, Qualcomm and Broadcom Wi-Fi cards and Intel E800 Ethernet
-Installed-Size: 74580
-Size: 31970731
-SHA256: 2b69656171c065bef3e909e3fadcfe17b660fc8c29a9466c9e44e1210f30194d
-Filename: stable-x86_64-2/wifi-firmware_20261124-r1_x86_64.tpkg
+Installed-Size: 72238
+Size: 30489590
+SHA256: 2ea1858d8ff6a9b336341d1d33870c79e4d6369ff31d456ce77e56174b62a4aa
+Filename: stable-x86_64-2/wifi-firmware_20261124_x86_64.tpkg
 
 Package: wine
 Version: 9.17-r1
@@ -15740,6 +19472,51 @@ Installed-Size: 356247
 Size: 120729011
 SHA256: f0e462d8955287130ed8dab13113b5b76b17193c5e646fa117968899d932bd9b
 Filename: stable-x86_64-2/wine_9.17-r1_x86_64.tpkg
+
+Package: wireguard-tools
+Version: 1.0.20210914-r4
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: wireguard-tools-wg, wireguard-tools-wg-quick
+Description: Next generation secure network tunnel: userspace tools
+Homepage: https://www.wireguard.com
+License: GPL-2.0-only
+Origin: alpine/v3.21/main/wireguard-tools
+Installed-Size: 1
+Size: 402
+SHA256: c460d1d726a953f9813b25a064a3df07025384a24776745ad5ea862d81c31915
+Filename: stable-x86_64-2/wireguard-tools_1.0.20210914-r4_x86_64.tpkg
+
+Package: wireguard-tools-wg
+Version: 1.0.20210914-r4
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl
+Description: Next generation secure network tunnel: userspace tools (wg)
+Homepage: https://www.wireguard.com
+License: GPL-2.0-only
+Origin: alpine/v3.21/main/wireguard-tools
+Installed-Size: 55
+Size: 25424
+SHA256: 6311d171f1247c70683f6f58a054736237730e84d29a6329bc4323d69e04a507
+Filename: stable-x86_64-2/wireguard-tools-wg_1.0.20210914-r4_x86_64.tpkg
+
+Package: wireguard-tools-wg-quick
+Version: 1.0.20210914-r4
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: wireguard-tools-wg, iproute2, bash, openresolv
+Description: Next generation secure network tunnel: userspace tools (wg-quick)
+Homepage: https://www.wireguard.com
+License: GPL-2.0-only
+Origin: alpine/v3.21/main/wireguard-tools
+Installed-Size: 14
+Size: 4940
+SHA256: af40a6060c1c0219f0e154fbe942911f2758580dc69806f1bbabaf1cd11357a0
+Filename: stable-x86_64-2/wireguard-tools-wg-quick_1.0.20210914-r4_x86_64.tpkg
 
 Package: wireplumber
 Version: 0.5.7-r0
@@ -15771,6 +19548,21 @@ Size: 158068
 SHA256: a5216df47fc70a4fa973f0d3d337d8d8c7ef918026bf471fd4e50b35c1f55782
 Filename: stable-x86_64/wireplumber-libs_0.5.7-r0_x86_64.tpkg
 
+Package: wl-clipboard
+Version: 2.2.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, wayland-libs-client
+Description: Command-line copy/paste utilities for Wayland
+Homepage: https://github.com/bugaevc/wl-clipboard
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/community/wl-clipboard
+Installed-Size: 78
+Size: 25664
+SHA256: c2e2d9f38394c161a188ce64b0b3e65e02fdeb93d611ee31714c36b104ca4110
+Filename: stable-x86_64-2/wl-clipboard_2.2.1-r0_x86_64.tpkg
+
 Package: wlroots
 Version: 0.18.1-r2
 Type: legacy
@@ -15785,6 +19577,21 @@ Installed-Size: 922
 Size: 389929
 SHA256: d00a013dbc71a3c5b2e996297a4b31a6d399d15ca8e6125516e94e880eec55fd
 Filename: stable-x86_64/wlroots_0.18.1-r2_x86_64.tpkg
+
+Package: wofi
+Version: 1.4.1-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, cairo, gtk+3.0, gdk-pixbuf, glib, pango, wayland-libs-client
+Description: A launcher/menu program for wlroots based wayland compositors.
+Homepage: https://hg.sr.ht/~scoopta/wofi
+License: GPL-3.0-only
+Origin: alpine/v3.21/community/wofi
+Installed-Size: 88
+Size: 36508
+SHA256: 0ff24e412f05235bb0d9f4c523bb4551f13eff74e59f0b8bacc991101a5d1973
+Filename: stable-x86_64-2/wofi_1.4.1-r1_x86_64.tpkg
 
 Package: x264-libs
 Version: 0.164.3108-r0
@@ -15860,6 +19667,21 @@ Installed-Size: 23
 Size: 7115
 SHA256: a8a3de92e14dad3f551250e2074180f49a6b08ac49c2daff44c4c9f610b657a5
 Filename: stable-x86_64/xcb-util-cursor_0.1.5-r0_x86_64.tpkg
+
+Package: xcb-util-errors
+Version: 1.0.1-r0
+Type: legacy
+Architecture: x86_64
+Section: x11
+Depends: musl, libxcb
+Description: XCB utility library that gives human readable names to error, event, & request codes
+Homepage: https://gitlab.freedesktop.org/xorg/lib/libxcb-errors
+License: X11-distribute-modifications-variant
+Origin: alpine/v3.21/community/xcb-util-errors
+Installed-Size: 38
+Size: 9620
+SHA256: 03ecade59d41a42edc1464a98aa692587178fa9844c0ea2825c7d981a00041b1
+Filename: stable-x86_64-2/xcb-util-errors_1.0.1-r0_x86_64.tpkg
 
 Package: xcb-util-image
 Version: 0.4.1-r0
@@ -15951,6 +19773,21 @@ Size: 15143
 SHA256: 3da35df81c011586e5aa90afb5c426490ff2cd1af967e6af9fe5396fbca2be5e
 Filename: stable-x86_64/xclock_1.1.1-r0_x86_64.tpkg
 
+Package: xdg-dbus-proxy
+Version: 0.1.6-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dbus, musl, glib
+Description: Filtering proxy for D-Bus connections
+Homepage: https://github.com/flatpak/xdg-dbus-proxy/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/xdg-dbus-proxy
+Installed-Size: 46
+Size: 18898
+SHA256: 77673c537f4edca653d4ac34b17edd965b296e31ab7ec55f88fbd6dfbb5e51e9
+Filename: stable-x86_64-2/xdg-dbus-proxy_0.1.6-r0_x86_64.tpkg
+
 Package: xdg-desktop-portal
 Version: 1.18.4-r1
 Type: legacy
@@ -15995,6 +19832,36 @@ Installed-Size: 1006
 Size: 379647
 SHA256: 941f87a69b6b5f94f0aa21874e8e441102b10ab1169b7b8066a926155e71984e
 Filename: stable-x86_64/xdg-desktop-portal-kde_6.2.4-r0_x86_64.tpkg
+
+Package: xdg-desktop-portal-wlr
+Version: 0.7.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: pipewire, xdg-desktop-portal, basu, musl, libdrm, mesa-gbm, inih, pipewire-libs, wayland-libs-client
+Description: wlroots implementation of xdg-desktop-portal
+Homepage: https://github.com/emersion/xdg-desktop-portal-wlr
+License: MIT
+Origin: alpine/v3.21/community/xdg-desktop-portal-wlr
+Installed-Size: 75
+Size: 32057
+SHA256: 3ec6638b10e28367f449781dd44285326be6788a33d3698aa3c5fdf1637fbc47
+Filename: stable-x86_64-2/xdg-desktop-portal-wlr_0.7.1-r0_x86_64.tpkg
+
+Package: xdg-document-portal
+Version: 1.18.4-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: fuse3, musl, fuse3-libs, glib
+Description: Desktop integration portal (document portal)
+Homepage: https://github.com/flatpak/xdg-desktop-portal
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/xdg-desktop-portal
+Installed-Size: 165
+Size: 62929
+SHA256: 9c380aa9a9e5bceeb6825cb4c5c1c030b0383b57fe029210501ec4b99696f4f6
+Filename: stable-x86_64-2/xdg-document-portal_1.18.4-r1_x86_64.tpkg
 
 Package: xdg-user-dirs
 Version: 0.18-r0
@@ -16085,6 +19952,231 @@ Installed-Size: 23
 Size: 8822
 SHA256: ee2b3527c7c15ff2318f1688ad982abd6c385f7d1f99c501ca1158252defbe5a
 Filename: stable-x86_64/xf86-video-fbdev_0.5.0-r6_x86_64.tpkg
+
+Package: xfce4
+Version: 4.18-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: exo, font-dejavu, garcon, libxfce4ui, libxfce4util, thunar, thunar-volman, tumbler, xfce4-appfinder, xfce4-panel, xfce4-power-manager, xfce4-session, xfce4-settings, xfconf, xfdesktop, xfwm4
+Description: XFCE 4 meta package
+Homepage: https://xfce.org
+License: GPL
+Origin: alpine/v3.21/community/xfce4
+Installed-Size: 1
+Size: 413
+SHA256: 38d6110228fe834eedab4fe784450efc096175a80552c18fec91d2957ed58bab
+Filename: stable-x86_64-2/xfce4_4.18-r0_x86_64.tpkg
+
+Package: xfce4-appfinder
+Version: 4.18.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: hicolor-icon-theme, musl, cairo-gobject, cairo, garcon, gtk+3.0, gdk-pixbuf, glib, libxfce4ui, libxfce4util, xfconf
+Description: Xfce application finder
+Homepage: https://xfce.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/xfce4-appfinder
+Installed-Size: 227
+Size: 78540
+SHA256: 342eadd14916b2491aa1315f9232240ae213e76e9be6c29e19da170b9d26cfeb
+Filename: stable-x86_64-2/xfce4-appfinder_4.18.1-r0_x86_64.tpkg
+
+Package: xfce4-notifyd
+Version: 0.9.6-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: hicolor-icon-theme, libx11, libatk-1.0, musl, cairo, gtk+3.0, gdk-pixbuf, glib, libintl, libnotify, sqlite-libs, libxfce4panel, libxfce4ui, libxfce4util, xfconf
+Description: Notification daemon for the xfce desktop
+Homepage: https://docs.xfce.org/apps/notifyd/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/xfce4-notifyd
+Installed-Size: 477
+Size: 151766
+SHA256: b8cba808e5effe6762ecd0184d8bdd8c13551df280ec5dfb6fb0fc7ae76e6164
+Filename: stable-x86_64-2/xfce4-notifyd_0.9.6-r0_x86_64.tpkg
+
+Package: xfce4-panel
+Version: 4.18.6-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: hicolor-icon-theme, libx11, libxext, libatk-1.0, musl, cairo, exo-libs, garcon, gtk+3.0, gdk-pixbuf, glib, libintl, pango, libwnck3, libxfce4panel, libxfce4ui, libxfce4util, xfconf
+Description: Panel for the Xfce desktop environment
+Homepage: https://xfce.org/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/xfce4-panel
+Installed-Size: 1532
+Size: 561307
+SHA256: 31180370645ddc9be6abdff6c0f0ba39ca11897d8655efbdc40d696c4a6d7cee
+Filename: stable-x86_64-2/xfce4-panel_4.18.6-r0_x86_64.tpkg
+
+Package: xfce4-power-manager
+Version: 4.18.4-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: polkit, libx11, libxext, libxrandr, musl, cairo-gobject, cairo, gtk+3.0, glib, libintl, libnotify, pango, upower, libxfce4panel, libxfce4ui, libxfce4util, xfconf
+Description: Power management for the Xfce desktop environment
+Homepage: https://goodies.xfce.org/projects/applications/xfce4-power-manager
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/xfce4-power-manager
+Installed-Size: 2520
+Size: 636228
+SHA256: e90b3805fabbb6aba7bb9031945d981e58892f5183dd6b2b50f778103ec310e9
+Filename: stable-x86_64-2/xfce4-power-manager_4.18.4-r0_x86_64.tpkg
+
+Package: xfce4-pulseaudio-plugin
+Version: 0.4.8-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, cairo, exo-libs, gtk+3.0, gdk-pixbuf, glib, keybinder3, libnotify, libpulse-mainloop-glib, libpulse, libxfce4panel, libxfce4ui, libxfce4util, xfconf
+Description: Xfce panel plugin for pulseaudio mixer control
+Homepage: https://docs.xfce.org/panel-plugins/xfce4-pulseaudio-plugin
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/xfce4-pulseaudio-plugin
+Installed-Size: 216
+Size: 59433
+SHA256: 42b412f3acf023f41a24b96fd5934feba63bd35b73bb08cdc11fc64e05ac2630
+Filename: stable-x86_64-2/xfce4-pulseaudio-plugin_0.4.8-r0_x86_64.tpkg
+
+Package: xfce4-screenshooter
+Version: 1.11.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: libx11, libxext, libxfixes, musl, cairo, exo-libs, gtk+3.0, gdk-pixbuf, glib, libintl, pango, wayland-libs-client, libxfce4panel, libxfce4ui, libxfce4util, xfconf
+Description: Screenshot application for Xfce4
+Homepage: https://goodies.xfce.org/projects/applications/xfce4-screenshooter
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/xfce4-screenshooter
+Installed-Size: 225
+Size: 85825
+SHA256: 467c9a71212af8e5a8750a309983e7680dddc4f4c2e46ecfb83178d331e1be44
+Filename: stable-x86_64-2/xfce4-screenshooter_1.11.1-r0_x86_64.tpkg
+
+Package: xfce4-session
+Version: 4.18.4-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: hicolor-icon-theme, iceauth, dbus-x11, procps-ng, libice, libsm, libx11, libatk-1.0, musl, cairo-gobject, cairo, gtk+3.0, gdk-pixbuf, glib, pango, libwnck3, libxfce4ui, libxfce4util, xfconf
+Description: Session manager for Xfce
+Homepage: https://xfce.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/xfce4-session
+Installed-Size: 515
+Size: 217537
+SHA256: 3824ec39eddd55144eac88f70811a7e71c79813bf5195d9d549c4b5763f06bf0
+Filename: stable-x86_64-2/xfce4-session_4.18.4-r0_x86_64.tpkg
+
+Package: xfce4-settings
+Version: 4.18.6-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: libx11, libxcursor, libxi, libxrandr, libatk-1.0, musl, cairo-gobject, cairo, exo-libs, fontconfig, garcon, gtk+3.0, gdk-pixbuf, glib, libintl, libnotify, pango, libxfce4ui, libxfce4util, xfconf, libxklavier
+Description: Settings manager for xfce
+Homepage: https://xfce.org/
+License: GPL-2.0-only
+Origin: alpine/v3.21/community/xfce4-settings
+Installed-Size: 1953
+Size: 526211
+SHA256: b6f20bdf3da676dc650bfe1f9d2ee40bc24caf37e960462840f970692b91e7f5
+Filename: stable-x86_64-2/xfce4-settings_4.18.6-r0_x86_64.tpkg
+
+Package: xfce4-taskmanager
+Version: 1.5.7-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: libx11, libxmu, musl, cairo, gtk+3.0, glib, libintl, libxfce4ui, libxfce4util, xfconf
+Description: A simple taskmanager for the Xfce Desktop Environment
+Homepage: https://goodies.xfce.org/projects/applications/xfce4-taskmanager
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/xfce4-taskmanager
+Installed-Size: 147
+Size: 56983
+SHA256: 7caa9da2ff5e865d7ba457e8a81d732cc87981fd2aa2329d6754a7f499c74e89
+Filename: stable-x86_64-2/xfce4-taskmanager_1.5.7-r0_x86_64.tpkg
+
+Package: xfce4-terminal
+Version: 1.1.3-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: hicolor-icon-theme, libx11, libatk-1.0, musl, cairo, gtk+3.0, gdk-pixbuf, glib, pango, pcre2, vte3, libxfce4ui, libxfce4util, xfconf
+Description: A modern terminal emulator primarly for the Xfce desktop environment
+Homepage: https://docs.xfce.org/apps/xfce4-terminal/start
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/xfce4-terminal
+Installed-Size: 312
+Size: 127885
+SHA256: 8af25f994bd1c951de090ad3f8cddabd9b744e3f391ea3089503e19e4b16fb8a
+Filename: stable-x86_64-2/xfce4-terminal_1.1.3-r0_x86_64.tpkg
+
+Package: xfce4-whiskermenu-plugin
+Version: 2.8.3-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: libaccountsservice, musl, cairo, exo-libs, garcon, libgcc, gtk+3.0, gdk-pixbuf, glib, gtk-layer-shell, libintl, libstdc++, libxfce4panel, libxfce4ui, libxfce4util, xfconf
+Description: Alternate application launcher for Xfce
+Homepage: https://goodies.xfce.org/projects/panel-plugins/xfce4-whiskermenu-plugin
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/xfce4-whiskermenu-plugin
+Installed-Size: 241
+Size: 114406
+SHA256: ccd698af49913f7947d36927fd56058c1bf8a47858d6124ae9b31345f0d11c9c
+Filename: stable-x86_64-2/xfce4-whiskermenu-plugin_2.8.3-r0_x86_64.tpkg
+
+Package: xfconf
+Version: 4.18.3-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, glib, libxfce4util
+Description: Hierarchical configuration system for Xfce
+Homepage: https://xfce.org/
+License: GPL-2.0-only
+Origin: alpine/v3.21/community/xfconf
+Installed-Size: 259
+Size: 91252
+SHA256: 3112ee6c4a6b6e0b4f7f31a78366cc1fe446253434403d59eb9ccd8be0e5b8ac
+Filename: stable-x86_64-2/xfconf_4.18.3-r0_x86_64.tpkg
+
+Package: xfdesktop
+Version: 4.18.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: hicolor-icon-theme, libx11, musl, cairo-gobject, cairo, exo-libs, garcon, gtk+3.0, gdk-pixbuf, glib, libnotify, pango, thunar, libwnck3, libxfce4ui, libxfce4util, xfconf
+Description: Desktop manager for Xfce
+Homepage: https://xfce.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/xfdesktop
+Installed-Size: 2022
+Size: 1224850
+SHA256: 4de1b3e774f8bd52a1f7594b711dea8898d1f19a3719d46380051826e6c3b4b4
+Filename: stable-x86_64-2/xfdesktop_4.18.1-r0_x86_64.tpkg
+
+Package: xfwm4
+Version: 4.18.0-r3
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: hicolor-icon-theme, libx11, libxres, libxcomposite, libxdamage, libxext, libxfixes, libxinerama, libxpresent, libxrandr, libxrender, musl, cairo, libepoxy, gtk+3.0, gdk-pixbuf, glib, pango, startup-notification, libwnck3, libxfce4ui, libxfce4util, xfconf
+Description: Xfce window manager, compatible with Gnome, Gnome2, KDE2, and KDE3
+Homepage: https://xfce.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/xfwm4
+Installed-Size: 1209
+Size: 305057
+SHA256: d56f1bf04b5d082356bfd367f68289b8bead14a5a9058c59890243c33341f6d7
+Filename: stable-x86_64-2/xfwm4_4.18.0-r3_x86_64.tpkg
 
 Package: xinit
 Version: 1.4.2-r1
@@ -16204,6 +20296,21 @@ Size: 7255
 SHA256: ad6f84616fe06ba271a2b477808dd366bab03225a84344cf9ab6f7926ff3c95b
 Filename: stable-x86_64/xorg-server-common_21.1.16-r0_x86_64.tpkg
 
+Package: xorriso
+Version: 1.5.6-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libisoburn
+Description: ISO-9660 and Rock Ridge image manipulation tool
+Homepage: https://dev.lovelyhq.com/libburnia/libisoburn
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/libisoburn
+Installed-Size: 43
+Size: 11527
+SHA256: e00177d3565b238104d611c97227942c55b501a69dfae968ad0a7427aa2753ea
+Filename: stable-x86_64-2/xorriso_1.5.6-r0_x86_64.tpkg
+
 Package: xprop
 Version: 1.2.8-r0
 Type: legacy
@@ -16233,6 +20340,21 @@ Installed-Size: 30
 Size: 11289
 SHA256: 34fc30863bd683d34b0d4a189be9c828b5d278f54a362ed951793f8386f72be0
 Filename: stable-x86_64/xrdb_1.2.2-r0_x86_64.tpkg
+
+Package: xscreensaver
+Version: 6.09-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: bc, libx11, libxext, libxft, libxi, libxinerama, libxrandr, libxt, libxxf86vm, libatk-1.0, musl, gtk+3.0, glib, libintl, libxml2
+Description: Screensavers for X11 environment
+Homepage: https://www.jwz.org/xscreensaver/
+License: GPL-2.0-or-later GPL-3.0-or-later 0BSD MIT
+Origin: alpine/v3.21/community/xscreensaver
+Installed-Size: 1323
+Size: 441188
+SHA256: d695bed72e43447e437ede48d5e05929163e648761367336565022d5f95896e9
+Filename: stable-x86_64-2/xscreensaver_6.09-r0_x86_64.tpkg
 
 Package: xset
 Version: 1.2.5-r1
@@ -16399,6 +20521,21 @@ Size: 102568
 SHA256: deb5913d7c8a98b0e2db32ba73b61896df3e03d516a28a63c2e99cf4c4d60a23
 Filename: stable-x86_64-2/yaml-cpp_0.8.0-r0_x86_64.tpkg
 
+Package: yq-go
+Version: 4.44.5-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl
+Description: Portable command-line YAML processor written in Go
+Homepage: https://github.com/mikefarah/yq
+License: MIT
+Origin: alpine/v3.21/community/yq-go
+Installed-Size: 10960
+Size: 4332557
+SHA256: 0b2a7d3e0b24e8072067d7578eef99fc57c0e8b855d2558277439b288394d59d
+Filename: stable-x86_64-2/yq-go_4.44.5-r5_x86_64.tpkg
+
 Package: yt-dlp
 Version: 2025.03.31-r0
 Type: legacy
@@ -16489,6 +20626,21 @@ Size: 55202
 SHA256: bdef13f24b31001fe14a44c84b2b8975b4a6e5d8b2aa746e87ca14d124f92ef0
 Filename: stable-x86_64/zlib_1.4-r0_x86_64.tpkg
 
+Package: zlib-ng
+Version: 2.1.8-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl
+Description: zlib replacement with optimizations for next generation systems
+Homepage: https://github.com/zlib-ng/zlib-ng
+License: Zlib
+Origin: alpine/v3.21/community/zlib-ng
+Installed-Size: 151
+Size: 82287
+SHA256: 3eb3831477e229083ad6dd8739c4f21f7336bc54fe2901811a57a9374f531f94
+Filename: stable-x86_64-2/zlib-ng_2.1.8-r0_x86_64.tpkg
+
 Package: zsh
 Version: 5.9-r4
 Type: legacy
@@ -16503,6 +20655,21 @@ Installed-Size: 4202
 Size: 1860830
 SHA256: 5e3f55f7bd9a34fc73b005e96a1d8263db69cca7c49d534f20706d3dd3d1ab76
 Filename: stable-x86_64/zsh_5.9-r4_x86_64.tpkg
+
+Package: zsh-pcre
+Version: 5.9-r4
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: zsh, musl, pcre
+Description: PCRE module for ZSH
+Homepage: https://www.zsh.org/
+License: MIT-Modern-Variant AND GPL-2.0-only
+Origin: alpine/v3.21/main/zsh
+Installed-Size: 14
+Size: 5000
+SHA256: 4f9cf42d1b6ba7750662601d9d49ff7e1728ebe4f87455f99c66fd736ab7dca7
+Filename: stable-x86_64-2/zsh-pcre_5.9-r4_x86_64.tpkg
 
 Package: zstd
 Version: 1.6.0-r1

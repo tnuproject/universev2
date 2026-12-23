@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Name": "System Update",
+        "Name[it]": "Aggiornamento sistema",
+        "Description": "Update FreeTNU to its newest release",
+        "Description[it]": "Aggiorna FreeTNU all'ultima versione",
+        "Icon": "system-software-update"
+    },
+    "X-KDE-Keywords": "update,upgrade,version,release,ota,freetnu",
+    "X-KDE-Keywords[it]": "aggiornamento,aggiorna,versione,ota,freetnu",
+    "X-KDE-System-Settings-Parent-Category": "system-administration",
+    "X-KDE-Weight": 5
+}

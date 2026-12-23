@@ -1,0 +1,115 @@
+#!/bin/sh
+# desktop-install: guided installation and removal of a desktop environment.
+D=/usr/share/desktop-install/desktops
+S=/usr/share/desktop-install/sessions
+yes=
+
+usage() {
+    cat <<X
+Usage: desktop-install                     guided: choose what to install or remove
+       desktop-install list                the desktops, and which are installed
+       desktop-install install NAME [-y]
+       desktop-install remove NAME [-y]
+X
+}
+die() { echo "desktop-install: $*" >&2; exit 1; }
+root() { [ "$(id -u)" = 0 ] || die "this needs root: sudo desktop-install $*"; }
+ask() { # question; true for yes
+    [ -n "$yes" ] && return 0
+    printf '%s [y/N] ' "$1"; read -r a || return 1
+    case "$a" in y|Y|yes|s|S|si) return 0 ;; esac
+    return 1
+}
+have() { # is this desktop installed?
+    case "$1" in
+        kde) test -e /var/tpkg/installed/plasma-desktop/manifest ;;
+        *) test -e "/var/tpkg/installed/desktop-$1/manifest" ;;
+    esac
+}
+all() { echo "kde|KDE Plasma|wayland|Complete desktop with settings, file manager and applications"; cat $D; }
+line() { all | grep "^$1|"; }
+known() { [ -n "$1" ] || die "which desktop? (desktop-install list)"; line "$1" > /dev/null || die "no desktop called '$1' (desktop-install list)"; }
+
+list() {
+    all | while IFS='|' read -r id name kind text; do
+        have "$id" && m='*' || m=' '
+        printf ' %s %-10s %-12s %s\n' "$m" "$id" "$name" "$text"
+    done
+    echo; echo " * installed"
+}
+
+login_screen() { # which login screen starts at boot: SDDM with Plasma, else greetd
+    if have kde; then
+        bootctl disable greetd > /dev/null 2>&1
+        # SDDM shows them next to Plasma
+        for f in $S/*.desktop; do test -e "$f" && cp "$f" "/usr/share/wayland-sessions/freetnu-$(basename "$f")"; done
+    elif ls $S/*.desktop > /dev/null 2>&1; then
+        for s in dbus logind nm upower udisks greetd; do bootctl enable $s > /dev/null 2>&1; done
+    else
+        bootctl disable greetd > /dev/null 2>&1
+    fi
+}
+
+install() {
+    root install "$1"; known "$1"
+    have "$1" && { echo "$1 is already installed."; return 0; }
+    tpkg update > /dev/null || die "the package lists could not be updated: is there a network connection?"
+    if [ "$1" = kde ]; then
+        tnu-setup desktop ${yes:+-y} || return 1
+    else
+        tpkg install ${yes:+-y} "desktop-$1" || return 1
+    fi
+    login_screen
+    echo; echo "Done. The login screen starts at the next boot: choose the session there."
+    if ! have kde; then
+        echo "To start it now: sudo bootctl start greetd"
+    fi
+}
+
+remove() {
+    root remove "$1"; known "$1"
+    have "$1" || { echo "$1 is not installed."; return 0; }
+    echo "This removes $1 and the packages only it needed. Files in home directories stay."
+    ask "Remove it?" || { echo "Nothing was changed."; return 1; }
+    if [ "$1" = kde ]; then
+        tnu-setup minimal --purge -y || return 1
+    else
+        rm -f "/usr/share/wayland-sessions/freetnu-$1.desktop"
+        tpkg remove -y "desktop-$1" && tpkg autoremove -y || return 1
+    fi
+    login_screen
+    echo "Done."
+}
+
+guide() {
+    root
+    echo "Desktop environments"; echo
+    n=0
+    all | while IFS='|' read -r id name kind text; do
+        n=$((n + 1)); have "$id" && m='installed' || m=''
+        printf ' %2d) %-12s %-10s %s\n' $n "$name" "$m" "$text"
+    done
+    echo "  q) quit"; echo
+    printf 'Which one? '; read -r a || return 0
+    case "$a" in q|Q|'') return 0 ;; *[!0-9]*) id="$a" ;; *) id=$(all | sed -n "${a}p" | cut -d'|' -f1) ;; esac
+    [ -n "$id" ] || die "no such number"
+    known "$id"
+    if have "$id"; then remove "$id"; else install "$id"; fi
+}
+
+cmd=; name=
+for x in "$@"; do
+    case "$x" in
+        -y|--yes) yes=1 ;;
+        -h|--help) usage; exit 0 ;;
+        -*) usage >&2; exit 2 ;;
+        *) if [ -z "$cmd" ]; then cmd="$x"; elif [ -z "$name" ]; then name="$x"; else usage >&2; exit 2; fi ;;
+    esac
+done
+case "$cmd" in
+    '') guide ;;
+    list) list ;;
+    install) install "$name" ;;
+    remove|uninstall) remove "$name" ;;
+    *) usage >&2; exit 2 ;;
+esac

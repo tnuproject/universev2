@@ -1,0 +1,7 @@
+# FreeTNU's login screen (greetd(5)); this file is yours to change
+[terminal]
+vt = 7
+
+[default_session]
+command = "tuigreet --time --remember --remember-session --asterisks --sessions /usr/share/desktop-install/sessions --greeting FreeTNU"
+user = "greetd"

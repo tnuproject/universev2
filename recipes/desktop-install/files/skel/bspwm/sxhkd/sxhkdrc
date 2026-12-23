@@ -1,0 +1,22 @@
+# terminal, programs, close
+super + Return
+    alacritty
+super + d
+    rofi -show drun
+super + {_,shift + }q
+    bspc node -{c,k}
+# focus and move
+super + {_,shift + }{h,j,k,l}
+    bspc node -{f,s} {west,south,north,east}
+super + {_,shift + }{Left,Down,Up,Right}
+    bspc node -{f,s} {west,south,north,east}
+super + {_,shift + }{1-5}
+    bspc {desktop -f,node -d} '^{1-5}'
+super + {t,s,f}
+    bspc node -t {tiled,floating,fullscreen}
+super + m
+    bspc desktop -l next
+super + Escape
+    pkill -USR1 -x sxhkd
+super + alt + {q,r}
+    bspc {quit,wm -r}

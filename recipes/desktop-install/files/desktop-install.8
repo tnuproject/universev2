@@ -1,0 +1,44 @@
+.\" FreeTNU manual page. BSD 2-Clause license.
+.Dd December 23, 2026
+.Dt DESKTOP-INSTALL 8
+.Os
+.Sh NAME
+.Nm desktop-install
+.Nd guided installation and removal of desktop environments
+.Sh SYNOPSIS
+.Nm
+.Nm
+.Cm list
+.Nm
+.Cm install | remove
+.Ar name
+.Op Fl y
+.Sh DESCRIPTION
+Without arguments
+.Nm
+shows the desktops of the repository and asks which one to install, or to
+remove if it is there already.
+.Pp
+Every desktop but KDE Plasma is a package
+.Pa desktop-NAME
+that depends on all it needs; removing one also removes the packages that came
+with it and that nothing else needs
+.Pq Dq tpkg autoremove .
+KDE Plasma is the desktop profile of
+.Xr tnu-setup 8 .
+.Pp
+The login screen is
+.Xr sddm 1
+when Plasma is installed and greetd otherwise; the session is chosen there.
+.Sh FILES
+.Bl -tag -width Ds
+.It Pa /etc/greetd/freetnu.toml
+Settings of the text login screen.
+.It Pa ~/.cache/NAME-session.log
+Messages of the last session.
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh SEE ALSO
+.Xr tnu-setup 8 ,
+.Xr tpkg 8

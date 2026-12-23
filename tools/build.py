@@ -30,6 +30,9 @@ EPOCH = int(os.environ.get("SOURCE_DATE_EPOCH", "1765065600"))
 FREETNU = os.path.abspath(os.path.join(ROOT, ".."))
 USERLAND_BIN = os.environ.get("FREETNU_USERLAND", os.path.join(FREETNU, "userland/target/x86_64-unknown-none/release"))
 
+# Alpine packages changed by port_alpine: number of our change
+FIXED = {"linux-pam": 1, "pulseaudio": 1, **{n: 1 for n in alpine.PARTS}}
+
 def asset_name(name, version):
     """GitHub rewrites unusual characters in asset names: keep them safe."""
     return re.sub(r"[^A-Za-z0-9._-]", "_", f"{name}_{version}_x86_64.tpkg")
@@ -242,7 +245,10 @@ class Builder:
         total = len(names)
         for i, n in enumerate(names, 1):
             p = pkgs[n]
-            fn = asset_name(n, p.version)
+            # our own change to an Alpine package needs a version of its own, or
+            # systems that have it never see it
+            version = p.version + (f".{FIXED[n]}" if n in FIXED else "")
+            fn = asset_name(n, version)
             deps = [d for d in alpine.direct_deps(n, pkgs, prov)]
             assets = self.assets_of(n)
             if os.path.exists(os.path.join(assets, fn)) and os.path.exists(os.path.join(assets, fn + ".meta")):
@@ -263,10 +269,20 @@ class Builder:
                 elif m.islnk(): files.append({"path": name, "type": "hardlink", "link": m.linkname.lstrip("./")})
                 elif m.isfile(): files.append({"path": name, "type": "file", "data": data, "mode": m.mode & 0o7777})
             meta = {
-                "Package": n, "Version": p.version, "Type": "legacy", "Architecture": "x86_64", "Section": section_of(p),
+                "Package": n, "Version": version, "Type": "legacy", "Architecture": "x86_64", "Section": section_of(p),
                 "Depends": ", ".join(deps), "Description": p.desc, "Homepage": p.url, "License": p.license,
                 "Origin": f"alpine/{p.branch}/{p.repo}/{p.origin or n}",
             }
+            if n == "linux-pam":
+                # Alpine: setgid shadow, and /etc/shadow readable by that group. Here
+                # /etc/shadow is root's alone. Without this no program of an
+                # ordinary user can check a password (the KDE screen locker)
+                for f in files:
+                    if f["path"] == "sbin/unix_chkpwd": f["mode"] = 0o4755
+            if n == "pulseaudio":
+                # it starts a whole plasmashell to ask for its version, for modules
+                # that PipeWire (the server here) does not have
+                files = [f for f in files if f["path"] != "etc/xdg/Xwayland-session.d/00-pulseaudio-x11"]
             if n == "nginx":
                 # Alpine's default site answers 404 to everything: serve a welcome page
                 for f in files:

@@ -1,0 +1,36 @@
+#!/bin/sh
+# desktop-session wayland|x11 ID COMMAND...: start a desktop for the user who
+# has just logged in (from greetd or SDDM).
+kind=$1; id=$2; shift 2
+[ -r /etc/profile ] && . /etc/profile
+if [ -z "$XDG_RUNTIME_DIR" ] || [ ! -d "$XDG_RUNTIME_DIR" ]; then
+    XDG_RUNTIME_DIR=/run/user/$(id -un); export XDG_RUNTIME_DIR
+fi
+export XDG_CURRENT_DESKTOP="$id" XDG_SESSION_DESKTOP="$id" XDG_SESSION_TYPE="$kind" XCURSOR_THEME=Adwaita XCURSOR_SIZE=24
+[ -r /run/invidio/env.sh ] && . /run/invidio/env.sh
+# no GPU driver: the CPU draws
+if [ ! -e /dev/dri/renderD128 ]; then
+    export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WLR_RENDERER=pixman WLR_RENDERER_ALLOW_SOFTWARE=1 WLR_NO_HARDWARE_CURSORS=1 QT_QUICK_BACKEND=software
+fi
+export LIBSEAT_BACKEND=logind
+# tell tnu-logind whose session this is
+dbus-send --system --print-reply --dest=org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager.GetSessionByPID "uint32:$$" > /dev/null 2>&1
+# first start: the settings we ship, where the user has none
+skel=/usr/share/desktop-install/skel/$id
+if [ -d "$skel" ]; then
+    (cd "$skel" && find . -type f) | while read -r f; do
+        test -e "$HOME/.config/$f" && continue
+        mkdir -p "$(dirname "$HOME/.config/$f")" && cp "$skel/$f" "$HOME/.config/$f"
+    done
+    chmod 755 "$HOME/.config/bspwm/bspwmrc" 2>/dev/null
+fi
+mkdir -p "$HOME/.cache"
+log="$HOME/.cache/$id-session.log"
+if [ "$kind" = x11 ]; then
+    rc="$XDG_RUNTIME_DIR/xinitrc-$id"
+    printf '#!/bin/sh\nxsetroot -cursor_name left_ptr 2>/dev/null\n/usr/libexec/freetnu-audio-session &\nexec dbus-run-session %s\n' "$*" > "$rc"
+    n=0; while [ -e "/tmp/.X11-unix/X$n" ]; do n=$((n + 1)); done
+    exec xinit /bin/sh "$rc" -- /usr/bin/Xorg ":$n" -keeptty -nolisten tcp > "$log" 2>&1
+fi
+[ -x /usr/libexec/freetnu-audio-session ] && /usr/libexec/freetnu-audio-session > /dev/null 2>&1 &
+exec dbus-run-session "$@" > "$log" 2>&1
