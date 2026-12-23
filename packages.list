@@ -128,6 +128,15 @@ yaml-cpp
 
 # --- invidio (graphics): Vulkan on the CPU (lavapipe), tools, backlight
 mesa-vulkan-swrast
+# Vulkan and video on Intel and AMD GPUs
+mesa-vulkan-intel
+mesa-vulkan-ati
+mesa-va-gallium
+mesa-vdpau-gallium
+intel-media-driver
+libva-intel-driver
+libva-utils
+vulkan-loader
 vulkan-tools
 brightnessctl
 kinfocenter

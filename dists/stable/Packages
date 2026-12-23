@@ -744,6 +744,19 @@ Size: 1195918
 SHA256: f51a8ff408784f94e18007b491520f8cbc53d6c6dc928ea8413f6094cd2c2583
 Filename: stable-x86_64/alsa-utils_1.2.12-r2_x86_64.tpkg
 
+Package: amdgpu-firmware
+Version: 20261124-r0
+Type: legacy
+Architecture: all
+Section: kernel
+License: redistributable firmware licence, see /usr/share/doc/amdgpu-firmware
+Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+Description: Firmware for AMD Radeon graphics from 2013 on (amdgpu driver)
+Installed-Size: 121786
+Size: 43451893
+SHA256: 2cc2c841c69e5e7e83fd5fa3dd35fad6541ca172c1e8fcd9765ecc0876686abc
+Filename: stable-x86_64-2/amdgpu-firmware_20261124-r0_x86_64.tpkg
+
 Package: aom-libs
 Version: 3.11.0-r0
 Type: legacy
@@ -2896,8 +2909,8 @@ Section: games
 Depends: fortune-data
 Description: Print a random, hopefully interesting, adage
 Installed-Size: 33
-Size: 15249
-SHA256: cd87defcc4a042877e6bb89741aea43dd8e3e3b1e77e06ff71cc57662bc00ddd
+Size: 15416
+SHA256: 6d7c42ca30b39347a38f3d0cc1c129f0cd8a6fa2e59c1cb41667710ffaa17ec2
 Filename: stable-x86_64/fortune_2.0.1_x86_64.tpkg
 
 Package: fortune-data
@@ -3831,8 +3844,8 @@ Architecture: x86_64
 Section: apps
 Description: Sample FreeTNU application bundle (installs to /Applications/Hello)
 Installed-Size: 25
-Size: 11697
-SHA256: 793ea8c429725eb101b5c7e10e4e605a99beee0df399fb2b048c49125cc51362
+Size: 11860
+SHA256: 3937be120d127c0c476c3f72950fe6cf5b34a72c6639af31765317a987e548d9
 Filename: stable-x86_64/hello_1.0.0_x86_64.tpkg
 
 Package: hicolor-icon-theme
@@ -3996,6 +4009,19 @@ Size: 309171
 SHA256: a5594361d89531ce4984ba458648a87b106b40b7b4d1f0ef850b4e5c30c8d759
 Filename: stable-x86_64/i3wm_4.24-r0_x86_64.tpkg
 
+Package: i915-firmware
+Version: 20261124-r0
+Type: legacy
+Architecture: all
+Section: kernel
+License: redistributable firmware licence, see /usr/share/doc/i915-firmware
+Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+Description: Firmware for Intel graphics (display power saving, GuC and HuC)
+Installed-Size: 10997
+Size: 4686147
+SHA256: 7757bd78f5c563442b817cab449fe928d8ed26652ba123f24403c6fae5ca9f41
+Filename: stable-x86_64-2/i915-firmware_20261124-r0_x86_64.tpkg
+
 Package: ibus
 Version: 1.5.31-r0
 Type: legacy
@@ -4099,6 +4125,36 @@ Installed-Size: 19111
 Size: 7737128
 SHA256: 55bce48d82f9c55d12776ace14e06ed0f378ccf4c6f495df19f8c0d074013fe8
 Filename: stable-x86_64-2/inkscape_1.4-r0_x86_64.tpkg
+
+Package: intel-gmmlib
+Version: 22.5.4-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libgcc, libstdc++
+Description: Intel Graphics Memory Management Library
+Homepage: https://github.com/intel/gmmlib/
+License: MIT
+Origin: alpine/v3.21/community/intel-gmmlib
+Installed-Size: 825
+Size: 276785
+SHA256: 6ec554f6a778b7b0dcc74fe1b23113e9350509f2c0d31f2b2bbea73bcfdb05df
+Filename: stable-x86_64-2/intel-gmmlib_22.5.4-r0_x86_64.tpkg
+
+Package: intel-media-driver
+Version: 24.4.3-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libgcc, intel-gmmlib, libstdc++, libva
+Description: Intel Media Driver for VAAPI
+Homepage: https://github.com/intel/media-driver
+License: BSD-3-Clause AND MIT
+Origin: alpine/v3.21/community/intel-media-driver
+Installed-Size: 38601
+Size: 11707255
+SHA256: 7518c6738ea6123383fef48f01bd8e95d6639c0087a42db7fdffd8dfdd1fcd66
+Filename: stable-x86_64-2/intel-media-driver_24.4.3-r0_x86_64.tpkg
 
 Package: iperf3
 Version: 3.17.1-r0
@@ -9358,6 +9414,36 @@ Size: 79765
 SHA256: 1a3eb600d6d93eb2394521a88d89ddd1c9802ed2a3e9cc59426bfa85008edfaf
 Filename: stable-x86_64/libva_2.22.0-r1_x86_64.tpkg
 
+Package: libva-intel-driver
+Version: 2.4.1-r2
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libdrm
+Description: VA-API implementation for Intel GMA chipsets and Intel HD Graphics
+Homepage: https://www.freedesktop.org/wiki/Software/vaapi
+License: MIT
+Origin: alpine/v3.21/community/libva-intel-driver
+Installed-Size: 7829
+Size: 1749024
+SHA256: 4f65d745b6f79421329516203551babe0fbaa3c221cb8db08f8a54e8405e2902
+Filename: stable-x86_64-2/libva-intel-driver_2.4.1-r2_x86_64.tpkg
+
+Package: libva-utils
+Version: 2.22.0-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: libx11, musl, libdrm, libgcc, libstdc++, libva, wayland-libs-client
+Description: Intel VA-API Media Applications and Scripts for libva
+Homepage: https://github.com/intel/libva-utils
+License: MIT
+Origin: alpine/v3.21/community/libva-utils
+Installed-Size: 3125
+Size: 1895864
+SHA256: d21ad10551d6784f6382b76de4447ebdb85a519689fe65059f567dd797b3e3b1
+Filename: stable-x86_64-2/libva-utils_2.22.0-r0_x86_64.tpkg
+
 Package: libvdpau
 Version: 1.5-r4
 Type: legacy
@@ -10647,6 +10733,66 @@ Installed-Size: 422
 Size: 129560
 SHA256: 0c9e93cfe5489ebb2f06a9b25ca78e08dfe115ac27f708d973f4bb4205c3e36e
 Filename: stable-x86_64/mesa-utils_9.0.0-r5_x86_64.tpkg
+
+Package: mesa-va-gallium
+Version: 24.2.8-r0
+Type: legacy
+Architecture: x86_64
+Section: x11
+Depends: mesa, libva
+Description: Mesa gallium VAAPI drivers
+Homepage: https://www.mesa3d.org
+License: MIT AND SGI-B-2.0 AND BSL-1.0
+Origin: alpine/v3.21/main/mesa
+Installed-Size: 1
+Size: 499
+SHA256: f5617e7388d3d7496eb0c88cb82e396cd1daf1448770c1f65014d2c287246a1a
+Filename: stable-x86_64-2/mesa-va-gallium_24.2.8-r0_x86_64.tpkg
+
+Package: mesa-vdpau-gallium
+Version: 24.2.8-r0
+Type: legacy
+Architecture: x86_64
+Section: x11
+Depends: mesa, libvdpau
+Description: Mesa gallium VDPAU drivers
+Homepage: https://www.mesa3d.org
+License: MIT AND SGI-B-2.0 AND BSL-1.0
+Origin: alpine/v3.21/main/mesa
+Installed-Size: 1
+Size: 701
+SHA256: 127b6d8330a7763b89b69d5c3ad5f3d80d582fba6a5fab9dcd8906158d720202
+Filename: stable-x86_64-2/mesa-vdpau-gallium_24.2.8-r0_x86_64.tpkg
+
+Package: mesa-vulkan-ati
+Version: 24.2.8-r0
+Type: legacy
+Architecture: x86_64
+Section: x11
+Depends: mesa, llvm19-libs, libx11, musl, libdrm, libelf, libexpat, libgcc, libstdc++, libudev-zero, wayland-libs-client, libxcb, libxshmfence, zlib, zstd-libs
+Description: Mesa Vulkan API driver for ati
+Homepage: https://www.mesa3d.org
+License: MIT AND SGI-B-2.0 AND BSL-1.0
+Origin: alpine/v3.21/main/mesa
+Installed-Size: 12253
+Size: 3340164
+SHA256: e869c58d1e991d0468c92c309479059e571ebd1471b72549e509ccaeddce04cc
+Filename: stable-x86_64-2/mesa-vulkan-ati_24.2.8-r0_x86_64.tpkg
+
+Package: mesa-vulkan-intel
+Version: 24.2.8-r0
+Type: legacy
+Architecture: x86_64
+Section: x11
+Depends: mesa, libx11, musl, libdrm, libexpat, libgcc, libstdc++, libudev-zero, wayland-libs-client, libxcb, libxshmfence, zlib, zstd-libs
+Description: Mesa Vulkan API driver for intel
+Homepage: https://www.mesa3d.org
+License: MIT AND SGI-B-2.0 AND BSL-1.0
+Origin: alpine/v3.21/main/mesa
+Installed-Size: 36935
+Size: 8824606
+SHA256: 2192030ce4bdbf46d2618baf60c24e76649294e81e0457cab281c6cb165a43e3
+Filename: stable-x86_64-2/mesa-vulkan-intel_24.2.8-r0_x86_64.tpkg
 
 Package: mesa-vulkan-swrast
 Version: 24.2.8-r0
@@ -13805,6 +13951,19 @@ Size: 75392
 SHA256: e036e0c71497ba4e53989855c0211fa0906c0018fcad5cb33e347bb905eacd43
 Filename: stable-x86_64/qt6-qtwebsockets-libs_6.8.2-r0_x86_64.tpkg
 
+Package: radeon-firmware
+Version: 20261124-r0
+Type: legacy
+Architecture: all
+Section: kernel
+License: redistributable firmware licence, see /usr/share/doc/radeon-firmware
+Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+Description: Firmware for AMD Radeon graphics up to 2013 (radeon driver)
+Installed-Size: 7522
+Size: 3667626
+SHA256: ec954b1020665536fa984db6a3750b9e5f0a8f5e1b22b271bac3ee75914cd774
+Filename: stable-x86_64-2/radeon-firmware_20261124-r0_x86_64.tpkg
+
 Package: raptor2
 Version: 2.0.16-r1
 Type: legacy
@@ -14968,8 +15127,8 @@ License: Proprietary (FreeTNU)
 Homepage: https://github.com/tnuproject/universev2
 Description: Linux subsystem manager: install Alpine/Ubuntu userlands and run Linux apps (wine, desktops...) integrated into FreeTNU
 Installed-Size: 139
-Size: 73303
-SHA256: aced3bdce2659ec6c767f2ea8c8338d5c42276740490cf1abc8cc107f18a5996
+Size: 72593
+SHA256: 66f310b8e15373a499945cb0e829e757a24b1411fd6f456f6981438a4e2baf90
 Filename: stable-x86_64/tuxjail_1.0.1_x86_64.tpkg
 
 Package: twm
