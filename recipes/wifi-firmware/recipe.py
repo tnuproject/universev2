@@ -1,0 +1,106 @@
+"""wifi-firmware: firmware from linux-firmware for the wireless and wired
+drivers FreeTNU takes from OpenBSD, under the names those drivers ask for.
+
+Every file is redistributable (see the licence files in the package) and
+pinned: SHA256SUMS next to this recipe holds the checksum of each path at the
+tag. `python3 recipes/wifi-firmware/recipe.py --pin` downloads the files and
+writes it anew after TAG or FILES changed.
+
+Not here, because nobody may redistribute it: ipw(4) and iwi(4) (Intel
+2100/2200/2915), malo(4), acx(4), pgt(4), Apple's Broadcom chips.
+"""
+import concurrent.futures, hashlib, os, subprocess, sys
+
+TAG = "20261124"
+BASE = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/plain/{}?h=" + TAG
+HERE = os.path.dirname(os.path.abspath(__file__))
+I = "intel/iwlwifi/iwlwifi-"
+
+# path in linux-firmware -> name below /lib/firmware
+FILES = {
+    # wpi, iwn: Intel 3945 to 6000
+    I + "3945-2.ucode": "wpi-3945abg", I + "4965-2.ucode": "iwn-4965",
+    I + "1000-5.ucode": "iwn-1000", I + "105-6.ucode": "iwn-105", I + "135-6.ucode": "iwn-135",
+    I + "2000-6.ucode": "iwn-2000", I + "2030-6.ucode": "iwn-2030", I + "5000-5.ucode": "iwn-5000",
+    I + "5150-2.ucode": "iwn-5150", I + "6000-4.ucode": "iwn-6000", I + "6000g2a-6.ucode": "iwn-6005",
+    I + "6000g2b-6.ucode": "iwn-6030", I + "6050-5.ucode": "iwn-6050",
+    # iwm: Intel 7000 to 9000
+    I + "3160-17.ucode": "iwm-3160-17", I + "3168-29.ucode": "iwm-3168-29", I + "7260-17.ucode": "iwm-7260-17",
+    I + "7265-17.ucode": "iwm-7265-17", I + "7265D-29.ucode": "iwm-7265D-29", I + "8000C-36.ucode": "iwm-8000C-36",
+    I + "8265-36.ucode": "iwm-8265-36", I + "9000-pu-b0-jf-b0-46.ucode": "iwm-9000-46",
+    I + "9260-th-b0-jf-b0-46.ucode": "iwm-9260-46",
+    # iwx: what iwx-firmware does not have, Meteor Lake and later
+    I + "ma-b0-hr-b0-89.ucode": "iwx-ma-b0-hr-b0-89", I + "ma-b0-gf-a0-89.ucode": "iwx-ma-b0-gf-a0-89",
+    I + "ma-b0-gf-a0.pnvm": "iwx-ma-b0-gf-a0.pnvm", I + "ma-b0-gf4-a0-89.ucode": "iwx-ma-b0-gf4-a0-89",
+    I + "ma-b0-gf4-a0.pnvm": "iwx-ma-b0-gf4-a0.pnvm", I + "bz-b0-gf-a0-100.ucode": "iwx-bz-b0-gf-a0-100",
+    I + "bz-b0-gf-a0.pnvm": "iwx-bz-b0-gf-a0.pnvm",
+    # mwx: MediaTek MT7921, MT7922, MT7925
+    "mediatek/WIFI_MT7922_patch_mcu_1_1_hdr.bin": "mwx-mt7922_patch_mcu_1_1_hdr",
+    "mediatek/WIFI_RAM_CODE_MT7922_1.bin": "mwx-mt7922_ram_code_1",
+    "mediatek/WIFI_MT7961_patch_mcu_1_2_hdr.bin": "mwx-mt7961_patch_mcu_1_2_hdr",
+    "mediatek/WIFI_RAM_CODE_MT7961_1.bin": "mwx-mt7961_ram_code_1",
+    "mediatek/WIFI_MT7961_patch_mcu_1a_2_hdr.bin": "mwx-mt7961_patch_mcu_1a_2_hdr",
+    "mediatek/WIFI_RAM_CODE_MT7961_1a.bin": "mwx-mt7961_ram_code_1a",
+    "mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin": "mwx-mt7925_patch_mcu_1_1_hdr",
+    "mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin": "mwx-mt7925_ram_code_1_1",
+    # bwfm: Broadcom FullMAC on PCIe
+    "brcm/brcmfmac4350c2-pcie.bin": "brcmfmac4350c2-pcie.bin", "brcm/brcmfmac4350-pcie.bin": "brcmfmac4350-pcie.bin",
+    "brcm/brcmfmac43602-pcie.bin": "brcmfmac43602-pcie.bin", "brcm/brcmfmac4371-pcie.bin": "brcmfmac4371-pcie.bin",
+    "cypress/cyfmac4356-pcie.bin": "brcmfmac4356-pcie.bin", "cypress/cyfmac4356-pcie.clm_blob": "brcmfmac4356-pcie.clm_blob",
+    # ice: Intel E800 Ethernet
+    "intel/ice/ddp/ice-1.3.43.0.pkg": "ice-ddp",
+}
+# qwx, qwz: Qualcomm Wi-Fi 6 and 7
+for d, names, dirs in (("ath11k/WCN6855/hw2.0", ("amss", "board-2", "m3", "regdb"), ("qwx-wcn6855-hw2.0", "qwx-wcn6855-hw2.1")),
+                       ("ath11k/QCA6390/hw2.0", ("amss", "board-2", "m3"), ("qwx-qca6390-hw2.0",)),
+                       ("ath11k/QCN9074/hw1.0", ("amss", "board-2", "m3"), ("qwx-qcn9074-hw1.0",)),
+                       ("ath11k/QCA2066/hw2.1", ("amss", "board-2", "m3"), ("qwx-qca2066-hw2.1",)),
+                       ("ath12k/WCN7850/hw2.0", ("amss", "board-2", "m3"), ("qwz-wcn7850-hw2.0",))):
+    for n in names: FILES[f"{d}/{n}.bin"] = [f"{x}-{n}" for x in dirs]
+LICENCES = ["LICENSES/" + x for x in ("LICENCE.iwlwifi_firmware", "LICENCE.mediatek", "LICENSE.QualcommAtheros_ath10k",
+            "LICENCE.broadcom_bcm43xx", "LICENCE.cypress", "LICENSE.ice")] + ["ath11k/WCN6855/hw2.0/Notice.txt", "ath11k/QCA6390/hw2.0/Notice.txt", "ath11k/QCN9074/hw1.0/Notice.txt",
+            "ath11k/QCA2066/hw2.1/Notice.txt", "ath12k/WCN7850/hw2.0/Notice.txt"]
+
+def sums():
+    return dict(reversed(l.split("  ", 1)) for l in open(os.path.join(HERE, "SHA256SUMS")).read().splitlines() if l)
+
+def fetch(cache, path, sha):
+    p = os.path.join(cache, "src", "linux-firmware-" + TAG, path)
+    if not os.path.exists(p):
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        subprocess.run(["curl", "-fsSL", "--retry", "4", "-A", "curl/8 (universev2 build)", "-o", p + ".part", BASE.format(path)], check=True)
+        os.replace(p + ".part", p)
+    data = open(p, "rb").read()
+    if sha is not None and hashlib.sha256(data).hexdigest() != sha:
+        os.remove(p)
+        raise SystemExit(f"wifi-firmware: checksum mismatch for {path}")
+    return data
+
+def build(ctx):
+    want = sums()
+    paths = list(FILES) + LICENCES
+    with concurrent.futures.ThreadPoolExecutor(4) as ex:
+        data = dict(zip(paths, ex.map(lambda p: fetch(ctx.cache, p, want[p]), paths)))
+    doc = "usr/share/doc/wifi-firmware"
+    files = [{"path": d, "type": "dir", "mode": 0o755} for d in ("lib", "lib/firmware", doc)]
+    for p, names in FILES.items():
+        for i, n in enumerate([names] if isinstance(names, str) else names):
+            if i == 0: files.append({"path": "lib/firmware/" + n, "data": data[p]})
+            else: files.append({"path": "lib/firmware/" + n, "type": "symlink", "link": names[0]})
+    for p in LICENCES: files.append({"path": f"{doc}/{p.removeprefix('LICENSES/').replace('/', '-')}", "data": data[p]})
+    return [{
+        "meta": {"Package": "wifi-firmware", "Version": TAG, "Type": "legacy", "Architecture": "all", "Section": "kernel",
+                 "License": "redistributable firmware licences, see " + "/" + doc,
+                 "Homepage": "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git",
+                 "Description": "Firmware for Intel, MediaTek, Qualcomm and Broadcom Wi-Fi cards and Intel E800 Ethernet"},
+        "files": files,
+    }]
+
+if __name__ == "__main__" and "--pin" in sys.argv:
+    cache = os.path.join(HERE, "..", "..", ".cache")
+    paths = list(FILES) + LICENCES
+    with concurrent.futures.ThreadPoolExecutor(4) as ex:
+        data = list(ex.map(lambda p: fetch(cache, p, None), paths))
+    with open(os.path.join(HERE, "SHA256SUMS"), "w") as f:
+        for p, d in zip(paths, data): f.write(f"{hashlib.sha256(d).hexdigest()}  {p}\n")
+    print(len(paths), "files,", sum(map(len, data)) >> 20, "MiB")

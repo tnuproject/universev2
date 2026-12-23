@@ -1358,6 +1358,19 @@ Size: 413973
 SHA256: 752def055fd8557dc973f7bb7dcf46a2d2ea8ad71c39781b41daade2252b22bb
 Filename: stable-x86_64/brotli-libs_1.1.1-r0_x86_64.tpkg
 
+Package: bsd-firmware
+Version: 20261216
+Type: legacy
+Architecture: all
+Section: kernel
+License: redistributable firmware licences, see /usr/share/doc/bsd-firmware
+Homepage: https://github.com/openbsd/src/tree/master/sys/dev/microcode
+Description: Firmware from OpenBSD's source tree for Ralink and Realtek Wi-Fi and many Ethernet cards
+Installed-Size: 1632
+Size: 629479
+SHA256: 593dd4cea078df053a25f0fcad972974adb0decac5542421660c5469862fa7a4
+Filename: stable-x86_64-2/bsd-firmware_20261216_x86_64.tpkg
+
 Package: bubblewrap
 Version: 0.12.0-r0
 Type: legacy
@@ -15540,6 +15553,19 @@ Installed-Size: 408
 Size: 212820
 SHA256: 729ce83ffe372ead338d5fb2bbf372d88c7e2f8f575c61ee8fc1623973078eea
 Filename: stable-x86_64/wget_1.25.0-r0_x86_64.tpkg
+
+Package: wifi-firmware
+Version: 20261124
+Type: legacy
+Architecture: all
+Section: kernel
+License: redistributable firmware licences, see /usr/share/doc/wifi-firmware
+Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+Description: Firmware for Intel, MediaTek, Qualcomm and Broadcom Wi-Fi cards and Intel E800 Ethernet
+Installed-Size: 72238
+Size: 30489590
+SHA256: 2ea1858d8ff6a9b336341d1d33870c79e4d6369ff31d456ce77e56174b62a4aa
+Filename: stable-x86_64-2/wifi-firmware_20261124_x86_64.tpkg
 
 Package: wine
 Version: 9.17-r1
