@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: BSD-2-Clause
+cmake_minimum_required(VERSION 3.20)
+project(kcm_freetnu_update VERSION 1.0 LANGUAGES CXX)
+find_package(ECM 6.0 REQUIRED NO_MODULE)
+set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
+include(KDEInstallDirs6)
+include(KDECMakeSettings)
+include(KDECompilerSettings NO_POLICY_SCOPE)
+find_package(Qt6 6.7 REQUIRED COMPONENTS Core DBus Qml Quick)
+find_package(KF6 6.0 REQUIRED COMPONENTS KCMUtils CoreAddons I18n)
+kcmutils_add_qml_kcm(kcm_freetnu_update SOURCES update.cpp)
+target_link_libraries(kcm_freetnu_update PRIVATE Qt6::Core Qt6::DBus Qt6::Qml Qt6::Quick KF6::KCMUtilsQuick KF6::KCMUtils KF6::CoreAddons)
