@@ -1,0 +1,23 @@
+#!/bin/sh
+# protontnu PROGRAM.EXE [ARGUMENTS]: run a Windows program with ProtonTNU,
+# without Steam. Its files are in ~/.local/share/protontnu (or PROTONTNU_PREFIX).
+# Inside Steam: the game's Properties, Compatibility, ProtonTNU.
+P=/opt/protontnu
+usage() {
+    cat <<X
+usage: protontnu PROGRAM.EXE [ARGUMENTS]   run a Windows program
+       protontnu COMMAND [ARGUMENTS]       one of Wine's: winecfg, regedit, uninstaller, control...
+       protontnu --version
+The Windows drive is in \$PROTONTNU_PREFIX (~/.local/share/protontnu).
+X
+}
+case "$1" in
+    ''|-h|--help) usage; [ -n "$1" ]; exit ;;
+    --version) cut -d' ' -f2 $P/version; exit ;;
+esac
+[ "$(id -u)" != 0 ] || { echo "protontnu: do not run Windows programs as root" >&2; exit 1; }
+export STEAM_COMPAT_DATA_PATH="${PROTONTNU_PREFIX:-${XDG_DATA_HOME:-$HOME/.local/share}/protontnu}"
+export STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.local/share/Steam"
+export SteamAppId="${SteamAppId:-0}" SteamGameId="${SteamGameId:-0}" UMU_ID="${UMU_ID:-umu-default}"
+mkdir -p "$STEAM_COMPAT_DATA_PATH" || exit 1
+exec glibc-run /usr/bin/python3 $P/proton waitforexitandrun "$@"

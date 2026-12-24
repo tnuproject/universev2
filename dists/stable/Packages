@@ -2014,9 +2014,9 @@ Type: legacy
 Architecture: x86_64
 Section: games
 Description: Configurable talking cow
-Installed-Size: 33
-Size: 13392
-SHA256: d0ad94de48ae536bdfec4b538ec7b206234c3a25ee8eefa62b5acc24872a7ad6
+Installed-Size: 25
+Size: 11328
+SHA256: 76fa797f13c1e735b38f731815d63710e752008b759367b7b8645fd7c5a650e3
 Filename: stable-x86_64/cowsay_3.8.0_x86_64.tpkg
 
 Package: cpio
@@ -2094,6 +2094,20 @@ Size: 165018
 SHA256: 9db3af1d3491707567056942e666292ad587900116ba0dca315c45615d28e7f8
 Filename: stable-x86_64/curl_8.14.1-r3_x86_64.tpkg
 
+Package: darling
+Version: 0.1.20260609-r0
+Type: legacy
+Architecture: x86_64
+Section: emulators
+Depends: glibc-runtime, xdg-user-dirs
+License: GPL-3.0-only and others
+Homepage: https://www.darlinghq.org
+Description: Runs macOS programs: `darling shell`
+Installed-Size: 638605
+Size: 182144553
+SHA256: 16602ef70c2bb0fa1a3be0daea79a57689791348e14e2e720d8e64423ad998a7
+Filename: stable-x86_64-2/darling_0.1.20260609-r0_x86_64.tpkg
+
 Package: dash
 Version: 0.5.12-r2
 Type: legacy
@@ -2125,19 +2139,19 @@ SHA256: d12a1a1894b195d36e37106cbcc1f75f9a99bbb5cc97b51489ff016d2fd6d994
 Filename: stable-x86_64/dash-binsh_0.5.12-r2_x86_64.tpkg
 
 Package: dbus
-Version: 1.14.10-r4
+Version: 1.14.10-r4.1
 Type: legacy
 Architecture: x86_64
 Section: universe/main
-Depends: dash-binsh, musl, dbus-libs, libexpat
+Depends: dash-binsh, musl, dbus-libs, libexpat, dbus-daemon-launch-helper
 Description: Freedesktop.org message bus system
 Homepage: https://www.freedesktop.org/Software/dbus
 License: AFL-2.1 OR GPL-2.0-or-later
 Origin: alpine/v3.21/main/dbus
 Installed-Size: 315
-Size: 110321
-SHA256: b885a79a7fe8352f703e8295e560d84c20cccdc93b2c48a3bb83ea0ff8386b14
-Filename: stable-x86_64/dbus_1.14.10-r4_x86_64.tpkg
+Size: 110331
+SHA256: a115e6cd9096aa979b75b9faa87b848c31cae6f9fec9eaa23ad8b829227f351b
+Filename: stable-x86_64/dbus_1.14.10-r4.1_x86_64.tpkg
 
 Package: dbus-daemon-launch-helper
 Version: 1.14.10-r4
@@ -2773,19 +2787,19 @@ SHA256: 8c82c27519ffcf600cb09b8d78eb3b43f66655f0b735555929bb6cd925cc205e
 Filename: stable-x86_64-2/enchant2-hunspell_2.8.2-r0_x86_64.tpkg
 
 Package: enchant2-libs
-Version: 2.8.2-r0
+Version: 2.8.2-r0.1
 Type: legacy
 Architecture: x86_64
 Section: libs
-Depends: musl, glib
+Depends: musl, glib, enchant2-hunspell
 Description: wrapper library for generic spell checking (v2) (libraries)
 Homepage: https://abiword.github.io/enchant/
 License: LGPL-2.1-or-later
 Origin: alpine/v3.21/community/enchant2
 Installed-Size: 62
-Size: 23083
-SHA256: c7d9ab53edeef3fdf17482216fc247b67638b995dce9fe7ad79aa469c4f086a4
-Filename: stable-x86_64-2/enchant2-libs_2.8.2-r0_x86_64.tpkg
+Size: 23093
+SHA256: 82f43ebc1d6025c845ae89d33e3587047a924f3b8bf0b0409de9ddd10799abb1
+Filename: stable-x86_64-2/enchant2-libs_2.8.2-r0.1_x86_64.tpkg
 
 Package: encodings
 Version: 1.0.7-r1
@@ -3614,9 +3628,9 @@ Architecture: x86_64
 Section: games
 Depends: fortune-data
 Description: Print a random, hopefully interesting, adage
-Installed-Size: 37
-Size: 17717
-SHA256: aa922a2c3fd7f19a28cdb1309bb3702448bccfd157a32981607bad1b027428d6
+Installed-Size: 33
+Size: 15416
+SHA256: 6d7c42ca30b39347a38f3d0cc1c129f0cd8a6fa2e59c1cb41667710ffaa17ec2
 Filename: stable-x86_64/fortune_2.0.1_x86_64.tpkg
 
 Package: fortune-data
@@ -3988,19 +4002,19 @@ SHA256: f39971daf56d247938cf14e42c1b6e8807e272039f483178c101bff6871af48a
 Filename: stable-x86_64-2/gimp_2.10.38-r3_x86_64.tpkg
 
 Package: git
-Version: 2.47.3-r0
+Version: 2.47.3-r0.1
 Type: legacy
 Architecture: x86_64
 Section: devel
-Depends: musl, libcurl, libexpat, pcre2, zlib
+Depends: musl, libcurl, libexpat, pcre2, zlib, git-init-template
 Description: Distributed version control system
 Homepage: https://www.git-scm.com/
 License: GPL-2.0-only
 Origin: alpine/v3.21/main/git
 Installed-Size: 6486
-Size: 3380087
-SHA256: bf974b40a7842718779937742f7ff3db1e4e9472eb9b3307a7c70ff257eaf57b
-Filename: stable-x86_64/git_2.47.3-r0_x86_64.tpkg
+Size: 3380111
+SHA256: 6288fc9153a9095c695e01fd6a206ff273c2dc007dde6fd08913d49a0c974867
+Filename: stable-x86_64/git_2.47.3-r0.1_x86_64.tpkg
 
 Package: git-init-template
 Version: 2.47.3-r0
@@ -4077,7 +4091,7 @@ SHA256: c3a351b2a636ac9b1896ee6e5b11492cae79024b484454b6f3571076f5e065a5
 Filename: stable-x86_64-2/glib-networking_2.80.1-r0_x86_64.tpkg
 
 Package: glibc-runtime
-Version: 24.04.4-r0
+Version: 24.04.4-r1
 Type: legacy
 Architecture: x86_64
 Section: libs
@@ -4085,10 +4099,24 @@ Depends: bubblewrap
 License: LGPL-2.1-or-later and others, see /usr/lib/glibc-runtime/usr/share/doc
 Homepage: https://packages.ubuntu.com/noble/
 Description: GNU C library and desktop libraries for programs built for glibc distributions (glibc-run PROGRAM)
-Installed-Size: 550072
-Size: 183423118
-SHA256: 2efde9e9faa826edf491923d8cdbe70124d4ebc8c89eca757496e96896f16f15
-Filename: stable-x86_64-2/glibc-runtime_24.04.4-r0_x86_64.tpkg
+Installed-Size: 577486
+Size: 191982690
+SHA256: d8d5f62702b2fae23e9e647181fa2e8a57a9aa05a054010134fb89fc58cc6632
+Filename: stable-x86_64-2/glibc-runtime_24.04.4-r1_x86_64.tpkg
+
+Package: glibc-runtime-32
+Version: 24.04.4-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: glibc-runtime
+License: LGPL-2.1-or-later and others, see /usr/lib/glibc-runtime/usr/share/doc
+Homepage: https://packages.ubuntu.com/noble/
+Description: 32-bit half of glibc-runtime, for Steam and other 32-bit programs
+Installed-Size: 491661
+Size: 171575914
+SHA256: d7028154f0d594b2229a5d5168db860cec09693aaa0418097a52401dcfb456b7
+Filename: stable-x86_64-2/glibc-runtime-32_24.04.4-r1_x86_64.tpkg
 
 Package: glibmm
 Version: 2.82.0-r0
@@ -4891,9 +4919,9 @@ App-Name: Hello
 Architecture: x86_64
 Section: apps
 Description: Sample FreeTNU application bundle (installs to /Applications/Hello)
-Installed-Size: 33
-Size: 14213
-SHA256: f44e373fb0086c684be51c5a2f99fa5d5185d3532471e14990e95d01f80a517e
+Installed-Size: 25
+Size: 11860
+SHA256: 3937be120d127c0c476c3f72950fe6cf5b34a72c6639af31765317a987e548d9
 Filename: stable-x86_64/hello_1.0.0_x86_64.tpkg
 
 Package: hicolor-icon-theme
@@ -5354,19 +5382,19 @@ SHA256: 65bf7bb9383a3d2bf8777dafd99ac3fba233c6363025e47ab641d80f50097fde
 Filename: stable-x86_64-2/inih_58-r0_x86_64.tpkg
 
 Package: inkscape
-Version: 1.4-r0
+Version: 1.4-r0.1
 Type: legacy
 Architecture: x86_64
 Section: universe/community
-Depends: libinkscape_base, musl, libgcc, glibmm2.66, glib, libstdc++
+Depends: libinkscape_base, musl, libgcc, glibmm2.66, glib, libstdc++, inkscape-icon-theme-hicolor, inkscape-minwaita
 Description: Vector-based drawing program - svg compliant
 Homepage: https://inkscape.org/
 License: GPL-2.0-or-later AND LGPL-2.1-or-later
 Origin: alpine/v3.21/community/inkscape
 Installed-Size: 19111
-Size: 7737128
-SHA256: 55bce48d82f9c55d12776ace14e06ed0f378ccf4c6f495df19f8c0d074013fe8
-Filename: stable-x86_64-2/inkscape_1.4-r0_x86_64.tpkg
+Size: 7737148
+SHA256: 2e0a30459657e000409885d25befeafe0c1849b64126f1ef2172a0d142c2b619
+Filename: stable-x86_64-2/inkscape_1.4-r0.1_x86_64.tpkg
 
 Package: inkscape-icon-theme-hicolor
 Version: 1.4-r0
@@ -5457,17 +5485,17 @@ SHA256: 7518c6738ea6123383fef48f01bd8e95d6639c0087a42db7fdffd8dfdd1fcd66
 Filename: stable-x86_64-2/intel-media-driver_24.4.3-r0_x86_64.tpkg
 
 Package: invidio
-Version: 0.3.0-r0
+Version: 0.4.0-r0
 Type: legacy
 Architecture: x86_64
 Section: admin
 License: BSD-2-Clause
 Homepage: https://github.com/tnuproject/invidio
 Description: Graphics hardware manager: finds GPUs, chooses drivers, backlight, discrete GPU power
-Installed-Size: 173
-Size: 83541
-SHA256: 50b6c2e735b061cb520e43435c3fa8cce7a3601974fac5d94d5bfdee1554f56f
-Filename: stable-x86_64-2/invidio_0.3.0-r0_x86_64.tpkg
+Installed-Size: 65
+Size: 32767
+SHA256: 89538bd5d020da09f88a1f5ebc1c300125751999aa7e988af7ade24be330f6ea
+Filename: stable-x86_64-2/invidio_0.4.0-r0_x86_64.tpkg
 
 Package: iperf3
 Version: 3.17.1-r0
@@ -6829,19 +6857,19 @@ SHA256: f95d269404703131c5ccc499a93d2bc6c79d4e66bc66d142e316e3b28171f7af
 Filename: stable-x86_64/kitemviews5_5.116.0-r0_x86_64.tpkg
 
 Package: kitty
-Version: 0.37.0-r5
+Version: 0.37.0-r5.1
 Type: legacy
 Architecture: x86_64
 Section: universe/community
-Depends: less, ncurses, py3-pygments, kitty-terminfo, dash-binsh, musl, libcrypto3, harfbuzz, lcms2, libpng, python3, libxxhash, zlib
+Depends: less, ncurses, py3-pygments, kitty-terminfo, dash-binsh, musl, libcrypto3, harfbuzz, lcms2, libpng, python3, libxxhash, zlib, kitty-wayland, kitty-x11
 Description: Modern, hackable, featureful, OpenGL based terminal emulator
 Homepage: https://sw.kovidgoyal.net/kitty/
 License: GPL-3.0-only
 Origin: alpine/v3.21/community/kitty
 Installed-Size: 4851
-Size: 2185370
-SHA256: 821efc5dd732bf692c67061fe9888cc5b95d445e5df9575a29be2b1c8e5b8eef
-Filename: stable-x86_64-2/kitty_0.37.0-r5_x86_64.tpkg
+Size: 2185391
+SHA256: 31d2612e9c3f3074a09f6788b6a925675ff0a889f23501b8446b1edd2ce37ed6
+Filename: stable-x86_64-2/kitty_0.37.0-r5.1_x86_64.tpkg
 
 Package: kitty-terminfo
 Version: 0.37.0-r5
@@ -8042,19 +8070,19 @@ SHA256: 30cb2fd6b1ccff300241038a9cece2b37f38fad1ac7c064717505119fc4a89ad
 Filename: stable-x86_64/libcamera-ipa_0.3.2-r0_x86_64.tpkg
 
 Package: libcanberra
-Version: 0.30-r11
+Version: 0.30-r11.1
 Type: legacy
 Architecture: x86_64
 Section: libs
-Depends: sound-theme-freedesktop, musl, libltdl, libudev-zero, libvorbis
+Depends: sound-theme-freedesktop, musl, libltdl, libudev-zero, libvorbis, libcanberra-pulse
 Description: Simple audio library for GTK applications
 Homepage: https://0pointer.de/lennart/projects/libcanberra/
 License: LGPL-2.1-or-later
 Origin: alpine/v3.21/community/libcanberra
 Installed-Size: 100
-Size: 30616
-SHA256: 3d5ee384ed4572af54f3cdc4537dbf0324b38ff60da4464698f98de7c8d01ff6
-Filename: stable-x86_64/libcanberra_0.30-r11_x86_64.tpkg
+Size: 30629
+SHA256: b12543bfe80a606478f408d06aeff838adbbad9dff3b794c2d5f7f5dfa59311e
+Filename: stable-x86_64/libcanberra_0.30-r11.1_x86_64.tpkg
 
 Package: libcanberra-gstreamer
 Version: 0.30-r11
@@ -12450,7 +12478,7 @@ SHA256: 2e1745d81c08dcb1d2866843d012519abc3eeb905119d6ee9d6c230d4f3e715c
 Filename: stable-x86_64/lilv-libs_0.24.24-r1_x86_64.tpkg
 
 Package: linux-pam
-Version: 1.6.1-r1
+Version: 1.6.1-r1.1
 Type: legacy
 Architecture: x86_64
 Section: universe/main
@@ -12460,9 +12488,9 @@ Homepage: https://www.kernel.org/pub/linux/libs/pam
 License: BSD-3-Clause
 Origin: alpine/v3.21/main/linux-pam
 Installed-Size: 808
-Size: 189340
-SHA256: e24981ba05490958258b5abdd7e1e80f974e74dcb20e16f78edc4ee8e976ce72
-Filename: stable-x86_64/linux-pam_1.6.1-r1_x86_64.tpkg
+Size: 189341
+SHA256: dc7ecda7064b6840e26db82a6585b98cb52acde00edb353743c9f48207c71577
+Filename: stable-x86_64/linux-pam_1.6.1-r1.1_x86_64.tpkg
 
 Package: live-media
 Version: 2023.01.19-r0
@@ -14182,6 +14210,33 @@ Size: 18874
 SHA256: a0f6c5c941726f8dc27ea716c390b0ef5fa7a970460dc21d75487b149d794b9d
 Filename: stable-x86_64/numactl_2.0.18-r0_x86_64.tpkg
 
+Version: 620.85.02-r0
+Type: legacy
+License: NVIDIA Driver License Agreement, see /usr/share/doc
+Homepage: https://www.nvidia.com/drivers/
+Package: nvidia-driver
+Architecture: x86_64
+Section: libs
+Depends: nvidia-firmware, glibc-runtime
+Description: NVIDIA's OpenGL, Vulkan and EGL libraries and nvidia-smi (GTX 16, RTX 20 and later)
+Installed-Size: 508588
+Size: 178090777
+SHA256: c0d9ad3984d1f1b3dfa0b582e7ee00fe91ff440e94778972dfcaddf4f5a2e5bf
+Filename: stable-x86_64-2/nvidia-driver_620.85.02-r0_x86_64.tpkg
+
+Version: 620.85.02-r0
+Type: legacy
+License: NVIDIA Driver License Agreement, see /usr/share/doc
+Homepage: https://www.nvidia.com/drivers/
+Package: nvidia-firmware
+Architecture: all
+Section: kernel
+Description: Firmware for NVIDIA GeForce, RTX and GTX 16 GPUs (Turing and later)
+Installed-Size: 101249
+Size: 71264823
+SHA256: f30b7c4affce898c8d721b3d67464e3141b2aeaaa68e2709e6904f713fdc397f
+Filename: stable-x86_64-2/nvidia-firmware_620.85.02-r0_x86_64.tpkg
+
 Package: nvme-cli
 Version: 2.11-r0
 Type: legacy
@@ -14824,18 +14879,18 @@ SHA256: 72126f9f3d1293d55c20e26abc32aa4fc14b30be010a2b70c969f5bb6d19a24c
 Filename: stable-x86_64-2/pangomm2.46_2.46.4-r1_x86_64.tpkg
 
 Package: papermc
-Version: 26.3.277
+Version: 26.3.278
 Type: legacy
 Architecture: all
 Section: games
 Depends: openjdk25-jre-headless
 Homepage: https://papermc.io
 License: GPL-3.0-only AND MIT
-Description: PaperMC 26.3 (build 277): Minecraft: Java Edition server (run: papermc [dir])
-Installed-Size: 54032
-Size: 55244543
-SHA256: 81294a77702eacfcf9a99b887bab9bbd91a6c3c6ed167a8fe19a161c595ac703
-Filename: stable-x86_64/papermc_26.3.277_x86_64.tpkg
+Description: PaperMC 26.3 (build 278): Minecraft: Java Edition server (run: papermc [dir])
+Installed-Size: 54035
+Size: 55246628
+SHA256: bec369d21d2ddb07276cee748dc23c371bb9319dc42015c0553ec1c318a24916
+Filename: stable-x86_64/papermc_26.3.278_x86_64.tpkg
 
 Package: papirus-icon-theme
 Version: 20231201-r0
@@ -15975,6 +16030,20 @@ Size: 12143
 SHA256: eaff64efe5b25f53a0c116637da43564f34d54e21c69089c605f9a360b9ac680
 Filename: stable-x86_64/protobuf-c_1.5.0-r2_x86_64.tpkg
 
+Package: protontnu
+Version: 11.19.1-r0
+Type: legacy
+Architecture: x86_64
+Section: games
+Depends: glibc-runtime, glibc-runtime-32
+License: BSD-3-Clause AND LGPL-2.1-or-later AND others
+Homepage: https://github.com/tnuproject/protontnu
+Description: ProtonTNU: Windows games and programs on FreeTNU, in Steam or without it
+Installed-Size: 1587081
+Size: 593587161
+SHA256: 302fdeb19b4bc2a1658d772c312b7ef7fbf3a0207a40d2ddbf572c908de6897c
+Filename: stable-x86_64-2/protontnu_11.19.1-r0_x86_64.tpkg
+
 Package: psmisc
 Version: 23.7-r0
 Type: legacy
@@ -15991,7 +16060,7 @@ SHA256: 3c735d111d6de504c44d2fe183a5bf2ed8858d72d9ce90f7fefc077a81b5c78c
 Filename: stable-x86_64-2/psmisc_23.7-r0_x86_64.tpkg
 
 Package: pulseaudio
-Version: 17.0-r4
+Version: 17.0-r4.1
 Type: legacy
 Architecture: x86_64
 Section: universe/community
@@ -16000,10 +16069,10 @@ Description: featureful, general-purpose sound server
 Homepage: https://www.freedesktop.org/wiki/Software/PulseAudio/
 License: LGPL-2.1-or-later
 Origin: alpine/v3.21/community/pulseaudio
-Installed-Size: 2306
-Size: 625571
-SHA256: dc332b623c30aa06232335d364fd048449a9cc69c58171ba30dfef04f035f312
-Filename: stable-x86_64/pulseaudio_17.0-r4_x86_64.tpkg
+Installed-Size: 2304
+Size: 624959
+SHA256: fd7dc3c4644608222d1de5881cd0b718fab8ba6096a23d1b95ccf70d1203b0e9
+Filename: stable-x86_64/pulseaudio_17.0-r4.1_x86_64.tpkg
 
 Package: pulseaudio-qt
 Version: 1.6.1-r0
@@ -16891,19 +16960,19 @@ SHA256: 0cf7cc7bb00643fda282e773c9afada80b068d9aec6215f22fc64a66448f74cc
 Filename: stable-x86_64/qt6-qtimageformats_6.8.2-r0_x86_64.tpkg
 
 Package: qt6-qtmultimedia
-Version: 6.8.2-r0
+Version: 6.8.2-r0.1
 Type: legacy
 Architecture: x86_64
 Section: universe/community
-Depends: qt6-qtbase, qt6-qtbase-x11, qt6-qtdeclarative, musl, libgcc, libpulse, libstdc++
+Depends: qt6-qtbase, qt6-qtbase-x11, qt6-qtdeclarative, musl, libgcc, libpulse, libstdc++, qt6-qtmultimedia-ffmpeg
 Description: Classes for audio, video, radio and camera functionality
 Homepage: https://qt.io/
 License: LGPL-2.1-only AND LGPL-3.0-only AND GPL-3.0-only AND Qt-GPL-exception-1.0
 Origin: alpine/v3.21/community/qt6-qtmultimedia
 Installed-Size: 2298
-Size: 814133
-SHA256: 326a0fbcd1fba82568dc5ceac2dbd2de08e1f2237e569c3bb0a04b131cf51dde
-Filename: stable-x86_64/qt6-qtmultimedia_6.8.2-r0_x86_64.tpkg
+Size: 814146
+SHA256: 0a8379288e17036b5aa0f35082d7dbf1cbd31bbdbb7591a4f9a15e88d5871da2
+Filename: stable-x86_64/qt6-qtmultimedia_6.8.2-r0.1_x86_64.tpkg
 
 Package: qt6-qtmultimedia-ffmpeg
 Version: 6.8.2-r0
@@ -18265,6 +18334,20 @@ Size: 13922
 SHA256: 4db75acad3b8fae227dca1e43b39cfc736abb65b85d442663e8224a82d757b34
 Filename: stable-x86_64/startup-notification_0.12-r8_x86_64.tpkg
 
+Package: steam
+Version: 1.0.0.87-r0
+Type: legacy
+Architecture: x86_64
+Section: games
+Depends: glibc-runtime, glibc-runtime-32, protontnu
+License: BSD-2-Clause (the starter); Steam itself: Steam Subscriber Agreement
+Homepage: https://store.steampowered.com/about/
+Description: Steam, Valve's game store and library (downloaded from Valve at the first start)
+Installed-Size: 3
+Size: 1812
+SHA256: fb6813ada299851be3b4dc3db0db903e41fbccfe56eebca0c9e6ad6939a3fc95
+Filename: stable-x86_64-2/steam_1.0.0.87-r0_x86_64.tpkg
+
 Package: strace
 Version: 6.12-r0
 Type: legacy
@@ -18281,19 +18364,19 @@ SHA256: 37ab6dceb4e8cec6e29e8ce2ddd8b1ac87b74dd8b1720d2e3156030fd36015dc
 Filename: stable-x86_64/strace_6.12-r0_x86_64.tpkg
 
 Package: sway
-Version: 1.10.1-r0
+Version: 1.10.1-r0.1
 Type: legacy
 Architecture: x86_64
 Section: universe/community
-Depends: musl, cairo, libdrm, libevdev, glib, libinput-libs, json-c, pango, pcre2, pixman, libudev-zero, wayland-libs-server, wlroots, xcb-util-wm, libxcb, libxkbcommon
+Depends: musl, cairo, libdrm, libevdev, glib, libinput-libs, json-c, pango, pcre2, pixman, libudev-zero, wayland-libs-server, wlroots, xcb-util-wm, libxcb, libxkbcommon, swaybar, swaynag, sway-wallpapers, sway-portalsconf
 Description: i3-compatible window manager for Wayland
 Homepage: https://swaywm.org/
 License: MIT
 Origin: alpine/v3.21/community/sway
 Installed-Size: 484
-Size: 215957
-SHA256: b7390d4146d02ed4cd475d65031c98786bb69e9dcbe802cb1050ea355c5a486e
-Filename: stable-x86_64-2/sway_1.10.1-r0_x86_64.tpkg
+Size: 215978
+SHA256: 8a804461afadaec62a7d0a4103b0862805075f4da3b981ca564dba7fcc109866
+Filename: stable-x86_64-2/sway_1.10.1-r0.1_x86_64.tpkg
 
 Package: sway-portalsconf
 Version: 1.10.1-r0
@@ -18783,9 +18866,9 @@ Depends: curl
 License: Proprietary (FreeTNU)
 Homepage: https://github.com/tnuproject/universev2
 Description: Linux subsystem manager: install Alpine/Ubuntu userlands and run Linux apps (wine, desktops...) integrated into FreeTNU
-Installed-Size: 143
-Size: 73625
-SHA256: 2d26300a1810764fcc98e3df0056e65ab1e30bfb7e4709c41245884127b7d47d
+Installed-Size: 139
+Size: 72593
+SHA256: 66f310b8e15373a499945cb0e829e757a24b1411fd6f456f6981438a4e2baf90
 Filename: stable-x86_64/tuxjail_1.0.1_x86_64.tpkg
 
 Package: twm
@@ -19446,17 +19529,17 @@ SHA256: 729ce83ffe372ead338d5fb2bbf372d88c7e2f8f575c61ee8fc1623973078eea
 Filename: stable-x86_64/wget_1.25.0-r0_x86_64.tpkg
 
 Package: wifi-firmware
-Version: 20261124
+Version: 20261124-r1
 Type: legacy
 Architecture: all
 Section: kernel
 License: redistributable firmware licences, see /usr/share/doc/wifi-firmware
 Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
 Description: Firmware for Intel, MediaTek, Qualcomm and Broadcom Wi-Fi cards and Intel E800 Ethernet
-Installed-Size: 72238
-Size: 30489590
-SHA256: 2ea1858d8ff6a9b336341d1d33870c79e4d6369ff31d456ce77e56174b62a4aa
-Filename: stable-x86_64-2/wifi-firmware_20261124_x86_64.tpkg
+Installed-Size: 74580
+Size: 31970731
+SHA256: 2b69656171c065bef3e909e3fadcfe17b660fc8c29a9466c9e44e1210f30194d
+Filename: stable-x86_64-2/wifi-firmware_20261124-r1_x86_64.tpkg
 
 Package: wine
 Version: 9.17-r1
@@ -19789,19 +19872,19 @@ SHA256: 77673c537f4edca653d4ac34b17edd965b296e31ab7ec55f88fbd6dfbb5e51e9
 Filename: stable-x86_64-2/xdg-dbus-proxy_0.1.6-r0_x86_64.tpkg
 
 Package: xdg-desktop-portal
-Version: 1.18.4-r1
+Version: 1.18.4-r1.1
 Type: legacy
 Architecture: x86_64
 Section: universe/community
-Depends: bubblewrap, musl, gdk-pixbuf, glib, libintl, json-glib, pipewire-libs
+Depends: bubblewrap, musl, gdk-pixbuf, glib, libintl, json-glib, pipewire-libs, xdg-document-portal
 Description: Desktop integration portal
 Homepage: https://github.com/flatpak/xdg-desktop-portal
 License: LGPL-2.1-or-later
 Origin: alpine/v3.21/community/xdg-desktop-portal
 Installed-Size: 1105
-Size: 283407
-SHA256: cf3e53372fe28c7b654ab380243b7268928319d7ce0f0ab5bbcbcd8b65ef3921
-Filename: stable-x86_64/xdg-desktop-portal_1.18.4-r1_x86_64.tpkg
+Size: 283414
+SHA256: a1b8a26cd0691e6a451e497c2c413db1b98df8dd114ccc78e568ed24a28cd583
+Filename: stable-x86_64/xdg-desktop-portal_1.18.4-r1.1_x86_64.tpkg
 
 Package: xdg-desktop-portal-gtk
 Version: 1.15.3-r0

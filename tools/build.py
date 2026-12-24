@@ -202,6 +202,11 @@ class Builder:
         with tarfile.open(fileobj=raw, mode="w", format=tarfile.USTAR_FORMAT) as t:
             def add(name, ty, data=b"", mode=0o644, link=""):
                 ti = tarfile.TarInfo(name); ti.mtime = EPOCH; ti.uid = ti.gid = 0; ti.uname = ti.gname = "root"; ti.mode = mode
+                # (names that do not fit are written the GNU way; tpkg reads both)
+                t.format = tarfile.USTAR_FORMAT
+                ti.linkname = link if ty in ("symlink", "hardlink") else ""
+                try: ti.tobuf(t.format)
+                except ValueError: t.format = tarfile.GNU_FORMAT
                 if ty == "dir": ti.type = tarfile.DIRTYPE; t.addfile(ti); return
                 if ty == "symlink": ti.type = tarfile.SYMTYPE; ti.linkname = link; t.addfile(ti); return
                 if ty == "hardlink": ti.type = tarfile.LNKTYPE; ti.linkname = link; t.addfile(ti); return

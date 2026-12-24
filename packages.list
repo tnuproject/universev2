@@ -310,6 +310,7 @@ neovim
 squashfs-tools
 fuse3
 bubblewrap
+xdg-user-dirs
 
 # --- SFTP
 openssh-sftp-server
@@ -400,3 +401,6 @@ go
 rust
 cargo
 meson
+
+# --- Windows programs (the base of ProtonTNU)
+wine
