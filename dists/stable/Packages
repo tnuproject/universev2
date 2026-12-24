@@ -15729,7 +15729,7 @@ SHA256: cff8efae8632cd734d2d7b4eb6185d7f9700a585e7494417d206a019b3bff2e2
 Filename: stable-x86_64/plasma-nm_6.2.4-r0_x86_64.tpkg
 
 Package: plasma-pa
-Version: 6.2.4-r0
+Version: 6.2.4-r0.1
 Type: legacy
 Architecture: x86_64
 Section: universe/community
@@ -15739,9 +15739,9 @@ Homepage: https://kde.org/plasma-desktop/
 License: LGPL-2.1-only OR LGPL-3.0-only AND GPL-2.0-only
 Origin: alpine/v3.21/community/plasma-pa
 Installed-Size: 780
-Size: 268044
-SHA256: 6acfce2564cc512c8fc1171e1349bb86258329a6adef8dd2427bc1c92118e299
-Filename: stable-x86_64/plasma-pa_6.2.4-r0_x86_64.tpkg
+Size: 268046
+SHA256: b06c3e2d8645cafcc72725519f1bffb868c5e8a62b30257f09ac8e5636a99225
+Filename: stable-x86_64/plasma-pa_6.2.4-r0.1_x86_64.tpkg
 
 Package: plasma-systemmonitor
 Version: 6.2.4-r0
@@ -16176,21 +16176,6 @@ Installed-Size: 121
 Size: 36725
 SHA256: 3c735d111d6de504c44d2fe183a5bf2ed8858d72d9ce90f7fefc077a81b5c78c
 Filename: stable-x86_64-2/psmisc_23.7-r0_x86_64.tpkg
-
-Package: pulseaudio
-Version: 17.0-r4
-Type: legacy
-Architecture: x86_64
-Section: universe/community
-Depends: dash-binsh, libice, libsm, libx11, libxtst, musl, libcap2, dbus-libs, fftw-single-libs, libgcc, glib, gst-plugins-base, gstreamer, libintl, libltdl, orc, libpulse, speexdsp, libudev-zero, webrtc-audio-processing-1, libxcb
-Description: featureful, general-purpose sound server
-Homepage: https://www.freedesktop.org/wiki/Software/PulseAudio/
-License: LGPL-2.1-or-later
-Origin: alpine/v3.21/community/pulseaudio
-Installed-Size: 2306
-Size: 625571
-SHA256: dc332b623c30aa06232335d364fd048449a9cc69c58171ba30dfef04f035f312
-Filename: stable-x86_64/pulseaudio_17.0-r4_x86_64.tpkg
 
 Package: pulseaudio-qt
 Version: 1.6.1-r0

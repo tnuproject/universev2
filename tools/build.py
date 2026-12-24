@@ -31,7 +31,7 @@ FREETNU = os.path.abspath(os.path.join(ROOT, ".."))
 USERLAND_BIN = os.environ.get("FREETNU_USERLAND", os.path.join(FREETNU, "userland/target/x86_64-unknown-none/release"))
 
 # Alpine packages changed by port_alpine: number of our change
-FIXED = {"linux-pam": 1, "pulseaudio": 1, **{n: 1 for n in alpine.PARTS}}
+FIXED = {"linux-pam": 1, "plasma-pa": 1, **{n: 1 for n in alpine.PARTS}}
 
 def asset_name(name, version):
     """GitHub rewrites unusual characters in asset names: keep them safe."""
@@ -284,10 +284,6 @@ class Builder:
                 # ordinary user can check a password (the KDE screen locker)
                 for f in files:
                     if f["path"] == "sbin/unix_chkpwd": f["mode"] = 0o4755
-            if n == "pulseaudio":
-                # it starts a whole plasmashell to ask for its version, for modules
-                # that PipeWire (the server here) does not have
-                files = [f for f in files if f["path"] != "etc/xdg/Xwayland-session.d/00-pulseaudio-x11"]
             if n == "nginx":
                 # Alpine's default site answers 404 to everything: serve a welcome page
                 for f in files:
