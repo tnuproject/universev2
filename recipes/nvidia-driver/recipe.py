@@ -3,6 +3,10 @@ driver of FreeTNU (nvidia.kmod, made from NVIDIA's open kernel modules), taken
 unchanged from NVIDIA's release for Linux. Its licence lets it be distributed
 for open source kernels; a copy is in the packages.
 
+nvidia-kernel-closed: NVIDIA's binary resource manager from the same release,
+the file as it is there. Where it is installed the kernel (0.5.6 and later)
+binds it to its own layer in memory and uses it in place of the open one.
+
 VERSION must be the one of the kernel (kernel/compat/nvidia/version.mk): the
 kernel asks for /lib/firmware/nvidia/VERSION and refuses other libraries.
 The libraries are glibc's, so they live in the tree of glibc-runtime:
@@ -76,5 +80,9 @@ def build(ctx):
     base = {"Version": VERSION + "-r0", "Type": "legacy", "License": "NVIDIA Driver License Agreement, see /usr/share/doc", "Homepage": "https://www.nvidia.com/drivers/"}
     # the driver starts without a restart
     post = b"#!/bin/sh\n[ -z \"$ROOT\" ] && [ -w /proc/sys/kernel/kmod_load ] && [ -e /lib/modules/freetnu/nvidia.kmod ] && echo @gfx > /proc/sys/kernel/kmod_load 2>/dev/null\nexit 0\n"
-    return [{"meta": {**base, "Package": "nvidia-firmware", "Architecture": "all", "Section": "kernel", "Description": "Firmware for NVIDIA GeForce, RTX and GTX 16 GPUs (Turing and later)"}, "files": fw, "scripts": {"postinst": post}},
-            {"meta": {**base, "Package": "nvidia-driver", "Architecture": "x86_64", "Section": "libs", "Depends": "nvidia-firmware, glibc-runtime", "Description": "NVIDIA's OpenGL, Vulkan and EGL libraries and nvidia-smi (GTX 16, RTX 20 and later)"}, "files": out}]
+    closed = dirs("lib", "lib/firmware", "lib/firmware/nvidia", f"lib/firmware/nvidia/{VERSION}", "usr/share/doc/nvidia-kernel-closed") + [
+        {"path": f"lib/firmware/nvidia/{VERSION}/nv-kernel.o_binary", "data": get("kernel/nvidia/nv-kernel.o_binary")},
+        {"path": "usr/share/doc/nvidia-kernel-closed/LICENSE", "data": lic}]
+    return [{"meta": {**base, "Package": "nvidia-kernel-closed", "Architecture": "x86_64", "Section": "kernel", "Depends": "nvidia-firmware", "Description": "NVIDIA's proprietary kernel driver core (invidio setup --driver nvidia); used after a restart"}, "files": closed},
+            {"meta": {**base, "Package": "nvidia-firmware", "Architecture": "all", "Section": "kernel", "Description": "Firmware for NVIDIA GeForce, RTX and GTX 16 GPUs (Turing and later)"}, "files": fw},
+            {"meta": {**base, "Package": "nvidia-driver", "Architecture": "x86_64", "Section": "libs", "Depends": "nvidia-firmware, glibc-runtime", "Description": "NVIDIA's OpenGL, Vulkan and EGL libraries and nvidia-smi (GTX 16, RTX 20 and later)"}, "files": out, "scripts": {"postinst": post}}]
