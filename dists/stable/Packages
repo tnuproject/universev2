@@ -15733,14 +15733,14 @@ Version: 6.2.4-r0
 Type: legacy
 Architecture: x86_64
 Section: universe/community
-Depends: kirigami, kquickcharts, pulseaudio, kconfig, kcoreaddons, kdbusaddons, kglobalaccel, ki18n, kcmutils, pulseaudio-qt, kstatusnotifieritem, qt6-qtbase, qt6-qtbase-x11, qt6-qtdeclarative, musl, libcanberra, glib, libpulse, libstdc++
+Depends: kirigami, kquickcharts, pipewire-pulse, kconfig, kcoreaddons, kdbusaddons, kglobalaccel, ki18n, kcmutils, pulseaudio-qt, kstatusnotifieritem, qt6-qtbase, qt6-qtbase-x11, qt6-qtdeclarative, musl, libcanberra, glib, libpulse, libstdc++
 Description: Plasma applet for audio volume management using PulseAudio
 Homepage: https://kde.org/plasma-desktop/
 License: LGPL-2.1-only OR LGPL-3.0-only AND GPL-2.0-only
 Origin: alpine/v3.21/community/plasma-pa
 Installed-Size: 780
-Size: 268034
-SHA256: 6b2a86b7df58d25bd7a7ccfeba371c257005381d2b9bc01bfed30e62fe0fc053
+Size: 268044
+SHA256: 6acfce2564cc512c8fc1171e1349bb86258329a6adef8dd2427bc1c92118e299
 Filename: stable-x86_64/plasma-pa_6.2.4-r0_x86_64.tpkg
 
 Package: plasma-systemmonitor
@@ -16178,7 +16178,7 @@ SHA256: 3c735d111d6de504c44d2fe183a5bf2ed8858d72d9ce90f7fefc077a81b5c78c
 Filename: stable-x86_64-2/psmisc_23.7-r0_x86_64.tpkg
 
 Package: pulseaudio
-Version: 17.0-r4.1
+Version: 17.0-r4
 Type: legacy
 Architecture: x86_64
 Section: universe/community
@@ -16187,10 +16187,10 @@ Description: featureful, general-purpose sound server
 Homepage: https://www.freedesktop.org/wiki/Software/PulseAudio/
 License: LGPL-2.1-or-later
 Origin: alpine/v3.21/community/pulseaudio
-Installed-Size: 2304
-Size: 624959
-SHA256: fd7dc3c4644608222d1de5881cd0b718fab8ba6096a23d1b95ccf70d1203b0e9
-Filename: stable-x86_64/pulseaudio_17.0-r4.1_x86_64.tpkg
+Installed-Size: 2306
+Size: 625571
+SHA256: dc332b623c30aa06232335d364fd048449a9cc69c58171ba30dfef04f035f312
+Filename: stable-x86_64/pulseaudio_17.0-r4_x86_64.tpkg
 
 Package: pulseaudio-qt
 Version: 1.6.1-r0

@@ -69,7 +69,8 @@ def dep_name(d):
 # FreeTNU has no udevd: eudev's libudev reports devices as uninitialized
 # (no /run/udev/data), so libinput would ignore every input device.
 # libudev-zero implements the same ABI straight from sysfs.
-REPLACE = {"eudev-libs": "libudev-zero"}
+# plasma-pa asks for pulseaudio, which then starts in place of PipeWire.
+REPLACE = {"eudev-libs": "libudev-zero", "pulseaudio": "pipewire-pulse"}
 
 # Packages whose work the base system does: a dependency on them is no dependency.
 # (tnu-btd is Bluetooth and speaks BlueZ's D-Bus interface)
