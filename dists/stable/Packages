@@ -5573,17 +5573,17 @@ SHA256: 7518c6738ea6123383fef48f01bd8e95d6639c0087a42db7fdffd8dfdd1fcd66
 Filename: stable-x86_64-2/intel-media-driver_24.4.3-r0_x86_64.tpkg
 
 Package: invidio
-Version: 0.4.0-r0
+Version: 0.5.0-r0
 Type: legacy
 Architecture: x86_64
 Section: admin
 License: BSD-2-Clause
 Homepage: https://github.com/tnuproject/invidio
 Description: Graphics hardware manager: finds GPUs, chooses drivers, backlight, discrete GPU power
-Installed-Size: 65
-Size: 32767
-SHA256: 89538bd5d020da09f88a1f5ebc1c300125751999aa7e988af7ade24be330f6ea
-Filename: stable-x86_64-2/invidio_0.4.0-r0_x86_64.tpkg
+Installed-Size: 181
+Size: 88523
+SHA256: b8dba82492acada9b52377183dd212dad9b0c6a3127e82a2adf77469dbcd35fe
+Filename: stable-x86_64-2/invidio_0.5.0-r0_x86_64.tpkg
 
 Package: iperf3
 Version: 3.17.1-r0
@@ -14208,6 +14208,19 @@ Size: 18257742
 SHA256: ee9b812d2424db5a99735652fc66370c3b0bc480056e2b24b707b6dc5c4a06a0
 Filename: stable-x86_64/nodejs_22.23.5-r0_x86_64.tpkg
 
+Package: nouveau-firmware
+Version: 20261124-r0
+Type: legacy
+Architecture: all
+Section: kernel
+License: redistributable firmware licence, see /usr/share/doc/nouveau-firmware
+Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+Description: Firmware for NVIDIA graphics from 2014 on (nouveau driver); the kernel uses nouveau where this is installed
+Installed-Size: 93070
+Size: 70837032
+SHA256: 673106b16da35e3ec91db830c6ae180527bd49d58ef6170e3d14292b22d138a0
+Filename: stable-x86_64-2/nouveau-firmware_20261124-r0_x86_64.tpkg
+
 Package: npm
 Version: 10.9.1-r0
 Type: legacy
@@ -14338,8 +14351,8 @@ Section: libs
 Depends: nvidia-firmware, glibc-runtime
 Description: NVIDIA's OpenGL, Vulkan and EGL libraries and nvidia-smi (GTX 16, RTX 20 and later)
 Installed-Size: 508588
-Size: 178090777
-SHA256: c0d9ad3984d1f1b3dfa0b582e7ee00fe91ff440e94778972dfcaddf4f5a2e5bf
+Size: 178090464
+SHA256: 3d769795c13bb5d89d7817d6e97654eaad3feca862d925d7a7a0454a28d63e20
 Filename: stable-x86_64-2/nvidia-driver_620.85.02-r0_x86_64.tpkg
 
 Version: 620.85.02-r0
@@ -14351,9 +14364,23 @@ Architecture: all
 Section: kernel
 Description: Firmware for NVIDIA GeForce, RTX and GTX 16 GPUs (Turing and later)
 Installed-Size: 101249
-Size: 71264823
-SHA256: f30b7c4affce898c8d721b3d67464e3141b2aeaaa68e2709e6904f713fdc397f
+Size: 71264704
+SHA256: 87cfd0d8d848d202aabbdda8c3a2cac1c91721e4bc219d14c4f91ff2e55d52f6
 Filename: stable-x86_64-2/nvidia-firmware_620.85.02-r0_x86_64.tpkg
+
+Version: 620.85.02-r0
+Type: legacy
+License: NVIDIA Driver License Agreement, see /usr/share/doc
+Homepage: https://www.nvidia.com/drivers/
+Package: nvidia-kernel-closed
+Architecture: x86_64
+Section: kernel
+Depends: nvidia-firmware
+Description: NVIDIA's proprietary kernel driver core (invidio setup --driver nvidia); used after a restart
+Installed-Size: 101144
+Size: 79908422
+SHA256: 456f597d7c3157fd3e31341c08d29118628d3b5cd584855ac6c8a0313adfb47a
+Filename: stable-x86_64-2/nvidia-kernel-closed_620.85.02-r0_x86_64.tpkg
 
 Package: nvme-cli
 Version: 2.11-r0
