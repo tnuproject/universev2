@@ -20092,6 +20092,20 @@ Size: 70005
 SHA256: b9063fba693f53b8676e91c8da00f3715e5916235ea0be3c5296d21ceae1e7ff
 Filename: stable-x86_64/xdg-utils_1.2.1-r1_x86_64.tpkg
 
+Package: xe-firmware
+Version: 20261124-r0
+Type: legacy
+Architecture: all
+Section: kernel
+License: redistributable firmware licence, see /usr/share/doc/xe-firmware
+Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+Description: Firmware for Intel graphics from Lunar Lake and Battlemage on (xe driver)
+Depends: i915-firmware
+Installed-Size: 4065
+Size: 2433558
+SHA256: c6463e9649d3b357f927429b4707d4a665aa50b9679bd1fbe41b6b98a162d27c
+Filename: stable-x86_64-2/xe-firmware_20261124-r0_x86_64.tpkg
+
 Package: xeyes
 Version: 1.3.0-r0
 Type: legacy

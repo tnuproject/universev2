@@ -44,3 +44,10 @@ i915/tgl_huc_7.9.3.bin
 i915/xe2lpd_dmc.bin
 i915/xe3lpd_3002_dmc.bin
 i915/xe3lpd_dmc.bin
+xe/bmg_guc_70.bin
+xe/bmg_huc.bin
+xe/lnl_gsc_1.bin
+xe/lnl_guc_70.bin
+xe/lnl_huc.bin
+xe/ptl_guc_70.bin
+xe/ptl_huc.bin

@@ -1,6 +1,6 @@
-"""i915-firmware, radeon-firmware, amdgpu-firmware: what the graphics
-drivers of FreeTNU's kernel (OpenBSD's port of Linux's) load into the GPU,
-from linux-firmware, under the same names.
+"""i915-firmware, xe-firmware, radeon-firmware, amdgpu-firmware: what the
+graphics drivers of FreeTNU's kernel (OpenBSD's port of Linux's, and xe from
+Linux) load into the GPU, from linux-firmware, under the same names.
 
 Every file is redistributable (the licence files are in the packages) and
 pinned: SHA256SUMS holds the checksum of each path at the tag. After TAG or
@@ -8,18 +8,20 @@ i915.names changed: `python3 recipes/gpu-firmware/recipe.py --pin` (reads
 linux-firmware's index, WHENCE, downloads the files, writes SHA256SUMS and
 LINKS anew).
 
-i915.names: the names in the driver (strings i915.kmod); Intel's directory
-has every version ever released, the driver asks for one or two of each.
+i915.names: the names in the drivers (strings i915.kmod xe.kmod); Intel's
+directories have every version ever released, a driver asks for one or two of
+each.
 AMD's names are made at run time from the chip: all files are taken.
 """
 import hashlib, os, re, subprocess, sys, tarfile
 
 TAG = "20261124"
 ARCHIVE = f"https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-{TAG}.tar.xz"
-KEEP = ("WHENCE", "LICENSES/LICENSE.", "LICENSE.", "i915/", "radeon/", "amdgpu/")
+KEEP = ("WHENCE", "LICENSES/LICENSE.", "LICENSE.", "i915/", "xe/", "radeon/", "amdgpu/")
 HERE = os.path.dirname(os.path.abspath(__file__))
-LICENCES = {"i915": ["LICENSES/LICENSE.i915"], "radeon": ["LICENSES/LICENSE.radeon", "WHENCE"], "amdgpu": ["LICENSES/LICENSE.amdgpu"]}
+LICENCES = {"i915": ["LICENSES/LICENSE.i915"], "xe": ["LICENSES/LICENSE.xe"], "radeon": ["LICENSES/LICENSE.radeon", "WHENCE"], "amdgpu": ["LICENSES/LICENSE.amdgpu"]}
 ABOUT = {"i915": "Firmware for Intel graphics (display power saving, GuC and HuC)",
+         "xe": "Firmware for Intel graphics from Lunar Lake and Battlemage on (xe driver)",
          "radeon": "Firmware for AMD Radeon graphics up to 2013 (radeon driver)",
          "amdgpu": "Firmware for AMD Radeon graphics from 2013 on (amdgpu driver)"}
 
@@ -64,6 +66,8 @@ def build(ctx):
                      "Description": ABOUT[drv]},
             "files": files,
         })
+        # the firmware of the display, which the two drivers share
+        if drv == "xe": out[-1]["meta"]["Depends"] = "i915-firmware"
     return out
 
 def pin():
