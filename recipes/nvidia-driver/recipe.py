@@ -61,6 +61,20 @@ def soname(b):
     p = at(table) + name
     return b[p:b.index(b"\0", p)].decode()
 
+# nvidia-smi says "No devices were found" whatever the reason; the kernel knows it
+SMI = b"""#!/bin/sh
+glibc-run /usr/bin/nvidia-smi "$@"
+r=$?
+[ $r = 0 ] && exit 0
+for f in /proc/driver/nvidia/gpus/*/failure; do
+    [ -s "$f" ] || continue
+    g=${f%/failure}
+    echo "The GPU ${g##*/} did not start. The kernel's driver says:" >&2
+    sed "s/^/  /" "$f" >&2
+done
+exit $r
+"""
+
 def build(ctx):
     t = archive(ctx.cache)
     data = {m.name.removeprefix("./"): m for m in t.getmembers()}
@@ -95,7 +109,7 @@ def build(ctx):
                  (f"nvidia-application-profiles-{VERSION}-rc", "nvidia"), ("nvoptix.bin", "nvidia")):
         if n in data and n != "nvoptix.bin": out.append({"path": f"{RT}/share/{p}/{n}", "data": get(n)})
     out += [{"path": f"{RT}/bin/nvidia-smi", "data": get("nvidia-smi"), "mode": 0o755},
-            {"path": "usr/bin/nvidia-smi", "data": b"#!/bin/sh\nexec glibc-run /usr/bin/nvidia-smi \"$@\"\n", "mode": 0o755},
+            {"path": "usr/bin/nvidia-smi", "data": SMI, "mode": 0o755},
             # the second GPU of a laptop runs a program: nvidia-run glibc-run ./game
             {"path": "usr/bin/nvidia-run", "data": b"#!/bin/sh\n# nvidia-run PROGRAM: draw with the NVIDIA GPU of a laptop that has two (PRIME)\nexport __NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only __GLX_VENDOR_LIBRARY_NAME=nvidia\nexec \"$@\"\n", "mode": 0o755},
             {"path": "usr/share/doc/nvidia-driver/LICENSE", "data": lic}]
@@ -107,4 +121,4 @@ def build(ctx):
         {"path": "usr/share/doc/nvidia-kernel-closed/LICENSE", "data": lic}]
     return [{"meta": {**base, "Package": "nvidia-kernel-closed", "Architecture": "x86_64", "Section": "kernel", "Depends": "nvidia-firmware", "Description": "NVIDIA's proprietary kernel driver core (invidio setup --driver nvidia); used after a restart"}, "files": closed},
             {"meta": {**base, "Package": "nvidia-firmware", "Architecture": "all", "Section": "kernel", "Description": "Firmware for NVIDIA GeForce, RTX and GTX 16 GPUs (Turing and later)"}, "files": fw},
-            {"meta": {**base, "Package": "nvidia-driver", "Architecture": "x86_64", "Section": "libs", "Depends": "nvidia-firmware, glibc-runtime", "Description": "NVIDIA's OpenGL, Vulkan and EGL libraries and nvidia-smi (GTX 16, RTX 20 and later)"}, "files": out, "scripts": {"postinst": post}}]
+            {"meta": {**base, "Version": VERSION + "-r2", "Package": "nvidia-driver", "Architecture": "x86_64", "Section": "libs", "Depends": "nvidia-firmware, glibc-runtime", "Description": "NVIDIA's OpenGL, Vulkan and EGL libraries and nvidia-smi (GTX 16, RTX 20 and later)"}, "files": out, "scripts": {"postinst": post}}]

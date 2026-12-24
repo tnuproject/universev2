@@ -14341,7 +14341,7 @@ Size: 18874
 SHA256: a0f6c5c941726f8dc27ea716c390b0ef5fa7a970460dc21d75487b149d794b9d
 Filename: stable-x86_64/numactl_2.0.18-r0_x86_64.tpkg
 
-Version: 620.85.02-r1
+Version: 620.85.02-r2
 Type: legacy
 License: NVIDIA Driver License Agreement, see /usr/share/doc
 Homepage: https://www.nvidia.com/drivers/
@@ -14351,9 +14351,9 @@ Section: libs
 Depends: nvidia-firmware, glibc-runtime
 Description: NVIDIA's OpenGL, Vulkan and EGL libraries and nvidia-smi (GTX 16, RTX 20 and later)
 Installed-Size: 508588
-Size: 178090235
-SHA256: 8e78cbcb5eb54c9d8f1ab206a30f957b5fed952a1ee558a5256a99a2e8388de5
-Filename: stable-x86_64-2/nvidia-driver_620.85.02-r1_x86_64.tpkg
+Size: 178090388
+SHA256: 9d0944b3b629fede528dc1ec8f801909cb26ec47aec96c9a682a3bb93a0fabff
+Filename: stable-x86_64-2/nvidia-driver_620.85.02-r2_x86_64.tpkg
 
 Version: 620.85.02-r1
 Type: legacy
