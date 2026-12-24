@@ -74,7 +74,7 @@ REPLACE = {"eudev-libs": "libudev-zero", "pulseaudio": "pipewire-pulse"}
 
 # Packages whose work the base system does: a dependency on them is no dependency.
 # (tnu-btd is Bluetooth and speaks BlueZ's D-Bus interface)
-HERE_ALREADY = {"bluez"}
+HERE_ALREADY = {"bluez", "polkit", "polkit-common", "polkit-elogind"}
 
 # Parts Alpine splits off and installs by itself where their conditions hold
 # (install_if), which tpkg does not have: plain dependencies here.

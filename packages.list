@@ -121,6 +121,10 @@ dolphin
 breeze-cursors
 xdg-desktop-portal-kde
 plasma-nm
+# battery and brightness applets, power management in System Settings
+powerdevil
+# the password window for what needs an administrator (tnu-polkitd asks for it)
+polkit-kde-agent-1
 bluedevil
 networkmanager-cli
 

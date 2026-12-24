@@ -2286,6 +2286,21 @@ Size: 84520
 SHA256: 96b91341c79b09fe80680837d3ffce631942f79855edd1d9053468aced388778
 Filename: stable-x86_64/dconf_0.40.0-r5_x86_64.tpkg
 
+Package: ddcutil
+Version: 2.1.4-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, glib, jansson, libudev-zero, libusb
+Description: Query and change Linux monitor settings using DDC/CI and USB
+Homepage: https://github.com/rockowitz/ddcutil
+License: GPL-2.0-only
+Origin: alpine/v3.21/community/ddcutil
+Installed-Size: 1707
+Size: 754947
+SHA256: 90919fd1eeb780730ec3bbc22f70ba2da846e41027bfdcb68c389ce4a7142b1d
+Filename: stable-x86_64-2/ddcutil_2.1.4-r1_x86_64.tpkg
+
 Package: ddrescue
 Version: 1.28-r0
 Type: legacy
@@ -15893,6 +15908,21 @@ Size: 51921
 SHA256: 9305ef6dc98fe64a4bf0f5486c66bb92d161d7394eeb082dd14f51612a955b66
 Filename: stable-x86_64/polkit-elogind-libs_125-r0_x86_64.tpkg
 
+Package: polkit-kde-agent-1
+Version: 6.2.4-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: kcoreaddons, kcrash, kdbusaddons, ki18n, kwindowsystem, qt6-qtbase, qt6-qtbase-x11, qt6-qtdeclarative, musl, polkit-qt6, libstdc++
+Description: Daemon providing a polkit authentication UI for KDE
+Homepage: https://kde.org/plasma-desktop/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/polkit-kde-agent-1
+Installed-Size: 124
+Size: 47294
+SHA256: 263e0708e6db6134e2809356f3b79a7157c20b45491358c15bd816daff5d46f7
+Filename: stable-x86_64-2/polkit-kde-agent-1_6.2.4-r0_x86_64.tpkg
+
 Package: polkit-noelogind-libs
 Version: 125-r0
 Type: legacy
@@ -16072,6 +16102,36 @@ Installed-Size: 153
 Size: 70107
 SHA256: 9cb45e1cf3b1140f3d2ff6d7172085ea4fc1707cf9cfde3f49ffd218b35da413
 Filename: stable-x86_64-2/potrace_1.16-r2_x86_64.tpkg
+
+Package: powerdevil
+Version: 6.2.4-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: upower, kauth, kconfig, kcoreaddons, kcrash, kdbusaddons, kglobalaccel, ki18n, kidletime, kcmutils, krunner, libkscreen, kservice, solid-libs, kxmlgui, kirigami-libs, qcoro-qt6, qt6-qtbase, qt6-qtbase-x11, qt6-qtdeclarative, musl, plasma-workspace-libs, powerdevil-libs, libstdc++
+Description: Manages the power consumption settings of a Plasma Shell
+Homepage: https://kde.org/plasma-desktop/
+License: GPL-2.0-or-later AND LGPL-2.0-or-later AND (LGPL-2.1-only OR LGPL-3.0-only)
+Origin: alpine/v3.21/community/powerdevil
+Installed-Size: 1499
+Size: 492775
+SHA256: bf5e300160ae688711038ea4bf3f488bdc01fd7963a78f1f87780863a23c9035
+Filename: stable-x86_64-2/powerdevil_6.2.4-r0_x86_64.tpkg
+
+Package: powerdevil-libs
+Version: 6.2.4-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: kauth, kconfig, kcoreaddons, ki18n, kidletime, knotifications, libkscreen, solid-libs, kirigami-libs, plasma-activities-libs, qt6-qtbase, qt6-qtbase-x11, qt6-qtwayland, musl, ddcutil, plasma-workspace-libs, libstdc++, libudev-zero, wayland-libs-client, libxcb
+Description: Manages the power consumption settings of a Plasma Shell (libraries)
+Homepage: https://kde.org/plasma-desktop/
+License: GPL-2.0-or-later AND LGPL-2.0-or-later AND (LGPL-2.1-only OR LGPL-3.0-only)
+Origin: alpine/v3.21/community/powerdevil
+Installed-Size: 801
+Size: 296359
+SHA256: 6718222beca586b1b5edd3611c5b6f60158bc1542f549defb5d9ab61ce4a1b24
+Filename: stable-x86_64-2/powerdevil-libs_6.2.4-r0_x86_64.tpkg
 
 Package: prismlauncher
 Version: 9.1-r0
