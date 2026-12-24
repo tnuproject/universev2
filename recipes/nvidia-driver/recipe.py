@@ -12,7 +12,7 @@ kernel asks for /lib/firmware/nvidia/VERSION and refuses other libraries.
 The libraries are glibc's, so they live in the tree of glibc-runtime:
 Vulkan, OpenGL and EGL for Steam, Proton, AppImages and `glibc-run`.
 """
-import compression.zstd, hashlib, io, os, subprocess, tarfile
+import compression.zstd, hashlib, io, os, struct, subprocess, tarfile
 
 VERSION = "620.85.02"
 URL = f"https://download.nvidia.com/XFree86/Linux-x86_64/{VERSION}/NVIDIA-Linux-x86_64-{VERSION}.run"
@@ -37,6 +37,30 @@ def archive(cache):
     for _ in range(skip - 1): at = b.index(b"\n", at) + 1
     return tarfile.open(fileobj=io.BytesIO(compression.zstd.decompress(b[at:])))
 
+def soname(b):
+    """The name a shared library calls itself by (DT_SONAME), or None."""
+    if b[:4] != b"\x7fELF": return None
+    wide = b[4] == 2
+    phoff, = struct.unpack_from("<Q" if wide else "<I", b, 32 if wide else 28)
+    size, n = struct.unpack_from("<HH", b, 54 if wide else 42)
+    seg = []
+    for i in range(n):
+        if wide: t, _, off, va, _, fs = struct.unpack_from("<IIQQQQ", b, phoff + i * size)
+        else: t, off, va, _, fs = struct.unpack_from("<IIIII", b, phoff + i * size)
+        seg.append((t, off, va, fs))
+    at = lambda v: next(off + v - va for t, off, va, fs in seg if t == 1 and va <= v < va + fs)
+    name = table = None
+    for t, off, _, fs in seg:
+        if t != 2: continue
+        for p in range(off, off + fs, 16 if wide else 8):
+            tag, v = struct.unpack_from("<qQ" if wide else "<iI", b, p)
+            if tag == 0: break
+            if tag == 14: name = v
+            if tag == 5: table = v
+    if name is None or table is None: return None
+    p = at(table) + name
+    return b[p:b.index(b"\0", p)].decode()
+
 def build(ctx):
     t = archive(ctx.cache)
     data = {m.name.removeprefix("./"): m for m in t.getmembers()}
@@ -60,13 +84,11 @@ def build(ctx):
         for f in man:
             if len(f) < 5 or not f[2].endswith("_SYMLINK") or f[3] != native or f[4] not in have or f[0] in have: continue
             out.append({"path": f"{d}/{f[0]}", "type": "symlink", "link": f[4]}); have.add(f[0])
-        # (names a library calls itself by and the list leaves to ldconfig)
-        for b in sorted(have):
-            so, _, v = b.partition(".so.")
-            for s in (f"{so}.so.{v.split('.')[0]}", f"{so}.so.1"):
-                if b.endswith(VERSION) and s not in have and so + ".so.0" not in have: out.append({"path": f"{d}/{s}", "type": "symlink", "link": b}); have.add(s); break
-            if not b.endswith(VERSION) and v.count(".") >= 1 and f"{so}.so.{v.split('.')[0]}" not in have:
-                s = f"{so}.so.{v.split('.')[0]}"; out.append({"path": f"{d}/{s}", "type": "symlink", "link": b}); have.add(s)
+        # what ldconfig would do: the name a library calls itself by (DT_SONAME)
+        # is the one programs ask the loader for
+        for f in [f for f in out if f["path"].startswith(d + "/") and "data" in f]:
+            s = soname(f["data"])
+            if s and s not in have: out.append({"path": f"{d}/{s}", "type": "symlink", "link": f["path"].rsplit("/", 1)[1]}); have.add(s)
         out.append({"path": f"{d}/gbm/nvidia-drm_gbm.so", "type": "symlink", "link": "../libnvidia-allocator.so.1"})
     for n, p in (("nvidia_icd.json", "vulkan/icd.d"), ("nvidia_layers.json", "vulkan/implicit_layer.d"), ("10_nvidia.json", "glvnd/egl_vendor.d"), ("10_nvidia_wayland.json", "egl/egl_external_platform.d"),
                  ("15_nvidia_gbm.json", "egl/egl_external_platform.d"), ("20_nvidia_xcb.json", "egl/egl_external_platform.d"), ("20_nvidia_xlib.json", "egl/egl_external_platform.d"),
@@ -77,7 +99,7 @@ def build(ctx):
             # the second GPU of a laptop runs a program: nvidia-run glibc-run ./game
             {"path": "usr/bin/nvidia-run", "data": b"#!/bin/sh\n# nvidia-run PROGRAM: draw with the NVIDIA GPU of a laptop that has two (PRIME)\nexport __NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only __GLX_VENDOR_LIBRARY_NAME=nvidia\nexec \"$@\"\n", "mode": 0o755},
             {"path": "usr/share/doc/nvidia-driver/LICENSE", "data": lic}]
-    base = {"Version": VERSION + "-r0", "Type": "legacy", "License": "NVIDIA Driver License Agreement, see /usr/share/doc", "Homepage": "https://www.nvidia.com/drivers/"}
+    base = {"Version": VERSION + "-r1", "Type": "legacy", "License": "NVIDIA Driver License Agreement, see /usr/share/doc", "Homepage": "https://www.nvidia.com/drivers/"}
     # the driver starts without a restart
     post = b"#!/bin/sh\n[ -z \"$ROOT\" ] && [ -w /proc/sys/kernel/kmod_load ] && [ -e /lib/modules/freetnu/nvidia.kmod ] && echo @gfx > /proc/sys/kernel/kmod_load 2>/dev/null\nexit 0\n"
     closed = dirs("lib", "lib/firmware", "lib/firmware/nvidia", f"lib/firmware/nvidia/{VERSION}", "usr/share/doc/nvidia-kernel-closed") + [

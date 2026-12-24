@@ -11,7 +11,7 @@ sudo tuxjail install ubuntu          # Ubuntu 24.04 base (glibc, apt)
 tuxjail shell                        # a shell inside the default subsystem
 sudo tuxjail pkg alpine install wine xfce4 pipewire
 sudo tuxjail export alpine wine      # `wine` is now a FreeTNU command
-sudo tuxjail export-apps alpine      # every .desktop app → /Applications/.bin
+sudo tuxjail export-apps alpine      # every .desktop app → /apps/.bin
 tuxjail run alpine -- python3 -c 'print(42)'
 ```
 

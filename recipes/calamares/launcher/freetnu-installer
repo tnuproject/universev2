@@ -137,6 +137,6 @@ export QT_QUICK_BACKEND=software LIBGL_ALWAYS_SOFTWARE=1
 export QT_STYLE_OVERRIDE=Fusion
 unset QT_QPA_PLATFORMTHEME
 
-export PATH="/usr/lib/calamares/freetnu:/usr/sbin:/usr/bin:/sbin:/bin:/Applications/.bin"
+export PATH="/usr/lib/calamares/freetnu:/usr/sbin:/usr/bin:/sbin:/bin:/apps/.bin:/Applications/.bin"
 cd /
 exec /usr/bin/calamares "$@"

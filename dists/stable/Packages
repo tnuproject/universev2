@@ -2082,15 +2082,15 @@ SHA256: a154275b8bbe31f6828ee6674eab54657acf074d5efdd4f8d1cba8e5036388c6
 Filename: stable-x86_64-2/confuse_3.3-r4_x86_64.tpkg
 
 Package: cowsay
-Version: 3.8.0
+Version: 3.8.0-r1
 Type: legacy
 Architecture: x86_64
 Section: games
 Description: Configurable talking cow
 Installed-Size: 25
-Size: 11328
-SHA256: 76fa797f13c1e735b38f731815d63710e752008b759367b7b8645fd7c5a650e3
-Filename: stable-x86_64/cowsay_3.8.0_x86_64.tpkg
+Size: 11330
+SHA256: e66852880cc644825d759e2f0701f34d78b75ce4c23c5fd88f46978493e70a82
+Filename: stable-x86_64/cowsay_3.8.0-r1_x86_64.tpkg
 
 Package: cpio
 Version: 2.15-r0
@@ -2651,7 +2651,7 @@ SHA256: a8c8df3b53f7d2a728d6c9c3c3c0ad2a47954ad9634d70870bd23a9d24fa0c0e
 Filename: stable-x86_64/dolphin_24.08.3-r0_x86_64.tpkg
 
 Package: doomgeneric
-Version: 0.1.0+gite257a09
+Version: 0.1.0+gite257a09-r1
 Type: app
 App-Name: Doom
 Architecture: x86_64
@@ -2661,9 +2661,9 @@ Homepage: https://github.com/ozkl/doomgeneric
 License: GPL-2.0-only
 Description: Doom engine (doomgeneric) running full screen on the FreeTNU framebuffer
 Installed-Size: 503
-Size: 242698
-SHA256: 9386c0d56070b14d12118a7ce6739548566fc8c2dc5875ceb2a2e23c0e5bf7d3
-Filename: stable-x86_64/doomgeneric_0.1.0_gite257a09_x86_64.tpkg
+Size: 242733
+SHA256: 64122c75027d6cbe9fa998e4f79918e7e3078becbd9b31fa136a6770c493fdee
+Filename: stable-x86_64/doomgeneric_0.1.0_gite257a09-r1_x86_64.tpkg
 
 Package: dosfstools
 Version: 4.2-r2
@@ -3710,16 +3710,16 @@ SHA256: 34432426f66737d880c7258e63c6cf44cd65a63d21675a1354d51fb75415a5d1
 Filename: stable-x86_64-2/fortify-headers_1.1-r5_x86_64.tpkg
 
 Package: fortune
-Version: 2.0.1
+Version: 2.0.1-r1
 Type: legacy
 Architecture: x86_64
 Section: games
 Depends: fortune-data
 Description: Print a random, hopefully interesting, adage
 Installed-Size: 33
-Size: 15416
-SHA256: 6d7c42ca30b39347a38f3d0cc1c129f0cd8a6fa2e59c1cb41667710ffaa17ec2
-Filename: stable-x86_64/fortune_2.0.1_x86_64.tpkg
+Size: 15418
+SHA256: f2c7ef724e5d79c5e459a7ca4a47b944050aa6a196a2eca4cb66b768b3085a47
+Filename: stable-x86_64/fortune_2.0.1-r1_x86_64.tpkg
 
 Package: fortune-data
 Version: 1.0.0
@@ -5001,16 +5001,16 @@ SHA256: 4014194ffa7353a2b28e501e8b85a959fe8907cb4676c12a825171b832d990a1
 Filename: stable-x86_64-2/hdparm_9.65-r2_x86_64.tpkg
 
 Package: hello
-Version: 1.0.0
+Version: 1.0.1
 Type: app
 App-Name: Hello
 Architecture: x86_64
 Section: apps
-Description: Sample FreeTNU application bundle (installs to /Applications/Hello)
+Description: Sample FreeTNU application bundle (installs to /apps/Hello)
 Installed-Size: 25
-Size: 11860
-SHA256: 3937be120d127c0c476c3f72950fe6cf5b34a72c6639af31765317a987e548d9
-Filename: stable-x86_64/hello_1.0.0_x86_64.tpkg
+Size: 11865
+SHA256: 519c8b36e132a98232433406151de641fb4fdef1ac79eebad9a54bbfad2cca70
+Filename: stable-x86_64/hello_1.0.1_x86_64.tpkg
 
 Package: hicolor-icon-theme
 Version: 0.18-r0
@@ -5573,17 +5573,17 @@ SHA256: 7518c6738ea6123383fef48f01bd8e95d6639c0087a42db7fdffd8dfdd1fcd66
 Filename: stable-x86_64-2/intel-media-driver_24.4.3-r0_x86_64.tpkg
 
 Package: invidio
-Version: 0.5.0-r0
+Version: 0.5.1-r0
 Type: legacy
 Architecture: x86_64
 Section: admin
 License: BSD-2-Clause
 Homepage: https://github.com/tnuproject/invidio
 Description: Graphics hardware manager: finds GPUs, chooses drivers, backlight, discrete GPU power
-Installed-Size: 181
-Size: 88523
-SHA256: b8dba82492acada9b52377183dd212dad9b0c6a3127e82a2adf77469dbcd35fe
-Filename: stable-x86_64-2/invidio_0.5.0-r0_x86_64.tpkg
+Installed-Size: 65
+Size: 32767
+SHA256: 2cec8350516551fe590c6c18a3cb922f34f3e76c0210e41d9debb50843861e6b
+Filename: stable-x86_64-2/invidio_0.5.1-r0_x86_64.tpkg
 
 Package: iperf3
 Version: 3.17.1-r0
@@ -14341,7 +14341,7 @@ Size: 18874
 SHA256: a0f6c5c941726f8dc27ea716c390b0ef5fa7a970460dc21d75487b149d794b9d
 Filename: stable-x86_64/numactl_2.0.18-r0_x86_64.tpkg
 
-Version: 620.85.02-r0
+Version: 620.85.02-r1
 Type: legacy
 License: NVIDIA Driver License Agreement, see /usr/share/doc
 Homepage: https://www.nvidia.com/drivers/
@@ -14351,11 +14351,11 @@ Section: libs
 Depends: nvidia-firmware, glibc-runtime
 Description: NVIDIA's OpenGL, Vulkan and EGL libraries and nvidia-smi (GTX 16, RTX 20 and later)
 Installed-Size: 508588
-Size: 178090464
-SHA256: 3d769795c13bb5d89d7817d6e97654eaad3feca862d925d7a7a0454a28d63e20
-Filename: stable-x86_64-2/nvidia-driver_620.85.02-r0_x86_64.tpkg
+Size: 178090235
+SHA256: 8e78cbcb5eb54c9d8f1ab206a30f957b5fed952a1ee558a5256a99a2e8388de5
+Filename: stable-x86_64-2/nvidia-driver_620.85.02-r1_x86_64.tpkg
 
-Version: 620.85.02-r0
+Version: 620.85.02-r1
 Type: legacy
 License: NVIDIA Driver License Agreement, see /usr/share/doc
 Homepage: https://www.nvidia.com/drivers/
@@ -14365,10 +14365,10 @@ Section: kernel
 Description: Firmware for NVIDIA GeForce, RTX and GTX 16 GPUs (Turing and later)
 Installed-Size: 101249
 Size: 71264704
-SHA256: 87cfd0d8d848d202aabbdda8c3a2cac1c91721e4bc219d14c4f91ff2e55d52f6
-Filename: stable-x86_64-2/nvidia-firmware_620.85.02-r0_x86_64.tpkg
+SHA256: 259c6d14d45b3de487952b4281654ca679fb565c614cfcf012b0419c5dee13f4
+Filename: stable-x86_64-2/nvidia-firmware_620.85.02-r1_x86_64.tpkg
 
-Version: 620.85.02-r0
+Version: 620.85.02-r1
 Type: legacy
 License: NVIDIA Driver License Agreement, see /usr/share/doc
 Homepage: https://www.nvidia.com/drivers/
@@ -14379,8 +14379,8 @@ Depends: nvidia-firmware
 Description: NVIDIA's proprietary kernel driver core (invidio setup --driver nvidia); used after a restart
 Installed-Size: 101144
 Size: 79908422
-SHA256: 456f597d7c3157fd3e31341c08d29118628d3b5cd584855ac6c8a0313adfb47a
-Filename: stable-x86_64-2/nvidia-kernel-closed_620.85.02-r0_x86_64.tpkg
+SHA256: ce612eaf6a1de17dea0c21b20a17e7fa2fcf2a0361a11ad425f713ee804d9506
+Filename: stable-x86_64-2/nvidia-kernel-closed_620.85.02-r1_x86_64.tpkg
 
 Package: nvme-cli
 Version: 2.11-r0
@@ -19061,7 +19061,7 @@ SHA256: 02116046423906be7bf1fb4167728b244c3deafa5929d880e9596fbc9d80b8dd
 Filename: stable-x86_64-2/tumbler_4.18.2-r1_x86_64.tpkg
 
 Package: tuxjail
-Version: 1.0.1
+Version: 1.0.1-r1
 Type: legacy
 Architecture: x86_64
 Section: admin
@@ -19070,9 +19070,9 @@ License: Proprietary (FreeTNU)
 Homepage: https://github.com/tnuproject/universev2
 Description: Linux subsystem manager: install Alpine/Ubuntu userlands and run Linux apps (wine, desktops...) integrated into FreeTNU
 Installed-Size: 139
-Size: 72593
-SHA256: 66f310b8e15373a499945cb0e829e757a24b1411fd6f456f6981438a4e2baf90
-Filename: stable-x86_64/tuxjail_1.0.1_x86_64.tpkg
+Size: 72597
+SHA256: 47a520a8536c89026199da3a1ce70b6d8511faa83dcfce82998329449257405e
+Filename: stable-x86_64/tuxjail_1.0.1-r1_x86_64.tpkg
 
 Package: twm
 Version: 1.0.12-r3

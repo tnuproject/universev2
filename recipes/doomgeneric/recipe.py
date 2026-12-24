@@ -27,10 +27,11 @@ done
 if [ -z "$WAD" ]; then echo "doom: no IWAD found (tpkg install freedoom)"; exit 1; fi
 mkdir -p $HOME/.doom
 cd $HOME/.doom
-exec /Applications/Doom/libexec/doomgeneric -iwad $WAD "$@"
+A=/apps/Doom; [ -d $A ] || A=/Applications/Doom # (before FreeTNU 0.5.7)
+exec $A/libexec/doomgeneric -iwad $WAD "$@"
 """
     return [{
-        "meta": {"Package": "doomgeneric", "Version": f"0.1.0+git{rev}", "Type": "app", "App-Name": "Doom", "Architecture": "x86_64",
+        "meta": {"Package": "doomgeneric", "Version": f"0.1.0+git{rev}-r1", "Type": "app", "App-Name": "Doom", "Architecture": "x86_64",
                  "Section": "games", "Depends": "freedoom", "Homepage": SRC_URL, "License": "GPL-2.0-only",
                  "Description": "Doom engine (doomgeneric) running full screen on the FreeTNU framebuffer"},
         "files": [

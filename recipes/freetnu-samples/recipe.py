@@ -12,17 +12,17 @@ FORTUNES = "\n%\n".join([
 def build(ctx):
     d = lambda p: {"path": p, "type": "dir", "mode": 0o755}
     return [
-        {"meta": {"Package": "hello", "Version": "1.0.0", "Type": "app", "App-Name": "Hello", "Architecture": "x86_64", "Section": "apps",
-                  "Description": "Sample FreeTNU application bundle (installs to /Applications/Hello)"},
+        {"meta": {"Package": "hello", "Version": "1.0.1", "Type": "app", "App-Name": "Hello", "Architecture": "x86_64", "Section": "apps",
+                  "Description": "Sample FreeTNU application bundle (installs to /apps/Hello)"},
          "files": [d("bin"), {"path": "bin/hello", "data": ctx.userland_bin("hello"), "mode": 0o755},
                    {"path": "Info.plist", "data": b"Name=Hello\nVersion=1.0.0\nExecutable=bin/hello\nCategory=Utility\n"}]},
-        {"meta": {"Package": "cowsay", "Version": "3.8.0", "Type": "legacy", "Architecture": "x86_64", "Section": "games",
+        {"meta": {"Package": "cowsay", "Version": "3.8.0-r1", "Type": "legacy", "Architecture": "x86_64", "Section": "games",
                   "Description": "Configurable talking cow"},
          "files": [d("usr/bin"), {"path": "usr/bin/cowsay", "data": ctx.userland_bin("cowsay"), "mode": 0o755}]},
         {"meta": {"Package": "fortune-data", "Version": "1.0.0", "Type": "legacy", "Architecture": "all", "Section": "games",
                   "Description": "Database of quotations for fortune"},
          "files": [d("usr/share/fortune"), {"path": "usr/share/fortune/fortunes", "data": FORTUNES.encode()}]},
-        {"meta": {"Package": "fortune", "Version": "2.0.1", "Type": "legacy", "Architecture": "x86_64", "Section": "games",
+        {"meta": {"Package": "fortune", "Version": "2.0.1-r1", "Type": "legacy", "Architecture": "x86_64", "Section": "games",
                   "Depends": "fortune-data", "Description": "Print a random, hopefully interesting, adage"},
          "files": [d("usr/bin"), {"path": "usr/bin/fortune", "data": ctx.userland_bin("fortune"), "mode": 0o755}]},
     ]
