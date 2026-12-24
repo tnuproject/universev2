@@ -18123,6 +18123,19 @@ Size: 218595
 SHA256: 357b3a3974a11482353c51e91905e92382231db5d8c33f0c2d811c50ce3fe114
 Filename: stable-x86_64/socat_1.8.1.3-r0_x86_64.tpkg
 
+Package: sof-firmware
+Version: 2024.09.1
+Type: legacy
+Architecture: all
+Section: kernel
+License: BSD-3-Clause and Intel's firmware licence, see /usr/share/doc/sof-firmware
+Homepage: https://github.com/thesofproject/sof-bin
+Description: Firmware for the digital microphones of Intel laptops
+Installed-Size: 6522
+Size: 2904911
+SHA256: d49384eb214569f913288315f2a8b48507754a0ff8b618f12026a8d33b1b6fd8
+Filename: stable-x86_64-2/sof-firmware_2024.09.1_x86_64.tpkg
+
 Package: solid-libs
 Version: 6.8.0-r0
 Type: legacy

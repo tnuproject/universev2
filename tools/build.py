@@ -359,7 +359,9 @@ def main():
     b = Builder(a.out)
     # keep packages built earlier in the index
     for t in b.tags():
-        for f in sorted(os.listdir(os.path.join(b.out, t))):
+        d = os.path.join(b.out, t)
+        # (of two versions the one built last counts, not the last by name)
+        for f in sorted(os.listdir(d), key=lambda f: (os.path.getmtime(os.path.join(d, f)), f)):
             if f.endswith(".meta"):
                 m = eval(open(os.path.join(b.out, t, f)).read())
                 # (a file left in another release's directory is not this package's)
