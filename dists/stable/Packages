@@ -1281,6 +1281,66 @@ Size: 5121130
 SHA256: fece73f22af48aa55eeaab74505991bc3e0df6d2abeaefe7ca46a9cfb76d62da
 Filename: stable-x86_64/binutils_2.43.1-r3_x86_64.tpkg
 
+Package: bluedevil
+Version: 6.2.4-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: kded, bluez-obexd, bluez-qt, kconfig, kcoreaddons, kdbusaddons, ki18n, kjobwidgets, kcmutils, kio, knotifications, kservice, kwidgetsaddons, kwindowsystem, qt6-qtbase, qt6-qtbase-x11, qt6-qtdeclarative, musl, libstdc++
+Description: Integrate the Bluetooth technology within KDE workspace and applications
+Homepage: https://kde.org/plasma-desktop/
+License: GPL-2.0-or-later AND LGPL-2.0-or-later AND ( LGPL-2.1-only OR LGPL-3.0-only )
+Origin: alpine/v3.21/community/bluedevil
+Installed-Size: 940
+Size: 311581
+SHA256: c92d42552d4a59495a9074750b43944e882ef7522b3de0c2b5315d5ab1966bbf
+Filename: stable-x86_64-2/bluedevil_6.2.4-r0_x86_64.tpkg
+
+Package: bluez-libs
+Version: 5.79-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Tools for the Bluetooth protocol stack (libraries)
+Homepage: https://www.bluez.org/
+License: GPL-2.0-or-later AND BSD-2-Clause AND MIT
+Origin: alpine/v3.21/main/bluez
+Installed-Size: 170
+Size: 69521
+SHA256: fa964d531b744b0d0917e09b2b19a823f0c177237fdd0b2f8b4941e69cb08c78
+Filename: stable-x86_64-2/bluez-libs_5.79-r0_x86_64.tpkg
+
+Package: bluez-obexd
+Version: 5.79-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: dbus, musl, dbus-libs, glib, libical
+Description: Bluez OBEX daemon
+Homepage: https://www.bluez.org/
+License: GPL-2.0-or-later AND BSD-2-Clause AND MIT
+Origin: alpine/v3.21/main/bluez
+Installed-Size: 273
+Size: 120998
+SHA256: b5e44c0e26d0f25e766b614810d90bf6f5a6fef46de4bb4ec0ae5752695d4362
+Filename: stable-x86_64-2/bluez-obexd_5.79-r0_x86_64.tpkg
+
+Package: bluez-qt
+Version: 6.8.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: qt6-qtbase, qt6-qtdeclarative, musl, libstdc++
+Description: Qt wrapper for Bluez 5 DBus API
+Homepage: https://community.kde.org/Frameworks
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/bluez-qt
+Installed-Size: 1031
+Size: 338142
+SHA256: ca3ffc90c8e9c860ede6c0932859fe625453f4c6ff07dd64e9e93ce6782aca6a
+Filename: stable-x86_64-2/bluez-qt_6.8.0-r0_x86_64.tpkg
+
 Package: boost1.84-filesystem
 Version: 1.84.0-r2
 Type: legacy
@@ -1517,6 +1577,19 @@ Installed-Size: 164
 Size: 74832
 SHA256: b88ea4e91665a9ccdff070cffe1f35cf3af7e50bea786b6d1011134683452682
 Filename: stable-x86_64-2/bspwm_0.9.10-r4_x86_64.tpkg
+
+Package: bt-firmware
+Version: 20261124
+Type: legacy
+Architecture: all
+Section: kernel
+License: redistributable firmware licences, see /usr/share/doc/bt-firmware
+Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+Description: Firmware for Intel and Realtek Bluetooth controllers
+Installed-Size: 18079
+Size: 12920037
+SHA256: bf3a5bd3279289dd78d2b7718714654683f1484155e5f6daa342bfdbb1e1ffba
+Filename: stable-x86_64-2/bt-firmware_20261124_x86_64.tpkg
 
 Package: btop
 Version: 1.4.0-r0
@@ -9224,6 +9297,21 @@ Size: 18446
 SHA256: bbfc585f319292b4fc7d83c4dfc800728909439c1bac14cdc5b68c8f441b64e1
 Filename: stable-x86_64/libhwy_1.0.7-r0_x86_64.tpkg
 
+Package: libical
+Version: 3.0.18-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libgcc, glib, icu-libs, libstdc++, libxml2
+Description: Reference implementation of the iCalendar format
+Homepage: https://libical.github.io/libical/
+License: LGPL-2.1-only OR MPL-2.0
+Origin: alpine/v3.21/main/libical
+Installed-Size: 1327
+Size: 400326
+SHA256: d1cbbef6a1611f8f5f7b0268fcec0af51e2ee36859dd3273d4de157eb5ad8483
+Filename: stable-x86_64-2/libical_3.0.18-r0_x86_64.tpkg
+
 Package: libice
 Version: 1.1.1-r6
 Type: legacy
@@ -9523,6 +9611,21 @@ Installed-Size: 2318
 Size: 316501
 SHA256: cbe2b5b081ee228624e72b207f5a0d49b62f1c3142aeee8f62ecb38d5c7b21be
 Filename: stable-x86_64-2/liblangtag_0.6.7-r0_x86_64.tpkg
+
+Package: liblc3
+Version: 1.0.4-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: An efficient low latency audio codec
+Homepage: https://github.com/google/liblc3
+License: Apache-2.0
+Origin: alpine/v3.21/community/liblc3
+Installed-Size: 103
+Size: 62515
+SHA256: 5a2466c03a914e344da8a9137e600ab3717c07bae56842a6d57acd83e68ee1ae
+Filename: stable-x86_64-2/liblc3_1.0.4-r0_x86_64.tpkg
 
 Package: libldac
 Version: 2.0.2.3-r1
@@ -15504,6 +15607,21 @@ Installed-Size: 489
 Size: 211540
 SHA256: e1a0a932c1ec7e6671cf711a393d4748a1971b7d72b367167e03ce3e9bdba179
 Filename: stable-x86_64/pipewire-pulse_1.2.7-r0_x86_64.tpkg
+
+Package: pipewire-spa-bluez
+Version: 1.2.7-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: bluez-libs, musl, dbus-libs, fdk-aac, libfreeaptx, glib, liblc3, libldac, opus, sbc, libusb
+Description: PipeWire BlueZ5 SPA plugin (Bluetooth)
+Homepage: https://pipewire.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/pipewire
+Installed-Size: 1167
+Size: 489880
+SHA256: d05d670c3e241c128ad4526c0782392218425076d17da8476e13a5b84df2ace6
+Filename: stable-x86_64-2/pipewire-spa-bluez_1.2.7-r0_x86_64.tpkg
 
 Package: pixman
 Version: 0.43.4-r1

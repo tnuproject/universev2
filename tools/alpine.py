@@ -71,6 +71,10 @@ def dep_name(d):
 # libudev-zero implements the same ABI straight from sysfs.
 REPLACE = {"eudev-libs": "libudev-zero"}
 
+# Packages whose work the base system does: a dependency on them is no dependency.
+# (tnu-btd is Bluetooth and speaks BlueZ's D-Bus interface)
+HERE_ALREADY = {"bluez"}
+
 # Parts Alpine splits off and installs by itself where their conditions hold
 # (install_if), which tpkg does not have: plain dependencies here.
 PARTS = {
@@ -141,7 +145,7 @@ def closure(names, pkgs, prov, skip=()):
     seen = set()
     while todo:
         d = todo.pop(0)
-        if d.startswith("!"): continue
+        if d.startswith("!") or dep_name(d) in HERE_ALREADY: continue
         n = resolve_one(d, pkgs, prov)
         if n is None: raise SystemExit(f"alpine: cannot resolve '{d}'")
         if n in seen or n in skip: continue
@@ -152,7 +156,7 @@ def closure(names, pkgs, prov, skip=()):
 def direct_deps(name, pkgs, prov):
     res = []
     for d in pkgs[name].depends + PARTS.get(name, []):
-        if d.startswith("!"): continue
+        if d.startswith("!") or dep_name(d) in HERE_ALREADY: continue
         n = resolve_one(d, pkgs, prov)
         if n and n != name and n not in res: res.append(n)
     return res
