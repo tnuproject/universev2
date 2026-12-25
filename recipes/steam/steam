@@ -3,7 +3,6 @@
 # launcher; everything after that is Valve's own (use of Steam is subject to
 # the Steam Subscriber Agreement, https://store.steampowered.com/subscriber_agreement/).
 V=1.0.0.87
-SUM=649375d2f9377f8009aaf3e2ff09978041eb9114897d9c5a3886f1d82e27ba1f
 D="${XDG_DATA_HOME:-$HOME/.local/share}/steam-launcher"
 
 say() {
@@ -14,11 +13,13 @@ say() {
 if [ ! -e "$D/$V" ]; then
     mkdir -p "$D" || exit 1
     echo "Downloading Steam's launcher from Valve..."
-    curl -fsSL -o "$D/launcher.tar.gz" "https://repo.steampowered.com/steam/archive/stable/steam_$V.tar.gz" || { say "The download of Steam failed: is the network connected?"; exit 1; }
-    [ "$(sha256sum "$D/launcher.tar.gz" | cut -d' ' -f1)" = $SUM ] || { rm -f "$D/launcher.tar.gz"; say "The file downloaded from Valve is not the expected one. Update the package steam and try again."; exit 1; }
-    tar xzf "$D/launcher.tar.gz" -C "$D" steam-launcher/bin_steam.sh steam-launcher/bootstraplinux_ubuntu12_32.tar.xz || { say "The launcher could not be unpacked (disk full?)."; exit 1; }
-    rm -f "$D/launcher.tar.gz"
-    : > "$D/$V"
+    /usr/lib/steam-tnu/fetch "$D"
+    case $? in
+        0) ;;
+        1) say "The download of Steam failed: is the network connected?"; exit 1 ;;
+        2) say "The file downloaded from Valve is not the expected one. Update the package steam and try again."; exit 1 ;;
+        *) say "The launcher could not be unpacked (disk full?)."; exit 1 ;;
+    esac
 fi
 # ProtonTNU (the package protontnu) shows up among the compatibility tools, and
 # is what games for Windows run with after Steam was installed (Settings,

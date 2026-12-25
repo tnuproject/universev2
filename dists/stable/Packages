@@ -19121,7 +19121,7 @@ SHA256: 4db75acad3b8fae227dca1e43b39cfc736abb65b85d442663e8224a82d757b34
 Filename: stable-x86_64/startup-notification_0.12-r8_x86_64.tpkg
 
 Package: steam
-Version: 1.0.0.87-r1
+Version: 1.0.0.87-r2
 Type: legacy
 Architecture: x86_64
 Section: games
@@ -19129,10 +19129,10 @@ Depends: glibc-runtime, glibc-runtime-32, protontnu
 License: BSD-2-Clause (the starter); Steam itself: Steam Subscriber Agreement
 Homepage: https://store.steampowered.com/about/
 Description: Steam, Valve's game store and library (downloaded from Valve at the first start)
-Installed-Size: 7
-Size: 3635
-SHA256: 547158f0ce861e606ad2539e3d8ae3067b0db61fd32e1527919cba31fdfe3d7d
-Filename: stable-x86_64-2/steam_1.0.0.87-r1_x86_64.tpkg
+Installed-Size: 8
+Size: 4327
+SHA256: 306d1e62836614bcc94ea951eae9f9a6df243c4b360c523b9ac6b5d8ae7c8bde
+Filename: stable-x86_64-2/steam_1.0.0.87-r2_x86_64.tpkg
 
 Package: strace
 Version: 6.12-r0
