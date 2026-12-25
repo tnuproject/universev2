@@ -435,3 +435,22 @@ buildah
 catatonit
 containers-common
 shadow-subids
+
+# --- applications in containers (Flathub), what a desktop of one's own needs
+flatpak
+xdg-desktop-portal-gtk
+xdg-user-dirs
+xdg-utils
+poppler-utils
+pipewire-tools
+libheif-tools
+cups
+cups-client
+cups-filters
+cups-filters-libs
+avahi-glib
+font-freefont
+heif-thumbnailer
+libpaper
+ostree
+qpdf-libs

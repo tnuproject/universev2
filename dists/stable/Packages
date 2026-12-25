@@ -1131,6 +1131,21 @@ Size: 153292
 SHA256: 6640c1b06d6b32c09ba5e65341ca95a7f121c6bdb10c38c2bcd236f07386b2c7
 Filename: stable-x86_64/avahi_0.8-r19_x86_64.tpkg
 
+Package: avahi-glib
+Version: 0.8-r19
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: avahi-libs, musl, glib
+Description: Glib libraries and GObject wrapper for avahi
+Homepage: https://www.avahi.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/main/avahi
+Installed-Size: 56
+Size: 18736
+SHA256: ae584ac8a28066075738eb4e0f6a7a3adcc3940a719e99cd765f5207354b9d7e
+Filename: stable-x86_64-2/avahi-glib_0.8-r19_x86_64.tpkg
+
 Package: avahi-libs
 Version: 0.8-r19
 Type: legacy
@@ -2239,6 +2254,66 @@ Installed-Size: 454
 Size: 219171
 SHA256: 73045db3e2e0ffabcd9a1a08914e7112dd55370165c7829a7ad0b21481acbf4e
 Filename: stable-x86_64/cryptsetup-libs_2.7.5-r1_x86_64.tpkg
+
+Package: cups
+Version: 2.4.18-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: cups-client, poppler-utils, openssl, dbus, dash-binsh, avahi-libs, musl, cups-libs, dbus-libs, libgcc, libpaper, libstdc++, libusb
+Description: The CUPS Printing System
+Homepage: https://github.com/OpenPrinting/cups/
+License: Apache-2.0
+Origin: alpine/v3.21/main/cups
+Installed-Size: 1977
+Size: 769157
+SHA256: 348167867575097890dbe55fcdb2b3907f6ef4c4af6dfef5755372729a6cdea4
+Filename: stable-x86_64-2/cups_2.4.18-r0_x86_64.tpkg
+
+Package: cups-client
+Version: 2.4.18-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: avahi-libs, musl, cups-libs, libgcc, libstdc++
+Description: CUPS command-line client programs
+Homepage: https://github.com/OpenPrinting/cups/
+License: Apache-2.0
+Origin: alpine/v3.21/main/cups
+Installed-Size: 737
+Size: 275787
+SHA256: 2be3becc18139efecebc482a970733efad272658dcc0b562596710e38632c4f7
+Filename: stable-x86_64-2/cups-client_2.4.18-r0_x86_64.tpkg
+
+Package: cups-filters
+Version: 1.28.17-r6
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: poppler-utils, bc, font-freefont, ghostscript, avahi-libs, avahi-glib, musl, cups-libs, cups-filters-libs, fontconfig, libgcc, glib, lcms2, poppler, qpdf-libs, libstdc++, zlib
+Description: OpenPrinting CUPS filters and backends
+Homepage: https://wiki.linuxfoundation.org/openprinting/cups-filters
+License: GPL-2.0-or-later LGPL-2.1-or-later MIT
+Origin: alpine/v3.21/community/cups-filters
+Installed-Size: 2065
+Size: 715152
+SHA256: ec302d6c904b3db916c680534fe1490153b8f0cc4f8bda6ffd1c5c909f066582
+Filename: stable-x86_64-2/cups-filters_1.28.17-r6_x86_64.tpkg
+
+Package: cups-filters-libs
+Version: 1.28.17-r6
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: poppler-utils, bc, font-freefont, ghostscript, musl, cups-libs, dbus-libs, libexif, libjpeg-turbo, libpng, tiff
+Description: OpenPrinting CUPS filters and backends - cupsfilters and fontembed libraries
+Homepage: https://wiki.linuxfoundation.org/openprinting/cups-filters
+License: GPL-2.0-or-later LGPL-2.1-or-later MIT
+Origin: alpine/v3.21/community/cups-filters
+Installed-Size: 248
+Size: 109154
+SHA256: dd01bc24a15c043cf1c17b0e4fe0d442862a712c914a26cb52ae89d9d879a1f7
+Filename: stable-x86_64-2/cups-filters-libs_1.28.17-r6_x86_64.tpkg
 
 Package: cups-libs
 Version: 2.4.18-r0
@@ -3591,6 +3666,21 @@ Size: 2579941
 SHA256: d5d9d11c25f9baa1e3d5ab56131fe4776fa757707d6875dafc56c5694f6c6bc7
 Filename: stable-x86_64/fish_3.7.1-r0_x86_64.tpkg
 
+Package: flatpak
+Version: 1.14.10-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: bubblewrap, desktop-file-utils, fuse3, gtk-update-icon-cache, shared-mime-info, xdg-dbus-proxy, dash-binsh, libxau, appstream, libarchive, musl, libcurl, dconf, fuse3-libs, gdk-pixbuf, glib, gpgme, libintl, json-glib, ostree, polkit-elogind-libs, libseccomp, libxml2, zstd-libs
+Description: Application deployment framework for desktop apps
+Homepage: https://flatpak.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/flatpak
+Installed-Size: 3817
+Size: 1667057
+SHA256: 0646a108600f03724d5f72102bef10e5a9bfce5683ca989e424bb04738b89985
+Filename: stable-x86_64-2/flatpak_1.14.10-r0_x86_64.tpkg
+
 Package: flite
 Version: 2.2-r3
 Type: legacy
@@ -3709,6 +3799,21 @@ Installed-Size: 9991
 Size: 5396195
 SHA256: 91e5bf3570c5bea180c5d5a9477219f700cb38b3ca473f9e58c94588a414702a
 Filename: stable-x86_64/font-dejavu_2.37-r5_x86_64.tpkg
+
+Package: font-freefont
+Version: 20120503-r4
+Type: legacy
+Architecture: x86_64
+Section: x11
+Depends: fontconfig, encodings, mkfontscale
+Description: A set of free high-quality TrueType fonts covering the UCS character set
+Homepage: https://nongnu.org/freefont/
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/main/font-freefont
+Installed-Size: 6807
+Size: 4305200
+SHA256: 2a3a6a825a800f886a46291c05073a798b204d66ff4c8e99667068154bb30dd4
+Filename: stable-x86_64-2/font-freefont_20120503-r4_x86_64.tpkg
 
 Package: font-hack
 Version: 3.003-r5
@@ -5177,6 +5282,21 @@ Installed-Size: 114
 Size: 52240
 SHA256: 4014194ffa7353a2b28e501e8b85a959fe8907cb4676c12a825171b832d990a1
 Filename: stable-x86_64-2/hdparm_9.65-r2_x86_64.tpkg
+
+Package: heif-thumbnailer
+Version: 1.19.5-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libgcc, libheif, libpng, libstdc++
+Description: ISO/IEC 23008-12:2017 HEIF file format decoder and encoder (thumbnailer)
+Homepage: https://www.libde265.org/
+License: LGPL-3.0-or-later
+Origin: alpine/v3.21/community/libheif
+Installed-Size: 31
+Size: 9334
+SHA256: 695b1d822ca8ef1e799f4ac867d45658440689eb99cd0ea2d3b9544d9476626c
+Filename: stable-x86_64-2/heif-thumbnailer_1.19.5-r0_x86_64.tpkg
 
 Package: hello
 Version: 1.0.1
@@ -9475,6 +9595,21 @@ Size: 421005
 SHA256: 9c034e0c9377d1375999b071286fdba9810d968f79b060821fcdcd405005df16
 Filename: stable-x86_64/libheif_1.19.5-r0_x86_64.tpkg
 
+Package: libheif-tools
+Version: 1.19.5-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: heif-thumbnailer, musl, libgcc, libheif, libjpeg-turbo, libpng, libstdc++, tiff
+Description: ISO/IEC 23008-12:2017 HEIF file format decoder and encoder (tools)
+Homepage: https://www.libde265.org/
+License: LGPL-3.0-or-later
+Origin: alpine/v3.21/community/libheif
+Installed-Size: 322
+Size: 130695
+SHA256: b628ac1896648d59a002a95ce82b49ac2a957295ac3d3835ee044ff8b49ec987
+Filename: stable-x86_64-2/libheif-tools_1.19.5-r0_x86_64.tpkg
+
 Package: libhunspell
 Version: 1.7.2-r4
 Type: legacy
@@ -10479,6 +10614,21 @@ Installed-Size: 18
 Size: 4418
 SHA256: 915a71b83bc6e897ed289b0ef3779064cb4bdff8c7504f1f07f3299476ddf228
 Filename: stable-x86_64/libpanelw_6.5_p20241006-r3_x86_64.tpkg
+
+Package: libpaper
+Version: 2.2.5-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: Library for handling paper characteristics
+Homepage: https://github.com/rrthomas/libpaper/
+License: LGPL-2.1-or-later OR MIT
+Origin: alpine/v3.21/main/libpaper
+Installed-Size: 68
+Size: 21771
+SHA256: 5c164b6517367c087adca994de7db29daba4ebef5304f31e04bf23cc5164cedb
+Filename: stable-x86_64-2/libpaper_2.2.5-r0_x86_64.tpkg
 
 Package: libpcap
 Version: 1.10.7-r0
@@ -15231,6 +15381,21 @@ Size: 196887
 SHA256: 03905fd659c8638a16ebbebda00f404b35d56cd4e4e981115ebe6d2ad586f341
 Filename: stable-x86_64/orc_0.4.40-r1_x86_64.tpkg
 
+Package: ostree
+Version: 2024.9-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: libarchive, musl, libcrypto3, libcurl, fuse3-libs, glib, libgpg-error, gpgme, xz-libs, zlib
+Description: Operating system and container binary deployment and upgrades
+Homepage: https://github.com/ostreedev/ostree
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/ostree
+Installed-Size: 972
+Size: 434922
+SHA256: c279ab8013f9d8134a6b6180cb739ab1cd36a7aa1037a324ac38943e06b7218f
+Filename: stable-x86_64-2/ostree_2024.9-r0_x86_64.tpkg
+
 Package: p11-kit
 Version: 0.26.2-r0
 Type: legacy
@@ -15963,6 +16128,21 @@ Size: 489880
 SHA256: d05d670c3e241c128ad4526c0782392218425076d17da8476e13a5b84df2ace6
 Filename: stable-x86_64-2/pipewire-spa-bluez_1.2.7-r0_x86_64.tpkg
 
+Package: pipewire-tools
+Version: 1.2.7-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: pipewire, musl, dbus-libs, libncursesw, pipewire-libs, readline, libsndfile
+Description: PipeWire tools
+Homepage: https://pipewire.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/pipewire
+Installed-Size: 599
+Size: 200380
+SHA256: 5328a771018ec43ccf5b268c452636bedc01b1f01d44433cd1218eb8d14b02f7
+Filename: stable-x86_64-2/pipewire-tools_1.2.7-r0_x86_64.tpkg
+
 Package: pixman
 Version: 0.43.4-r1
 Type: legacy
@@ -16367,6 +16547,21 @@ Installed-Size: 447
 Size: 160710
 SHA256: 4fcee04727cd38c2d44aa5a5335de2e252b752715d3e6f12b4a6b9482c7ae337
 Filename: stable-x86_64-2/poppler-qt6_24.02.0-r1_x86_64.tpkg
+
+Package: poppler-utils
+Version: 24.02.0-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, cairo, freetype, lcms2, poppler, libstdc++
+Description: Poppler's xpdf-workalike command line utilities
+Homepage: https://poppler.freedesktop.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/poppler
+Installed-Size: 556
+Size: 202330
+SHA256: a37c5d192798edc4ed60c20b1f8363fa5aef3968fe2c6160c41f6bc639725ba1
+Filename: stable-x86_64-2/poppler-utils_24.02.0-r2_x86_64.tpkg
 
 Package: popt
 Version: 1.19-r4
@@ -17191,6 +17386,21 @@ Installed-Size: 483
 Size: 142647
 SHA256: 24dd3764edaf1dd0aaffb6dddcfa6e1dca39c9024596bdf7eeb7eb4646df76d2
 Filename: stable-x86_64/qcoro-qt6_0.11.0-r1_x86_64.tpkg
+
+Package: qpdf-libs
+Version: 11.9.1-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libcrypto3, libgcc, gnutls, libjpeg-turbo, libstdc++, zlib
+Description: Command-line tools and library for transforming PDF files (libraries)
+Homepage: https://github.com/qpdf/qpdf
+License: Apache-2.0
+Origin: alpine/v3.21/community/qpdf
+Installed-Size: 1689
+Size: 686008
+SHA256: 914bbc2632fd1a0a767acb8d641356624da39a1ef97a6cea31e305eb5b384801
+Filename: stable-x86_64-2/qpdf-libs_11.9.1-r0_x86_64.tpkg
 
 Package: qqc2-breeze-style
 Version: 6.2.4-r0
@@ -18911,7 +19121,7 @@ SHA256: 4db75acad3b8fae227dca1e43b39cfc736abb65b85d442663e8224a82d757b34
 Filename: stable-x86_64/startup-notification_0.12-r8_x86_64.tpkg
 
 Package: steam
-Version: 1.0.0.87-r0
+Version: 1.0.0.87-r1
 Type: legacy
 Architecture: x86_64
 Section: games
@@ -18919,10 +19129,10 @@ Depends: glibc-runtime, glibc-runtime-32, protontnu
 License: BSD-2-Clause (the starter); Steam itself: Steam Subscriber Agreement
 Homepage: https://store.steampowered.com/about/
 Description: Steam, Valve's game store and library (downloaded from Valve at the first start)
-Installed-Size: 3
-Size: 1812
-SHA256: fb6813ada299851be3b4dc3db0db903e41fbccfe56eebca0c9e6ad6939a3fc95
-Filename: stable-x86_64-2/steam_1.0.0.87-r0_x86_64.tpkg
+Installed-Size: 7
+Size: 3635
+SHA256: 547158f0ce861e606ad2539e3d8ae3067b0db61fd32e1527919cba31fdfe3d7d
+Filename: stable-x86_64-2/steam_1.0.0.87-r1_x86_64.tpkg
 
 Package: strace
 Version: 6.12-r0

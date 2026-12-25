@@ -22,10 +22,14 @@ ICON = b"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect wid
 
 def build(ctx):
     here = lambda n: open(os.path.join(ctx.dir, n), "rb").read()
-    d = [{"path": p, "type": "dir", "mode": 0o755} for p in ("usr/bin", "usr/share/applications", "usr/share/icons/hicolor/scalable/apps")]
+    d = [{"path": p, "type": "dir", "mode": 0o755} for p in ("usr/bin", "usr/share/applications", "usr/share/icons/hicolor/scalable/apps", "usr/lib/steam-tnu", "usr/lib/glibc-runtime/usr/lib/i386-linux-gnu")]
     return [{
-        "meta": {"Package": "steam", "Version": VERSION + "-r0", "Type": "legacy", "Architecture": "x86_64", "Section": "games", "Depends": "glibc-runtime, glibc-runtime-32, protontnu",
+        "meta": {"Package": "steam", "Version": VERSION + "-r1", "Type": "legacy", "Architecture": "x86_64", "Section": "games", "Depends": "glibc-runtime, glibc-runtime-32, protontnu",
                  "License": "BSD-2-Clause (the starter); Steam itself: Steam Subscriber Agreement", "Homepage": "https://store.steampowered.com/about/",
                  "Description": "Steam, Valve's game store and library (downloaded from Valve at the first start)"},
-        "files": d + [{"path": "usr/bin/steam", "data": here("steam"), "mode": 0o755}, {"path": "usr/share/applications/steam.desktop", "data": DESKTOP},
-                      {"path": "usr/share/icons/hicolor/scalable/apps/steam.svg", "data": ICON}]}]
+        "files": d + [{"path": "usr/bin/steam", "data": here("steam"), "mode": 0o755}, {"path": "usr/lib/steam-tnu/proton-default", "data": here("proton-default"), "mode": 0o755}, {"path": "usr/share/applications/steam.desktop", "data": DESKTOP},
+                      {"path": "usr/share/icons/hicolor/scalable/apps/steam.svg", "data": ICON},
+                      # the window in which Steam shows how far its own update is looks for it by this name
+                      {"path": "usr/lib/glibc-runtime/usr/lib/i386-linux-gnu/libGLX.so", "type": "symlink", "link": "libGLX.so.0"}],
+        # (stays through new versions of the package, goes with Steam)
+        "scripts": {"postinst": b"#!/bin/sh\n[ -e /var/tpkg/installed/steam/since ] || date +%s > /var/tpkg/installed/steam/since\n"}}]

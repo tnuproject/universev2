@@ -1,0 +1,72 @@
+#!/usr/bin/python3
+"""proton-default TOOL WHICH MARK CONFIG: games made for Windows run with TOOL unless
+their owner chooses otherwise. Steam keeps the choice in config/config.vdf, as
+what "all other titles" run with (the entry "0"). It is set once for every
+installation of Steam (WHICH; MARK remembers it); afterwards the person decides."""
+import os, re, sys
+
+TOKEN = re.compile(r'\s+|//[^\n]*|"((?:\\.|[^"\\])*)"|([{}])|([^\s{}"]+)')
+
+def read(text):
+    """Pairs of a key and a text or, again, pairs."""
+    words, at = [], 0
+    while at < len(text):
+        m = TOKEN.match(text, at)
+        if not m: raise ValueError("not a file of Steam")
+        at = m.end()
+        if m[1] is not None: words.append(("s", m[1]))
+        elif m[2]: words.append((m[2], ""))
+        elif m[3]: words.append(("s", m[3]))
+    i = 0
+    def block(top):
+        nonlocal i
+        out = []
+        while i < len(words):
+            k, v = words[i]; i += 1
+            if k == "}":
+                if top: raise ValueError("a bracket too many")
+                return out
+            if k != "s" or i >= len(words): raise ValueError("a name is missing")
+            k2, v2 = words[i]; i += 1
+            if k2 == "}": raise ValueError("a value is missing")
+            out.append([v, block(False) if k2 == "{" else v2])
+        if not top: raise ValueError("it ends too early")
+        return out
+    return block(True)
+
+def write(tree, deep=0):
+    t = "\t" * deep
+    return "".join(f'{t}"{k}"\n{t}{{\n{write(v, deep + 1)}{t}}}\n' if isinstance(v, list) else f'{t}"{k}"\t\t"{v}"\n' for k, v in tree)
+
+def child(tree, name):
+    """Steam writes its own names now large, now small."""
+    for e in tree:
+        if e[0].lower() == name.lower() and isinstance(e[1], list): return e[1]
+    tree.append([name, []])
+    return tree[-1][1]
+
+def main(tool, mark, file, again):
+    try: text = open(file, encoding="utf-8", errors="surrogateescape").read()
+    except FileNotFoundError: text = ""
+    tree = read(text)
+    at = tree
+    for n in ("InstallConfigStore", "Software", "Valve", "Steam", "CompatToolMapping"): at = child(at, n)
+    # (a choice from before this was here stays)
+    if again or not any(e[0] == "0" and isinstance(e[1], list) and any(k.lower() == "name" and v for k, v in e[1]) for e in at):
+        at[:] = [e for e in at if e[0] != "0"]
+        at.insert(0, ["0", [["name", tool], ["config", ""], ["priority", "75"]]])
+    os.makedirs(os.path.dirname(file), exist_ok=True)
+    with open(file + ".new", "w", encoding="utf-8", errors="surrogateescape") as f: f.write(write(tree))
+    if text: os.chmod(file + ".new", os.stat(file).st_mode & 0o777)
+    os.replace(file + ".new", file)
+    os.makedirs(os.path.dirname(mark[0]), exist_ok=True)
+    with open(mark[0], "w") as f: f.write(mark[1])
+
+if __name__ == "__main__":
+    tool, now, mark, config = sys.argv[1:5]
+    now = now or "1"
+    try: done = open(mark).read().strip()
+    except OSError: done = ""
+    if done != now or not os.path.exists(config):
+        try: main(tool, (mark, now), config, bool(done))
+        except (ValueError, OSError) as e: sys.exit(f"steam: ProtonTNU was not made the default: {e}")

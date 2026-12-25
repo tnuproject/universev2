@@ -20,7 +20,15 @@ if [ ! -e "$D/$V" ]; then
     rm -f "$D/launcher.tar.gz"
     : > "$D/$V"
 fi
-# ProtonTNU (the package protontnu) shows up among the compatibility tools
+# ProtonTNU (the package protontnu) shows up among the compatibility tools, and
+# is what games for Windows run with after Steam was installed (Settings,
+# Compatibility: from then on it is up to you). Not while Steam is running: it
+# would write its own settings over it.
+if [ -d /opt/protontnu ]; then
+    R="$HOME/.local/share/Steam"
+    P=$(cat "$HOME/.steam/steam.pid" 2>/dev/null)
+    [ -n "$P" ] && kill -0 "$P" 2>/dev/null && grep -aqi steam "/proc/$P/comm" 2>/dev/null || glibc-run /usr/bin/python3 - protontnu "$(cat /var/tpkg/installed/steam/since 2>/dev/null)" "$D/proton" "$R/config/config.vdf" < /usr/lib/steam-tnu/proton-default
+fi
 [ -d /opt/protontnu ] && export STEAM_EXTRA_COMPAT_TOOLS_PATHS="/opt/protontnu${STEAM_EXTRA_COMPAT_TOOLS_PATHS:+:$STEAM_EXTRA_COMPAT_TOOLS_PATHS}"
 # (the client is an X11 program; Wayland desktops show it through Xwayland)
 exec glibc-run /usr/bin/bash "$D/steam-launcher/bin_steam.sh" "$@"
