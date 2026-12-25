@@ -351,6 +351,10 @@ pciutils
 bzip2
 cpio
 e2fsprogs
+e2fsprogs-extra
+cryptsetup
+lvm2
+device-mapper
 dosfstools
 ntfs-3g
 ntfs-3g-progs

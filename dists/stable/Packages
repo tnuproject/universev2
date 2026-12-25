@@ -2122,6 +2122,21 @@ Size: 74027
 SHA256: 3e048294e6a97c0045a2357800990851aac1a7f6211ca38071dc57a3ab4ce523
 Filename: stable-x86_64/cronie_1.7.2-r0_x86_64.tpkg
 
+Package: cryptsetup
+Version: 2.7.5-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: libblkid, musl, cryptsetup-libs, popt, libuuid
+Description: Userspace setup tool for transparent encryption of block devices using the Linux 2.6 cryptoapi
+Homepage: https://gitlab.com/cryptsetup/cryptsetup
+License: GPL-2.0-or-later WITH cryptsetup-OpenSSL-exception
+Origin: alpine/v3.21/main/cryptsetup
+Installed-Size: 257
+Size: 101754
+SHA256: 210b65cab73d709a7c651c07cd02aa19e5a449ec94cd727b1820d08a14b0257c
+Filename: stable-x86_64-2/cryptsetup_2.7.5-r1_x86_64.tpkg
+
 Package: cryptsetup-libs
 Version: 2.7.5-r1
 Type: legacy
@@ -2442,6 +2457,36 @@ Size: 746
 SHA256: 00cf0bca11a578e04c6d4b7ada75c951c7c7ad303b3fe7d3c296a3a438ef8008
 Filename: stable-x86_64-2/desktop-xfce_1.0.0-r0_x86_64.tpkg
 
+Package: device-mapper
+Version: 2.03.29-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: lvm2-libs, musl, device-mapper-libs
+Description: Device mapper userspace library and tools from LVM2
+Homepage: https://sourceware.org/lvm2/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-2-Clause
+Origin: alpine/v3.21/main/lvm2
+Installed-Size: 115
+Size: 43727
+SHA256: 568c4c308371491102f4f4e983b1ab7ac98bd70345e77bcbb3fa32786a315f10
+Filename: stable-x86_64-2/device-mapper_2.03.29-r1_x86_64.tpkg
+
+Package: device-mapper-event-libs
+Version: 2.03.29-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, device-mapper-libs
+Description: Device-mapper event daemon shared library
+Homepage: https://sourceware.org/lvm2/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-2-Clause
+Origin: alpine/v3.21/main/lvm2
+Installed-Size: 30
+Size: 9893
+SHA256: 2ed5ccd269719b53ac67fd8cb7f05d630a92c35d17e6d772e116b8836f67b9f2
+Filename: stable-x86_64-2/device-mapper-event-libs_2.03.29-r1_x86_64.tpkg
+
 Package: device-mapper-libs
 Version: 2.03.29-r1
 Type: legacy
@@ -2754,6 +2799,21 @@ Installed-Size: 388
 Size: 178966
 SHA256: 7a4bdc92a51b6cf5b8a9951d77b575baf26b77b09f165900092a91da13543811
 Filename: stable-x86_64-2/e2fsprogs_1.47.1-r1_x86_64.tpkg
+
+Package: e2fsprogs-extra
+Version: 1.47.1-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: e2fsprogs, libblkid, musl, libcom_err, e2fsprogs-libs, libuuid
+Description: Ext2/3/4 filesystem extra utilities
+Homepage: https://e2fsprogs.sourceforge.net/
+License: GPL-2.0-or-later AND LGPL-2.0-or-later AND BSD-3-Clause AND MIT
+Origin: alpine/v3.21/main/e2fsprogs
+Installed-Size: 575
+Size: 210488
+SHA256: 1b392b3e0f67dfe825fbf52a826943a24ac9c3d1f2a618402b4ccc8aeeb29c0b
+Filename: stable-x86_64-2/e2fsprogs-extra_1.47.1-r1_x86_64.tpkg
 
 Package: e2fsprogs-libs
 Version: 1.47.1-r1
@@ -12894,6 +12954,36 @@ Installed-Size: 1374
 Size: 660393
 SHA256: 992b6d29ebf81250936f5333bfbf75e282d2458812aa1761cf7268ce77ffd74d
 Filename: stable-x86_64/luajit_2.1_p20240815-r0_x86_64.tpkg
+
+Package: lvm2
+Version: 2.03.29-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: lvm2-libs, libaio, libblkid, musl, device-mapper-event-libs
+Description: Logical Volume Manager 2 utilities
+Homepage: https://sourceware.org/lvm2/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-2-Clause
+Origin: alpine/v3.21/main/lvm2
+Installed-Size: 2278
+Size: 1002324
+SHA256: 71851e2f356c4960522b5d9b3703590df3dfd6b8ed24717edf77ba220c9d4ed3
+Filename: stable-x86_64-2/lvm2_2.03.29-r1_x86_64.tpkg
+
+Package: lvm2-libs
+Version: 2.03.29-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: libaio, libblkid, musl, device-mapper-event-libs, device-mapper-libs
+Description: LVM2 shared libraries
+Homepage: https://sourceware.org/lvm2/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-2-Clause
+Origin: alpine/v3.21/main/lvm2
+Installed-Size: 2160
+Size: 949145
+SHA256: c28ec6f144cdf36d2205732445c8a1727da698245a665d3d62bed8e60068eab1
+Filename: stable-x86_64-2/lvm2-libs_2.03.29-r1_x86_64.tpkg
 
 Package: lxqt-about
 Version: 2.1.0-r1
