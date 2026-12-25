@@ -168,6 +168,8 @@ def fetch_apk(p):
         _fetch(f"{MIRROR}/{p.branch}/{p.repo}/x86_64/{p.filename}", dst)
     return dst
 
+CAPS = "SCHILY.xattr.security.capability"
+
 def apk_members(path):
     """Yield (TarInfo, bytes|None) for the data part of an .apk (concatenated gzip streams)."""
     import gzip, zlib

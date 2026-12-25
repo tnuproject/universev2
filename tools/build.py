@@ -200,13 +200,15 @@ class Builder:
         buf = io.BytesIO()
         raw = io.BytesIO()
         with tarfile.open(fileobj=raw, mode="w", format=tarfile.USTAR_FORMAT) as t:
-            def add(name, ty, data=b"", mode=0o644, link=""):
+            def add(name, ty, data=b"", mode=0o644, link="", caps=""):
                 ti = tarfile.TarInfo(name); ti.mtime = EPOCH; ti.uid = ti.gid = 0; ti.uname = ti.gname = "root"; ti.mode = mode
                 # (names that do not fit are written the GNU way; tpkg reads both)
                 t.format = tarfile.USTAR_FORMAT
                 ti.linkname = link if ty in ("symlink", "hardlink") else ""
                 try: ti.tobuf(t.format)
                 except ValueError: t.format = tarfile.GNU_FORMAT
+                # (what the file may do whoever runs it: security.capability)
+                if caps: t.format = tarfile.PAX_FORMAT; ti.pax_headers = {alpine.CAPS: caps}
                 if ty == "dir": ti.type = tarfile.DIRTYPE; t.addfile(ti); return
                 if ty == "symlink": ti.type = tarfile.SYMTYPE; ti.linkname = link; t.addfile(ti); return
                 if ty == "hardlink": ti.type = tarfile.LNKTYPE; ti.linkname = link; t.addfile(ti); return
@@ -223,7 +225,7 @@ class Builder:
                         target = "files/" + f["link"].lstrip("/")
                         if target in data_of: add(path, "file", data_of[target][0], data_of[target][1])
                         continue
-                    add(path + ("/" if ty == "dir" else ""), ty, f.get("data", b""), f.get("mode", 0o644), f.get("link", ""))
+                    add(path + ("/" if ty == "dir" else ""), ty, f.get("data", b""), f.get("mode", 0o644), f.get("link", ""), f.get("caps", ""))
                     if ty == "file": data_of[path] = (f.get("data", b""), f.get("mode", 0o644))
                 except ValueError as e:
                     print(f"  warning: {meta['Package']}: skipping {path}: {e}")
@@ -272,7 +274,7 @@ class Builder:
                 if m.isdir(): files.append({"path": name, "type": "dir", "mode": m.mode & 0o7777})
                 elif m.issym(): files.append({"path": name, "type": "symlink", "link": m.linkname, "mode": 0o777})
                 elif m.islnk(): files.append({"path": name, "type": "hardlink", "link": m.linkname.lstrip("./")})
-                elif m.isfile(): files.append({"path": name, "type": "file", "data": data, "mode": m.mode & 0o7777})
+                elif m.isfile(): files.append({"path": name, "type": "file", "data": data, "mode": m.mode & 0o7777, "caps": m.pax_headers.get(alpine.CAPS, "")})
             meta = {
                 "Package": n, "Version": version, "Type": "legacy", "Architecture": "x86_64", "Section": section_of(p),
                 "Depends": ", ".join(deps), "Description": p.desc, "Homepage": p.url, "License": p.license,

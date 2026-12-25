@@ -414,3 +414,24 @@ meson
 
 # --- Windows programs (the base of ProtonTNU)
 wine
+
+# --- measuring
+fio
+hwdata-usb
+
+# --- containers
+podman
+crun
+conmon
+netavark
+aardvark-dns
+fuse-overlayfs
+passt
+slirp4netns
+nftables
+iptables
+skopeo
+buildah
+catatonit
+containers-common
+shadow-subids

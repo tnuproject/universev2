@@ -28,6 +28,21 @@ Size: 30895
 SHA256: 2c8ce4671c8b2319abfdb033f33e37d7cd3b1f792218c2cd5a9c63a63947819f
 Filename: stable-x86_64/a52dec_0.8.0-r10_x86_64.tpkg
 
+Package: aardvark-dns
+Version: 1.13.1-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libgcc
+Description: Authoritative DNS server for A/AAAA container records
+Homepage: https://github.com/containers/aardvark-dns
+License: Apache-2.0
+Origin: alpine/v3.21/community/aardvark-dns
+Installed-Size: 1412
+Size: 689134
+SHA256: 39bfbe10749ce8a817a67e5903642dba84edd7263a6d86917099a822c631e996
+Filename: stable-x86_64-2/aardvark-dns_1.13.1-r1_x86_64.tpkg
+
 Package: abseil-cpp-base
 Version: 20240722.0-r0
 Type: legacy
@@ -1621,6 +1636,21 @@ Size: 28720
 SHA256: 3f298b9fcd6d23613932839a98eda27eaf48098cd06fdb5d5c9aaecaea0becff
 Filename: stable-x86_64/bubblewrap_0.12.0-r0_x86_64.tpkg
 
+Package: buildah
+Version: 1.38.1-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: crun, shadow-subids, slirp4netns, containers-common, musl, gpgme, libseccomp
+Description: tool that facilitates building OCI container images
+Homepage: https://github.com/containers/buildah
+License: Apache-2.0
+Origin: alpine/v3.21/community/buildah
+Installed-Size: 35285
+Size: 13251862
+SHA256: 0e010d463a4f2c24ef6188f77930ad266cc0594b466ee7b64588e8753b9245d2
+Filename: stable-x86_64-2/buildah_1.38.1-r5_x86_64.tpkg
+
 Package: busctl
 Version: 252.24-r0
 Type: legacy
@@ -1813,6 +1843,20 @@ Installed-Size: 22835
 Size: 9947893
 SHA256: c66a854223d0fb252673857bb54cbd0ec034ffb09deaaace7cae22d61fa9f7f9
 Filename: stable-x86_64/cargo_1.100.1-r0_x86_64.tpkg
+
+Package: catatonit
+Version: 0.2.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Description: Container init that is so simple it's effectively brain-dead
+Homepage: https://github.com/openSUSE/catatonit
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/catatonit
+Installed-Size: 54
+Size: 28253
+SHA256: fe352b4a72a2859f706e0cf8e45f466c8d5bcb3eaa4ee9591dfd805c7b0c22e1
+Filename: stable-x86_64-2/catatonit_0.2.0-r0_x86_64.tpkg
 
 Package: cdparanoia-libs
 Version: 10.2-r14
@@ -2081,6 +2125,35 @@ Size: 21294
 SHA256: a154275b8bbe31f6828ee6674eab54657acf074d5efdd4f8d1cba8e5036388c6
 Filename: stable-x86_64-2/confuse_3.3-r4_x86_64.tpkg
 
+Package: conmon
+Version: 2.1.12-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, glib
+Description: OCI container runtime monitor
+Homepage: https://github.com/containers/conmon
+License: Apache-2.0
+Origin: alpine/v3.21/community/conmon
+Installed-Size: 137
+Size: 30965
+SHA256: 24cd598fdf1d039dbcf250f5f4e42c70ca19f56afaa573fcda66136562aa8b7e
+Filename: stable-x86_64-2/conmon_2.1.12-r0_x86_64.tpkg
+
+Package: containers-common
+Version: 0.61.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Description: Configuration files for container tools
+Homepage: https://github.com/containers/common
+License: Apache-2.0
+Origin: alpine/v3.21/community/containers-common
+Installed-Size: 124
+Size: 36114
+SHA256: b10e47fbc35945ab8902a1d13c3c417b90b939c211935799f3b2148253e40873
+Filename: stable-x86_64-2/containers-common_0.61.1-r0_x86_64.tpkg
+
 Package: cowsay
 Version: 3.8.0-r1
 Type: legacy
@@ -2121,6 +2194,21 @@ Installed-Size: 174
 Size: 74027
 SHA256: 3e048294e6a97c0045a2357800990851aac1a7f6211ca38071dc57a3ab4ce523
 Filename: stable-x86_64/cronie_1.7.2-r0_x86_64.tpkg
+
+Package: crun
+Version: 1.20-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libcap2, libseccomp, yajl
+Description: Fast and lightweight fully featured OCI runtime and C library for running containers
+Homepage: https://github.com/containers/crun
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/crun
+Installed-Size: 456
+Size: 201244
+SHA256: 683e7e1171d2210bd330dfc76ae602349a4e244a458600656f4679ac70b00fa4
+Filename: stable-x86_64-2/crun_1.20-r0_x86_64.tpkg
 
 Package: cryptsetup
 Version: 2.7.5-r1
@@ -3458,6 +3546,21 @@ Size: 169629
 SHA256: 0e0c1b670c4ffffff98e8dd6b7779c9e2f4f4f6cb74a85031ec30d5478196a31
 Filename: stable-x86_64-2/filelight_24.08.3-r0_x86_64.tpkg
 
+Package: fio
+Version: 3.38-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: libaio, musl, numactl, zlib
+Description: Flexible I/O Tester
+Homepage: https://github.com/axboe/fio
+License: GPL-2.0-only
+Origin: alpine/v3.21/community/fio
+Installed-Size: 1761
+Size: 409265
+SHA256: 35ef636366551f31bcc5c15332a2ada1ab6d653b98d09badb2863aa827c62d94
+Filename: stable-x86_64-2/fio_3.38-r0_x86_64.tpkg
+
 Package: firefox
 Version: 136.0.4-r0
 Type: legacy
@@ -3908,6 +4011,21 @@ Installed-Size: 1
 Size: 507
 SHA256: 001ecffda3c5aa896cc680dc5cb249a017a951faa30c01d53eaf85eb030d5147
 Filename: stable-x86_64-2/fuse-common_3.16.2-r1_x86_64.tpkg
+
+Package: fuse-overlayfs
+Version: 1.14-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: fuse3, dash-binsh, musl, fuse3-libs
+Description: FUSE implementation for overlayfs
+Homepage: https://github.com/containers/fuse-overlayfs
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/fuse-overlayfs
+Installed-Size: 83
+Size: 36767
+SHA256: cb8d55fd66156d6b3d116452fbfcd10914c959eea99f04d65d0fc191e9cec936
+Filename: stable-x86_64-2/fuse-overlayfs_1.14-r0_x86_64.tpkg
 
 Package: fuse3
 Version: 3.16.2-r1
@@ -5719,6 +5837,21 @@ Installed-Size: 571
 Size: 255884
 SHA256: f0c6864b3cf4b86ef57b016dc393c0dd8945c3dd5fd0393e01cf4522f581e61e
 Filename: stable-x86_64-2/iproute2-tc_6.11.0-r0_x86_64.tpkg
+
+Package: iptables
+Version: 1.8.11-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: dash-binsh, musl, libmnl, libnftnl, libxtables
+Description: Linux kernel firewall, NAT and packet mangling tools
+Homepage: https://www.netfilter.org/projects/iptables/index.html
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/iptables
+Installed-Size: 1881
+Size: 308274
+SHA256: 0ce456b17ccbd9ff4fca670feb957fd37ef4b8dd125ebfb094a10c61354258d7
+Filename: stable-x86_64-2/iptables_1.8.11-r1_x86_64.tpkg
 
 Package: isl25
 Version: 0.25-r2
@@ -10077,6 +10210,21 @@ Size: 15727
 SHA256: fb682ae70568855d4bfc2a0040df4e2d9f8ebfe140269ebfd4540ea8fae1577e
 Filename: stable-x86_64/libndp_1.9-r1_x86_64.tpkg
 
+Package: libnftnl
+Version: 1.2.8-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libmnl
+Description: Netfilter library providing interface to the nf_tables subsystem
+Homepage: https://netfilter.org/projects/libnftnl
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/libnftnl
+Installed-Size: 173
+Size: 64916
+SHA256: 01e52a07564349c0a1735bf48ca9144e7ade2deb3588554c8f31bb2a246a8b44
+Filename: stable-x86_64-2/libnftnl_1.2.8-r0_x86_64.tpkg
+
 Package: libnice
 Version: 0.1.22-r0
 Type: legacy
@@ -11140,6 +11288,21 @@ Installed-Size: 238
 Size: 82597
 SHA256: 4004c779e87f2b23feeea20447341ef82d43d56360f7f2694686ab80465c32d8
 Filename: stable-x86_64/libsixel_1.10.3_git20221121-r2_x86_64.tpkg
+
+Package: libslirp
+Version: 4.8.0-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, glib
+Description: A general purpose TCP-IP emulator
+Homepage: https://gitlab.freedesktop.org/slirp/libslirp
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/libslirp
+Installed-Size: 118
+Size: 58147
+SHA256: 1fe2cce37e7577ad4a763cebe46f8cd8936da26ad9cd7d335fb1d30f8b12c687
+Filename: stable-x86_64-2/libslirp_4.8.0-r0_x86_64.tpkg
 
 Package: libsm
 Version: 1.2.4-r4
@@ -14134,6 +14297,21 @@ Size: 5478958
 SHA256: 2a9cffaa4a53953705c283f731a1ec8b35e82ecd7b14054941e95f1bf27ec9af
 Filename: stable-x86_64-2/neovim_0.10.4-r0_x86_64.tpkg
 
+Package: netavark
+Version: 1.13.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libgcc
+Description: Container network stack
+Homepage: https://github.com/containers/netavark
+License: Apache-2.0
+Origin: alpine/v3.21/community/netavark
+Installed-Size: 5902
+Size: 2620671
+SHA256: 7529ec1ae293ac67418541826982ee01697ba76f43f9ae16d2a1ba2dcd88c077
+Filename: stable-x86_64-2/netavark_1.13.1-r0_x86_64.tpkg
+
 Package: nethack
 Version: 3.6.7-r1
 Type: legacy
@@ -14223,6 +14401,21 @@ Installed-Size: 1840
 Size: 599510
 SHA256: 2c9a1ec8accfcfe2b7fa8f006deb652bb6ed06783d8b60aed7604662adb8a328
 Filename: stable-x86_64/networkmanager-qt_6.8.0-r0_x86_64.tpkg
+
+Package: nftables
+Version: 1.1.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: dash-binsh, musl, gmp, jansson, libmnl, libnftnl, readline
+Description: Netfilter tables userspace tools
+Homepage: https://netfilter.org/projects/nftables
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/nftables
+Installed-Size: 809
+Size: 328712
+SHA256: cb4db9fdea26690255cfce6eb5066d2dd27bb4f3f660274f51d3cd8351514b7e
+Filename: stable-x86_64-2/nftables_1.1.1-r0_x86_64.tpkg
 
 Package: nghttp2-libs
 Version: 1.69.0-r0
@@ -15156,6 +15349,21 @@ Size: 224554
 SHA256: 94e51e3365d85cd5c242e933e1604cedf25bc2201782ed368d59cd461eda9757
 Filename: stable-x86_64/parted_3.6-r2_x86_64.tpkg
 
+Package: passt
+Version: 2025.01.21-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl
+Description: Plug A Simple Socket Transport
+Homepage: https://passt.top/
+License: BSD-3-Clause AND GPL-2.0-or-later
+Origin: alpine/v3.21/community/passt
+Installed-Size: 427
+Size: 205021
+SHA256: 4a50cdf747953df5496963fbb67ea180accfddec172ecf56dd317cc63f477c29
+Filename: stable-x86_64-2/passt_2025.01.21-r0_x86_64.tpkg
+
 Package: patch
 Version: 2.7.6-r10
 Type: legacy
@@ -15979,6 +16187,21 @@ Installed-Size: 99
 Size: 29253
 SHA256: 9f2e270c15c318824eb185cf9ace3e7308c760b696ce5014204a29dd980d7d81
 Filename: stable-x86_64-2/pm-utils_1.4.1-r5_x86_64.tpkg
+
+Package: podman
+Version: 5.3.2-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: conmon, crun, iptables, passt, shadow-subids, containers-common, netavark, aardvark-dns, catatonit, dash-binsh, musl, gpgme, libseccomp, sqlite-libs
+Description: Simple management tool for pods, containers and images
+Homepage: https://podman.io/
+License: Apache-2.0
+Origin: alpine/v3.21/community/podman
+Installed-Size: 49681
+Size: 18251180
+SHA256: d227a4cd31d726b2fdce479d219487b140bae80f08b3680f8d9d4b8892f366b1
+Filename: stable-x86_64-2/podman_5.3.2-r5_x86_64.tpkg
 
 Package: polkit
 Version: 125-r0
@@ -18120,6 +18343,36 @@ Size: 516060
 SHA256: 9ad83f1f4c3b55f5dc20925e8054faca8dcb81126ffd88ff30ee3cbb8f6017d8
 Filename: stable-x86_64/shadow_4.16.0-r1_x86_64.tpkg
 
+Package: shadow-libs
+Version: 4.16.0-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: libbsd, musl, linux-pam
+Description: PAM-using login and passwd utilities (usermod, useradd, ...) (libraries)
+Homepage: https://github.com/shadow-maint/shadow
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/shadow
+Installed-Size: 127
+Size: 52865
+SHA256: c3d1d1c96dffde4bc965cfda7c548644f75ea59b2c98c4ed00754d49127ee34f
+Filename: stable-x86_64-2/shadow-libs_4.16.0-r1_x86_64.tpkg
+
+Package: shadow-subids
+Version: 4.16.0-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: libbsd, musl, shadow-libs
+Description: Utilities for using subordinate UIDs and GIDs
+Homepage: https://github.com/shadow-maint/shadow
+License: BSD-3-Clause
+Origin: alpine/v3.21/community/shadow
+Installed-Size: 106
+Size: 40139
+SHA256: 10003ac1d8dda319290d198bfebdb6d89397a7b44be64ed1f9108d398fd86b8f
+Filename: stable-x86_64-2/shadow-subids_4.16.0-r1_x86_64.tpkg
+
 Package: shared-mime-info
 Version: 2.4-r2
 Type: legacy
@@ -18210,6 +18463,21 @@ Size: 77139
 SHA256: e24cfb0889391c6f7937336104320a85ec80c2d0834c86e7dd5ef85a7d5cd8ab
 Filename: stable-x86_64/skalibs-libs_2.14.3.0-r0_x86_64.tpkg
 
+Package: skopeo
+Version: 1.16.1-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: containers-common, musl, gpgme
+Description: Work with remote images registries - retrieving information, images, signing content
+Homepage: https://github.com/containers/skopeo
+License: Apache-2.0
+Origin: alpine/v3.21/community/skopeo
+Installed-Size: 29141
+Size: 10766153
+SHA256: d13107644dc5b6128e8077212794313d9c7963fa77393cad74f228eec5333c7a
+Filename: stable-x86_64-2/skopeo_1.16.1-r5_x86_64.tpkg
+
 Package: sl
 Version: 5.02-r1
 Type: legacy
@@ -18224,6 +18492,21 @@ Installed-Size: 26
 Size: 6133
 SHA256: 920cc1259c71684fda5106aa863e5fd61de25421c3300bcdc5cff7507d811b17
 Filename: stable-x86_64/sl_5.02-r1_x86_64.tpkg
+
+Package: slirp4netns
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dash-binsh, musl, glib, libseccomp, libslirp
+Description: User-mode networking for unprivileged network namespaces
+Homepage: https://github.com/rootless-containers/slirp4netns
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/slirp4netns
+Installed-Size: 67
+Size: 27271
+SHA256: 495f3ebfd8c06b9b9924fca769500d0bfa63e80434054479660a3b0a49318678
+Filename: stable-x86_64-2/slirp4netns_1.3.1-r0_x86_64.tpkg
 
 Package: slurp
 Version: 1.5.0-r0
