@@ -58,6 +58,9 @@ def stanza(m):
 # Alpine's pre-install would create (uids 130+: 101/102 are messagebus and
 # sddm in the base system). name: (unit, user, uid, home, script)
 SERVICES = {
+    # (who is in the group `docker` can do what root can)
+    "docker-engine": ("docker", None, 0, None,
+                      "grep -q '^docker:' /etc/group || echo 'docker:x:149:' >> /etc/group\nmkdir -p /var/lib/docker /run/docker\nexec /usr/bin/dockerd\n"),
     "nginx": ("nginx", "nginx", 130, "/var/lib/nginx",
               "mkdir -p /run/nginx /var/lib/nginx/tmp /var/log/nginx\nchown nginx /var/lib/nginx/tmp\nexec /usr/sbin/nginx -g 'daemon off;'\n"),
     "apache2": ("apache2", "apache", 131, "/var/www",

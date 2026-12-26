@@ -420,6 +420,7 @@ fio
 hwdata-usb
 
 # --- containers
+docker
 podman
 crun
 conmon

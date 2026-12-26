@@ -1840,8 +1840,8 @@ Homepage: https://calamares.io
 License: GPL-3.0-or-later AND LGPL-2.1-only AND LGPL-3.0-or-later AND MIT AND BSD-2-Clause AND CC-BY-4.0 AND CC0-1.0
 Description: Graphical installer for the FreeTNU live desktop (Calamares with FreeTNU's pages and branding)
 Installed-Size: 6097
-Size: 3771723
-SHA256: 2955c8aa6eef9769a4d79bc5fee76724c6c8b95ddc1f2a2ff513615c91cba8e2
+Size: 3771726
+SHA256: d1361ced8b0dbb131dfe1d1521c54dcc31f37d79d207125c32354aeca51b0e8e
 Filename: stable-x86_64-2/calamares_3.4.3-r3_x86_64.tpkg
 
 Package: cargo
@@ -2155,6 +2155,21 @@ Size: 30965
 SHA256: 24cd598fdf1d039dbcf250f5f4e42c70ca19f56afaa573fcda66136562aa8b7e
 Filename: stable-x86_64-2/conmon_2.1.12-r0_x86_64.tpkg
 
+Package: containerd
+Version: 2.0.0-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: runc, musl
+Description: An open and reliable container runtime
+Homepage: https://containerd.io/
+License: Apache-2.0
+Origin: alpine/v3.21/community/containerd
+Installed-Size: 62850
+Size: 21861687
+SHA256: 8d5a5bebd87b9dd15804715d416a0e138bd316bfdbc361263fffe5e3e981fbfd
+Filename: stable-x86_64-2/containerd_2.0.0-r5_x86_64.tpkg
+
 Package: containers-common
 Version: 0.61.1-r0
 Type: legacy
@@ -2175,9 +2190,9 @@ Type: legacy
 Architecture: x86_64
 Section: games
 Description: Configurable talking cow
-Installed-Size: 25
-Size: 11330
-SHA256: e66852880cc644825d759e2f0701f34d78b75ce4c23c5fd88f46978493e70a82
+Installed-Size: 33
+Size: 13867
+SHA256: 2d05e412b61ff39e3c66a97e396e0637c8bfb88611e18afa42522076e16b933e
 Filename: stable-x86_64/cowsay_3.8.0-r1_x86_64.tpkg
 
 Package: cpio
@@ -2842,6 +2857,66 @@ Installed-Size: 13517
 Size: 1830583
 SHA256: 3495b2cf58e878f053922a08da0e7fcec5dd1e801e69ac0799a6b4dd483f6668
 Filename: stable-x86_64/docbook-xsl-ns_1.79.2-r11_x86_64.tpkg
+
+Package: docker
+Version: 27.3.1-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: docker-engine, docker-cli, docker-cli-buildx
+Description: Pack, ship and run any application as a lightweight container
+Homepage: https://www.docker.io/
+License: Apache-2.0
+Origin: alpine/v3.21/community/docker
+Installed-Size: 1
+Size: 365
+SHA256: 392451bd36551380a3a97f4905426deee5156f61d428da7d243e72dd10f703c9
+Filename: stable-x86_64-2/docker_27.3.1-r5_x86_64.tpkg
+
+Package: docker-cli
+Version: 27.3.1-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: ca-certificates, musl
+Description: Docker CLI
+Homepage: https://www.docker.io/
+License: Apache-2.0
+Origin: alpine/v3.21/community/docker
+Installed-Size: 29120
+Size: 9796195
+SHA256: 358fb996aa1e7f1835b9e82bd9a2b22a3ffa1f26aac4ef054a70c2edc05eddd4
+Filename: stable-x86_64-2/docker-cli_27.3.1-r5_x86_64.tpkg
+
+Package: docker-cli-buildx
+Version: 0.19.1-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: docker-cli, musl
+Description: A Docker CLI plugin for extended build capabilities
+Homepage: https://docs.docker.com/engine/reference/commandline/buildx_build
+License: Apache-2.0
+Origin: alpine/v3.21/community/docker-cli-buildx
+Installed-Size: 62459
+Size: 19483113
+SHA256: f50321844e74659c4463bb7ab7a80ec65f0b8abadb7d720d01d0404f87b39e22
+Filename: stable-x86_64-2/docker-cli-buildx_0.19.1-r5_x86_64.tpkg
+
+Package: docker-engine
+Version: 27.3.1-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: ca-certificates, containerd, iptables, tini-static, dash-binsh, musl
+Description: Docker Engine (dockerd)
+Homepage: https://www.docker.io/
+License: Apache-2.0
+Origin: alpine/v3.21/community/docker
+Installed-Size: 90915
+Size: 31231206
+SHA256: 5fe7ee766edd2eab900444536e92de5c36fb70b523752744f32e7af1c8bd9c04
+Filename: stable-x86_64-2/docker-engine_27.3.1-r5_x86_64.tpkg
 
 Package: dolphin
 Version: 24.08.3-r0
@@ -3984,9 +4059,9 @@ Architecture: x86_64
 Section: games
 Depends: fortune-data
 Description: Print a random, hopefully interesting, adage
-Installed-Size: 33
-Size: 15418
-SHA256: f2c7ef724e5d79c5e459a7ca4a47b944050aa6a196a2eca4cb66b768b3085a47
+Installed-Size: 37
+Size: 18144
+SHA256: f61297c644fe83c53156dc9b040a548f6ebfcbce5c127f8477750a8df3d7ed87
 Filename: stable-x86_64/fortune_2.0.1-r1_x86_64.tpkg
 
 Package: fortune-data
@@ -4471,8 +4546,8 @@ License: LGPL-2.1-or-later and others, see /usr/lib/glibc-runtime/usr/share/doc
 Homepage: https://packages.ubuntu.com/noble/
 Description: GNU C library and desktop libraries for programs built for glibc distributions (glibc-run PROGRAM)
 Installed-Size: 577486
-Size: 191982690
-SHA256: d8d5f62702b2fae23e9e647181fa2e8a57a9aa05a054010134fb89fc58cc6632
+Size: 191982697
+SHA256: f81f5b73ef176340472197cc2cc043f6ce84ddbbe19cea78599e5d63fdfedcca
 Filename: stable-x86_64-2/glibc-runtime_24.04.4-r1_x86_64.tpkg
 
 Package: glibc-runtime-32
@@ -5305,9 +5380,9 @@ App-Name: Hello
 Architecture: x86_64
 Section: apps
 Description: Sample FreeTNU application bundle (installs to /apps/Hello)
-Installed-Size: 25
-Size: 11865
-SHA256: 519c8b36e132a98232433406151de641fb4fdef1ac79eebad9a54bbfad2cca70
+Installed-Size: 33
+Size: 14649
+SHA256: e9fa77ce2bf46bca9ac310906f42e69ca2349b98e718a836cd82c7e2b73fa094
 Filename: stable-x86_64/hello_1.0.1_x86_64.tpkg
 
 Package: hicolor-icon-theme
@@ -5878,9 +5953,9 @@ Section: admin
 License: BSD-2-Clause
 Homepage: https://github.com/tnuproject/invidio
 Description: Graphics hardware manager: finds GPUs, chooses drivers, backlight, discrete GPU power
-Installed-Size: 65
-Size: 32767
-SHA256: 2cec8350516551fe590c6c18a3cb922f34f3e76c0210e41d9debb50843861e6b
+Installed-Size: 181
+Size: 88723
+SHA256: ba6b10b6857a2763740aa43f4135e55f32fe0ee843f600f93cfcec171bca3dc0
 Filename: stable-x86_64-2/invidio_0.5.1-r0_x86_64.tpkg
 
 Package: iperf3
@@ -18209,6 +18284,21 @@ Size: 5766149
 SHA256: edb3935d7002f62c1c14d9a1c9e8bf94c3d90f0d6baac72c4acd144fa9f5ffb2
 Filename: stable-x86_64-2/ruby-libs_3.3.14-r0_x86_64.tpkg
 
+Package: runc
+Version: 1.2.2-r5
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libseccomp
+Description: CLI tool for spawning and running containers according to the OCI specification
+Homepage: https://www.opencontainers.org
+License: Apache-2.0
+Origin: alpine/v3.21/community/runc
+Installed-Size: 10290
+Size: 3905486
+SHA256: f4223ed0f749c559edd66196045a5eeed5f4e2c91a755586adbe3df0413cca22
+Filename: stable-x86_64-2/runc_1.2.2-r5_x86_64.tpkg
+
 Package: rust
 Version: 1.100.1-r0
 Type: legacy
@@ -19553,6 +19643,20 @@ Size: 169403
 SHA256: 7d6b3cebc3066575412d0263f38c963155f64f1963fc1f1e3d1c393d5326d39b
 Filename: stable-x86_64/tiff_4.7.2-r0_x86_64.tpkg
 
+Package: tini-static
+Version: 0.19.0-r3
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Description: Static build of tini
+Homepage: https://github.com/krallin/tini
+License: MIT
+Origin: alpine/v3.21/community/tini
+Installed-Size: 59
+Size: 28937
+SHA256: 3c0fadb99d7703c1359f6df1f69c1f3555609aa33ae7385ba2177bd577b54ab1
+Filename: stable-x86_64-2/tini-static_0.19.0-r3_x86_64.tpkg
+
 Package: tmux
 Version: 3.5a-r0
 Type: legacy
@@ -19652,9 +19756,9 @@ Depends: curl
 License: Proprietary (FreeTNU)
 Homepage: https://github.com/tnuproject/universev2
 Description: Linux subsystem manager: install Alpine/Ubuntu userlands and run Linux apps (wine, desktops...) integrated into FreeTNU
-Installed-Size: 139
-Size: 72597
-SHA256: 47a520a8536c89026199da3a1ce70b6d8511faa83dcfce82998329449257405e
+Installed-Size: 147
+Size: 75099
+SHA256: 0a85fe95f2c72f5fb4fee7e9d7e0c4e7faebaaa897b5cb971b33ba0cd65b5277
 Filename: stable-x86_64/tuxjail_1.0.1-r1_x86_64.tpkg
 
 Package: twm
@@ -20901,14 +21005,14 @@ Version: 4.18.4-r0
 Type: legacy
 Architecture: x86_64
 Section: universe/community
-Depends: polkit, libx11, libxext, libxrandr, musl, cairo-gobject, cairo, gtk+3.0, glib, libintl, libnotify, pango, upower, libxfce4panel, libxfce4ui, libxfce4util, xfconf
+Depends: libx11, libxext, libxrandr, musl, cairo-gobject, cairo, gtk+3.0, glib, libintl, libnotify, pango, upower, libxfce4panel, libxfce4ui, libxfce4util, xfconf
 Description: Power management for the Xfce desktop environment
 Homepage: https://goodies.xfce.org/projects/applications/xfce4-power-manager
 License: GPL-2.0-or-later
 Origin: alpine/v3.21/community/xfce4-power-manager
 Installed-Size: 2520
-Size: 636228
-SHA256: e90b3805fabbb6aba7bb9031945d981e58892f5183dd6b2b50f778103ec310e9
+Size: 636222
+SHA256: 046a40a0900427e283af93b93fbda021ab4fc6c81e30272df335bc5387755b05
 Filename: stable-x86_64-2/xfce4-power-manager_4.18.4-r0_x86_64.tpkg
 
 Package: xfce4-pulseaudio-plugin
