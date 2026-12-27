@@ -312,6 +312,32 @@ Size: 405373
 SHA256: f28706e6a1b360a0bdd095444eb0653ce7028028978a0439e84d4c46b296c683
 Filename: stable-aarch64/brotli-libs_1.1.1-r0_aarch64.tpkg
 
+Package: bsd-firmware
+Version: 20261216
+Type: legacy
+Architecture: all
+Section: kernel
+License: redistributable firmware licences, see /usr/share/doc/bsd-firmware
+Homepage: https://github.com/openbsd/src/tree/master/sys/dev/microcode
+Description: Firmware from OpenBSD's source tree for Ralink and Realtek Wi-Fi and many Ethernet cards
+Installed-Size: 1632
+Size: 629479
+SHA256: 593dd4cea078df053a25f0fcad972974adb0decac5542421660c5469862fa7a4
+Filename: stable-aarch64/bsd-firmware_20261216_aarch64.tpkg
+
+Package: bt-firmware
+Version: 20261124
+Type: legacy
+Architecture: all
+Section: kernel
+License: redistributable firmware licences, see /usr/share/doc/bt-firmware
+Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+Description: Firmware for Intel and Realtek Bluetooth controllers
+Installed-Size: 18079
+Size: 12920037
+SHA256: bf3a5bd3279289dd78d2b7718714654683f1484155e5f6daa342bfdbb1e1ffba
+Filename: stable-aarch64/bt-firmware_20261124_aarch64.tpkg
+
 Package: btop
 Version: 1.4.0-r0
 Type: legacy
@@ -2101,6 +2127,19 @@ Installed-Size: 2119
 Size: 843182
 SHA256: 96adefa85e166753ccb8ec89b5388e644b38e75809d474d75eedb1a6b4b13d33
 Filename: stable-aarch64/isl25_0.25-r2_aarch64.tpkg
+
+Package: iwx-firmware
+Version: 20241210
+Type: legacy
+Architecture: all
+Section: kernel
+License: Intel firmware licence (redistributable, see LICENCE.iwlwifi_firmware)
+Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+Description: Firmware for Intel Wi-Fi 6/6E AX200, AX201, AX210, AX211 and 9560 adapters (iwx driver)
+Installed-Size: 17135
+Size: 6798685
+SHA256: 301a95df2deb8ac0f2074ebdfc5186888d839ae5d00da0d0c3bb0e023a0018df
+Filename: stable-aarch64/iwx-firmware_20241210_aarch64.tpkg
 
 Package: jansson
 Version: 2.14-r4
@@ -7261,6 +7300,19 @@ Installed-Size: 472
 Size: 214434
 SHA256: ca9eb07c19b307074eb6577979a101e2bdc8537aed52c345f10c7352a8b557be
 Filename: stable-aarch64/wget_1.25.0-r0_aarch64.tpkg
+
+Package: wifi-firmware
+Version: 20261124-r1
+Type: legacy
+Architecture: all
+Section: kernel
+License: redistributable firmware licences, see /usr/share/doc/wifi-firmware
+Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+Description: Firmware for Intel, MediaTek, Qualcomm and Broadcom Wi-Fi cards and Intel E800 Ethernet
+Installed-Size: 74580
+Size: 31970731
+SHA256: 2b69656171c065bef3e909e3fadcfe17b660fc8c29a9466c9e44e1210f30194d
+Filename: stable-aarch64/wifi-firmware_20261124-r1_aarch64.tpkg
 
 Package: wireguard-tools
 Version: 1.0.20210914-r4
