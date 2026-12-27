@@ -1,5 +1,6 @@
 """wifi-firmware: firmware from linux-firmware for the wireless and wired
-drivers FreeTNU takes from OpenBSD, under the names those drivers ask for.
+drivers FreeTNU takes from OpenBSD and Linux, under the names those drivers
+ask for.
 
 Every file is redistributable (see the licence files in the package) and
 pinned: SHA256SUMS next to this recipe holds the checksum of each path at the
@@ -65,10 +66,25 @@ for d, names, dirs in (("ath11k/WCN6855/hw2.0", ("amss", "board-2", "m3", "regdb
                        ("ath11k/QCA2066/hw2.1", ("amss", "board-2", "m3"), ("qwx-qca2066-hw2.1",)),
                        ("ath12k/WCN7850/hw2.0", ("amss", "board-2", "m3"), ("qwz-wcn7850-hw2.0",))):
     for n in names: FILES[f"{d}/{n}.bin"] = [f"{x}-{n}" for x in dirs]
+# Linux's drivers ask for the names of linux-firmware
+for p in list(FILES):
+    if p.startswith("mediatek/") and "WIFI_" in p: FILES[p] = [FILES[p], p]
+# rtw88, rtw89: Realtek Wi-Fi 5 to 7 (of each the newest format that the driver knows)
+for n in ("8703b", "8723d", "8812a", "8814a", "8821a", "8821c", "8822b", "8822c"): FILES[f"rtw88/rtw{n}_fw.bin"] = f"rtw88/rtw{n}_fw.bin"
+for n in ("8851b_fw", "8852a_fw", "8852b_fw-1", "8852bt_fw", "8852c_fw-2", "8922a_fw-4"): FILES[f"rtw89/rtw{n}.bin"] = f"rtw89/rtw{n}.bin"
+# mt76: MT7612, MT7615, MT7663 (MT7603's is not in linux-firmware)
+for n in ("mt7662", "mt7662_rom_patch"): FILES[f"mediatek/{n}.bin"] = f"{n}.bin"
+for n in ("mt7615_n9", "mt7615_cr4", "mt7615_rom_patch", "mt7663pr2h", "mt7663_n9_v3", "mt7663pr2h_rebb", "mt7663_n9_rebb"): FILES[f"mediatek/{n}.bin"] = f"mediatek/{n}.bin"
+# ath10k: Qualcomm Atheros Wi-Fi 5
+ATH10K = {"QCA988X/hw2.0": ("board", "firmware-5"), "QCA9887/hw1.0": ("board", "firmware-5"), "QCA6174/hw2.1": ("board", "board-2", "firmware-5"),
+          "QCA6174/hw3.0": ("board", "board-2", "firmware-6"), "QCA9377/hw1.0": ("board", "board-2", "firmware-5", "firmware-6")}
+for d, names in ATH10K.items():
+    for n in names: FILES[f"ath10k/{d}/{n}.bin"] = f"ath10k/{d}/{n}.bin"
 LICENCES = ["LICENSES/" + x for x in ("LICENCE.iwlwifi_firmware", "LICENCE.mediatek", "LICENSE.QualcommAtheros_ath10k",
             "LICENCE.broadcom_bcm43xx", "LICENCE.cypress", "LICENSE.ice",
             "LICENCE.atheros_firmware", "LICENCE.ralink_a_mediatek_company_firmware", "LICENCE.open-ath9k-htc-firmware")] + ["ath11k/WCN6855/hw2.0/Notice.txt", "ath11k/QCA6390/hw2.0/Notice.txt", "ath11k/QCN9074/hw1.0/Notice.txt",
-            "ath11k/QCA2066/hw2.1/Notice.txt", "ath12k/WCN7850/hw2.0/Notice.txt"]
+            "ath11k/QCA2066/hw2.1/Notice.txt", "ath12k/WCN7850/hw2.0/Notice.txt", "LICENSES/LICENCE.rtlwifi_firmware.txt"] + [
+            f"ath10k/{d}/notice_ath10k_{n}.txt" for d, names in ATH10K.items() for n in names if n.startswith("firmware")]
 
 def sums():
     return dict(reversed(l.split("  ", 1)) for l in open(os.path.join(HERE, "SHA256SUMS")).read().splitlines() if l)
@@ -91,17 +107,19 @@ def build(ctx):
     with concurrent.futures.ThreadPoolExecutor(4) as ex:
         data = dict(zip(paths, ex.map(lambda p: fetch(ctx.cache, p, want[p]), paths)))
     doc = "usr/share/doc/wifi-firmware"
-    files = [{"path": d, "type": "dir", "mode": 0o755} for d in ("lib", "lib/firmware", doc)]
+    every = [n for x in FILES.values() for n in ([x] if isinstance(x, str) else x)]
+    dirs = {"lib/firmware/" + "/".join(n.split("/")[:i]) for n in every for i in range(1, n.count("/") + 1)}
+    files = [{"path": d, "type": "dir", "mode": 0o755} for d in ("lib", "lib/firmware", *sorted(dirs), doc)]
     for p, names in FILES.items():
         for i, n in enumerate([names] if isinstance(names, str) else names):
             if i == 0: files.append({"path": "lib/firmware/" + n, "data": data[p]})
-            else: files.append({"path": "lib/firmware/" + n, "type": "symlink", "link": names[0]})
+            else: files.append({"path": "lib/firmware/" + n, "type": "symlink", "link": os.path.relpath(names[0], os.path.dirname(n) or ".")})
     for p in LICENCES: files.append({"path": f"{doc}/{p.removeprefix('LICENSES/').replace('/', '-')}", "data": data[p]})
     return [{
-        "meta": {"Package": "wifi-firmware", "Version": TAG + "-r1", "Type": "legacy", "Architecture": "all", "Section": "kernel",
+        "meta": {"Package": "wifi-firmware", "Version": TAG + "-r2", "Type": "legacy", "Architecture": "all", "Section": "kernel",
                  "License": "redistributable firmware licences, see " + "/" + doc,
                  "Homepage": "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git",
-                 "Description": "Firmware for Intel, MediaTek, Qualcomm and Broadcom Wi-Fi cards and Intel E800 Ethernet"},
+                 "Description": "Firmware for Intel, Realtek, MediaTek, Qualcomm and Broadcom Wi-Fi cards and Intel E800 Ethernet"},
         "files": files,
     }]
 
