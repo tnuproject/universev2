@@ -86,7 +86,7 @@ sl
 # --- Wayland (software rendering on FreeTNU's simpledrm-style /dev/dri/card0)
 seatd
 seatd-launch
-libdrm-tests
+libdrm-tests@v3.25
 wayland-utils
 weston
 weston-backend-drm
@@ -95,9 +95,9 @@ weston-clients
 weston-terminal
 foot
 cage
-mesa-dri-gallium
-mesa-gbm
-mesa-egl
+mesa-dri-gallium@v3.25
+mesa-gbm@v3.25
+mesa-egl@v3.25
 mesa-utils
 xwayland
 
@@ -132,17 +132,29 @@ networkmanager-cli
 yaml-cpp
 
 # --- invidio (graphics): Vulkan on the CPU (lavapipe), tools, backlight
-mesa-vulkan-swrast
+mesa-vulkan-swrast@v3.25
+# Mesa 26.3 knows cards that 24.2 does not (Panther Lake, Radeon RX 9000); it wants
+# newer ones of these, which programs built for the old ones run with just as well
+mesa-gl@v3.25
+mesa-gles@v3.25
+libdrm@v3.25
+libxcb@v3.25
+wayland-libs-client@v3.25
+wayland-libs-server@v3.25
+wayland-libs-cursor@v3.25
+wayland-libs-egl@v3.25
 # Vulkan and video on Intel and AMD GPUs
-mesa-vulkan-intel
-mesa-vulkan-ati
-mesa-va-gallium
-mesa-vdpau-gallium
+mesa-vulkan-intel@v3.25
+mesa-vulkan-ati@v3.25
+# NVIDIA with nouveau; virtual machines whose computer lends its card (venus)
+mesa-vulkan-nouveau@v3.25
+mesa-vulkan-virtio@v3.25
+mesa-va-gallium@v3.25
 intel-media-driver
 libva-intel-driver
 libva-utils
-vulkan-loader
-vulkan-tools
+vulkan-loader@v3.25
+vulkan-tools@v3.25
 brightnessctl
 kinfocenter
 spectacle

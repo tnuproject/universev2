@@ -6,7 +6,7 @@ x86_64 or, with UNIVERSE_ARCH=aarch64, for 64-bit ARM: FreeTNU speaks Linux'
 syscall ABI, so unmodified musl programs run natively. This module resolves an
 Alpine package closure and downloads the .apk files into a local cache.
 """
-import hashlib, io, os, re, sys, tarfile, urllib.request
+import copy, hashlib, io, os, re, sys, tarfile, urllib.request
 
 ALPINE = "v3.21"
 MIRROR = os.environ.get("ALPINE_MIRROR", "https://dl-cdn.alpinelinux.org/alpine")
@@ -18,10 +18,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.environ.get("UNIVERSE_CACHE", os.path.join(HERE, "..", ".cache"))
 
 class Pkg:
-    __slots__ = ("name", "version", "arch", "size", "isize", "desc", "url", "license", "origin", "depends", "provides", "repo", "csum", "branch")
-    def __init__(self): self.depends = []; self.provides = []; self.desc = ""; self.url = ""; self.license = ""; self.origin = ""; self.csum = ""; self.branch = ALPINE
+    __slots__ = ("name", "version", "arch", "size", "isize", "desc", "url", "license", "origin", "depends", "provides", "repo", "csum", "branch", "file")
+    def __init__(self): self.depends = []; self.provides = []; self.desc = ""; self.url = ""; self.license = ""; self.origin = ""; self.csum = ""; self.branch = ALPINE; self.file = ""
     @property
-    def filename(self): return f"{self.name}-{self.version}.apk"
+    def filename(self): return self.file or f"{self.name}-{self.version}.apk"
 
 def _fetch(url, dst):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -124,6 +124,17 @@ def backport(roots, pkgs, prov):
             n = todo.pop()
             if n not in npk: raise SystemExit(f"alpine: {n} not in {br}")
             if pkgs.get(n) is npk[n]: continue
+            # a library whose name inside has changed (libdisplay-info.so.2 -> .so.3) comes beside the
+            # old one, for the programs that want that: libdisplay-info3
+            so = lambda p: {re.split(r"[=<>~]", x)[0] for x in p.provides if x.startswith("so:")}
+            if n in pkgs and not so(pkgs[n]) <= so(npk[n]) and "-libs" not in n and len(so(npk[n])) == 1:
+                m = re.search(r"\.so\.(\d+)", min(so(npk[n])))
+                if m:
+                    q = copy.copy(npk[n]); q.file = npk[n].filename; q.name = n + m[1]; q.origin = q.origin or n
+                    q.provides = [x for x in q.provides if x.startswith("so:")]
+                    npk[q.name] = q; todo.append(q.name)
+                    for l in nprov.values(): l[:] = [q.name if x == n else x for x in l]
+                    continue
             pkgs[n] = npk[n]
             for p in npk[n].provides + [n]:
                 k = re.split(r"[=<>~]", p)[0]
