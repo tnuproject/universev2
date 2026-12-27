@@ -31,7 +31,7 @@ FREETNU = os.path.abspath(os.path.join(ROOT, ".."))
 USERLAND_BIN = os.environ.get("FREETNU_USERLAND", os.path.join(FREETNU, "userland/target/x86_64-unknown-none/release"))
 
 # Alpine packages changed by port_alpine: number of our change
-FIXED = {"linux-pam": 1, "plasma-pa": 1, "wireplumber": 1, "cups": 1, "avahi": 1, "sane-backend-gphoto2": 1, **{n: 1 for n in alpine.PARTS}}
+FIXED = {"linux-pam": 1, "plasma-pa": 1, "wireplumber": 1, "cups": 1, "avahi": 1, "sane-backend-gphoto2": 1, "bluedevil": 1, **{n: 1 for n in alpine.PARTS}}
 
 def asset_name(name, version):
     """GitHub rewrites unusual characters in asset names: keep them safe."""

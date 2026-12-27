@@ -1312,7 +1312,7 @@ SHA256: fece73f22af48aa55eeaab74505991bc3e0df6d2abeaefe7ca46a9cfb76d62da
 Filename: stable-x86_64/binutils_2.43.1-r3_x86_64.tpkg
 
 Package: bluedevil
-Version: 6.2.4-r0
+Version: 6.2.4-r0.1
 Type: legacy
 Architecture: x86_64
 Section: universe/community
@@ -1322,9 +1322,9 @@ Homepage: https://kde.org/plasma-desktop/
 License: GPL-2.0-or-later AND LGPL-2.0-or-later AND ( LGPL-2.1-only OR LGPL-3.0-only )
 Origin: alpine/v3.21/community/bluedevil
 Installed-Size: 940
-Size: 311581
-SHA256: c92d42552d4a59495a9074750b43944e882ef7522b3de0c2b5315d5ab1966bbf
-Filename: stable-x86_64-2/bluedevil_6.2.4-r0_x86_64.tpkg
+Size: 311582
+SHA256: d3b1a1ea37b194bbb7e4dcc0df6955f16b8b397d53dab6690f06f24da9d21ed1
+Filename: stable-x86_64-2/bluedevil_6.2.4-r0.1_x86_64.tpkg
 
 Package: bluez-libs
 Version: 5.79-r0
@@ -1342,19 +1342,17 @@ SHA256: fa964d531b744b0d0917e09b2b19a823f0c177237fdd0b2f8b4941e69cb08c78
 Filename: stable-x86_64-2/bluez-libs_5.79-r0_x86_64.tpkg
 
 Package: bluez-obexd
-Version: 5.79-r0
+Version: 5.79-r1
 Type: legacy
 Architecture: x86_64
-Section: universe/main
-Depends: dbus, musl, dbus-libs, glib, libical
-Description: Bluez OBEX daemon
-Homepage: https://www.bluez.org/
-License: GPL-2.0-or-later AND BSD-2-Clause AND MIT
-Origin: alpine/v3.21/main/bluez
-Installed-Size: 273
-Size: 120998
-SHA256: b5e44c0e26d0f25e766b614810d90bf6f5a6fef46de4bb4ec0ae5752695d4362
-Filename: stable-x86_64-2/bluez-obexd_5.79-r0_x86_64.tpkg
+Section: net
+License: BSD-2-Clause
+Homepage: https://github.com/tnuproject/universev2
+Description: Empty: files over Bluetooth are part of the base system (tnu-obexd)
+Installed-Size: 1
+Size: 337
+SHA256: fe1f0c1a61640133a37bc5fedb8aa0fe3eee13fc13837070e75e56dcca851ec7
+Filename: stable-x86_64-2/bluez-obexd_5.79-r1_x86_64.tpkg
 
 Package: bluez-qt
 Version: 6.8.0-r0
