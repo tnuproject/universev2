@@ -75,6 +75,16 @@ for n in ("8851b_fw", "8852a_fw", "8852b_fw-1", "8852bt_fw", "8852c_fw-2", "8922
 # mt76: MT7612, MT7615, MT7663 (MT7603's is not in linux-firmware)
 for n in ("mt7662", "mt7662_rom_patch"): FILES[f"mediatek/{n}.bin"] = f"{n}.bin"
 for n in ("mt7615_n9", "mt7615_cr4", "mt7615_rom_patch", "mt7663pr2h", "mt7663_n9_v3", "mt7663pr2h_rebb", "mt7663_n9_rebb"): FILES[f"mediatek/{n}.bin"] = f"mediatek/{n}.bin"
+# MT7902 (Wi-Fi 6E) and MT7927 (Wi-Fi 7; its firmware has the name of another chip)
+for n in ("WIFI_MT7902_patch_mcu_1_1_hdr", "WIFI_RAM_CODE_MT7902_1", "mt7927/WIFI_MT6639_PATCH_MCU_2_1_hdr", "mt7927/WIFI_RAM_CODE_MT6639_2_1"): FILES[f"mediatek/{n}.bin"] = f"mediatek/{n}.bin"
+# iwlwifi: Intel Wi-Fi 7 (BE200 and the ones in Lunar, Arrow and Panther Lake)
+for n in ("gl-c0-fm-c0-c101.ucode", "gl-c0-fm-c0.pnvm", "bz-b0-fm-c0-c101.ucode", "bz-b0-fm-c0.pnvm", "bz-b0-hr-b0-100.ucode", "bz-b0-hr-b0.pnvm",
+          "sc-a0-wh-b0-c101.ucode", "sc-a0-fm-c0-c101.ucode", "sc-a0-gf-a0-100.ucode"): FILES[I + n] = "iwlwifi-" + n
+for n in ("bz-b0-gf-a0-100.ucode", "bz-b0-gf-a0.pnvm"): FILES[I + n] = [FILES[I + n], "iwlwifi-" + n]
+# brcmsmac: Broadcom BCM4313, 43224, 43225
+for n in ("bcm43xx-0", "bcm43xx_hdr-0"): FILES[f"brcm/{n}.fw"] = f"brcm/{n}.fw"
+# Realtek RTL8723BE, 8812AE, 8821AE, 8192EE
+for n in ("rtl8723befw_36", "rtl8812aefw", "rtl8821aefw_29", "rtl8192eu_nic"): FILES[f"rtlwifi/{n}.bin"] = f"rtlwifi/{n}.bin"
 # ath10k: Qualcomm Atheros Wi-Fi 5
 ATH10K = {"QCA988X/hw2.0": ("board", "firmware-5"), "QCA9887/hw1.0": ("board", "firmware-5"), "QCA6174/hw2.1": ("board", "board-2", "firmware-5"),
           "QCA6174/hw3.0": ("board", "board-2", "firmware-6"), "QCA9377/hw1.0": ("board", "board-2", "firmware-5", "firmware-6")}
@@ -116,7 +126,7 @@ def build(ctx):
             else: files.append({"path": "lib/firmware/" + n, "type": "symlink", "link": os.path.relpath(names[0], os.path.dirname(n) or ".")})
     for p in LICENCES: files.append({"path": f"{doc}/{p.removeprefix('LICENSES/').replace('/', '-')}", "data": data[p]})
     return [{
-        "meta": {"Package": "wifi-firmware", "Version": TAG + "-r2", "Type": "legacy", "Architecture": "all", "Section": "kernel",
+        "meta": {"Package": "wifi-firmware", "Version": TAG + "-r3", "Type": "legacy", "Architecture": "all", "Section": "kernel",
                  "License": "redistributable firmware licences, see " + "/" + doc,
                  "Homepage": "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git",
                  "Description": "Firmware for Intel, Realtek, MediaTek, Qualcomm and Broadcom Wi-Fi cards and Intel E800 Ethernet"},
