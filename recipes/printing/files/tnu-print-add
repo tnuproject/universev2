@@ -1,0 +1,42 @@
+#!/bin/tsh
+# tnu-print-add HOW NAME: a queue for a printer that has just been seen on USB.
+# HOW is http://localhost:PORT (IPP over USB, from tnu-printd) or the printer's
+# IEEE 1284 identification. Called by tnu-printd once for each printer.
+how=$1; name=$2
+queue=$(echo "$name" | tr -c 'A-Za-z0-9\n' '_' | sed 's/__*/_/g; s/^_//; s/_$//' | cut -c1-60)
+i=0; while ! lpstat -r 2>/dev/null | grep -q 'is running'; do i=$((i + 1)); [ $i -gt 30 ] && exit 1; sleep 1; done
+case "$how" in
+http://*)
+	port=${how##*:}
+	lpadmin -p "$queue" -E -D "$name" -v "ipp://localhost:$port/ipp/print" -m everywhere -o printer-error-policy=retry-job && echo "$queue: IPP over USB"
+	# is there a scanner in it?
+	if curl -s -m 20 "$how/eSCL/ScannerCapabilities" | grep -q ScannerCapabilities; then
+		conf=/etc/sane.d/escl.conf
+		grep -q "^device $how " $conf 2>/dev/null || echo "device $how \"$name\"" >> $conf
+		echo "$queue: a scanner too"
+	fi
+	;;
+*)
+	# the driver that fits best, the maker's name for the printer first
+	uri=
+	for u in $(lpinfo --include-schemes usb -v | sed -n 's/^direct //p'); do lpstat -v 2>/dev/null | grep -qF "$u" || uri=$u; done
+	[ -n "$uri" ] || { echo "$name: not found by the usb backend"; exit 1; }
+	field() { echo "$how" | tr ';' '\n' | sed -n "s/^ *\($1\)://p" | head -1; }
+	mdl=$(field 'MDL\|MODEL'); cmd=$(field 'CMD\|COMMAND SET' | tr 'a-z' 'A-Z')
+	model=$(lpinfo --device-id "$how" -m 2>/dev/null | grep -v '^everywhere ' | head -1 | cut -d' ' -f1)
+	[ -n "$model" ] || model=$(lpinfo -m 2>/dev/null | grep -iF -- "$mdl" | head -1 | cut -d' ' -f1)
+	# else by the language it speaks
+	[ -n "$model" ] || case "$cmd,$mdl" in
+		*PDF*) model=lsb/usr/cupsfilters/Generic-PDF_Printer-PDF.ppd ;;
+		*POSTSCRIPT*|*PS3*|*PS2*|*BDC*) model=drv:///sample.drv/generic.ppd ;;
+		*PCL*[Dd]esk[Jj]et*) model=drv:///sample.drv/deskjet.ppd ;;
+		*PCLXL*|*PCL6*) model=lsb/usr/cupsfilters/pxlmono.ppd ;;
+		*PCL*[Ll]aser[Jj]et*) model=drv:///sample.drv/laserjet.ppd ;;
+		*PCL*) model=drv:///sample.drv/generpcl.ppd ;;
+	esac
+	[ -n "$model" ] || { echo "$name: no driver for $how"; exit 1; }
+	lpadmin -p "$queue" -E -D "$name" -v "$uri" -m "$model" -o printer-error-policy=retry-job && echo "$queue: $model"
+	;;
+esac
+# the first printer is the one that is used
+lpstat -d 2>/dev/null | grep -q '^system default' || lpadmin -d "$queue"

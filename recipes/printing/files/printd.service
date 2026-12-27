@@ -1,0 +1,6 @@
+[Service]
+Description=Printers on USB set themselves up (tnu-printd)
+Type=simple
+Restart=on-failure
+After=cupsd
+Exec=/usr/libexec/tnu-printd

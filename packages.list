@@ -449,6 +449,17 @@ cups
 cups-client
 cups-filters
 cups-filters-libs
+cups-pk-helper
+avahi
+# printers without a driver of their own maker's in CUPS, scanners
+brlaser
+splix
+epson-inkjet-printer-escpr
+sane-backends
+sane-utils
+simple-scan
+skanlite
+print-manager
 avahi-glib
 font-freefont
 heif-thumbnailer

@@ -1,0 +1,46 @@
+.\" FreeTNU manual page. BSD 2-Clause license, see LICENSE in the source tree.
+.Dd December 27, 2026
+.Dt TNU-LOCALDNS 8
+.Os
+.Sh NAME
+.Nm tnu-localdns
+.Nd names in .local
+.Sh SYNOPSIS
+.Nm
+.Op Fl -selftest
+.Sh DESCRIPTION
+Printers, scanners and small computers tell their names on the network by multicast DNS (RFC 6762):
+.Li printer.local ,
+.Li raspberrypi.local .
+.Nm
+makes them work in every program.
+It is a name server at 127.0.0.53 that asks the network for
+.Ar NAME Ns Li .local
+and passes everything else on, unchanged, to the servers
+.Xr dhclient 8
+or
+.Pa /etc/network.conf
+gave.
+Names with more labels, such as
+.Li pc.company.local ,
+belong to somebody's own server and go there, as do names nobody on the network answers for.
+.Pp
+While it runs it stands in
+.Xr resolv.conf 5
+in place of the real servers, which are kept there as comments; when it is stopped the file is as before.
+.Bl -tag -width Ds
+.It Fl -selftest
+Check the reading and writing of DNS messages.
+.El
+.Sh FILES
+.Bl -tag -width Ds
+.It Pa /run/systemd/resolve/resolv.conf
+The real servers, where programs that make containers look for them.
+.El
+.Sh EXAMPLES
+.Dl # tpkg install localdns
+.Dl $ ping raspberrypi.local
+.Sh SEE ALSO
+.Xr host 1 ,
+.Xr resolv.conf 5 ,
+.Xr dhclient 8

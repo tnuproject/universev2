@@ -1117,7 +1117,7 @@ SHA256: 2dde74ed8ec2093c1e8590f3cea336af8e19247fa276185276289475e36514fc
 Filename: stable-x86_64/augeas-libs_1.12.0-r6_x86_64.tpkg
 
 Package: avahi
-Version: 0.8-r19
+Version: 0.8-r19.1
 Type: legacy
 Architecture: x86_64
 Section: universe/main
@@ -1126,10 +1126,10 @@ Description: multicast/unicast DNS-SD framework
 Homepage: https://www.avahi.org/
 License: LGPL-2.1-or-later
 Origin: alpine/v3.21/main/avahi
-Installed-Size: 421
-Size: 153292
-SHA256: 6640c1b06d6b32c09ba5e65341ca95a7f121c6bdb10c38c2bcd236f07386b2c7
-Filename: stable-x86_64/avahi_0.8-r19_x86_64.tpkg
+Installed-Size: 419
+Size: 153423
+SHA256: a2ba23e5eb60b8d658b1db466096aa425b99319b1cb4fb76bf2aaa88af0a5d78
+Filename: stable-x86_64/avahi_0.8-r19.1_x86_64.tpkg
 
 Package: avahi-glib
 Version: 0.8-r19
@@ -1564,6 +1564,21 @@ Installed-Size: 22
 Size: 7036
 SHA256: 7de1b100e1580b787825857be0e1ec7d20c3895462732cb5e4e29402662d6db2
 Filename: stable-x86_64/brightnessctl_0.5.1-r7_x86_64.tpkg
+
+Package: brlaser
+Version: 6-r3
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: cups-filters, musl, cups-libs, libgcc, libstdc++
+Description: Driver for Brother printers like the DCP 7030 and DCP 7065
+Homepage: https://github.com/pdewacht/brlaser
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/brlaser
+Installed-Size: 48
+Size: 18536
+SHA256: d23524451778f2d5056ed90f9c78dd965cc3115ebc15ec1c87dd449646c09619
+Filename: stable-x86_64-2/brlaser_6-r3_x86_64.tpkg
 
 Package: brotli-libs
 Version: 1.1.1-r0
@@ -2271,7 +2286,7 @@ SHA256: 73045db3e2e0ffabcd9a1a08914e7112dd55370165c7829a7ad0b21481acbf4e
 Filename: stable-x86_64/cryptsetup-libs_2.7.5-r1_x86_64.tpkg
 
 Package: cups
-Version: 2.4.18-r0
+Version: 2.4.18-r0.1
 Type: legacy
 Architecture: x86_64
 Section: universe/main
@@ -2280,10 +2295,10 @@ Description: The CUPS Printing System
 Homepage: https://github.com/OpenPrinting/cups/
 License: Apache-2.0
 Origin: alpine/v3.21/main/cups
-Installed-Size: 1977
-Size: 769157
-SHA256: 348167867575097890dbe55fcdb2b3907f6ef4c4af6dfef5755372729a6cdea4
-Filename: stable-x86_64-2/cups_2.4.18-r0_x86_64.tpkg
+Installed-Size: 1978
+Size: 769809
+SHA256: bb81af563da04c1c19bbf983c0dfa3b9a8298108383bea2a8b29b4008af17878
+Filename: stable-x86_64-2/cups_2.4.18-r0.1_x86_64.tpkg
 
 Package: cups-client
 Version: 2.4.18-r0
@@ -2344,6 +2359,21 @@ Installed-Size: 560
 Size: 236467
 SHA256: 7d550c9d3ee775e2c07c75bbe25e5dc1ddcd3117fa8f819b714d3cf4fcffbb6c
 Filename: stable-x86_64/cups-libs_2.4.18-r0_x86_64.tpkg
+
+Package: cups-pk-helper
+Version: 0.2.7-r3
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, cups-libs, glib, polkit-elogind-libs
+Description: PolicyKit helper to configure cups with fine-grained privileges
+Homepage: https://www.freedesktop.org/wiki/Software/cups-pk-helper/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/cups-pk-helper
+Installed-Size: 192
+Size: 48491
+SHA256: 9c7a83472180856fa8e070540583bcbea9a576bac1e6bff2de0bfe4050d16950
+Filename: stable-x86_64-2/cups-pk-helper_0.2.7-r3_x86_64.tpkg
 
 Package: curl
 Version: 8.14.1-r3
@@ -3200,6 +3230,21 @@ Installed-Size: 631
 Size: 582475
 SHA256: 16db19b1def8034b367234c644643c140c8e99375782c282d88a906c02d46d60
 Filename: stable-x86_64/encodings_1.0.7-r1_x86_64.tpkg
+
+Package: epson-inkjet-printer-escpr
+Version: 1.8.5-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: cups-filters, musl, cups-libs
+Description: Epson Inkjet Printer Driver (ESC/P-R) for Linux
+Homepage: https://download.ebz.epson.net/dsc/search/01/search/?OSC=LX
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/epson-inkjet-printer-escpr
+Installed-Size: 39591
+Size: 4805951
+SHA256: ac9a5174923e90a7dd3857290b800c01a74d80df204e95a5446415f21f3e6ae4
+Filename: stable-x86_64-2/epson-inkjet-printer-escpr_1.8.5-r0_x86_64.tpkg
 
 Package: eudev-libs
 Version: 3.2.14-r5
@@ -8185,6 +8230,21 @@ Size: 56610
 SHA256: 185fa789244ba178ae96866223bacf80cded1d56181cab8ce5d953f97f1821c9
 Filename: stable-x86_64-2/libaccountsservice_23.13.9-r2_x86_64.tpkg
 
+Package: libadwaita
+Version: 1.6.9-r0
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: appstream, musl, fribidi, glib, graphene, gtk4.0, libintl, pango
+Description: Building blocks for modern GNOME applications
+Homepage: https://gitlab.gnome.org/GNOME/libadwaita
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libadwaita
+Installed-Size: 1872
+Size: 496295
+SHA256: 5c83eb4763b3ffbf087325339b49dcaae07faa043eeb1b8e8db5e57901cc658d
+Filename: stable-x86_64-2/libadwaita_1.6.9-r0_x86_64.tpkg
+
 Package: libaio
 Version: 0.3.113-r2
 Type: legacy
@@ -8694,6 +8754,21 @@ Installed-Size: 134
 Size: 70212
 SHA256: aac4b69d343417e1743523cf493cda36450b22a18252cd8cafb9c4162ca2f5d2
 Filename: stable-x86_64/libcmark_0.31.1-r0_x86_64.tpkg
+
+Package: libcolord
+Version: 1.4.7-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, glib, lcms2, libudev-zero
+Description: System daemon for managing color devices (client library)
+Homepage: https://www.freedesktop.org/software/colord
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/colord
+Installed-Size: 531
+Size: 207439
+SHA256: 72580e3412c33d7d8bf8b1e5d137d6558fd8224c14f4fb18619ec03e07c3f015
+Filename: stable-x86_64-2/libcolord_1.4.7-r1_x86_64.tpkg
 
 Package: libcom_err
 Version: 1.47.1-r1
@@ -9774,6 +9849,21 @@ Installed-Size: 194
 Size: 103116
 SHA256: ce40d946e570b0dee5fa476bea89a9e7d1c1a6fc0ebbfd40d25261af0f23449d
 Filename: stable-x86_64/libidn2_2.3.7-r0_x86_64.tpkg
+
+Package: libieee1284
+Version: 0.2.11-r4
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: A cross-platform library for parallel port access
+Homepage: http://cyberelk.net/tim/libieee1284
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/libieee1284
+Installed-Size: 42
+Size: 16700
+SHA256: 03eaacd28d2c9fa0a30c5d72ab37b0c31c0d585d659a15c80d48bbc19a6c8dbf
+Filename: stable-x86_64-2/libieee1284_0.2.11-r4_x86_64.tpkg
 
 Package: libimobiledevice
 Version: 1.3.0-r9
@@ -13193,6 +13283,19 @@ Size: 47662
 SHA256: 1f3f67d9ef4810b6e163c45b080d0d0ddc301988287d4c6fb5a435b3274805fd
 Filename: stable-x86_64/lmdb_0.9.33-r0_x86_64.tpkg
 
+Package: localdns
+Version: 1.0.0-r0
+Type: legacy
+Architecture: x86_64
+Section: net
+License: BSD-2-Clause
+Homepage: https://github.com/tnuproject/universev2
+Description: Names in .local (printers, small computers) for every program, by multicast DNS
+Installed-Size: 70
+Size: 36532
+SHA256: 4d4448732532f3437945bd3d466cb74dfc83c06b9fc57987db8bb3834246644f
+Filename: stable-x86_64-2/localdns_1.0.0-r0_x86_64.tpkg
+
 Package: logrotate
 Version: 3.21.0-r1
 Type: legacy
@@ -14521,6 +14624,21 @@ Installed-Size: 18178
 Size: 5478958
 SHA256: 2a9cffaa4a53953705c283f731a1ec8b35e82ecd7b14054941e95f1bf27ec9af
 Filename: stable-x86_64-2/neovim_0.10.4-r0_x86_64.tpkg
+
+Package: net-snmp-libs
+Version: 5.9.4-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libcrypto3
+Description: The NET-SNMP runtime client libraries
+Homepage: http://www.net-snmp.org/
+License: Net-SNMP
+Origin: alpine/v3.21/main/net-snmp
+Installed-Size: 2323
+Size: 604623
+SHA256: 79f40b1554aa6aec589835a0d62ee5b22599f8bf023e8e163c0fb8ecb35aa20c
+Filename: stable-x86_64-2/net-snmp-libs_5.9.4-r1_x86_64.tpkg
 
 Package: netavark
 Version: 1.13.1-r0
@@ -16743,6 +16861,35 @@ Size: 296359
 SHA256: 6718222beca586b1b5edd3611c5b6f60158bc1542f549defb5d9ab61ce4a1b24
 Filename: stable-x86_64-2/powerdevil-libs_6.2.4-r0_x86_64.tpkg
 
+Package: print-manager
+Version: 6.2.4-r1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: system-config-printer, kconfig, kcoreaddons, kdbusaddons, ki18n, kiconthemes, kcmutils, kio, knotifications, kwidgetsaddons, kwindowsystem, qt6-qtbase, qt6-qtbase-x11, qt6-qtdeclarative, musl, cups-libs, libstdc++
+Description: A tool for managing print jobs and printers
+Homepage: https://www.kde.org/applications/utilities/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/print-manager
+Installed-Size: 1475
+Size: 509563
+SHA256: 3251ea4bbe6d9d88a8ae69a8536302850ac4683a367458fa33e9075f0da8bc41
+Filename: stable-x86_64-2/print-manager_6.2.4-r1_x86_64.tpkg
+
+Package: printing
+Version: 1.0.0-r0
+Type: legacy
+Architecture: x86_64
+Section: admin
+License: BSD-2-Clause
+Depends: cups, cups-client, cups-filters, ghostscript, avahi, localdns, brlaser, splix, epson-inkjet-printer-escpr, sane-backends, sane-utils, curl
+Homepage: https://github.com/tnuproject/universev2
+Description: Printers and scanners: CUPS, SANE and drivers; those on USB and on the network set themselves up
+Installed-Size: 80
+Size: 43192
+SHA256: 5c501e808a036dfec3ec5f1e5e99f23d1b40145cf46e8f70f4c836edeeb4ac27
+Filename: stable-x86_64-2/printing_1.0.0-r0_x86_64.tpkg
+
 Package: prismlauncher
 Version: 9.1-r0
 Type: legacy
@@ -16937,6 +17084,21 @@ Size: 420065
 SHA256: 5185a07747cfb7f94fc1754839037cb07c06a55f67e319fa2d6ebe3822796b8f
 Filename: stable-x86_64/py3-brotli_1.1.1-r0_x86_64.tpkg
 
+Package: py3-cairo
+Version: 1.27.0-r0
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3, musl, cairo
+Description: Python3 bindings for the cairo graphics library
+Homepage: http://cairographics.org/pycairo/
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/main/py3-cairo
+Installed-Size: 390
+Size: 104613
+SHA256: 48d4db0f6bdd38e5b6f750134febeabb1b3eb6168c130a0258c93a2ca3ffdfab
+Filename: stable-x86_64-2/py3-cairo_1.27.0-r0_x86_64.tpkg
+
 Package: py3-certifi
 Version: 2026.10.23-r0
 Type: legacy
@@ -17041,6 +17203,21 @@ Installed-Size: 2760
 Size: 972610
 SHA256: 23ca175e70fd4147f2fcf1f9fb1b28810346b2325017bac29d03750c6731ed9c
 Filename: stable-x86_64/py3-cryptography_44.0.0-r0_x86_64.tpkg
+
+Package: py3-dbus
+Version: 1.3.2-r6
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3, musl, dbus-libs, glib
+Description: Python3 bindings for DBUS
+Homepage: https://www.freedesktop.org/wiki/Software/DBusBindings
+License: MIT
+Origin: alpine/v3.21/main/py3-dbus
+Installed-Size: 320
+Size: 86233
+SHA256: 97f00dd53060fa50cbe35ba5f1dba1de1765bc123447e08999c81c3c6c0b743f
+Filename: stable-x86_64-2/py3-dbus_1.3.2-r6_x86_64.tpkg
 
 Package: py3-distro
 Version: 1.9.0-r2
@@ -17266,6 +17443,21 @@ Installed-Size: 6170
 Size: 2083401
 SHA256: ed3f5dd47ec9c8ed789438e9931f3a211bab3c6c17adb247de456900941d5387
 Filename: stable-x86_64/py3-pycryptodomex_3.20.0-r1_x86_64.tpkg
+
+Package: py3-pycups
+Version: 2.0.4-r0
+Type: legacy
+Architecture: x86_64
+Section: python
+Depends: python3, musl, cups-libs
+Description: Python bindings for libcups
+Homepage: https://github.com/OpenPrinting/pycups
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/py3-pycups
+Installed-Size: 166
+Size: 59144
+SHA256: 49c61e577f9437c8deb3fcbc7561ce29776e284c8c4f55e6af948e0f9e1ae987
+Filename: stable-x86_64-2/py3-pycups_2.0.4-r0_x86_64.tpkg
 
 Package: py3-pygments
 Version: 2.18.0-r0
@@ -18448,6 +18640,1386 @@ Size: 99594
 SHA256: 4561bfa8ff7939474d4e8a085eb912a48cb1d6c356a14338b37823f66a49a8d1
 Filename: stable-x86_64-2/sane_1.3.1-r0_x86_64.tpkg
 
+Package: sane-backend-abaton
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for Abaton flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 59
+Size: 25589
+SHA256: fa7beaf22742d96ef365085622ac32f64c295f76e4f78dfed56631114720e329
+Filename: stable-x86_64-2/sane-backend-abaton_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-agfafocus
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for AGFA Focus flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 67
+Size: 29002
+SHA256: 5982604dc3c925ac8f37cc988465c23433ddf4df7746c3d9ef2fea2655b5ca00
+Filename: stable-x86_64-2/sane-backend-agfafocus_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-apple
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for Apple flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 67
+Size: 30244
+SHA256: 817f65d4374df263ab7b8f8a245c59e09f7437d763336549b080446f6aea26d7
+Filename: stable-x86_64-2/sane-backend-apple_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-artec
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for Artec flatbed scanners 
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 83
+Size: 36643
+SHA256: 873f102db269e6573923469ff7be385294b84059fa39593a5c4b9960d8ff05a2
+Filename: stable-x86_64-2/sane-backend-artec_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-artec_eplus48u
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for the scanner Artec E+ 48U and re-badged models
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 111
+Size: 49932
+SHA256: a872b3c05f95a0402cfd514c0e1a70da44d350eebfd7f375b426eda6b3571486
+Filename: stable-x86_64-2/sane-backend-artec_eplus48u_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-as6e
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for using the Artec AS6E parallel port interface scanner. 
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 34
+Size: 14665
+SHA256: 8af4ad7f85ed4592742d023f434c8e1009bd2c3967db0d6084d4eafc48e447ab
+Filename: stable-x86_64-2/sane-backend-as6e_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-avision
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Avision branded and Avision OEM (HP, Minolta, Mitsubishi, UMAX and possibly more) flatbed and film scanners. 
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 190
+Size: 82096
+SHA256: 0bdf8ab5bdb259b87179609a84ff2c837a2454d8cb4b16d78239ac5a10597dfc
+Filename: stable-x86_64-2/sane-backend-avision_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-bh
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for Bell+Howell Copiscan II series document scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 87
+Size: 38466
+SHA256: a64c40dc60a308acb881f691c5ac22ce970cd4e4620f542a362ac65220b09e3b
+Filename: stable-x86_64-2/sane-backend-bh_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-canon
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for Canon SCSI scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 91
+Size: 41339
+SHA256: 37fcb4625b741a27c721675df76c86c60dd60bdcccac864830be731488955d06
+Filename: stable-x86_64-2/sane-backend-canon_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-canon630u
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for the Canon 630u USB flatbed scanner
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 91
+Size: 39107
+SHA256: 1555d0298c556cc4b39af68f9c9cb30c10f92e5d9a142057f2c32ea68972231c
+Filename: stable-x86_64-2/sane-backend-canon630u_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-canon_dr
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Canon DR-series scanners 
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 183
+Size: 83704
+SHA256: d707d1c1caf981814463e28c2973ca2b3de96b6724d71391800b006b42225c71
+Filename: stable-x86_64-2/sane-backend-canon_dr_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-canon_lide70
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for the Canon LiDE 70 and 600(F) USB flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 115
+Size: 48674
+SHA256: fafc8823a382df7bbef73b306ac4577494e1ff86bbc4a092b3caaa67e713a2fb
+Filename: stable-x86_64-2/sane-backend-canon_lide70_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-canon_pp
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libieee1284
+Description: SANE backend for Canon CanoScan Parallel Port flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 64
+Size: 26788
+SHA256: 25d37a2577e2569b32b2304ab87efc715d8a5d6404744b1af65e241c1589d530
+Filename: stable-x86_64-2/sane-backend-canon_pp_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-cardscan
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Corex CardScan usb scanners 
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 83
+Size: 35007
+SHA256: 243ce3806e5a4654660d45e4042aadc2a8abb479c46724a9200e7da2fd520302
+Filename: stable-x86_64-2/sane-backend-cardscan_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-coolscan
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Nikon film-scanners 
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 119
+Size: 56349
+SHA256: 3ffe3ff1f1959d0bfea568b7e40fc39b8775b6adb5857f2e7809c76c0ecfb5d4
+Filename: stable-x86_64-2/sane-backend-coolscan_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-coolscan2
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Nikon Coolscan film scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 111
+Size: 50636
+SHA256: 9d3196ae5688a3c7ae3c7a2550a7ad136a9ca2a140a31b5ddf5f4a3b185344cf
+Filename: stable-x86_64-2/sane-backend-coolscan2_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-coolscan3
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Nikon Coolscan film scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 115
+Size: 51747
+SHA256: 035dfa61ec135599fcde53bb25b980d321bd9385a1f7eb1efc344b880ce925dc
+Filename: stable-x86_64-2/sane-backend-coolscan3_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-dc210
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libjpeg-turbo
+Description: SANE backend for Kodak DC210 Digital Camera
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 40
+Size: 17015
+SHA256: 02ea0325c2fce2e68954c3c591f67c590aaa49adc28f6c09bd5b62245fc7ace5
+Filename: stable-x86_64-2/sane-backend-dc210_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-dc240
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libjpeg-turbo
+Description: SANE backend for Kodak DC240 Digital Camera
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 44
+Size: 20094
+SHA256: adab270ee2d1e2e33f0e1d87db6f7e2ce053509f76bfc2f42ffcf4a9cf0e000e
+Filename: stable-x86_64-2/sane-backend-dc240_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-dc25
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for Kodak DC20/DC25 Digital Cameras
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 44
+Size: 19820
+SHA256: 9d90d7b091a851c19aee7421749db90d739085a949bf274f50d3b26f442ddd53
+Filename: stable-x86_64-2/sane-backend-dc25_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-dell1600n_net
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libjpeg-turbo, tiff
+Description: SANE backend for Dell 1600n that supports colour and monochrome scans over ethernet, usb not supported
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 47
+Size: 18857
+SHA256: d26ab9c011729c586c317a605a726636cb8c961c3ace47c89e5f2743661b635b
+Filename: stable-x86_64-2/sane-backend-dell1600n_net_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-dmc
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for the Polaroid Digital Microscope Camera
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 59
+Size: 24783
+SHA256: b9b5c913a737ed0199d03b78a75430a86b52ef3d023833aea192271d268b809a
+Filename: stable-x86_64-2/sane-backend-dmc_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-epjitsu
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Epson-based Fujitsu USB scanners 
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 119
+Size: 50790
+SHA256: 0c1796b61766a5e76ae3f535d096fd8e0abd2a3b6fe517e7828fad5411acc06a
+Filename: stable-x86_64-2/sane-backend-epjitsu_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-epson
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for EPSON scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 137
+Size: 61690
+SHA256: c9a3154633eeab6977e2cbebfa415a98aa8485e3ddd22564b37076665b823a1e
+Filename: stable-x86_64-2/sane-backend-epson_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-epson2
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for EPSON scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 189
+Size: 79197
+SHA256: 277ef28e8d095eed62b1b7b49563d95625d68fab00245a40e7cbcbeec5cce8ed
+Filename: stable-x86_64-2/sane-backend-epson2_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-epsonds
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, avahi-libs, musl, libjpeg-turbo, libusb, libxml2
+Description: SANE backend for EPSON ESC/I-2 scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 159
+Size: 67632
+SHA256: 4566f4a2f54e7dbcf2648c56851aeb067f9151956331e5db4af5ed34164ca643
+Filename: stable-x86_64-2/sane-backend-epsonds_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-escl
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, avahi-libs, musl, cairo, libcurl, glib, libjpeg-turbo, libpng, poppler-glib, tiff, libxml2
+Description: SANE backend for eSCL scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 80
+Size: 33639
+SHA256: ee912c32e259d0023caaa14e6cf8efcd047db626f3a0ec1d475761e21a042d0a
+Filename: stable-x86_64-2/sane-backend-escl_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-fujitsu
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Fujitsu and Ricoh fi series scanners 
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 194
+Size: 88108
+SHA256: 20444193914f903aada65b4b2a147660dd929133d2763a336a92a92119b10982
+Filename: stable-x86_64-2/sane-backend-fujitsu_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-genesys
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libgcc, libstdc++, tiff, libusb, libxml2
+Description: SANE backend for GL646, GL841, GL843, GL847 and GL124 based USB flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 969
+Size: 369638
+SHA256: 5fa77138d8600022d6fb92a8c8faeacf8ddc1c19100aaf3aac37650f17151e15
+Filename: stable-x86_64-2/sane-backend-genesys_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-gphoto2
+Version: 1.3.1-r0.1
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libgphoto2, libjpeg-turbo
+Description: SANE backend for gphoto2 supported cameras
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 48
+Size: 19170
+SHA256: e60fe8ffb84a723e88c3fda86b447573ea7dc75c90db3499bd24161fb39cf367
+Filename: stable-x86_64-2/sane-backend-gphoto2_1.3.1-r0.1_x86_64.tpkg
+
+Package: sane-backend-gt68xx
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for GT-68XX based USB flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 175
+Size: 70520
+SHA256: fa321a5254dbbfd9bab4269db09204a025873791aaee07eafd4e5ddc42dab651
+Filename: stable-x86_64-2/sane-backend-gt68xx_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-hp
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for HP ScanJet scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 185
+Size: 82355
+SHA256: f0ed141a01acf94e87830a0ff1d0cf7d0469030b74a427ba3b6d05a51786ac45
+Filename: stable-x86_64-2/sane-backend-hp_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-hp3500
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Hewlett-Packard ScanJet 3500 series scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 95
+Size: 43794
+SHA256: f7f9ec6758255d0ad253b993c15d81dff018979d45dd59a934e16a343fe834f9
+Filename: stable-x86_64-2/sane-backend-hp3500_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-hp3900
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, tiff, libusb, libxml2
+Description: SANE backend for RTS8822 chipset based scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 403
+Size: 125012
+SHA256: b715a01f85a5711bcb3d151ce155fc1badc089676a051f78e6d4a167fc9a6d60
+Filename: stable-x86_64-2/sane-backend-hp3900_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-hp4200
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Hewlett-Packard 4200 scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 91
+Size: 40400
+SHA256: bf72cb2bc3c9a9ab5f4353a78390fe30b82c3fd03fbaf4c565b5ff76b5ed0f61
+Filename: stable-x86_64-2/sane-backend-hp4200_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-hp5400
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Hewlett-Packard 54XX scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 91
+Size: 39365
+SHA256: 682acacc6de44662f7917ea86ebfd059c56c687edb0df225196eb1f95c796a1e
+Filename: stable-x86_64-2/sane-backend-hp5400_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-hp5590
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Hewlett-Packard 4500C/4570C/5500C/5550C/5590/7650 Workgroup/Document scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 111
+Size: 49623
+SHA256: 20f14bdbfb9121e6f86237253634922d3d99b40878f9998d7f92862d9a1e8e3c
+Filename: stable-x86_64-2/sane-backend-hp5590_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-hpljm1005
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Hewlett-Packard LaserJet M1005 MFP Scanner
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 79
+Size: 32967
+SHA256: 39315d2e7531ac42b8a96b0f3e1ad0356cdd4bd1cb91472a58358a714e6aa980
+Filename: stable-x86_64-2/sane-backend-hpljm1005_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-hpsj5s
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libieee1284
+Description: SANE backend for HP ScanJet 5S sheet-fed scanner
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 34
+Size: 15607
+SHA256: 937d391b9d046a270ee028edeb18eaa4daa8f889351f02defba716b30502edf9
+Filename: stable-x86_64-2/sane-backend-hpsj5s_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-hs2p
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for Ricoh SCSI flatbed/ADF scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 105
+Size: 46901
+SHA256: 7fca94bfe9ec1c0bab58ab57a3249bbb5f1dc7bfe7567ea4166b242b567e521a
+Filename: stable-x86_64-2/sane-backend-hs2p_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-ibm
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for IBM and Ricoh SCSI flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 59
+Size: 26596
+SHA256: 05b6b703d30caea632cb0dd87be28da1322c42365cd8d9ad2e6d3f68ca28ae4b
+Filename: stable-x86_64-2/sane-backend-ibm_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-kodak
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for big Kodak flatbed and ADF scanners 
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 71
+Size: 31989
+SHA256: fe2c8a7c4c7ad6da1b463c4f3436053b6f67345e9ad410fcf431e77cf47ff8c2
+Filename: stable-x86_64-2/sane-backend-kodak_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-kodakaio
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, avahi-libs, musl, libusb, libxml2
+Description: SANE backend for Kodak aio printer / scanners 
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 133
+Size: 57762
+SHA256: 7a0d15e7fe06202f9af6bc44a0ad5656c4ddcf27ed5a4564a3b183a0da7f4896
+Filename: stable-x86_64-2/sane-backend-kodakaio_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-kvs1025
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Panasonic KV-S102xC USB ADF scanners. 
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 119
+Size: 54230
+SHA256: 4c3bc06832602c41d5cd2c20b8e9f8d4295a814b2cd1a8b0766415d98852777a
+Filename: stable-x86_64-2/sane-backend-kvs1025_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-kvs20xx
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Panasonic KV-S20xxC USB/SCSI ADF scanners 
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 103
+Size: 46175
+SHA256: 2ddb961adcc019096e3fb6b733975c1f777a01edabb4ca5a4231c03d3ae24015
+Filename: stable-x86_64-2/sane-backend-kvs20xx_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-kvs40xx
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Panasonic KV-S40xxC USB/SCSI ADF scanners. 
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 112
+Size: 50437
+SHA256: 50d1af63f160a0ffeac4e5a12bdc58ba0857d24428b0dff8f223eb16b1ff22d2
+Filename: stable-x86_64-2/sane-backend-kvs40xx_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-leo
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for LEO Technologies scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 67
+Size: 28886
+SHA256: 3d229e37879d9595572b9dd724631d1af749fdb6758df78073018fdec4c9381e
+Filename: stable-x86_64-2/sane-backend-leo_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-lexmark
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Lexmark X1100/X1200 Series scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 111
+Size: 48433
+SHA256: 6225984c3a222312bab12123c446ddb381a1e5e806df79965104d39605726dcb
+Filename: stable-x86_64-2/sane-backend-lexmark_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-ma1509
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Mustek BearPaw 1200F USB scanner
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 91
+Size: 38539
+SHA256: 515970ab762d28a606b91cc729c63003d931b0dc106f71ba8f257cfa68a35b2f
+Filename: stable-x86_64-2/sane-backend-ma1509_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-magicolor
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, net-snmp-libs, libusb, libxml2
+Description: SANE backend for KONICA MINOLTA magicolor scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 120
+Size: 54645
+SHA256: cc433dbbbc00b123c66ddcbe20aa06c6931124c4668d196876bbe477b5213fbd
+Filename: stable-x86_64-2/sane-backend-magicolor_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-matsushita
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for Panasonic KV-SS high speed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 68
+Size: 29221
+SHA256: 10eb36250fd3a28ee625d51d2c0414de50f72a49cfc032f4def278a1b22297f2
+Filename: stable-x86_64-2/sane-backend-matsushita_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-microtek
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for Microtek scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 87
+Size: 41857
+SHA256: 4df164775288290055c6c7fb5be46cae015943e1527ab7f88e0d3eeb59b54573
+Filename: stable-x86_64-2/sane-backend-microtek_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-microtek2
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for Microtek scanners with SCSI-2 command set
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 127
+Size: 57304
+SHA256: a55d9bcc64215c16e9197a4df7a17f500fd364ee45bb1389c6f20ef24745a516
+Filename: stable-x86_64-2/sane-backend-microtek2_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-mustek
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libieee1284
+Description: SANE backend for Mustek SCSI flatbed scanners (and some other devices)
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 149
+Size: 64463
+SHA256: 2f46e6c226efab7e830471901c3ed59a04c0f78d81a13edc42c16e34baf4b8ba
+Filename: stable-x86_64-2/sane-backend-mustek_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-mustek_pp
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libieee1284
+Description: SANE backend for Mustek parallel port flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 98
+Size: 43365
+SHA256: 58fbe8a439d75d7c7080a679ab1dd7743868f68f7cb064437d097728ef2832ab
+Filename: stable-x86_64-2/sane-backend-mustek_pp_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-mustek_usb
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Mustek USB flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 175
+Size: 67034
+SHA256: 4ab995f28182b262ccbca59794dba8d1cde23c564a628d69c1895601341e82fd
+Filename: stable-x86_64-2/sane-backend-mustek_usb_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-mustek_usb2
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for SQ113 based USB flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 159
+Size: 70890
+SHA256: 0b5505e98c773d3843888f9633d797a89828085544ac812111467037b97b1570
+Filename: stable-x86_64-2/sane-backend-mustek_usb2_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-nec
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for NEC scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 71
+Size: 32484
+SHA256: d5a9a2fcbf36555c5d0704e555b894d749ad1ba4afac422b72e08e3736de7189
+Filename: stable-x86_64-2/sane-backend-nec_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-net
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, avahi-libs, musl
+Description: SANE network backend
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 67
+Size: 26884
+SHA256: cda6be0a30d32bdb58f3eae9a56238390e294b0011f21d50a9d2e32400cbffbf
+Filename: stable-x86_64-2/sane-backend-net_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-niash
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for scanners based on the NIASH chipset 
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 91
+Size: 39796
+SHA256: 94ab026c0a41b2d1818643a2441c6fba1cab764ab2d15f035034cd56163b0933
+Filename: stable-x86_64-2/sane-backend-niash_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-p5
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for the Primax PagePartner
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 55
+Size: 23261
+SHA256: fbc048507b33f0b78d44ad6140621140033ce9cb5ad4de5ad9dfbf7ae565fd79
+Filename: stable-x86_64-2/sane-backend-p5_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-pie
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for PIE, Devcom and AdLib SCSI flatbed scanners 
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 79
+Size: 36371
+SHA256: 76edde7702b046744cf885e807510d2e64bf16a9ce0284360b06d31c17ce3f5d
+Filename: stable-x86_64-2/sane-backend-pie_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-pieusb
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for USB-connected PIE PowerSlide and Reflecta DigitDia/CrystalScan/ProScan slide scanners 
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 180
+Size: 82509
+SHA256: 52ebbe39a7183876f6d397bc606f3656683aa631aa18f73e4e9865ffc0e01c66
+Filename: stable-x86_64-2/sane-backend-pieusb_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-pixma
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libjpeg-turbo, libusb, libxml2
+Description: SANE backend for Canon Multi-Function Printers and CanoScan Scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 208
+Size: 87731
+SHA256: 2fdc4fc4aa9fd86e25dd95b6bd17741dd9da5d5d8b90b11e8ff8960f32d17efb
+Filename: stable-x86_64-2/sane-backend-pixma_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-plustek
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for LM983[1/2/3] based USB flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 215
+Size: 99080
+SHA256: d2e874a793a5221fcff32efd4a3e6b9c51538b63bb1923f3c863d7ceb00abb48
+Filename: stable-x86_64-2/sane-backend-plustek_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-plustek_pp
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libieee1284
+Description: SANE backend for Plustek parallel port flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 155
+Size: 78238
+SHA256: f2ae7ab088b6f1a7ab479b674bf843c0204e8dca1d69cd54a434c11996cb3dfd
+Filename: stable-x86_64-2/sane-backend-plustek_pp_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-qcam
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for Connectix QuickCam cameras
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 51
+Size: 22230
+SHA256: e1ed12d70637da916d4562a2b263dda228985f85e01d89765647bae542165475
+Filename: stable-x86_64-2/sane-backend-qcam_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-ricoh
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for Ricoh flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 59
+Size: 25805
+SHA256: 7dd8a45fb6c5dcc0cb7a5150fb000b03e8041a296eb7128cac33ee3023d6a267
+Filename: stable-x86_64-2/sane-backend-ricoh_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-ricoh2
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Ricoh flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 78
+Size: 33775
+SHA256: 822b2819f91e3f88dbcdc3b3309495e423c2d1d35bb20b3edc16fec04e2b2e70
+Filename: stable-x86_64-2/sane-backend-ricoh2_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-rts8891
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for rts8891 based scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 155
+Size: 67775
+SHA256: 8adcf9b9ff4bbdc00928d39a242b86057bc99043cb62ee695e3020268fcfadae
+Filename: stable-x86_64-2/sane-backend-rts8891_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-s9036
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for Siemens 9036 flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 59
+Size: 24856
+SHA256: 966ee56d9ed0217ab754d0b34ec600b9d0a179132ac923e8126472215a73cb68
+Filename: stable-x86_64-2/sane-backend-s9036_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-sceptre
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for SCEPTRE scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 67
+Size: 28056
+SHA256: e40cc0cf6d499aea1d20cc7ed89c1fdfb93d5a7a6a508f1826c06f22cf322629
+Filename: stable-x86_64-2/sane-backend-sceptre_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-sharp
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for SHARP scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 80
+Size: 36865
+SHA256: 537de1eb97cbc58096a8429f91b1530b78c694f19cf8490c77d151748ba3536f
+Filename: stable-x86_64-2/sane-backend-sharp_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-sm3600
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Microtek scanners with M011 USB chip
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 87
+Size: 38467
+SHA256: c0b7009922592491989d01ace48026de465ac8980a0a122d933a5595f6454941
+Filename: stable-x86_64-2/sane-backend-sm3600_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-sm3840
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Microtek scanners with SCAN08 USB chip
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 107
+Size: 41623
+SHA256: 39a509e6c403ff944646b55a1fc50ea6f361ef713cc93e3fedce6519daf089c0
+Filename: stable-x86_64-2/sane-backend-sm3840_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-snapscan
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for AGFA SnapScan flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 219
+Size: 104613
+SHA256: cc8c3ba95b826b0187d5b36453094bff8686f94cdd0e6825f75d0111b06098e5
+Filename: stable-x86_64-2/sane-backend-snapscan_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-sp15c
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for Fujitsu ScanPartner 15C flatbed scanner 
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 67
+Size: 29218
+SHA256: f49914f027e404266d24bef9f7c39e15f35f02f4b176196576afe8a5e8de04e6
+Filename: stable-x86_64-2/sane-backend-sp15c_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-st400
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for Siemens ST/Highscan flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 61
+Size: 26735
+SHA256: ba004fd6cc9928ad600723eb39905daeb7cc3ca9f5e36b5285d45e2fe5d12eb9
+Filename: stable-x86_64-2/sane-backend-st400_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-stv680
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for STV680 camera's
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 95
+Size: 39794
+SHA256: c28074ab285ece5fbadfe1c42d2f599f40226059741bd81ab8f6df218c9c5e13
+Filename: stable-x86_64-2/sane-backend-stv680_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-tamarack
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for Tamarack flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 59
+Size: 26029
+SHA256: 88fe590c9c09ec7665cb880bfb183e38c3496e24d131d77674661423d1d0552e
+Filename: stable-x86_64-2/sane-backend-tamarack_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-teco1
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for TECO / RELISYS scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 63
+Size: 28350
+SHA256: 93898fda386e5f7fa258c4a8544c2182a5e46f386c1527ea7b689b96de022ee8
+Filename: stable-x86_64-2/sane-backend-teco1_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-teco2
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for TECO / RELISYS scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 71
+Size: 31300
+SHA256: 1a05be56d2c707e25fe2b9dc2cb3fb7c5ff50ef4e29aea9c3a0d43d3bc477930
+Filename: stable-x86_64-2/sane-backend-teco2_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-teco3
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for TECO / RELISYS scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 63
+Size: 28539
+SHA256: e8712f8a158d3495e0ef0b3e2636f3ee6a2df95897a8aaff2e4fe6bcad4d26c8
+Filename: stable-x86_64-2/sane-backend-teco3_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-u12
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for Plustek USB flatbed scanners, based on older parport designs
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 130
+Size: 59546
+SHA256: 7a0eb1c034146a5e03990307dacad200434fe52975df7289cb23606dbc65a51d
+Filename: stable-x86_64-2/sane-backend-u12_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-umax
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for UMAX scanners 
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 179
+Size: 77524
+SHA256: 1e9e95fa0916428f2faf02d9f250ee90b1a4a29619f5d8196eb4fde18395f72e
+Filename: stable-x86_64-2/sane-backend-umax_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-umax1220u
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libusb, libxml2
+Description: SANE backend for the UMAX Astra 1220U and similar scanners 
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 103
+Size: 45408
+SHA256: 1d65aaad3dc3f649b38a3a98249c86971724fb1bf90cdd34307a2bb768816b19
+Filename: stable-x86_64-2/sane-backend-umax1220u_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-umax_pp
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl
+Description: SANE backend for Umax Astra parallel port flatbed scanners
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 340
+Size: 154858
+SHA256: a0cc184bb71b753b3a25f2e325824f4cb663383ad68d26f06fd637332ebb2bf1
+Filename: stable-x86_64-2/sane-backend-umax_pp_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-v4l
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, v4l-utils-libs
+Description: SANE interface for Video for Linux API
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 38
+Size: 16080
+SHA256: d037d84d26ad9e7ede6415d5a37326e3b7accfda349c31b6a5886eaaaed45a86
+Filename: stable-x86_64-2/sane-backend-v4l_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backend-xerox_mfp
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane, musl, libjpeg-turbo, libusb, libxml2
+Description: SANE backend for Xerox Phaser 3200MFP device et al.
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 95
+Size: 41981
+SHA256: 26262c51b93f5e36c435645619bcf2c9c495c2e25f4847c00b0fa870374e4cdc
+Filename: stable-x86_64-2/sane-backend-xerox_mfp_1.3.1-r0_x86_64.tpkg
+
+Package: sane-backends
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: sane-utils, sane-saned, sane-backend-abaton, sane-backend-agfafocus, sane-backend-apple, sane-backend-artec, sane-backend-artec_eplus48u, sane-backend-as6e, sane-backend-avision, sane-backend-bh, sane-backend-canon, sane-backend-canon630u, sane-backend-canon_dr, sane-backend-canon_pp, sane-backend-cardscan, sane-backend-coolscan, sane-backend-coolscan2, sane-backend-coolscan3, sane-backend-dc25, sane-backend-dc210, sane-backend-dc240, sane-backend-dell1600n_net, sane-backend-dmc, sane-backend-epjitsu, sane-backend-epson, sane-backend-epson2, sane-backend-epsonds, sane-backend-escl, sane-backend-fujitsu, sane-backend-genesys, sane-backend-gphoto2, sane-backend-gt68xx, sane-backend-hp, sane-backend-hp3500, sane-backend-hp3900, sane-backend-hp4200, sane-backend-hp5400, sane-backend-hp5590, sane-backend-hpsj5s, sane-backend-hpljm1005, sane-backend-hs2p, sane-backend-ibm, sane-backend-kodak, sane-backend-kodakaio, sane-backend-kvs1025, sane-backend-kvs20xx, sane-backend-kvs40xx, sane-backend-leo, sane-backend-lexmark, sane-backend-ma1509, sane-backend-magicolor, sane-backend-matsushita, sane-backend-microtek, sane-backend-microtek2, sane-backend-mustek, sane-backend-mustek_pp, sane-backend-mustek_usb, sane-backend-mustek_usb2, sane-backend-nec, sane-backend-net, sane-backend-niash, sane-backend-p5, sane-backend-pie, sane-backend-pieusb, sane-backend-pixma, sane-backend-plustek, sane-backend-plustek_pp, sane-backend-ricoh, sane-backend-ricoh2, sane-backend-rts8891, sane-backend-s9036, sane-backend-sceptre, sane-backend-sharp, sane-backend-sm3600, sane-backend-sm3840, sane-backend-snapscan, sane-backend-sp15c, sane-backend-st400, sane-backend-stv680, sane-backend-tamarack, sane-backend-teco1, sane-backend-teco2, sane-backend-teco3, sane-backend-u12, sane-backend-umax, sane-backend-umax_pp, sane-backend-umax1220u, sane-backend-v4l, sane-backend-xerox_mfp, sane-backend-qcam, sane-backend-canon_lide70
+Description: Scanner Access Now Easy - universal scanner interface (metapackage)
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 1
+Size: 824
+SHA256: bacc4b5bd592c5cf5dbd7899fa64b43573368db0c5643a8a510df1be22e6141a
+Filename: stable-x86_64-2/sane-backends_1.3.1-r0_x86_64.tpkg
+
+Package: sane-saned
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dash-binsh, avahi-libs, musl, sane
+Description: Scanner Access Now Easy - universal scanner interface (network scanner server)
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 60
+Size: 24120
+SHA256: 60f7c764b78b05431cdb4e2596041e150e48a50dcc0e69a2ff4a1413526eaf3e
+Filename: stable-x86_64-2/sane-saned_1.3.1-r0_x86_64.tpkg
+
+Package: sane-utils
+Version: 1.3.1-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: musl, libieee1284, libjpeg-turbo, libpng, sane, libusb, libxml2
+Description: Scanner Access Now Easy - universal scanner interface (utilities)
+Homepage: http://www.sane-project.org/
+License: GPL-2.0-or-later GPL-2.0-or-later-with-sane-exception Public-Domain
+Origin: alpine/v3.21/community/sane
+Installed-Size: 184
+Size: 74968
+SHA256: fd46ccd413318264ccd57e4f1de0f8ab49e5aa323e40e41fa6e3427de31286df
+Filename: stable-x86_64-2/sane-utils_1.3.1-r0_x86_64.tpkg
+
 Package: sbc
 Version: 2.0-r2
 Type: legacy
@@ -18748,6 +20320,21 @@ Size: 107901
 SHA256: bba5a1b4d7d81d55dcdf82ba48aaac2802fa4369b939711c16e963f10509dce8
 Filename: stable-x86_64/simdutf_5.6.3-r0_x86_64.tpkg
 
+Package: simple-scan
+Version: 46.0-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: libadwaita, musl, cairo, libcolord, gdk-pixbuf, glib, gtk4.0, libgusb, libintl, sane, libwebp, libwebpmux, zlib
+Description: Simple Scan allows you to get images from a scanner
+Homepage: https://gitlab.gnome.org/GNOME/simple-scan
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/community/simple-scan
+Installed-Size: 522
+Size: 168292
+SHA256: a53a41941f966e188cdd6de68b8a4a3e2309ed7390d0be6b5c2f901bad4929b4
+Filename: stable-x86_64-2/simple-scan_46.0-r0_x86_64.tpkg
+
 Package: skalibs-libs
 Version: 2.14.3.0-r0
 Type: legacy
@@ -18762,6 +20349,21 @@ Installed-Size: 192
 Size: 77139
 SHA256: e24cfb0889391c6f7937336104320a85ec80c2d0834c86e7dd5ef85a7d5cd8ab
 Filename: stable-x86_64/skalibs-libs_2.14.3.0-r0_x86_64.tpkg
+
+Package: skanlite
+Version: 24.08.3-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: kconfig, kconfigwidgets, kcoreaddons, ki18n, kio, kwidgetsaddons, kxmlgui, libksane, qt6-qtbase, qt6-qtbase-x11, musl, libstdc++
+Description: Lite image scanning application
+Homepage: https://kde.org/applications/graphics/skanlite
+License: LicenseRef-KDE-Accepted-GPL
+Origin: alpine/v3.21/community/skanlite
+Installed-Size: 242
+Size: 84830
+SHA256: 48aa971068bf290e8abd315f5d49b42f16a88d8bef39d03f79a7c3168bd24ae0
+Filename: stable-x86_64-2/skanlite_24.08.3-r0_x86_64.tpkg
 
 Package: skopeo
 Version: 1.16.1-r5
@@ -19104,6 +20706,21 @@ Installed-Size: 4672
 Size: 1616313
 SHA256: c3c1f26588e2384643acccd85342a23e5a7a988b48279eb6c0f6370ea9d1e556
 Filename: stable-x86_64/spirv-tools_1.3.296.0-r0_x86_64.tpkg
+
+Package: splix
+Version: 2.0.0-r2
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: cups, musl, cups-libs, libgcc, libstdc++
+Description: SPL driver for CUPS
+Homepage: http://splix.ap2c.org/
+License: GPL-2.0-only
+Origin: alpine/v3.21/community/splix
+Installed-Size: 1927
+Size: 133416
+SHA256: 431d92228a07cfa34af0da8329bb6a38b8a4227edb0c0f5afc24f9e58ecb8c07
+Filename: stable-x86_64-2/splix_2.0.0-r2_x86_64.tpkg
 
 Package: sqlite
 Version: 3.48.0-r4
@@ -19462,6 +21079,21 @@ Installed-Size: 64
 Size: 22215
 SHA256: 90d638ed8ac7f70fd5e29b18b02665bee5816374670136d137fcd81acda8e8b8
 Filename: stable-x86_64-2/sysfsutils_2.1.1-r3_x86_64.tpkg
+
+Package: system-config-printer
+Version: 1.5.18-r4
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: gdk-pixbuf, libnotify, python3, py3-cairo, py3-dbus, py3-gobject3, py3-pycups, py3-requests
+Description: Graphical user interface for CUPS administration
+Homepage: https://github.com/OpenPrinting/system-config-printer
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/system-config-printer
+Installed-Size: 1704
+Size: 272197
+SHA256: af8199dfdc05babe7391455dda3a6befd8ec0cefb7190f1e0e9b2b9f74751c96
+Filename: stable-x86_64-2/system-config-printer_1.5.18-r4_x86_64.tpkg
 
 Package: systemsettings
 Version: 6.2.4-r0

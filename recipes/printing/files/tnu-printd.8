@@ -1,0 +1,33 @@
+.\" FreeTNU manual page. BSD 2-Clause license, see LICENSE in the source tree.
+.Dd December 27, 2026
+.Dt TNU-PRINTD 8
+.Os
+.Sh NAME
+.Nm tnu-printd
+.Nd printers on USB
+.Sh SYNOPSIS
+.Nm
+.Op Fl -selftest
+.Sh DESCRIPTION
+.Nm
+waits for printers on USB and makes a queue of CUPS for each it has not seen before.
+It is part of the package
+.Li printing .
+.Pp
+Printers of today speak IPP over USB: to CUPS and SANE they are then printers and scanners on a network, at a port of the loopback interface (60000 and up) which stays the same for each printer.
+Older ones get the driver whose description fits best.
+A queue that has been deleted does not come back by itself.
+.Bl -tag -width Ds
+.It Fl -selftest
+Check the reading of HTTP messages.
+.El
+.Sh FILES
+.Bl -tag -width Ds
+.It Pa /var/lib/tnu-printd/printers
+The printers seen so far, their ports and names.
+A line taken out makes the printer new again.
+.It Pa /var/lib/tnu-printd/log
+What the setting up of queues said.
+.It Pa /usr/libexec/tnu-print-add
+The script that does it.
+.El

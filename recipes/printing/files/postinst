@@ -1,0 +1,5 @@
+#!/bin/tsh
+bootctl start dbus >/dev/null 2>&1
+for s in avahi cupsd printd; do bootctl enable --now $s >/dev/null 2>&1; done
+echo '  Printers on USB appear by themselves, those on the network when a program asks for them.'
+echo '  By hand: http://localhost:631, lpadmin, or the settings of the desktop.'

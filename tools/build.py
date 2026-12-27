@@ -31,7 +31,7 @@ FREETNU = os.path.abspath(os.path.join(ROOT, ".."))
 USERLAND_BIN = os.environ.get("FREETNU_USERLAND", os.path.join(FREETNU, "userland/target/x86_64-unknown-none/release"))
 
 # Alpine packages changed by port_alpine: number of our change
-FIXED = {"linux-pam": 1, "plasma-pa": 1, "wireplumber": 1, **{n: 1 for n in alpine.PARTS}}
+FIXED = {"linux-pam": 1, "plasma-pa": 1, "wireplumber": 1, "cups": 1, "avahi": 1, "sane-backend-gphoto2": 1, **{n: 1 for n in alpine.PARTS}}
 
 def asset_name(name, version):
     """GitHub rewrites unusual characters in asset names: keep them safe."""
@@ -93,6 +93,11 @@ SERVICES = {
     "mosquitto": ("mosquitto", "mosquitto", 141, "/var/empty", "exec /usr/sbin/mosquitto -c /etc/mosquitto/mosquitto.conf\n"),
     "squid": ("squid", "squid", 142, "/var/cache/squid",
               "mkdir -p /var/cache/squid /var/log/squid /run/squid\nchown squid /var/cache/squid /var/log/squid /run/squid\nexec /usr/sbin/squid -N -f /etc/squid/squid.conf\n"),
+    # (150 also for scans over the network; who may set up printers: SystemGroup below)
+    "cups": ("cupsd", "lp", 150, "/var/spool/cups",
+             "mkdir -p /run/cups/certs /var/spool/cups/tmp /var/cache/cups /var/log/cups\nchown root:lp /run/cups /var/spool/cups /var/spool/cups/tmp /var/cache/cups /var/log/cups\n"
+             "chmod 1770 /var/spool/cups/tmp\nexec /usr/sbin/cupsd -f\n"),
+    "avahi": ("avahi", "avahi", 152, "/run/avahi-daemon", "mkdir -p /run/avahi-daemon\nchown avahi:avahi /run/avahi-daemon\nexec /usr/sbin/avahi-daemon\n"),
     "cronie": ("crond", "", 0, "", "exec /usr/sbin/crond -n\n"),
     "prometheus-node-exporter": ("node-exporter", "prometheus", 143, "/var/lib/prometheus",
                                  "exec /usr/bin/node_exporter\n"),
@@ -301,6 +306,18 @@ class Builder:
                     if f["path"].endswith("scripts/device/autoswitch-bluetooth-profile.lua"):
                         was, now = b'from: " .. cur_profile_name', b'from: " .. tostring (cur_profile_name)'
                         assert f["data"].count(was) == 2; f["data"] = f["data"].replace(was, now)
+            if n == "cups":
+                # administrators are the group wheel here
+                for f in files:
+                    if f["path"] == "etc/cups/cups-files.conf": f["data"] = re.sub(rb"(?m)^SystemGroup .*$", b"SystemGroup wheel root", f["data"])
+                    if f["path"] == "etc/cups/cupsd.conf": f["data"] = re.sub(rb"(?m)^IdleExitTimeout.*\n", b"", f["data"])
+            if n == "sane-backend-gphoto2":
+                # digital cameras of old on a serial port, off until wanted: every search for scanners complained
+                for f in files:
+                    if f["path"] == "etc/sane.d/dll.d/gphoto2": f["data"] = b"# gphoto2\n"
+            if n == "avahi":
+                # nothing is announced that has not been asked for (Alpine: ssh)
+                files = [f for f in files if not f["path"].endswith("ssh.service")]
             files += service_files(n)
             self.write_tpkg(meta, files, postinst_of(n))
 

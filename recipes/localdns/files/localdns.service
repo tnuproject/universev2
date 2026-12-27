@@ -1,0 +1,5 @@
+[Service]
+Description=Names in .local (tnu-localdns)
+Type=simple
+Restart=always
+Exec=/usr/libexec/tnu-localdns
