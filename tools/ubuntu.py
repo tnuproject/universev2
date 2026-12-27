@@ -3,7 +3,8 @@ runtime (recipes/glibc-runtime). Every .deb is checked against the SHA-256 of
 the index; the recipe pins the exact set in its LOCK file."""
 import hashlib, io, lzma, os, re, subprocess, tarfile, urllib.request
 
-MIRROR = os.environ.get("UBUNTU_MIRROR", "http://archive.ubuntu.com/ubuntu").replace("http://archive.ubuntu.com", "https://archive.ubuntu.com")
+ARM = os.environ.get("UNIVERSE_ARCH") == "aarch64"   # (64-bit ARM has an archive of its own)
+MIRROR = os.environ.get("UBUNTU_MIRROR", "https://ports.ubuntu.com/ubuntu-ports" if ARM else "http://archive.ubuntu.com/ubuntu").replace("http://archive.ubuntu.com", "https://archive.ubuntu.com")
 SUITES = ["noble-updates", "noble-security", "noble"]
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.environ.get("UNIVERSE_CACHE", os.path.join(HERE, "..", ".cache"))
@@ -15,7 +16,7 @@ def get(url, dst):
     os.replace(dst + ".part", dst)
     return dst
 
-def index(arch="amd64"):
+def index(arch="arm64" if ARM else "amd64"):
     """(name -> fields, virtual name -> [names]); the first suite wins."""
     pk, prov = {}, {}
     for s in SUITES:

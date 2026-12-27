@@ -893,7 +893,7 @@ SHA256: 972923961b92f38410b6f37e45105f0edde0ac3451bc972bcd4512f1918a6389
 Filename: stable-x86_64/apache2-utils_2.4.71-r0_x86_64.tpkg
 
 Package: appimage
-Version: 1.0.0-r0
+Version: 1.0.0-r1
 Type: legacy
 Architecture: all
 Section: utils
@@ -902,9 +902,9 @@ License: BSD-2-Clause
 Homepage: https://github.com/tnuproject/universev2
 Description: Runs AppImage programs (double click, or ./NAME.AppImage)
 Installed-Size: 3
-Size: 1752
-SHA256: fbdc01f12dc1ffe5c709d41741a590cb38bdd9c141379cfbc280de686eaadc17
-Filename: stable-x86_64-2/appimage_1.0.0-r0_x86_64.tpkg
+Size: 1834
+SHA256: 46b31099a27c74142798cae0a9f020a095f8764889241dff7a38189120bd7a2d
+Filename: stable-x86_64-2/appimage_1.0.0-r1_x86_64.tpkg
 
 Package: appstream
 Version: 1.0.3-r1

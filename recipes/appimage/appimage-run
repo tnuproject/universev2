@@ -22,7 +22,8 @@ le() { # OFFSET SIZE: a little-endian number
     echo $((0x$v))
 }
 [ "$(byte 0)$(byte 1)$(byte 2)$(byte 3)" = 7f454c46 ] && [ "$(byte 8)$(byte 9)" = 4149 ] || die "$f: not an AppImage"
-[ "$(le 18 2)" = 62 ] || die "$f: made for another processor"
+case $(uname -m) in aarch64) cpu=183 ;; *) cpu=62 ;; esac
+[ "$(le 18 2)" = $cpu ] || die "$f: made for another processor"
 # one copy for each version of the file
 key=$(printf '%s %s' "$f" "$(stat -c '%s %Y' "$f")" | sha256sum | cut -c1-24)
 dir="$C/$key"

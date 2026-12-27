@@ -6,6 +6,7 @@ more than the libraries start by themselves. For AppImages, Visual
 Studio Code and Steam; FreeTNU's own programs use musl.
 
 LOCK pins every package. Anew: `python3 recipes/glibc-runtime/recipe.py --pin`.
+For 64-bit ARM (UNIVERSE_ARCH=aarch64) it is LOCK-aarch64, without a 32-bit half.
 """
 import concurrent.futures, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -13,6 +14,10 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
 import ubuntu
 
 VERSION = "24.04.4-r1"
+ARM = ubuntu.ARM
+LOCKS = ["LOCK-aarch64"] if ARM else ["LOCK", "LOCK32"]
+LIB = "usr/lib/aarch64-linux-gnu" if ARM else "usr/lib/x86_64-linux-gnu"
+LOADER = "lib/ld-linux-aarch64.so.1" if ARM else "lib64/ld-linux-x86-64.so.2"
 ROOT = "usr/lib/glibc-runtime"
 ROOTS = """libc6 libc-bin libstdc++6 libgcc-s1 bash coreutils grep sed gawk findutils util-linux file tar gzip xz-utils bzip2 procps which hostname
  python3 diffutils lsof pciutils xterm libcap2-bin
@@ -63,8 +68,8 @@ def tree(entries):
     return dict(sorted(out.items()))
 
 def build(ctx):
-    with concurrent.futures.ThreadPoolExecutor(8) as ex: list(ex.map(lambda e: ubuntu.fetch(e[2], e[3]), lock() + lock("LOCK32")))
-    files = tree(lock())
+    with concurrent.futures.ThreadPoolExecutor(8) as ex: list(ex.map(lambda e: ubuntu.fetch(e[2], e[3]), [e for l in LOCKS for e in lock(l)]))
+    files = tree(lock(LOCKS[0]))
     out = [{"path": ROOT, "type": "dir", "mode": 0o755}] + [{**f, "path": f"{ROOT}/{f['path']}"} for f in files.values()]
     have = {f["path"] for f in out}
     link = lambda p, to: out.append({"path": f"{ROOT}/{p}", "type": "symlink", "link": to}) if f"{ROOT}/{p}" not in have else None
@@ -76,12 +81,18 @@ def build(ctx):
         if f"{ROOT}/{p}" not in have: out.append({"path": f"{ROOT}/{p}", "type": "dir", "mode": 0o755})
     # the loader and the library directory where glibc programs look for them:
     # most start without glibc-run too (musl's programs look elsewhere)
-    out += [{"path": "lib64", "type": "dir", "mode": 0o755}, {"path": "lib64/ld-linux-x86-64.so.2", "type": "symlink", "link": f"/{ROOT}/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"},
-            {"path": "usr/lib/x86_64-linux-gnu", "type": "symlink", "link": "glibc-runtime/usr/lib/x86_64-linux-gnu"}]
+    out += [{"path": os.path.dirname(LOADER), "type": "dir", "mode": 0o755}, {"path": LOADER, "type": "symlink", "link": f"/{ROOT}/{LIB}/{os.path.basename(LOADER)}"},
+            {"path": LIB, "type": "symlink", "link": "glibc-runtime/" + LIB}]
     # (musl's loader does not read these; postinst writes ld.so.cache, which
     # Steam's containers look libraries up in)
-    out += [{"path": "etc", "type": "dir", "mode": 0o755}, {"path": "etc/ld.so.conf", "data": b"/usr/lib/x86_64-linux-gnu\n/usr/lib/i386-linux-gnu\n"}]
+    out += [{"path": "etc", "type": "dir", "mode": 0o755}, {"path": "etc/ld.so.conf", "data": b"/usr/lib/aarch64-linux-gnu\n" if ARM else b"/usr/lib/x86_64-linux-gnu\n/usr/lib/i386-linux-gnu\n"}]
     out += [{"path": "usr/bin/glibc-run", "data": open(os.path.join(ctx.dir, "glibc-run"), "rb").read(), "mode": 0o755}]
+    main = {
+        "meta": {"Package": "glibc-runtime", "Version": VERSION, "Type": "legacy", "Architecture": "x86_64", "Section": "libs", "Depends": "bubblewrap",
+                 "License": "LGPL-2.1-or-later and others, see /usr/lib/glibc-runtime/usr/share/doc", "Homepage": "https://packages.ubuntu.com/noble/",
+                 "Description": "GNU C library and desktop libraries for programs built for glibc distributions (glibc-run PROGRAM)"},
+        "files": out, "scripts": {"postinst": open(os.path.join(ctx.dir, "postinst"), "rb").read()}}
+    if ARM: return [main]
     # the 32-bit half: what is not in the other package
     small = [{**f, "path": f"{ROOT}/{f['path']}"} for f in tree(lock("LOCK32")).values() if f"{ROOT}/{f['path']}" not in have
              and (f["path"].startswith(("usr/lib/i386-linux-gnu", "usr/lib/ld-linux", "usr/share/vulkan")) or f["path"].endswith("/copyright") or f.get("type") == "dir" and f["path"].startswith("usr/share/doc/"))]
@@ -90,17 +101,14 @@ def build(ctx):
         "meta": {"Package": "glibc-runtime-32", "Version": VERSION, "Type": "legacy", "Architecture": "x86_64", "Section": "libs", "Depends": "glibc-runtime",
                  "License": "LGPL-2.1-or-later and others, see /usr/lib/glibc-runtime/usr/share/doc", "Homepage": "https://packages.ubuntu.com/noble/",
                  "Description": "32-bit half of glibc-runtime, for Steam and other 32-bit programs"},
-        "files": small, "scripts": {"postinst": b"#!/bin/sh\nexec glibc-run /usr/sbin/ldconfig\n"}}, {
-        "meta": {"Package": "glibc-runtime", "Version": VERSION, "Type": "legacy", "Architecture": "x86_64", "Section": "libs", "Depends": "bubblewrap",
-                 "License": "LGPL-2.1-or-later and others, see /usr/lib/glibc-runtime/usr/share/doc", "Homepage": "https://packages.ubuntu.com/noble/",
-                 "Description": "GNU C library and desktop libraries for programs built for glibc distributions (glibc-run PROGRAM)"},
-        "files": out, "scripts": {"postinst": open(os.path.join(ctx.dir, "postinst"), "rb").read()}}]
+        "files": small, "scripts": {"postinst": b"#!/bin/sh\nexec glibc-run /usr/sbin/ldconfig\n"}}, main]
 
 def pin():
     pk, prov = ubuntu.index()
     c = ubuntu.closure(ROOTS, pk, prov, SKIP)
-    open(os.path.join(HERE, "LOCK"), "w").writelines(f"{n} {m['Version']} {m['Filename']} {m['SHA256']}\n" for n, m in sorted(c.items()))
+    open(os.path.join(HERE, LOCKS[0]), "w").writelines(f"{n} {m['Version']} {m['Filename']} {m['SHA256']}\n" for n, m in sorted(c.items()))
     print(len(c), "packages,", sum(int(m["Size"]) for m in c.values()) >> 20, "MiB")
+    if ARM: return
     pk, prov = ubuntu.index("i386")
     c = ubuntu.closure([r for r in ROOTS32 if r in pk or r in prov or print("not for i386:", r)], pk, prov, SKIP | {n for n, m in pk.items() if m.get("Architecture") == "all" and not n.startswith("lib")})
     open(os.path.join(HERE, "LOCK32"), "w").writelines(f"{n} {m['Version']} {m['Filename']} {m['SHA256']}\n" for n, m in sorted(c.items()))

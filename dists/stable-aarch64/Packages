@@ -73,6 +73,21 @@ Size: 169500
 SHA256: 8c450b4eb79b2a46b56cc7ac2c9294298d6e6f78e35554dbb8d95b4670ac39b0
 Filename: stable-aarch64/ada-libs_2.9.2-r1_aarch64.tpkg
 
+Package: adwaita-icon-theme
+Version: 47.0-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: librsvg
+Description: Adwaita icon theme
+Homepage: https://gitlab.gnome.org/GNOME/adwaita-icon-theme
+License: LGPL-3.0-or-later OR CC-BY-SA-3.0
+Origin: alpine/v3.21/community/adwaita-icon-theme
+Installed-Size: 11461
+Size: 1164053
+SHA256: 94bd177fb30b7bb5c95485fd63bb84a0c01e76f024bc77f2b27704856f9b1daf
+Filename: stable-aarch64/adwaita-icon-theme_47.0-r0_aarch64.tpkg
+
 Package: alsa-lib
 Version: 1.2.12-r0
 Type: legacy
@@ -132,6 +147,35 @@ Size: 3661667
 SHA256: 2f7ce890fb4351498951c6bdef6e50142ac6cfa69f6105e8ddc30202d6d160bf
 Filename: stable-aarch64/aom-libs_3.11.0-r0_aarch64.tpkg
 
+Package: appimage
+Version: 1.0.0-r1
+Type: legacy
+Architecture: all
+Section: utils
+Depends: squashfs-tools, glibc-runtime
+License: BSD-2-Clause
+Homepage: https://github.com/tnuproject/universev2
+Description: Runs AppImage programs (double click, or ./NAME.AppImage)
+Installed-Size: 3
+Size: 1834
+SHA256: 46b31099a27c74142798cae0a9f020a095f8764889241dff7a38189120bd7a2d
+Filename: stable-aarch64/appimage_1.0.0-r1_aarch64.tpkg
+
+Package: appstream
+Version: 1.0.3-r1
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: dash-binsh, musl, libcurl, glib, libintl, libxml2, libxmlb, yaml, zstd-libs
+Description: Provides a standard for creating app stores across distributions
+Homepage: https://distributions.freedesktop.org/wiki/AppStream
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/appstream
+Installed-Size: 867
+Size: 312048
+SHA256: 615f30ab0ee62e79e80b6a8b13e222898e575f6e1cf17a24888fe6341b26bd99
+Filename: stable-aarch64/appstream_1.0.3-r1_aarch64.tpkg
+
 Package: argon2-libs
 Version: 20190702-r5
 Type: legacy
@@ -161,6 +205,21 @@ Installed-Size: 2115
 Size: 886349
 SHA256: c5f675bb7a759a538af3bf168016158c9d5a2dd87e6af5676358048a7fa79723
 Filename: stable-aarch64/aria2_1.37.0-r0_aarch64.tpkg
+
+Package: at-spi2-core
+Version: 2.54.1-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: libx11, libxi, libxtst, musl, dbus-libs, glib, libintl
+Description: Protocol definitions and daemon for D-Bus at-spi
+Homepage: https://www.freedesktop.org/wiki/Accessibility/AT-SPI2/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/main/at-spi2-core
+Installed-Size: 514
+Size: 135201
+SHA256: 10990045c3ff42f24976e43e08c3a1707f632e6fe50a104a016d76d7b2356ff9
+Filename: stable-aarch64/at-spi2-core_2.54.1-r0_aarch64.tpkg
 
 Package: avahi-libs
 Version: 0.8-r19
@@ -281,6 +340,21 @@ Installed-Size: 4868
 Size: 3539336
 SHA256: f587b1b074781baf1756c1d189df13d86de1374c6b972820022d1ea748d61cb9
 Filename: stable-aarch64/binutils-gold_2.43.1-r3_aarch64.tpkg
+
+Package: bluez-libs
+Version: 5.79-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl
+Description: Tools for the Bluetooth protocol stack (libraries)
+Homepage: https://www.bluez.org/
+License: GPL-2.0-or-later AND BSD-2-Clause AND MIT
+Origin: alpine/v3.21/main/bluez
+Installed-Size: 194
+Size: 78214
+SHA256: 64ab3a0fad45f14bda1050ab4d9a8c93d94d2af19bc2601cd59e0e1fd43711d9
+Filename: stable-aarch64/bluez-libs_5.79-r0_aarch64.tpkg
 
 Package: borgbackup
 Version: 1.4.0-r0
@@ -456,6 +530,36 @@ Installed-Size: 44502
 Size: 14783516
 SHA256: e2e4d26f264e578fdddaf782e7127a9330290b77852cd2619e08fa6e5b1e9fa3
 Filename: stable-aarch64/caddy_2.8.4-r7_aarch64.tpkg
+
+Package: cairo
+Version: 1.18.4-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: libx11, libxext, libxrender, musl, fontconfig, freetype, pixman, libpng, libxcb, zlib
+Description: A vector graphics library
+Homepage: https://cairographics.org/
+License: LGPL-2.1-or-later OR MPL-1.1
+Origin: alpine/v3.21/main/cairo
+Installed-Size: 1165
+Size: 516249
+SHA256: 2ef185536d180be6b628649ffc699534b3693f97ce70c695fc6fbc81b365c4c5
+Filename: stable-aarch64/cairo_1.18.4-r0_aarch64.tpkg
+
+Package: cairo-gobject
+Version: 1.18.4-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: cairo, glib
+Description: A vector graphics library (gobject bindings)
+Homepage: https://cairographics.org/
+License: LGPL-2.1-or-later OR MPL-1.1
+Origin: alpine/v3.21/main/cairo
+Installed-Size: 66
+Size: 8209
+SHA256: 5bcb3372b3530526c6ecb99c8b997f9ef0574151bacc8dd90bb81900c04e866a
+Filename: stable-aarch64/cairo-gobject_1.18.4-r0_aarch64.tpkg
 
 Package: cargo
 Version: 1.100.1-r0
@@ -810,6 +914,36 @@ Size: 397
 SHA256: 177e4c0abc3b677d007b54bde332529c4a082288b803530ddb01f440aaef5916
 Filename: stable-aarch64/dash-binsh_0.5.12-r2_aarch64.tpkg
 
+Package: dbus
+Version: 1.14.10-r4.1
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: dash-binsh, musl, dbus-libs, libexpat, dbus-daemon-launch-helper
+Description: Freedesktop.org message bus system
+Homepage: https://www.freedesktop.org/Software/dbus
+License: AFL-2.1 OR GPL-2.0-or-later
+Origin: alpine/v3.21/main/dbus
+Installed-Size: 670
+Size: 119965
+SHA256: 59391c53cf208b44608e6f4bf0eb1039094dc16616012bb7e966982226d9f214
+Filename: stable-aarch64/dbus_1.14.10-r4.1_aarch64.tpkg
+
+Package: dbus-daemon-launch-helper
+Version: 1.14.10-r4
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: musl, dbus-libs, libexpat
+Description: DBus SUID launch helper for autospawning
+Homepage: https://www.freedesktop.org/Software/dbus
+License: AFL-2.1 OR GPL-2.0-or-later
+Origin: alpine/v3.21/main/dbus
+Installed-Size: 66
+Size: 10857
+SHA256: 6e3be5a3371a7e6282b4b0a05522724f1ed345220254d3c47a0b9b32017af445
+Filename: stable-aarch64/dbus-daemon-launch-helper_1.14.10-r4_aarch64.tpkg
+
 Package: dbus-libs
 Version: 1.14.10-r4
 Type: legacy
@@ -824,6 +958,36 @@ Installed-Size: 323
 Size: 124874
 SHA256: dae91f605d894a8e15bb1f9ebcc66eeea09e61f5d0e953b180536b44ef70f548
 Filename: stable-aarch64/dbus-libs_1.14.10-r4_aarch64.tpkg
+
+Package: dconf
+Version: 0.40.0-r5
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: musl, glib
+Description: low-level configuration system
+Homepage: https://wiki.gnome.org/Projects/dconf
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/dconf
+Installed-Size: 264
+Size: 88962
+SHA256: 2e72aea28ecb0993eab78912abf6e9039f0692f853cdbb76e717ba20ef90c9ac
+Filename: stable-aarch64/dconf_0.40.0-r5_aarch64.tpkg
+
+Package: desktop-file-utils
+Version: 0.28-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: dash-binsh, musl, glib, libintl
+Description: Command line utilities for working with desktop entries
+Homepage: https://www.freedesktop.org/wiki/Software/desktop-file-utils
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/desktop-file-utils
+Installed-Size: 266
+Size: 50357
+SHA256: cb743e41f33c9be8240b2c81313cd71b61d76a06fda88ddddeb1922e5685a3ca
+Filename: stable-aarch64/desktop-file-utils_0.28-r0_aarch64.tpkg
 
 Package: device-mapper-libs
 Version: 2.03.29-r1
@@ -1033,6 +1197,20 @@ Size: 24092
 SHA256: 73774d47f7871762d51ef019c921ccb11f05c98c2a00a3cb01d0715a849396b2
 Filename: stable-aarch64/ed_1.20.2-r0_aarch64.tpkg
 
+Package: encodings
+Version: 1.0.7-r1
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Description: X.org font encoding files
+Homepage: https://xorg.freedesktop.org/
+License: Public Domain
+Origin: alpine/v3.21/main/encodings
+Installed-Size: 631
+Size: 582476
+SHA256: f2b045943e5925258c4e5b4290fff6da2c34fc5c96686fac00708a4c0f4540ae
+Filename: stable-aarch64/encodings_1.0.7-r1_aarch64.tpkg
+
 Package: exfatprogs
 Version: 1.2.6-r0
 Type: legacy
@@ -1077,6 +1255,21 @@ Installed-Size: 1989
 Size: 952260
 SHA256: 956bef9ebf8f5150f82cae150e1c7a472dc79406f7cc569e990814328fba92ee
 Filename: stable-aarch64/fd_10.2.0-r0_aarch64.tpkg
+
+Package: fdk-aac
+Version: 2.0.2-r4
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: musl
+Description: Fraunhofer FDK AAC codec library
+Homepage: https://gitlab.freedesktop.org/wtaymans/fdk-aac-stripped
+License: FDK-AAC
+Origin: alpine/v3.21/community/fdk-aac
+Installed-Size: 643
+Size: 336832
+SHA256: 84c44bcd2ed407898b42f9c0c6ba484b78c2b145e1b4bee4285b815a458ba2ec
+Filename: stable-aarch64/fdk-aac_2.0.2-r4_aarch64.tpkg
 
 Package: ffmpeg
 Version: 6.1.2-r1
@@ -1213,6 +1406,21 @@ Size: 162178
 SHA256: f9eda8c6a4a30eaf1163d6c6d7d6f626d789dcf0bac0742ba4ab89946c1ddea3
 Filename: stable-aarch64/ffmpeg-libswscale_6.1.2-r1_aarch64.tpkg
 
+Package: fftw-double-libs
+Version: 3.3.10-r6
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl
+Description: Discrete Fourier transform (DFT) library
+Homepage: http://www.fftw.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/fftw
+Installed-Size: 836
+Size: 456908
+SHA256: d5033399ae0594e2453a13d9ebc40b38dcbe62d41e73ae18b54f6eec24139992
+Filename: stable-aarch64/fftw-double-libs_3.3.10-r6_aarch64.tpkg
+
 Package: fftw-single-libs
 Version: 3.3.10-r6
 Type: legacy
@@ -1258,6 +1466,21 @@ Size: 9115
 SHA256: 8fc1230ad73d2d63aaa38034683cc72e796cba0189ef54fad98dfde929a41ba4
 Filename: stable-aarch64/file_5.46-r2_aarch64.tpkg
 
+Package: firefox
+Version: 136.0.4-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: ffmpeg-libavcodec, mesa-egl, mesa-gl, pciutils-libs, libx11, libxcomposite, libxdamage, libxext, libxfixes, libxrandr, alsa-lib, libatk-1.0, musl, cairo-gobject, cairo, dbus-libs, libevent, libffi, fontconfig, freetype, libgcc, gtk+3.0, gdk-pixbuf, glib, libjpeg-turbo, nspr, nss, pango, pixman, libpng, scudo-malloc, libstdc++, libvpx, libwebp, libwebpdemux, libxcb, zlib
+Description: Firefox web browser
+Homepage: https://www.firefox.com/
+License: GPL-3.0-only AND LGPL-2.1-only AND LGPL-3.0-only AND MPL-2.0
+Origin: alpine/v3.21/community/firefox
+Installed-Size: 228792
+Size: 88048676
+SHA256: c8f214502ff739ce2120ae8e5f9525d8ab311d8b3e890143273a337a63b6c515
+Filename: stable-aarch64/firefox_136.0.4-r0_aarch64.tpkg
+
 Package: fish
 Version: 3.7.1-r0
 Type: legacy
@@ -1272,6 +1495,109 @@ Installed-Size: 7519
 Size: 2502085
 SHA256: 17f89ff3b0bef3465cb6ea1311e67bff69052a60a5ccec12e85858f30d132608
 Filename: stable-aarch64/fish_3.7.1-r0_aarch64.tpkg
+
+Package: flatpak
+Version: 1.14.10-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: bubblewrap, desktop-file-utils, fuse3, gtk-update-icon-cache, shared-mime-info, xdg-dbus-proxy, dash-binsh, libxau, appstream, libarchive, musl, libcurl, dconf, fuse3-libs, gdk-pixbuf, glib, gpgme, libintl, json-glib, ostree, polkit-elogind-libs, libseccomp, libxml2, zstd-libs
+Description: Application deployment framework for desktop apps
+Homepage: https://flatpak.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/flatpak
+Installed-Size: 4095
+Size: 1611250
+SHA256: cfd141af2ecd6647d2b71c95c4c49e0facca2b66034f2a19a145d8a5159e5ecf
+Filename: stable-aarch64/flatpak_1.14.10-r0_aarch64.tpkg
+
+Package: font-dejavu
+Version: 2.37-r5
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: fontconfig, encodings, mkfontscale
+Description: Font family based on the Bitstream Vera Fonts with a wider range of characters
+Homepage: https://dejavu-fonts.github.io/
+License: Bitstream-Vera
+Origin: alpine/v3.21/main/font-dejavu
+Installed-Size: 9991
+Size: 5396189
+SHA256: 752871aa293f5ae4b09cd4005a12b587f2bb67f9416c998bf73689978077f690
+Filename: stable-aarch64/font-dejavu_2.37-r5_aarch64.tpkg
+
+Package: font-noto
+Version: 24.7.1-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: fontconfig, font-noto-common, font-noto-math, font-noto-symbols
+Description: Noto font families for Latin, Cyrillic and Greek scripts
+Homepage: https://github.com/notofonts/notofonts.github.io
+License: OFL-1.1
+Origin: alpine/v3.21/community/font-noto
+Installed-Size: 9242
+Size: 4684046
+SHA256: 0c1660e41475e49ace40cf52aa77d0f49a73620f50a540d182d4e80300ffcc6e
+Filename: stable-aarch64/font-noto_24.7.1-r0_aarch64.tpkg
+
+Package: font-noto-common
+Version: 24.7.1-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Description: Common files for Noto font families
+Homepage: https://github.com/notofonts/notofonts.github.io
+License: OFL-1.1
+Origin: alpine/v3.21/community/font-noto
+Installed-Size: 11
+Size: 2285
+SHA256: c2f9f5714e4f2d32570f865ea836c4a7e28f202298d4af8391be3dbc238b4845
+Filename: stable-aarch64/font-noto-common_24.7.1-r0_aarch64.tpkg
+
+Package: font-noto-emoji
+Version: 2.047-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Description: Google Noto emoji fonts
+Homepage: https://github.com/googlefonts/noto-emoji
+License: OFL-1.1
+Origin: alpine/v3.21/community/font-noto-emoji
+Installed-Size: 10395
+Size: 9868040
+SHA256: 07f5c124e9537c907e080e5e94a8d5de8b0bad541c8818c6fb38ef6e396e699c
+Filename: stable-aarch64/font-noto-emoji_2.047-r0_aarch64.tpkg
+
+Package: font-noto-math
+Version: 24.7.1-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: fontconfig, font-noto-common
+Description: Noto Sans Math font
+Homepage: https://github.com/notofonts/notofonts.github.io
+License: OFL-1.1
+Origin: alpine/v3.21/community/font-noto
+Installed-Size: 969
+Size: 465325
+SHA256: 56e669419c355e8e505b2eca65ce56de8990ebafe0902b01b4d18aea34bdb213
+Filename: stable-aarch64/font-noto-math_24.7.1-r0_aarch64.tpkg
+
+Package: font-noto-symbols
+Version: 24.7.1-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: fontconfig, font-noto-common
+Description: Noto Sans Symbols fonts
+Homepage: https://github.com/notofonts/notofonts.github.io
+License: OFL-1.1
+Origin: alpine/v3.21/community/font-noto
+Installed-Size: 2678
+Size: 1381345
+SHA256: 37ab0bd18b3d0af3ec7bb4e51b059b0e98740601b1c3acb290f74ca2ee60275d
+Filename: stable-aarch64/font-noto-symbols_24.7.1-r0_aarch64.tpkg
 
 Package: fontconfig
 Version: 2.15.0-r1
@@ -1324,6 +1650,21 @@ Installed-Size: 1
 Size: 627
 SHA256: 25c45861740220ecd2be8c6aa4e81d18cd379d00fa99861e1d90a001e8b9faea
 Filename: stable-aarch64/fortune-data_1.0.0_aarch64.tpkg
+
+Package: fprintd
+Version: 1.94.4-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: dbus, musl, libfprint, glib, libintl, polkit-elogind-libs
+Description: Daemon that provides fingerprint scanning functionality over D-Bus
+Homepage: https://fprint.freedesktop.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/fprintd
+Installed-Size: 636
+Size: 143231
+SHA256: ee5b39d15d5f64bc4bc77ac73e9834b1ec8650ff92cd9897ce44bdd5b971f691
+Filename: stable-aarch64/fprintd_1.94.4-r0_aarch64.tpkg
 
 Package: freetype
 Version: 2.13.3-r0
@@ -1504,6 +1845,21 @@ Size: 31676
 SHA256: e72f405626145e3a5b085d06bd96c0a72ebf21fb5869d4d91d5c2997125dded8
 Filename: stable-aarch64/gdbm_1.24-r0_aarch64.tpkg
 
+Package: gdk-pixbuf
+Version: 2.42.12-r1
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: shared-mime-info, dash-binsh, musl, glib, libintl, libjpeg-turbo, libpng, tiff
+Description: GTK+ image loading library
+Homepage: https://wiki.gnome.org/Projects/GdkPixbuf
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/main/gdk-pixbuf
+Installed-Size: 1204
+Size: 167681
+SHA256: 84a53027f5e2cc07cdf2df4389e4f6f6b43d2797fa87ebdfa13b480d70f815f9
+Filename: stable-aarch64/gdk-pixbuf_2.42.12-r1_aarch64.tpkg
+
 Package: giflib
 Version: 5.2.2-r2
 Type: legacy
@@ -1592,6 +1948,20 @@ Installed-Size: 5784
 Size: 1979845
 SHA256: 6616133866c837d559365b545fbd8ed666763f5e37b6f9b4dc67f22a6c34445d
 Filename: stable-aarch64/glib_2.82.5-r0_aarch64.tpkg
+
+Package: glibc-runtime
+Version: 24.04.4-r1
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: bubblewrap
+License: LGPL-2.1-or-later and others, see /usr/lib/glibc-runtime/usr/share/doc
+Homepage: https://packages.ubuntu.com/noble/
+Description: GNU C library and desktop libraries for programs built for glibc distributions (glibc-run PROGRAM)
+Installed-Size: 595973
+Size: 188906339
+SHA256: 4a1e86c47fa3e4b81d239df974c98b5b0d2367db42b7c3f2ac78e7bf65b913a2
+Filename: stable-aarch64/glibc-runtime_24.04.4-r1_aarch64.tpkg
 
 Package: glslang-libs
 Version: 1.3.296.0-r0
@@ -1863,6 +2233,50 @@ Size: 58609
 SHA256: 1d3fc9a00071597a326c39c6ecc8d5763597aedf072f002746d785e639220e3e
 Filename: stable-aarch64/graphite2_1.3.14-r6_aarch64.tpkg
 
+Package: gsettings-desktop-schemas
+Version: 47.1-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Description: A collection of GSettings schemas
+Homepage: https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/gsettings-desktop-schemas
+Installed-Size: 157
+Size: 31002
+SHA256: 144d28fa87703aca4f40ca292cfcb060d67b62490d79fbdac148a37cfdbb7633
+Filename: stable-aarch64/gsettings-desktop-schemas_47.1-r0_aarch64.tpkg
+
+Package: gtk+3.0
+Version: 3.24.49-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: shared-mime-info, gtk-update-icon-cache, dash-binsh, libx11, libxcomposite, libxcursor, libxdamage, libxext, libxfixes, libxi, libxinerama, libxrandr, libatk-1.0, libatk-bridge-2.0, musl, cairo-gobject, cairo, cups-libs, libepoxy, fontconfig, fribidi, gdk-pixbuf, glib, harfbuzz, libintl, pango, wayland-libs-client, wayland-libs-cursor, wayland-libs-egl, libxkbcommon
+Description: The GTK+ Toolkit (v3)
+Homepage: https://www.gtk.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/main/gtk+3.0
+Installed-Size: 11390
+Size: 3832199
+SHA256: 744b6c3cb74fbd2349764e8f1e54cbde3ea73846da2f562b035e42e87b73327b
+Filename: stable-aarch64/gtk_3.0_3.24.49-r0_aarch64.tpkg
+
+Package: gtk-update-icon-cache
+Version: 3.24.49-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: hicolor-icon-theme, dash-binsh, musl, gdk-pixbuf, glib, libintl
+Description: The GTK+ Toolkit (v3)
+Homepage: https://www.gtk.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/main/gtk+3.0
+Installed-Size: 67
+Size: 13815
+SHA256: 034ab898ed3687e3934f04b23fe439acec42e4fe326a91df694895b0ad106156
+Filename: stable-aarch64/gtk-update-icon-cache_3.24.49-r0_aarch64.tpkg
+
 Package: gzip
 Version: 1.13-r1
 Type: legacy
@@ -1908,6 +2322,21 @@ Size: 585527
 SHA256: 33714518998f472981d5a643874de89e9c8285901ff4930828a6b53549a02564
 Filename: stable-aarch64/harfbuzz_9.0.0-r1_aarch64.tpkg
 
+Package: heif-thumbnailer
+Version: 1.19.5-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: musl, libgcc, libheif, libpng, libstdc++
+Description: ISO/IEC 23008-12:2017 HEIF file format decoder and encoder (thumbnailer)
+Homepage: https://www.libde265.org/
+License: LGPL-3.0-or-later
+Origin: alpine/v3.21/community/libheif
+Installed-Size: 67
+Size: 9763
+SHA256: 1abdf97e2a596da2da5038f182849809087c32fc07a27cb69887ef42568ac56e
+Filename: stable-aarch64/heif-thumbnailer_1.19.5-r0_aarch64.tpkg
+
 Package: hello
 Version: 1.0.1
 Type: app
@@ -1919,6 +2348,21 @@ Installed-Size: 33
 Size: 15234
 SHA256: dd2fc93d7226e5cd113f0c53f9139eef7625475262cbcae3566309a0fe1c4c6b
 Filename: stable-aarch64/hello_1.0.1_aarch64.tpkg
+
+Package: hicolor-icon-theme
+Version: 0.18-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: pkgconf
+Description: Freedesktop.org Hicolor icon theme
+Homepage: https://www.freedesktop.org/wiki/Software/icon-theme/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/hicolor-icon-theme
+Installed-Size: 55
+Size: 14506
+SHA256: 2d90189c9b1fda86914475a51022227a0a849e7e5f47d17dccb6398211cf47a3
+Filename: stable-aarch64/hicolor-icon-theme_0.18-r0_aarch64.tpkg
 
 Package: htop
 Version: 3.3.0-r0
@@ -2141,6 +2585,21 @@ Size: 6798685
 SHA256: 301a95df2deb8ac0f2074ebdfc5186888d839ae5d00da0d0c3bb0e023a0018df
 Filename: stable-aarch64/iwx-firmware_20241210_aarch64.tpkg
 
+Package: jack
+Version: 1.9.22-r4
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: alsa-lib, musl, dbus-libs, libgcc, opus, libsamplerate, libstdc++
+Description: The Jack Audio Connection Kit
+Homepage: https://jackaudio.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/jack
+Installed-Size: 1839
+Size: 500738
+SHA256: 96cb20c4321455c2e0f0641916865e715f44d0380cd4cc5c60d6e35ca01cb01f
+Filename: stable-aarch64/jack_1.9.22-r4_aarch64.tpkg
+
 Package: jansson
 Version: 2.14-r4
 Type: legacy
@@ -2185,6 +2644,21 @@ Installed-Size: 67
 Size: 27587
 SHA256: ed9effb57925bad992d328da4923aac605886470b712e6039db984e9f9ac8399
 Filename: stable-aarch64/json-c_0.18-r0_aarch64.tpkg
+
+Package: json-glib
+Version: 1.10.6-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: musl, glib
+Description: JSON library built on GLib
+Homepage: https://wiki.gnome.org/Projects/JsonGlib
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/json-glib
+Installed-Size: 220
+Size: 63754
+SHA256: 6dda3ca5b863f03d037472915589c92f35db72f393c8e8d735995397b4b04429
+Filename: stable-aarch64/json-glib_1.10.6-r0_aarch64.tpkg
 
 Package: keyutils-libs
 Version: 1.6.3-r4
@@ -2395,6 +2869,36 @@ Size: 8848
 SHA256: 98a8b15fa75fd08ceb0e631fdc267e111eddf10bc700ea26dcbcd3907ac442c7
 Filename: stable-aarch64/libasyncns_0.8-r4_aarch64.tpkg
 
+Package: libatk-1.0
+Version: 2.54.1-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, glib, libintl
+Description: ATK library accessibility interfaces (1.0)
+Homepage: https://www.freedesktop.org/wiki/Accessibility/AT-SPI2/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/main/at-spi2-core
+Installed-Size: 268
+Size: 70101
+SHA256: 12d15afcf3297c68d6602cb0cc703435a02e307794cdf63c81fbef8bcad27a1f
+Filename: stable-aarch64/libatk-1.0_2.54.1-r0_aarch64.tpkg
+
+Package: libatk-bridge-2.0
+Version: 2.54.1-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: libatk-1.0, at-spi2-core, musl, dbus-libs, glib
+Description: GTK+2.0 module that bridges ATK to D-Bus at-spi
+Homepage: https://www.freedesktop.org/wiki/Accessibility/AT-SPI2/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/main/at-spi2-core
+Installed-Size: 328
+Size: 68254
+SHA256: db5408dfb731589cb76bb562829a8141aac5b6a87ecac5490f7c56f4cf2573bc
+Filename: stable-aarch64/libatk-bridge-2.0_2.54.1-r0_aarch64.tpkg
+
 Package: libatomic
 Version: 14.2.0-r4
 Type: legacy
@@ -2515,6 +3019,51 @@ Size: 34205
 SHA256: 950a2dedc3f48476b20df705f762d4a28f1c06d525c64dfb3622afdf5cfcf3c7
 Filename: stable-aarch64/libbz2_1.0.8-r6_aarch64.tpkg
 
+Package: libcaca
+Version: 0.99_beta20-r4
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: libx11, musl, libncursesw, libstdc++, zlib
+Description: graphics library that outputs text instead of pixels
+Homepage: http://caca.zoy.org/wiki/libcaca
+License: WTFPL
+Origin: alpine/v3.21/community/libcaca
+Installed-Size: 900
+Size: 232778
+SHA256: a069938051d6c61f01e87902be8e4fc02f096f0ae1b8f83dcd3cce5561d510bb
+Filename: stable-aarch64/libcaca_0.99_beta20-r4_aarch64.tpkg
+
+Package: libcamera
+Version: 0.3.2-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: libcamera-ipa, musl, libgcc, gnutls, libstdc++, libudev-zero, libunwind, yaml
+Description: Linux camera framework
+Homepage: https://libcamera.org/
+License: LGPL-2.1-or-later AND GPL-2.0-or-later
+Origin: alpine/v3.21/community/libcamera
+Installed-Size: 2099
+Size: 688300
+SHA256: 3dd81526ca484bfd816f2fdb8336454a996dca6d0acfe7a62b10d3e7951290ef
+Filename: stable-aarch64/libcamera_0.3.2-r0_aarch64.tpkg
+
+Package: libcamera-ipa
+Version: 0.3.2-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, libcamera, libgcc, libstdc++
+Description: Linux camera framework
+Homepage: https://libcamera.org/
+License: LGPL-2.1-or-later AND GPL-2.0-or-later
+Origin: alpine/v3.21/community/libcamera
+Installed-Size: 1031
+Size: 328412
+SHA256: 27cf1b081df2f012b451a5d6bc760ff2ec95035c441e86470f82559896a852be
+Filename: stable-aarch64/libcamera-ipa_0.3.2-r0_aarch64.tpkg
+
 Package: libcap-ng
 Version: 0.8.5-r0
 Type: legacy
@@ -2544,6 +3093,36 @@ Installed-Size: 132
 Size: 22731
 SHA256: febcf22cf7a5c55e13245e61394cf188ed01a4350ddd541b2412a5ea36f7fd12
 Filename: stable-aarch64/libcap2_2.78-r0_aarch64.tpkg
+
+Package: libcdio
+Version: 2.1.0-r3
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl
+Description: GNU Compact Disc Input and Control Library
+Homepage: https://www.gnu.org/software/libcdio/
+License: GPL-3.0-or-later
+Origin: alpine/v3.21/community/libcdio
+Installed-Size: 264
+Size: 85848
+SHA256: 4f8ab929a76c4c9dfa949baf5b19b9c8add0c42864cd0d12526643cdc3c8090f
+Filename: stable-aarch64/libcdio_2.1.0-r3_aarch64.tpkg
+
+Package: libcdio-paranoia
+Version: 10.2.2.0.1-r2
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, libcdio
+Description: CD paranoia on top of libcdio
+Homepage: https://www.gnu.org/software/libcdio/
+License: GPL-2.0-or-later and LGPL-2.0-or-later
+Origin: alpine/v3.21/community/libcdio-paranoia
+Installed-Size: 198
+Size: 51456
+SHA256: 7d69c16141fedd1a5df04c84d8d4b962a1f0d8650c3f681a4a5292a7950f9e3d
+Filename: stable-aarch64/libcdio-paranoia_10.2.2.0.1-r2_aarch64.tpkg
 
 Package: libcom_err
 Version: 1.47.1-r1
@@ -2620,6 +3199,21 @@ Size: 22984
 SHA256: 009756fca7b78b20ebeb8cdf7f60f29277ae8cf2dd963a41d3027aa10733d3c3
 Filename: stable-aarch64/libdbi_0.9.0-r5_aarch64.tpkg
 
+Package: libde265
+Version: 1.0.15-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, libgcc, libstdc++
+Description: Open h.265 video codec implementation
+Homepage: https://github.com/strukturag/libde265
+License: LGPL-3.0-or-later
+Origin: alpine/v3.21/main/libde265
+Installed-Size: 387
+Size: 184129
+SHA256: d56ddc160aff2992500cf6c566fcafa10c7ec47f06c2d3eab3df832390a963b8
+Filename: stable-aarch64/libde265_1.0.15-r0_aarch64.tpkg
+
 Package: libdeflate
 Version: 1.22-r0
 Type: legacy
@@ -2664,6 +3258,51 @@ Installed-Size: 870
 Size: 204123
 SHA256: a38f2c294f5e7d0c4f60cdd8ff45902fc0bc8326f1dc4ae2ae61a64ff3a5cdba
 Filename: stable-aarch64/libdrm_2.4.123-r1_aarch64.tpkg
+
+Package: libdvdcss
+Version: 1.4.3-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl
+Description: Library for accessing DVDs like a block device without having to bother about the decryption
+Homepage: http://www.videolan.org/developers/libdvdcss.html
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/libdvdcss
+Installed-Size: 66
+Size: 16906
+SHA256: 458bee029031ebdfed170f267ded2dbc3ca40fadadb06d2ca17bfaa41029fc61
+Filename: stable-aarch64/libdvdcss_1.4.3-r0_aarch64.tpkg
+
+Package: libdvdnav
+Version: 6.1.1-r1
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, libdvdread
+Description: a library for sophisticated DVD navigation features
+Homepage: http://dvdnav.mplayerhq.hu/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/libdvdnav
+Installed-Size: 130
+Size: 33790
+SHA256: 6b4110b24055290446254a0337ddf8572d6b8851b036e78ef882ca6eb9354da9
+Filename: stable-aarch64/libdvdnav_6.1.1-r1_aarch64.tpkg
+
+Package: libdvdread
+Version: 6.1.3-r2
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, libdvdcss
+Description: Simple foundation for reading DVD video disks
+Homepage: http://dvdnav.mplayerhq.hu/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/libdvdread
+Installed-Size: 130
+Size: 43754
+SHA256: ccbfbef4bde3e415e24083376799073476aff16505acd53f475106a73150ecd6
+Filename: stable-aarch64/libdvdread_6.1.3-r2_aarch64.tpkg
 
 Package: libdw
 Version: 0.191-r0
@@ -2725,6 +3364,36 @@ Size: 43433
 SHA256: c3bbfc93354128eab3f0573fda1487cd115d1067b6ee78407c04be65d2e0fb0d
 Filename: stable-aarch64/libelf_0.191-r0_aarch64.tpkg
 
+Package: libelogind
+Version: 252.24-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, libcap2
+Description: Standalone fork of systemd's elogind (libraries)
+Homepage: https://github.com/elogind/elogind
+License: GPL-2.0-or-later LGPL-2.1-or-later
+Origin: alpine/v3.21/community/elogind
+Installed-Size: 581
+Size: 240836
+SHA256: 7c29ec65b09721534715553d5497e59a76e6baba1dff9c1858ae40aa57edc099
+Filename: stable-aarch64/libelogind_252.24-r0_aarch64.tpkg
+
+Package: libepoxy
+Version: 1.5.10-r1
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl
+Description: Direct Rendering Manager runtime library
+Homepage: https://github.com/anholt/libepoxy
+License: MIT
+Origin: alpine/v3.21/main/libepoxy
+Installed-Size: 1118
+Size: 253438
+SHA256: dd7af5aa1cf043a129440b8365243e6f11124cfe6b2b75c574de37e3ec840ec5
+Filename: stable-aarch64/libepoxy_1.5.10-r1_aarch64.tpkg
+
 Package: libevent
 Version: 2.1.13-r0
 Type: legacy
@@ -2785,6 +3454,21 @@ Size: 145153
 SHA256: 96bb6bac832921943b46c8cfbbdf2bc4851aad42cfb4435ac24247dc1635420e
 Filename: stable-aarch64/libflac_1.4.3-r1_aarch64.tpkg
 
+Package: libfontenc
+Version: 1.1.10-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, zlib
+Description: X11 font encoding library
+Homepage: https://xorg.freedesktop.org/
+License: MIT
+Origin: alpine/v3.21/main/libfontenc
+Installed-Size: 70
+Size: 10745
+SHA256: 217a792a0ee5e71923993b12f14911f4e07c7b35bac1dc2805ef1c373ad2c09f
+Filename: stable-aarch64/libfontenc_1.1.10-r0_aarch64.tpkg
+
 Package: libformw
 Version: 6.5_p20241006-r3
 Type: legacy
@@ -2799,6 +3483,36 @@ Installed-Size: 67
 Size: 27440
 SHA256: 2e8cc8fed6b40de715dd722e958c3526165d33f57acd512209764e4710f0207c
 Filename: stable-aarch64/libformw_6.5_p20241006-r3_aarch64.tpkg
+
+Package: libfprint
+Version: 1.94.8-r2
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, glib, libgudev, libgusb, nss, pixman
+Description: Library for fingerprint readers
+Homepage: https://fprint.freedesktop.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libfprint
+Installed-Size: 759
+Size: 286561
+SHA256: 790b11a8e7ba991bf2f988943a03129cb5098ee1f8c9e4eb08b3a7ddae47e08a
+Filename: stable-aarch64/libfprint_1.94.8-r2_aarch64.tpkg
+
+Package: libfreeaptx
+Version: 0.1.1-r1
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl
+Description: Free implementation of Audio Processing Technology codec (aptX)
+Homepage: https://github.com/iamthehorker/libfreeaptx
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libfreeaptx
+Installed-Size: 66
+Size: 10890
+SHA256: 2174b072fe3c2134e58909c4a1f1b53a8a9393bba2916f400d1ae21230b49e9b
+Filename: stable-aarch64/libfreeaptx_0.1.1-r1_aarch64.tpkg
 
 Package: libgcc
 Version: 14.2.0-r4
@@ -2845,6 +3559,21 @@ Size: 486137
 SHA256: 5a7b27b0e4465e3a9f862a7d01ee146c99163b74dfeac2daa89f800af9954d09
 Filename: stable-aarch64/libgit2_1.8.4-r0_aarch64.tpkg
 
+Package: libgnome-desktop-3
+Version: 44.3-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: bubblewrap, musl, cairo, gtk+3.0, gdk-pixbuf, glib, libintl, libseccomp, libudev-zero, libxkbcommon
+Description: GNOME desktop core libraries
+Homepage: https://gitlab.gnome.org/GNOME/gnome-desktop
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/gnome-desktop
+Installed-Size: 285
+Size: 85074
+SHA256: e2f8c7902c6431de54436b833edb999caa06a3e403108009c884ec90bcf2fea1
+Filename: stable-aarch64/libgnome-desktop-3_44.3-r0_aarch64.tpkg
+
 Package: libgomp
 Version: 14.2.0-r4
 Type: legacy
@@ -2874,6 +3603,66 @@ Installed-Size: 197
 Size: 71603
 SHA256: 6cf27c678cee1bbb9ae4f65d76b13cc8e19f05e262c3ff24fd90641a72e7cef3
 Filename: stable-aarch64/libgpg-error_1.51-r0_aarch64.tpkg
+
+Package: libgudev
+Version: 238-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, glib, libudev-zero
+Description: GObject-based wrapper library for libudev
+Homepage: https://wiki.gnome.org/Projects/libgudev
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libgudev
+Installed-Size: 75
+Size: 14407
+SHA256: 8e26bb7d71c7655737eeb770d4b872744723424583162a0edf32a4b0020aeb93
+Filename: stable-aarch64/libgudev_238-r0_aarch64.tpkg
+
+Package: libgusb
+Version: 0.4.9-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, glib, json-glib, libusb
+Description: GLib wrapper around libusb
+Homepage: https://github.com/hughsie/libgusb
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libgusb
+Installed-Size: 148
+Size: 38390
+SHA256: 42003c11e080a74d096af0278e0b71c42a47ad713ad4c304fdf875afb4831a15
+Filename: stable-aarch64/libgusb_0.4.9-r0_aarch64.tpkg
+
+Package: libheif
+Version: 1.19.5-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: aom-libs, musl, libde265, libgcc, libsharpyuv, libstdc++, x265-libs
+Description: ISO/IEC 23008-12:2017 HEIF file format decoder and encoder
+Homepage: https://www.libde265.org/
+License: LGPL-3.0-or-later
+Origin: alpine/v3.21/community/libheif
+Installed-Size: 899
+Size: 386952
+SHA256: aeb40b069e5e789ecd5954eaa378b7044d112658065f76c6f005a57a3353de95
+Filename: stable-aarch64/libheif_1.19.5-r0_aarch64.tpkg
+
+Package: libheif-tools
+Version: 1.19.5-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: heif-thumbnailer, musl, libgcc, libheif, libjpeg-turbo, libpng, libstdc++, tiff
+Description: ISO/IEC 23008-12:2017 HEIF file format decoder and encoder (tools)
+Homepage: https://www.libde265.org/
+License: LGPL-3.0-or-later
+Origin: alpine/v3.21/community/libheif
+Installed-Size: 330
+Size: 123966
+SHA256: 744a085064177b619429763c8ddd5b717288aac3738532c8938136654198ae53
+Filename: stable-aarch64/libheif-tools_1.19.5-r0_aarch64.tpkg
 
 Package: libhwy
 Version: 1.0.7-r0
@@ -3010,6 +3799,36 @@ Size: 93007
 SHA256: 267b59707e73647c46b82dbbb82c485bc81029054aafa2f694d35b69e52d3898
 Filename: stable-aarch64/libksba_1.6.7-r0_aarch64.tpkg
 
+Package: liblc3
+Version: 1.0.4-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl
+Description: An efficient low latency audio codec
+Homepage: https://github.com/google/liblc3
+License: Apache-2.0
+Origin: alpine/v3.21/community/liblc3
+Installed-Size: 131
+Size: 64561
+SHA256: dd989d40ca44e6c65e65a37b087e9c0ec8b580c915da090c98fc883435ac7ff7
+Filename: stable-aarch64/liblc3_1.0.4-r0_aarch64.tpkg
+
+Package: libldac
+Version: 2.0.2.3-r1
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl
+Description: Lossy audio codec for Bluetooth connections
+Homepage: https://github.com/EHfive/ldacBT
+License: Apache-2.0
+Origin: alpine/v3.21/community/libldac
+Installed-Size: 132
+Size: 25412
+SHA256: 9f7acb1299b7f7c198b3c12b7b8556850b4655c6cdad7627dc23aa7f286664f8
+Filename: stable-aarch64/libldac_2.0.2.3-r1_aarch64.tpkg
+
 Package: libldap
 Version: 2.6.8-r0
 Type: legacy
@@ -3145,6 +3964,21 @@ Size: 159507
 SHA256: ed3c43c2637c43db1b14142990ae81e878afcc75eaf9fc7faa030f9b794395f5
 Filename: stable-aarch64/libncursesw_6.5_p20241006-r3_aarch64.tpkg
 
+Package: libndp
+Version: 1.9-r1
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl
+Description: Library for IPv6 Neighbor Discovery Protocol
+Homepage: http://libndp.org
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libndp
+Installed-Size: 132
+Size: 17533
+SHA256: 334ceaf2cfd8eb8acb4e25fa36abf39ec9661254b9c28d17e959fed4d7f77e91
+Filename: stable-aarch64/libndp_1.9-r1_aarch64.tpkg
+
 Package: libnftnl
 Version: 1.2.8-r0
 Type: legacy
@@ -3159,6 +3993,21 @@ Installed-Size: 200
 Size: 66076
 SHA256: 7864851081b5deef0663e77cd2f5d3447494a6d909e8ec9c748a9a0bf9cef6fe
 Filename: stable-aarch64/libnftnl_1.2.8-r0_aarch64.tpkg
+
+Package: libnm
+Version: 1.50.2-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, glib, libintl, nspr, nss, libudev-zero
+Description: GObject-based client library for NetworkManager
+Homepage: https://wiki.gnome.org/Projects/NetworkManager
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/networkmanager
+Installed-Size: 1220
+Size: 451705
+SHA256: 525aa5844048d2da66fae565ec8ae8ef2d345524425f60e0c913678d878ebd52
+Filename: stable-aarch64/libnm_1.50.2-r0_aarch64.tpkg
 
 Package: libnvme
 Version: 1.11.1-r0
@@ -3370,6 +4219,36 @@ Size: 69485
 SHA256: 5eb867d39b35fb955199808029560b90b53079dd1802ae40f3fc8d489586c8b9
 Filename: stable-aarch64/librist_0.2.10-r1_aarch64.tpkg
 
+Package: librsvg
+Version: 2.59.2-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: dash-binsh, musl, cairo, libdav1d, libgcc, gdk-pixbuf, glib, pango, libxml2
+Description: SAX-based renderer for SVG files into a GdkPixbuf
+Homepage: https://wiki.gnome.org/Projects/LibRsvg
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/librsvg
+Installed-Size: 3598
+Size: 1690462
+SHA256: d3d0f62aaff1428bc09bf3b05cbf098f0f10cb94683bd77bf4670f4c224837cb
+Filename: stable-aarch64/librsvg_2.59.2-r0_aarch64.tpkg
+
+Package: libsamplerate
+Version: 0.2.2-r3
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl
+Description: Secret Rabbit Code - aka Sample Rate Converter for audio
+Homepage: http://www.mega-nerd.com/SRC/index.html
+License: BSD-2-Clause
+Origin: alpine/v3.21/main/libsamplerate
+Installed-Size: 1475
+Size: 1339027
+SHA256: 029444be8db4b43ca209f56ab634490e6c30372fcce39372f78214cc56e24ecc
+Filename: stable-aarch64/libsamplerate_0.2.2-r3_aarch64.tpkg
+
 Package: libsasl
 Version: 2.1.28-r8
 Type: legacy
@@ -3414,6 +4293,21 @@ Installed-Size: 66
 Size: 10334
 SHA256: a066c87cff8a9f9386e44609efee660af5bb6deaadc610d44ca9aa64d7b8bc09
 Filename: stable-aarch64/libsharpyuv_1.4.0-r0_aarch64.tpkg
+
+Package: libsixel
+Version: 1.10.3_git20221121-r2
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, libjpeg-turbo, libpng
+Description: SIXEL encoder/decoder implementation
+Homepage: https://github.com/libsixel/libsixel
+License: MIT
+Origin: alpine/v3.21/community/libsixel
+Installed-Size: 258
+Size: 82033
+SHA256: 41a21812f6405b98d2763cf18cf5df3c8797e6d26c60b35e133566386406945b
+Filename: stable-aarch64/libsixel_1.10.3_git20221121-r2_aarch64.tpkg
 
 Package: libslirp
 Version: 4.8.0-r0
@@ -3595,6 +4489,35 @@ Size: 317836
 SHA256: a16aa808f3f0101b5d58d563204f5f2039a2581f0835bc0db99e0a331ee6be46
 Filename: stable-aarch64/libtheora_1.1.1-r18_aarch64.tpkg
 
+Package: libtirpc-conf
+Version: 1.3.5-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Description: Configuration files for TI-RPC
+Homepage: https://sourceforge.net/projects/libtirpc/
+License: BSD-3-Clause
+Origin: alpine/v3.21/main/libtirpc
+Installed-Size: 2
+Size: 966
+SHA256: 98b6a99b0ec950778c107c25fca9bf1252bc76234b7db8c3195ba9a9e5fe3e02
+Filename: stable-aarch64/libtirpc-conf_1.3.5-r0_aarch64.tpkg
+
+Package: libtirpc-nokrb
+Version: 1.3.5-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: libtirpc-conf, musl
+Description: Transport Independent RPC library (SunRPC replacement) - without GSS-API/Kerberos
+Homepage: https://sourceforge.net/projects/libtirpc/
+License: BSD-3-Clause
+Origin: alpine/v3.21/main/libtirpc
+Installed-Size: 195
+Size: 65697
+SHA256: 57a219a0bb15f1c6b03549d0a3e910ba439dde36f138309dc1260e5d589172c7
+Filename: stable-aarch64/libtirpc-nokrb_1.3.5-r0_aarch64.tpkg
+
 Package: libucontext
 Version: 1.3.2-r0
 Type: legacy
@@ -3654,6 +4577,21 @@ Installed-Size: 1730
 Size: 667532
 SHA256: 51b02f1149ec049c96a0925daf8c6908076038056151f0077b30980cf5ec5019
 Filename: stable-aarch64/libunistring_1.2-r0_aarch64.tpkg
+
+Package: libunwind
+Version: 1.8.1-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, xz-libs
+Description: Portable and efficient C programming interface (API) to determine the call-chain of a program
+Homepage: https://www.nongnu.org/libunwind/
+License: MIT
+Origin: alpine/v3.21/main/libunwind
+Installed-Size: 328
+Size: 83451
+SHA256: 4318af2d4504389c443f8b46292c3c4e687d450881146765e7fa2ff7bef9b242
+Filename: stable-aarch64/libunwind_1.8.1-r0_aarch64.tpkg
 
 Package: liburing
 Version: 2.8-r0
@@ -3835,6 +4773,21 @@ Size: 194761
 SHA256: 47197cf01bc03b5e452e25b77d2d9930ffe23a99f5f03c4dea78a30c57cc14e5
 Filename: stable-aarch64/libwebp_1.4.0-r0_aarch64.tpkg
 
+Package: libwebpdemux
+Version: 1.4.0-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, libwebp
+Description: Libraries for working with WebP images (libwebpdemux library)
+Homepage: https://developers.google.com/speed/webp
+License: BSD-3-Clause
+Origin: alpine/v3.21/main/libwebp
+Installed-Size: 66
+Size: 8426
+SHA256: c938e2e216f8ac89918a44f9f52ac8bb1ffbaa6f2928229bf40815fe29f7d0bb
+Filename: stable-aarch64/libwebpdemux_1.4.0-r0_aarch64.tpkg
+
 Package: libwebpmux
 Version: 1.4.0-r0
 Type: legacy
@@ -3910,6 +4863,66 @@ Size: 257102
 SHA256: 28e65106b40f78425634efb020645d1ac754317be78705480cba68a5770dceb4
 Filename: stable-aarch64/libxcb_1.16.1-r0_aarch64.tpkg
 
+Package: libxcomposite
+Version: 0.4.6-r5
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: libx11, musl
+Description: X11 Composite extension library
+Homepage: https://xorg.freedesktop.org/
+License: MIT
+Origin: alpine/v3.21/main/libxcomposite
+Installed-Size: 66
+Size: 3883
+SHA256: 058cb7c5e1238829b08cd7eb6f5bbb8dc62057f2a98d49182e8585ec51a549cf
+Filename: stable-aarch64/libxcomposite_0.4.6-r5_aarch64.tpkg
+
+Package: libxcursor
+Version: 1.2.3-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: libx11, libxfixes, libxrender, musl
+Description: X cursor management library
+Homepage: https://xorg.freedesktop.org/
+License: MIT
+Origin: alpine/v3.21/main/libxcursor
+Installed-Size: 66
+Size: 18612
+SHA256: 0a32b265ed89f260995a60c5138eae9a7897429218cc659eb0689a77feb382ca
+Filename: stable-aarch64/libxcursor_1.2.3-r0_aarch64.tpkg
+
+Package: libxcvt
+Version: 0.1.2-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: musl
+Description: xorg xcvt library and cvt program
+Homepage: https://gitlab.freedesktop.org/xorg/lib/libxcvt
+License: custom
+Origin: alpine/v3.21/community/libxcvt
+Installed-Size: 132
+Size: 6694
+SHA256: 0c0879811ee2ad710fcbb340d75d07f6b6e5fda9bd56e34aa7765e5340bd1289
+Filename: stable-aarch64/libxcvt_0.1.2-r0_aarch64.tpkg
+
+Package: libxdamage
+Version: 1.1.6-r5
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: libx11, musl
+Description: X11 damaged region extension library
+Homepage: https://xorg.freedesktop.org/
+License: MIT
+Origin: alpine/v3.21/main/libxdamage
+Installed-Size: 66
+Size: 4027
+SHA256: dfef19237b1f43eba9ee46ce91250371cfd47a49f1951e4126696a442da15902
+Filename: stable-aarch64/libxdamage_1.1.6-r5_aarch64.tpkg
+
 Package: libxdmcp
 Version: 1.1.5-r1
 Type: legacy
@@ -3955,6 +4968,96 @@ Size: 8061
 SHA256: 8f3baf1bcb37020e14850c2d969467f97975daf2951f6d4712a8580da8742922
 Filename: stable-aarch64/libxfixes_6.0.1-r4_aarch64.tpkg
 
+Package: libxfont2
+Version: 2.0.7-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: musl, libfontenc, freetype, zlib
+Description: X.Org X11 libXfont2 runtime library
+Homepage: https://www.x.org
+License: MIT
+Origin: alpine/v3.21/community/libxfont2
+Installed-Size: 197
+Size: 101263
+SHA256: a5456d241321cdd71ba9959c6ae71ea9c98e9515c9639bc9d8a76a40cd3b7623
+Filename: stable-aarch64/libxfont2_2.0.7-r0_aarch64.tpkg
+
+Package: libxft
+Version: 2.3.8-r3
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: libx11, libxrender, musl, fontconfig, freetype
+Description: FreeType-based font drawing library for X
+Homepage: https://xorg.freedesktop.org/
+License: MIT
+Origin: alpine/v3.21/main/libxft
+Installed-Size: 130
+Size: 37515
+SHA256: f9044f3504dd12b8b29d0cfeda51622271e4ae6ffab540b36c70b1c218831b6d
+Filename: stable-aarch64/libxft_2.3.8-r3_aarch64.tpkg
+
+Package: libxi
+Version: 1.8.2-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: libx11, libxext, musl
+Description: X11 Input extension library
+Homepage: https://www.x.org
+License: MIT AND X11
+Origin: alpine/v3.21/main/libxi
+Installed-Size: 66
+Size: 27642
+SHA256: 1adfd7fa662a5eac16325718dfd45c0bd9a79cfd9d3421e6802034efb5306008
+Filename: stable-aarch64/libxi_1.8.2-r0_aarch64.tpkg
+
+Package: libxinerama
+Version: 1.1.5-r4
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: libx11, libxext, musl
+Description: X11 Xinerama extension library
+Homepage: https://xorg.freedesktop.org/
+License: MIT
+Origin: alpine/v3.21/main/libxinerama
+Installed-Size: 66
+Size: 3660
+SHA256: 1aa9297f4831fed50fda8337570ff589be6754348d48b2bc1be3ed680571d170
+Filename: stable-aarch64/libxinerama_1.1.5-r4_aarch64.tpkg
+
+Package: libxkbcommon
+Version: 1.7.0-r1
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: xkeyboard-config, musl, libxml2
+Description: keyboard handling library
+Homepage: https://www.xkbcommon.org/
+License: MIT
+Origin: alpine/v3.21/main/libxkbcommon
+Installed-Size: 324
+Size: 131201
+SHA256: d8574073bded3a31b0cfcd1fdb45434428f28cc6d8b329d4d1ef3a4d41ad5bc5
+Filename: stable-aarch64/libxkbcommon_1.7.0-r1_aarch64.tpkg
+
+Package: libxkbfile
+Version: 1.1.3-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: libx11, musl
+Description: X11 keyboard file manipulation library
+Homepage: https://xorg.freedesktop.org/
+License: MIT
+Origin: alpine/v3.21/main/libxkbfile
+Installed-Size: 131
+Size: 59274
+SHA256: 646a708d9cb5d625cbb548e4fb42e9fad4abd6c7cf7542a6274e13a4a74c92e4
+Filename: stable-aarch64/libxkbfile_1.1.3-r0_aarch64.tpkg
+
 Package: libxml2
 Version: 2.13.9-r2
 Type: legacy
@@ -3970,6 +5073,36 @@ Size: 496635
 SHA256: 45c42de633ba5ab90672930807028fca97ea1d96dfada2fe3a3cef6ffe0f597b
 Filename: stable-aarch64/libxml2_2.13.9-r2_aarch64.tpkg
 
+Package: libxmlb
+Version: 0.3.21-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: musl, glib, xz-libs, zstd-libs
+Description: Library to help create and query binary XML blobs
+Homepage: https://github.com/hughsie/libxmlb
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libxmlb
+Installed-Size: 219
+Size: 72692
+SHA256: 8bb7128302e22788c51c24fa34cf3faa4d9a9e4ce79d501cfa2373239a84a7d0
+Filename: stable-aarch64/libxmlb_0.3.21-r0_aarch64.tpkg
+
+Package: libxmu
+Version: 1.2.1-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: libx11, libxext, libxt, musl
+Description: X11 miscellaneous micro-utility library
+Homepage: https://xorg.freedesktop.org/
+License: MIT
+Origin: alpine/v3.21/main/libxmu
+Installed-Size: 197
+Size: 48540
+SHA256: 68b7852ee2a7e5c10cd86669da90b506ef04a8df60979df2150aa2326ea7c51b
+Filename: stable-aarch64/libxmu_1.2.1-r0_aarch64.tpkg
+
 Package: libxpm
 Version: 3.5.19-r0
 Type: legacy
@@ -3984,6 +5117,81 @@ Installed-Size: 199
 Size: 43028
 SHA256: ce6842727ed4c22a898d7ec1ef368cb7f0e4c586ad486cb670fdceffe35a964e
 Filename: stable-aarch64/libxpm_3.5.19-r0_aarch64.tpkg
+
+Package: libxpresent
+Version: 1.0.1-r3
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: libx11, musl
+Description: A Xlib-compatible API for the Present extension
+Homepage: https://xorg.freedesktop.org/
+License: MIT
+Origin: alpine/v3.21/community/libxpresent
+Installed-Size: 66
+Size: 5018
+SHA256: 1b49b70019b1762fa60e8e4bcbb1dfa1a52080182a9b32ba24426f18cae9e56e
+Filename: stable-aarch64/libxpresent_1.0.1-r3_aarch64.tpkg
+
+Package: libxrandr
+Version: 1.5.4-r1
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: libx11, libxext, libxrender, musl
+Description: X11 RandR extension library
+Homepage: https://xorg.freedesktop.org/
+License: MIT
+Origin: alpine/v3.21/main/libxrandr
+Installed-Size: 66
+Size: 15535
+SHA256: 646d4986385004d0a9ee3098e8e50511c39324a85ab5f211198026db54d4a35a
+Filename: stable-aarch64/libxrandr_1.5.4-r1_aarch64.tpkg
+
+Package: libxrender
+Version: 0.9.11-r5
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: libx11, musl
+Description: X Rendering Extension client library
+Homepage: https://xorg.freedesktop.org/
+License: MIT
+Origin: alpine/v3.21/main/libxrender
+Installed-Size: 66
+Size: 16115
+SHA256: 6902cd9c5fd035135f3412f56543c28bb74391b94253abf657125f700d862f13
+Filename: stable-aarch64/libxrender_0.9.11-r5_aarch64.tpkg
+
+Package: libxscrnsaver
+Version: 1.2.4-r3
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: libx11, libxext, musl
+Description: X.Org screen saver extension
+Homepage: https://cgit.freedesktop.org/xorg/lib/libXScrnSaver/
+License: MIT
+Origin: alpine/v3.21/community/libxscrnsaver
+Installed-Size: 66
+Size: 4785
+SHA256: 0587bddd1e76eac3ae053b6dc728d1005473dbbee62900be2c43828287d8e518
+Filename: stable-aarch64/libxscrnsaver_1.2.4-r3_aarch64.tpkg
+
+Package: libxshmfence
+Version: 1.3.2-r6
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: musl
+Description: X11 shared memory fences
+Homepage: https://www.x.org/
+License: MIT
+Origin: alpine/v3.21/main/libxshmfence
+Installed-Size: 66
+Size: 2972
+SHA256: ab4bc10c1a20e8e0b021a707d7ef5c6f5de386b27a542bb8d67da8f64a74df69
+Filename: stable-aarch64/libxshmfence_1.3.2-r6_aarch64.tpkg
 
 Package: libxt
 Version: 1.3.1-r0
@@ -4014,6 +5222,51 @@ Installed-Size: 66
 Size: 25184
 SHA256: 57a68a0f24ed7fb1d60fcee7f7fd889005a0d806065137d3fd822d1e9de46f1f
 Filename: stable-aarch64/libxtables_1.8.11-r1_aarch64.tpkg
+
+Package: libxtst
+Version: 1.2.5-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: libx11, libxext, musl
+Description: X11 Testing -- Resource extension library
+Homepage: https://wiki.freedesktop.org/xorg/
+License: MIT
+Origin: alpine/v3.21/main/libxtst
+Installed-Size: 66
+Size: 9237
+SHA256: 187f0a6f80abacd3fd2803347e4aeeb33c792a87dab6c5a16a1ede8aecf93fbc
+Filename: stable-aarch64/libxtst_1.2.5-r0_aarch64.tpkg
+
+Package: libxv
+Version: 1.0.12-r5
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: libx11, libxext, musl
+Description: X11 Video extension library
+Homepage: https://xorg.freedesktop.org/
+License: MIT
+Origin: alpine/v3.21/main/libxv
+Installed-Size: 66
+Size: 7601
+SHA256: 07d047a40a28aeacffd9f1e5121b5517af29e2681080ff0f7fe725e0456126b8
+Filename: stable-aarch64/libxv_1.0.12-r5_aarch64.tpkg
+
+Package: libxxf86vm
+Version: 1.1.5-r6
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: libx11, libxext, musl
+Description: X11 XFree86 video mode extension library
+Homepage: https://xorg.freedesktop.org/
+License: MIT
+Origin: alpine/v3.21/main/libxxf86vm
+Installed-Size: 66
+Size: 7088
+SHA256: c90b20a6be06fcdfff57d22076f6e0f425cd20dd2b7bb4757b622e66c2e277f4
+Filename: stable-aarch64/libxxf86vm_1.1.5-r6_aarch64.tpkg
 
 Package: libxxhash
 Version: 0.8.2-r2
@@ -4477,6 +5730,156 @@ Size: 127242
 SHA256: e0946b23dd67151e2c9827bc67314b945902d258a399b9b1b0f1d440924c3e2c
 Filename: stable-aarch64/memcached_1.6.32-r0_aarch64.tpkg
 
+Package: mesa
+Version: 24.2.8-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: llvm19-libs, libx11, musl, libdrm, libelf, libexpat, libgcc, mesa-glapi, libstdc++, libxcb, libxshmfence, zlib, zstd-libs
+Description: Mesa DRI OpenGL library
+Homepage: https://www.mesa3d.org
+License: MIT AND SGI-B-2.0 AND BSL-1.0
+Origin: alpine/v3.21/main/mesa
+Installed-Size: 85746
+Size: 23940256
+SHA256: 7732ccbefb27b2b76325cee0816ec745d88db262f5ef544980583479df5e9c80
+Filename: stable-aarch64/mesa_24.2.8-r0_aarch64.tpkg
+
+Package: mesa-dri-gallium
+Version: 24.2.8-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: mesa, musl, mesa-gbm
+Description: Mesa gallium DRI drivers
+Homepage: https://www.mesa3d.org
+License: MIT AND SGI-B-2.0 AND BSL-1.0
+Origin: alpine/v3.21/main/mesa
+Installed-Size: 130
+Size: 19194
+SHA256: d52956c8eae9f4864c17bbac31dc0812a1f292a4d0a70056a607bf0b8251cb65
+Filename: stable-aarch64/mesa-dri-gallium_24.2.8-r0_aarch64.tpkg
+
+Package: mesa-egl
+Version: 24.2.8-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: mesa, libx11, musl, libdrm, libexpat, mesa-gbm, mesa-glapi, wayland-libs-client, wayland-libs-server, libxcb, libxshmfence
+Description: Mesa libEGL runtime libraries
+Homepage: https://www.mesa3d.org
+License: MIT AND SGI-B-2.0 AND BSL-1.0
+Origin: alpine/v3.21/main/mesa
+Installed-Size: 324
+Size: 131417
+SHA256: 8cc03062b8823020a1de3da4f0f9df62d3bc88fdbb7e9e35aaa6ee10e5dec765
+Filename: stable-aarch64/mesa-egl_24.2.8-r0_aarch64.tpkg
+
+Package: mesa-gbm
+Version: 24.2.8-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: mesa, musl, libdrm, libexpat, wayland-libs-server, libxcb
+Description: Mesa gbm library
+Homepage: https://www.mesa3d.org
+License: MIT AND SGI-B-2.0 AND BSL-1.0
+Origin: alpine/v3.21/main/mesa
+Installed-Size: 67
+Size: 28352
+SHA256: e8231071b2ffa5161998edfea3de798176da610b3bd18800accb84bdef4b77e4
+Filename: stable-aarch64/mesa-gbm_24.2.8-r0_aarch64.tpkg
+
+Package: mesa-gl
+Version: 24.2.8-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: mesa, libx11, libxext, libxfixes, libxxf86vm, musl, libdrm, libexpat, mesa-glapi, libxcb, libxshmfence
+Description: Mesa libGL runtime libraries
+Homepage: https://www.mesa3d.org
+License: MIT AND SGI-B-2.0 AND BSL-1.0
+Origin: alpine/v3.21/main/mesa
+Installed-Size: 643
+Size: 191111
+SHA256: e7f41570af7a656bad6ce09a4e831c7826b40fc9fce4b9b3224f3f47e4f200b6
+Filename: stable-aarch64/mesa-gl_24.2.8-r0_aarch64.tpkg
+
+Package: mesa-glapi
+Version: 24.2.8-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: musl
+Description: Mesa shared glapi
+Homepage: https://www.mesa3d.org
+License: MIT AND SGI-B-2.0 AND BSL-1.0
+Origin: alpine/v3.21/main/mesa
+Installed-Size: 322
+Size: 45859
+SHA256: 47782466565dad7f9ccfebd0852dfa69e7895f32f6e8f6df1c7aaff02aa8711a
+Filename: stable-aarch64/mesa-glapi_24.2.8-r0_aarch64.tpkg
+
+Package: mesa-gles
+Version: 24.2.8-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: mesa, mesa-glapi
+Description: Mesa libGLESv2 runtime libraries
+Homepage: https://www.mesa3d.org
+License: MIT AND SGI-B-2.0 AND BSL-1.0
+Origin: alpine/v3.21/main/mesa
+Installed-Size: 132
+Size: 20803
+SHA256: 2432b2040a33a9d788bbda77d1445db5a77ad44911a716738fc48ac1043fb1e9
+Filename: stable-aarch64/mesa-gles_24.2.8-r0_aarch64.tpkg
+
+Package: mesa-utils
+Version: 9.0.0-r5
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: mesa-egl, mesa-gl, libx11, musl
+Description: Essential mesa utilities
+Homepage: https://mesa3d.org
+License: custom
+Origin: alpine/v3.21/community/mesa-demos
+Installed-Size: 518
+Size: 135940
+SHA256: 5ce17f5bc3310a8000ec938a91f24a479f8c3923802cee73bf5c0d84dc90897e
+Filename: stable-aarch64/mesa-utils_9.0.0-r5_aarch64.tpkg
+
+Package: mesa-va-gallium
+Version: 24.2.8-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: mesa, libva
+Description: Mesa gallium VAAPI drivers
+Homepage: https://www.mesa3d.org
+License: MIT AND SGI-B-2.0 AND BSL-1.0
+Origin: alpine/v3.21/main/mesa
+Installed-Size: 1
+Size: 497
+SHA256: d0535258c34e765ed30439704b2288e834b4ac22491d723ca243034e00630a80
+Filename: stable-aarch64/mesa-va-gallium_24.2.8-r0_aarch64.tpkg
+
+Package: mesa-vulkan-swrast
+Version: 24.2.8-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: mesa, llvm19-libs, libx11, musl, libdrm, libexpat, libgcc, libstdc++, libudev-zero, wayland-libs-client, libxcb, libxshmfence, zlib, zstd-libs
+Description: Mesa Vulkan API driver for swrast
+Homepage: https://www.mesa3d.org
+License: MIT AND SGI-B-2.0 AND BSL-1.0
+Origin: alpine/v3.21/main/mesa
+Installed-Size: 8975
+Size: 2162696
+SHA256: 7037521375ced0fa25be83163b04620c24e61047c411356a9df78e3cb261e708
+Filename: stable-aarch64/mesa-vulkan-swrast_24.2.8-r0_aarch64.tpkg
+
 Package: meson
 Version: 1.6.1-r0
 Type: legacy
@@ -4506,6 +5909,21 @@ Installed-Size: 13101
 Size: 4859180
 SHA256: 92f796cdde46fb878c07d30dbef7b278c2fa83dc03f41d42cd1d3169a6e27e7f
 Filename: stable-aarch64/micro_2.0.14-r6_aarch64.tpkg
+
+Package: mkfontscale
+Version: 1.2.3-r1
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: dash-binsh, musl, libfontenc, freetype, zlib
+Description: Scalable font index generator for X
+Homepage: https://xorg.freedesktop.org/
+License: MIT
+Origin: alpine/v3.21/main/mkfontscale
+Installed-Size: 67
+Size: 14627
+SHA256: 7d977e501d149318482bd3e0499014df59e00ef57a1cb08d2a71f0871859c034
+Filename: stable-aarch64/mkfontscale_1.2.3-r1_aarch64.tpkg
 
 Package: mosquitto
 Version: 2.0.20-r0
@@ -4596,6 +6014,21 @@ Installed-Size: 391
 Size: 171434
 SHA256: fa0c0c0f2ab24266f404bd4f09597bbdf3180dda176af22e311cfd9c86600857
 Filename: stable-aarch64/mpg123-libs_1.32.9-r0_aarch64.tpkg
+
+Package: mpv
+Version: 0.39.0-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: mesa-egl, libx11, libxext, libxpresent, libxrandr, libxscrnsaver, libxv, libarchive, alsa-lib, libass, ffmpeg-libavcodec, ffmpeg-libavdevice, ffmpeg-libavfilter, ffmpeg-libavformat, ffmpeg-libavutil, libbluray, musl, libcaca, libcdio, libcdio-paranoia, libdrm, libdvdnav, mesa-gbm, jack, libjpeg-turbo, lcms2, luajit, pipewire-libs, libplacebo, libpulse, rubberband-libs, libsixel, sndio-libs, ffmpeg-libswresample, ffmpeg-libswscale, uchardet-libs, libva, vulkan-loader, wayland-libs-client, wayland-libs-cursor, wayland-libs-egl, libxkbcommon, zlib, zimg
+Description: Video player based on MPlayer/mplayer2
+Homepage: https://mpv.io/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/mpv
+Installed-Size: 2494
+Size: 1133955
+SHA256: e45f0e15781009f79eb737f78584621fbbdd6ec6260c5a00fe8b76431d38f46f
+Filename: stable-aarch64/mpv_0.39.0-r0_aarch64.tpkg
 
 Package: msgpack-c
 Version: 6.1.0-r0
@@ -4819,6 +6252,36 @@ Size: 356142
 SHA256: a52eb940c3516872de7f9a010eef1330b071d50a8b361b02faab3359141a6e2e
 Filename: stable-aarch64/nettle_3.10.2-r0_aarch64.tpkg
 
+Package: networkmanager
+Version: 1.50.2-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: libnm, dbus, dash-binsh, musl, libcurl, libelogind, glib, libintl, libndp, nspr, nss, libpsl, libudev-zero
+Description: Network Management daemon
+Homepage: https://wiki.gnome.org/Projects/NetworkManager
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/networkmanager
+Installed-Size: 3740
+Size: 1435441
+SHA256: ae58148041898fb099525cda4ca2f2f2178d008713ccea6b561f516775fc5c48
+Filename: stable-aarch64/networkmanager_1.50.2-r0_aarch64.tpkg
+
+Package: networkmanager-cli
+Version: 1.50.2-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: networkmanager, musl, glib, libintl, libnm, readline
+Description: Network Management daemon (command line interface)
+Homepage: https://wiki.gnome.org/Projects/NetworkManager
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/networkmanager
+Installed-Size: 754
+Size: 260747
+SHA256: d17c798b4d04bbf5acc7f6e0076e9f87737c0c0424e4d005760de9d988765b50
+Filename: stable-aarch64/networkmanager-cli_1.50.2-r0_aarch64.tpkg
+
 Package: nftables
 Version: 1.1.1-r0
 Type: legacy
@@ -4923,6 +6386,36 @@ Installed-Size: 66
 Size: 5557
 SHA256: 67f2da8e9a22726d8e27430ab94396cd451a153dba6e2241fbe73d9ab6fc4e9c
 Filename: stable-aarch64/npth_1.6-r4_aarch64.tpkg
+
+Package: nspr
+Version: 4.36-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: musl
+Description: Netscape Portable Runtime
+Homepage: https://www.mozilla.org/projects/nspr/
+License: MPL-2.0
+Origin: alpine/v3.21/main/nspr
+Installed-Size: 392
+Size: 123975
+SHA256: c474da2e873be3d6762d9c8584bd5ae9d203eb3c7244aeff5ca41e0e525c66fb
+Filename: stable-aarch64/nspr_4.36-r0_aarch64.tpkg
+
+Package: nss
+Version: 3.109-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: musl, nspr, sqlite-libs
+Description: Mozilla Network Security Services
+Homepage: https://developer.mozilla.org/docs/Mozilla/Projects/NSS
+License: MPL-2.0
+Origin: alpine/v3.21/main/nss
+Installed-Size: 3717
+Size: 1601624
+SHA256: 54cad7b6a0491d0792453cb24374fc7a4296992ebb55b5b12d554fa3afb6253c
+Filename: stable-aarch64/nss_3.109-r0_aarch64.tpkg
 
 Package: ntfs-3g
 Version: 2026.2.25-r0
@@ -5073,6 +6566,21 @@ Installed-Size: 2244
 Size: 568397
 SHA256: 71538489a2f0ac347ba6521f4aea849dc0cee2bf0937dc4cb919789900fc96a6
 Filename: stable-aarch64/openexr-libopenexrcore_3.3.2-r0_aarch64.tpkg
+
+Package: openjpeg
+Version: 2.5.4-r1
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: musl
+Description: Open-source implementation of JPEG2000 image codec
+Homepage: https://www.openjpeg.org/
+License: BSD-2-Clause
+Origin: alpine/v3.21/main/openjpeg
+Installed-Size: 322
+Size: 140082
+SHA256: 3c3fe835b0da3c5d5b9722380955a843096350fe89b07c43eb797bf50154205f
+Filename: stable-aarch64/openjpeg_2.5.4-r1_aarch64.tpkg
 
 Package: openresolv
 Version: 3.13.2-r1
@@ -5252,6 +6760,21 @@ Size: 191357
 SHA256: ae2d170d48f78c9167db00626889b60771c05530c81b93c85c1cee54056a7e3d
 Filename: stable-aarch64/orc_0.4.40-r1_aarch64.tpkg
 
+Package: ostree
+Version: 2024.9-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: libarchive, musl, libcrypto3, libcurl, fuse3-libs, glib, libgpg-error, gpgme, xz-libs, zlib
+Description: Operating system and container binary deployment and upgrades
+Homepage: https://github.com/ostreedev/ostree
+License: LGPL-2.0-or-later
+Origin: alpine/v3.21/community/ostree
+Installed-Size: 1115
+Size: 430516
+SHA256: b7eea0da664d108a5be9a9dbea6386bdb0bbe61ad86ccaceccfe64171d21b59e
+Filename: stable-aarch64/ostree_2024.9-r0_aarch64.tpkg
+
 Package: p11-kit
 Version: 0.26.2-r0
 Type: legacy
@@ -5266,6 +6789,21 @@ Installed-Size: 1794
 Size: 367274
 SHA256: fedb6fa864adce0d5ad7455922368790e554bcea8464d9371908657fc747e097
 Filename: stable-aarch64/p11-kit_0.26.2-r0_aarch64.tpkg
+
+Package: pango
+Version: 1.54.0-r1
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: dash-binsh, libx11, libxft, libxrender, musl, cairo, fontconfig, freetype, fribidi, glib, harfbuzz
+Description: library for layout and rendering of text
+Homepage: https://www.pango.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/main/pango
+Installed-Size: 745
+Size: 259125
+SHA256: ac2ce34ac64e6e0dd43af3d73ad196bf03d3c32e0e898fd0a2269667f158e368
+Filename: stable-aarch64/pango_1.54.0-r1_aarch64.tpkg
 
 Package: parted
 Version: 3.6-r2
@@ -5731,6 +7269,111 @@ Size: 30204
 SHA256: c8cb8b11df09ac9d78116e82207744eb8449277725475a9abca5c390f7714819
 Filename: stable-aarch64/pinentry_1.3.1-r0_aarch64.tpkg
 
+Package: pipewire
+Version: 1.2.7-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: dash-binsh, musl, pipewire-libs
+Description: Multimedia processing graphs
+Homepage: https://pipewire.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/pipewire
+Installed-Size: 464
+Size: 79999
+SHA256: 6add23ce345521b2900ac7b8b6304089b2750291d3a7e1fe756df49861df9379
+Filename: stable-aarch64/pipewire_1.2.7-r0_aarch64.tpkg
+
+Package: pipewire-alsa
+Version: 1.2.7-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: alsa-lib, musl, pipewire-libs
+Description: ALSA support for pipewire
+Homepage: https://pipewire.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/pipewire
+Installed-Size: 136
+Size: 51908
+SHA256: ee4f8f80e2323cc5ca695508fee4e77f6b830d6b0647341a2d49a621a4aaad34
+Filename: stable-aarch64/pipewire-alsa_1.2.7-r0_aarch64.tpkg
+
+Package: pipewire-libs
+Version: 1.2.7-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: alsa-lib, avahi-libs, musl, libcamera, dbus-libs, libgcc, glib, libintl, opus, roc-toolkit-libs, libsndfile, libstdc++, libudev-zero, webrtc-audio-processing-1
+Description: Multimedia processing graphs (libraries)
+Homepage: https://pipewire.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/pipewire
+Installed-Size: 6582
+Size: 2126760
+SHA256: 98b873c00923baa8b4c937afb3a5f35967b26ae944031a6b8ccf6474bf01a11b
+Filename: stable-aarch64/pipewire-libs_1.2.7-r0_aarch64.tpkg
+
+Package: pipewire-pulse
+Version: 1.2.7-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: wireplumber, pulseaudio-utils, pipewire, avahi-libs, musl, dbus-libs, glib, lilv-libs, pipewire-libs, libpulse
+Description: Pulseaudio support for pipewire
+Homepage: https://pipewire.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/pipewire
+Installed-Size: 529
+Size: 205367
+SHA256: 522030a23f08ab8b9492c9931b59a201e87deb0d0be0a9358ee04ed4313ab392
+Filename: stable-aarch64/pipewire-pulse_1.2.7-r0_aarch64.tpkg
+
+Package: pipewire-spa-bluez
+Version: 1.2.7-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: bluez-libs, musl, dbus-libs, fdk-aac, libfreeaptx, glib, liblc3, libldac, opus, sbc, libusb
+Description: PipeWire BlueZ5 SPA plugin (Bluetooth)
+Homepage: https://pipewire.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/pipewire
+Installed-Size: 1299
+Size: 466571
+SHA256: 6ea0bdce4727977399fbd47d03de5e24cba29dc63b2bd3c58cefd31eb0bdcaa8
+Filename: stable-aarch64/pipewire-spa-bluez_1.2.7-r0_aarch64.tpkg
+
+Package: pipewire-tools
+Version: 1.2.7-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: pipewire, musl, dbus-libs, libncursesw, pipewire-libs, readline, libsndfile
+Description: PipeWire tools
+Homepage: https://pipewire.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/pipewire
+Installed-Size: 1114
+Size: 212108
+SHA256: cf2da34d5166e169c9bef3b556c81e9fa15d7686418e70fba2b43d95766f2df1
+Filename: stable-aarch64/pipewire-tools_1.2.7-r0_aarch64.tpkg
+
+Package: pixman
+Version: 0.43.4-r1
+Type: legacy
+Architecture: aarch64
+Section: x11
+Depends: musl
+Description: Low-level pixel manipulation library
+Homepage: https://gitlab.freedesktop.org/pixman
+License: MIT
+Origin: alpine/v3.21/main/pixman
+Installed-Size: 578
+Size: 181954
+SHA256: 72122aa00da768cd580724f09f35110f6a0e385365ea657b4226c87fb7afce82
+Filename: stable-aarch64/pixman_0.43.4-r1_aarch64.tpkg
+
 Package: pkgconf
 Version: 2.3.0-r0
 Type: legacy
@@ -5760,6 +7403,51 @@ Installed-Size: 47606
 Size: 16798906
 SHA256: ab369a729e42f563e07a36bfb14bc40d611c28d6f4bb498016d0e5575fbfaf08
 Filename: stable-aarch64/podman_5.3.2-r5_aarch64.tpkg
+
+Package: polkit-elogind-libs
+Version: 125-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, libelogind, glib
+Description: Polkit with elogind session tracking (libraries)
+Homepage: https://github.com/polkit-org/polkit
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/community/polkit
+Installed-Size: 196
+Size: 53425
+SHA256: 2f0f9e9da36ead0f5223530a7381d96e59f268a372b172c25fbcc8987a85770e
+Filename: stable-aarch64/polkit-elogind-libs_125-r0_aarch64.tpkg
+
+Package: poppler
+Version: 24.02.0-r2
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: musl, fontconfig, freetype, libjpeg-turbo, lcms2, nspr, nss, openjpeg, libpng, libstdc++, tiff, zlib
+Description: PDF rendering library based on xpdf 3.0
+Homepage: https://poppler.freedesktop.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/poppler
+Installed-Size: 2784
+Size: 992683
+SHA256: 0e78bdc4487c40df6e1969698e1b3b26275de853769bc3fce82641dddce2f237
+Filename: stable-aarch64/poppler_24.02.0-r2_aarch64.tpkg
+
+Package: poppler-utils
+Version: 24.02.0-r2
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: musl, cairo, freetype, lcms2, poppler, libstdc++
+Description: Poppler's xpdf-workalike command line utilities
+Homepage: https://poppler.freedesktop.org/
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/poppler
+Installed-Size: 1051
+Size: 225411
+SHA256: 0eeaf8eec84b5f693990c18a511309324a4ee720be86f4ca4767bd48e1a8bd06
+Filename: stable-aarch64/poppler-utils_24.02.0-r2_aarch64.tpkg
 
 Package: popt
 Version: 1.19-r4
@@ -5865,6 +7553,21 @@ Installed-Size: 398
 Size: 48262
 SHA256: 8f19f720c78b602fe4b357eee32e443b20e1a280709488b0bcea6f40d96939a9
 Filename: stable-aarch64/psmisc_23.7-r0_aarch64.tpkg
+
+Package: pulseaudio-utils
+Version: 17.0-r4
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: musl, libintl, libpulse, libsndfile, libxcb
+Description: Pulseaudio utilities
+Homepage: https://www.freedesktop.org/wiki/Software/PulseAudio/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/pulseaudio
+Installed-Size: 401
+Size: 62375
+SHA256: 4ca8e268d08900e4a4922dc3e9d108e4a1181cbf960416447079c95838ea15a3
+Filename: stable-aarch64/pulseaudio-utils_17.0-r4_aarch64.tpkg
 
 Package: py3-acme
 Version: 3.0.1-r0
@@ -6346,6 +8049,21 @@ Size: 1348627
 SHA256: 40ccebc043517db2317bfbf1d5e39e8e58f4b3ae5022bebd9c883888f38c1ba2
 Filename: stable-aarch64/ripgrep_14.1.1-r0_aarch64.tpkg
 
+Package: roc-toolkit-libs
+Version: 0.4.0-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, speexdsp, libstdc++, libunwind, libuv
+Description: Real-time audio streaming over the network (libraries)
+Homepage: https://roc-streaming.org/
+License: MPL-2.0
+Origin: alpine/v3.21/community/roc-toolkit
+Installed-Size: 1282
+Size: 327181
+SHA256: 08bfbb09ade5554450996da9cd2e80b54064339122a5f008aeb5fb7beecb4058
+Filename: stable-aarch64/roc-toolkit-libs_0.4.0-r0_aarch64.tpkg
+
 Package: rsync
 Version: 3.5.2-r1
 Type: legacy
@@ -6360,6 +8078,21 @@ Installed-Size: 472
 Size: 242558
 SHA256: 9c80b33a0386ddfb3085cbad6b0d1e6746286dfe637229e2513ac5997fbf2ba4
 Filename: stable-aarch64/rsync_3.5.2-r1_aarch64.tpkg
+
+Package: rubberband-libs
+Version: 3.3.0-r1
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, fftw-double-libs, libgcc, libsamplerate, libstdc++
+Description: library for audio time-stretching and pitch-shifting (libraries)
+Homepage: https://www.breakfastquay.com/rubberband
+License: GPL-2.0-only
+Origin: alpine/v3.21/community/rubberband
+Installed-Size: 258
+Size: 98531
+SHA256: 0336ddf1adc657f9e84c6680f04ff0a7e731612518249f47806693b9fc48d0af
+Filename: stable-aarch64/rubberband-libs_3.3.0-r1_aarch64.tpkg
 
 Package: ruby
 Version: 3.3.14-r0
@@ -6540,6 +8273,21 @@ Size: 28312
 SHA256: df4ac80ccd21143b323ff3f68239790328b06aabba0fc3ca9726fe0a710b6e9e
 Filename: stable-aarch64/samurai_1.2-r6_aarch64.tpkg
 
+Package: sbc
+Version: 2.0-r2
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: musl
+Description: Bluetooth Subband Codec (SBC) library
+Homepage: https://www.bluez.org/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: alpine/v3.21/community/sbc
+Installed-Size: 66
+Size: 17043
+SHA256: 9fe1cc51728088e6fba14b86716b2f8ff9ea809e47b49973426c334e90c950c2
+Filename: stable-aarch64/sbc_2.0-r2_aarch64.tpkg
+
 Package: screen
 Version: 5.0.3-r0
 Type: legacy
@@ -6660,6 +8408,21 @@ Size: 42699
 SHA256: 23a6252220bf99b43d0d511d0832c750a56e2afbdfe52f7f6685a7aca146a721
 Filename: stable-aarch64/shadow-subids_4.16.0-r1_aarch64.tpkg
 
+Package: shared-mime-info
+Version: 2.4-r2
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: dash-binsh, pkgconf, musl, libgcc, glib, libstdc++, libxml2
+Description: Freedesktop.org Shared MIME Info
+Homepage: https://www.freedesktop.org/Software/shared-mime-info
+License: GPL-2.0-or-later
+Origin: alpine/v3.21/main/shared-mime-info
+Installed-Size: 2480
+Size: 372715
+SHA256: f0cc5fe646b8be66bdb918ed308e32db12f73a742c637f090e048b28fa9af989
+Filename: stable-aarch64/shared-mime-info_2.4-r2_aarch64.tpkg
+
 Package: simdjson
 Version: 3.10.1-r0
 Type: legacy
@@ -6764,6 +8527,21 @@ Installed-Size: 1565
 Size: 574251
 SHA256: ff44c44d54c12849d55f0a7253d27171effc50cb9a35837e9490a67535aed50b
 Filename: stable-aarch64/smartmontools_7.4-r1_aarch64.tpkg
+
+Package: sndio-libs
+Version: 1.10.0-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: alsa-lib, musl
+Description: Small audio and MIDI framework part of the OpenBSD project (libraries)
+Homepage: https://sndio.org/
+License: ISC
+Origin: alpine/v3.21/community/sndio
+Installed-Size: 67
+Size: 24571
+SHA256: 95e0703af40e402b3e2a5f10183f145695c59af8be364f4babcb4baaa859c6f0
+Filename: stable-aarch64/sndio-libs_1.10.0-r0_aarch64.tpkg
 
 Package: socat
 Version: 1.8.1.3-r0
@@ -7005,6 +8783,21 @@ Size: 32393
 SHA256: d97089f3318300ae70da5ef3efcf2fed7d7c9daa330ed4a78456f2b238ef3d93
 Filename: stable-aarch64/tevent_0.16.1-r0_aarch64.tpkg
 
+Package: tiff
+Version: 4.7.2-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: musl, libjpeg-turbo, libwebp, zlib, zstd-libs
+Description: Provides support for the Tag Image File Format or TIFF
+Homepage: https://gitlab.com/libtiff/libtiff
+License: libtiff
+Origin: alpine/v3.21/main/tiff
+Installed-Size: 450
+Size: 167077
+SHA256: b19b8838179282d01a592e9afb13bf21e685c3da08f4627dea1105f65e72555a
+Filename: stable-aarch64/tiff_4.7.2-r0_aarch64.tpkg
+
 Package: tini-static
 Version: 0.19.0-r3
 Type: legacy
@@ -7091,6 +8884,21 @@ Installed-Size: 442
 Size: 208867
 SHA256: a31872a55e47e45b4df87de67f59b91437b82c55c57eedb7f2642fb0c27b43e1
 Filename: stable-aarch64/tzdata_2026f-r0_aarch64.tpkg
+
+Package: uchardet-libs
+Version: 0.0.8-r2
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, libgcc, libstdc++
+Description: Encoding detector library ported from Mozilla (libraries)
+Homepage: https://www.freedesktop.org/wiki/Software/uchardet
+License: MPL-1.1
+Origin: alpine/v3.21/community/uchardet
+Installed-Size: 194
+Size: 77557
+SHA256: 4f9b1c4f358b6a78c3af5795f0b4da114a4514877ceb34e84d6c3940a7536c74
+Filename: stable-aarch64/uchardet-libs_0.0.8-r2_aarch64.tpkg
 
 Package: unbound
 Version: 1.22.0-r1
@@ -7286,6 +9094,66 @@ Size: 20771
 SHA256: 8cf3b332ac896b0c9e293f1ef8795b7aa66e52c9920a0f7a355b7b7a499f2ca8
 Filename: stable-aarch64/wayland-libs-client_1.23.1-r0_aarch64.tpkg
 
+Package: wayland-libs-cursor
+Version: 1.23.1-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: musl, wayland-libs-client
+Description: A computer display server protocol (cursor library)
+Homepage: https://wayland.freedesktop.org
+License: MIT
+Origin: alpine/v3.21/main/wayland
+Installed-Size: 79
+Size: 8367
+SHA256: 5d68c9a84dd859b3b2b4730bfa9197fb7f0b8599796a79a648b9bcc8ba84b6a3
+Filename: stable-aarch64/wayland-libs-cursor_1.23.1-r0_aarch64.tpkg
+
+Package: wayland-libs-egl
+Version: 1.23.1-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: musl
+Description: A computer display server protocol (egl library)
+Homepage: https://wayland.freedesktop.org
+License: MIT
+Origin: alpine/v3.21/main/wayland
+Installed-Size: 66
+Size: 2389
+SHA256: b951a718d14889ae0423e4effe46e0565ed82ac777a72083e7a5e383436c00a2
+Filename: stable-aarch64/wayland-libs-egl_1.23.1-r0_aarch64.tpkg
+
+Package: wayland-libs-server
+Version: 1.23.1-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: musl, libffi
+Description: A computer display server protocol (server library)
+Homepage: https://wayland.freedesktop.org
+License: MIT
+Origin: alpine/v3.21/main/wayland
+Installed-Size: 67
+Size: 29709
+SHA256: ee512c2abffda674e038b48b5da530b2ca298653853e810682af7c76a0487214
+Filename: stable-aarch64/wayland-libs-server_1.23.1-r0_aarch64.tpkg
+
+Package: webrtc-audio-processing-1
+Version: 1.3-r1
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: musl, libgcc, libstdc++
+Description: AudioProcessing module from the WebRTC project
+Homepage: https://freedesktop.org/software/pulseaudio/webrtc-audio-processing/
+License: custom
+Origin: alpine/v3.21/community/webrtc-audio-processing-1
+Installed-Size: 1222
+Size: 510504
+SHA256: 1e30a2f1e2cd24e47261d55c73c10f135c797e9f9d2cdf7d347abfeb6565d958
+Filename: stable-aarch64/webrtc-audio-processing-1_1.3-r1_aarch64.tpkg
+
 Package: wget
 Version: 1.25.0-r0
 Type: legacy
@@ -7359,6 +9227,36 @@ Size: 4937
 SHA256: bd0704d5eea80ecd192587a9ebb2b63be678e106dda091cd77461556ab0971cf
 Filename: stable-aarch64/wireguard-tools-wg-quick_1.0.20210914-r4_aarch64.tpkg
 
+Package: wireplumber
+Version: 0.5.7-r0.1
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: musl, glib, libintl, lua5.4-libs, pipewire-libs, wireplumber-libs
+Description: Session / policy manager implementation for PipeWire
+Homepage: https://pipewire.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/wireplumber
+Installed-Size: 1437
+Size: 221416
+SHA256: f860eb15c371482e0ad9dab01d00ebf29e3e9c621c633539b3c2f31997cd7953
+Filename: stable-aarch64/wireplumber_0.5.7-r0.1_aarch64.tpkg
+
+Package: wireplumber-libs
+Version: 0.5.7-r0
+Type: legacy
+Architecture: aarch64
+Section: libs
+Depends: musl, glib, libintl, pipewire-libs
+Description: Session / policy manager implementation for PipeWire (libraries)
+Homepage: https://pipewire.org/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/wireplumber
+Installed-Size: 452
+Size: 159265
+SHA256: 69a7dced288b0280f315c0ef7c9b9d63b05ffc165b7b596177ed1e5b24637f50
+Filename: stable-aarch64/wireplumber-libs_0.5.7-r0_aarch64.tpkg
+
 Package: x264-libs
 Version: 0.164.3108-r0
 Type: legacy
@@ -7389,6 +9287,139 @@ Size: 3281277
 SHA256: 4bca12c62e19684f291097853380d5782952eb9f64f771d9b72ae72b77f15fbd
 Filename: stable-aarch64/x265-libs_3.6-r0_aarch64.tpkg
 
+Package: xdg-dbus-proxy
+Version: 0.1.6-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: dbus, musl, glib
+Description: Filtering proxy for D-Bus connections
+Homepage: https://github.com/flatpak/xdg-dbus-proxy/
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/xdg-dbus-proxy
+Installed-Size: 66
+Size: 19579
+SHA256: 821bf786635449058b952618fdcd6692f3550199029b5fbdfa5979a52a10a2e5
+Filename: stable-aarch64/xdg-dbus-proxy_0.1.6-r0_aarch64.tpkg
+
+Package: xdg-desktop-portal
+Version: 1.18.4-r1.1
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: bubblewrap, musl, gdk-pixbuf, glib, libintl, json-glib, pipewire-libs, xdg-document-portal
+Description: Desktop integration portal
+Homepage: https://github.com/flatpak/xdg-desktop-portal
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/xdg-desktop-portal
+Installed-Size: 1208
+Size: 281868
+SHA256: 8516bf3110e90a3494e375321ae9cc531ae17247a0d1b397a890129d7915cdb2
+Filename: stable-aarch64/xdg-desktop-portal_1.18.4-r1.1_aarch64.tpkg
+
+Package: xdg-desktop-portal-gtk
+Version: 1.15.3-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: gsettings-desktop-schemas, xdg-desktop-portal, musl, cairo, fontconfig, gtk+3.0, gdk-pixbuf, glib, libgnome-desktop-3, libintl
+Description: Gtk implementation of xdg-desktop-portal
+Homepage: https://github.com/flatpak/xdg-desktop-portal-gtk
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/xdg-desktop-portal-gtk
+Installed-Size: 260
+Size: 77762
+SHA256: 8b300992f853ca3c8b2661f2a68c84e10b6540f025489c2ec67ec8289b651af4
+Filename: stable-aarch64/xdg-desktop-portal-gtk_1.15.3-r0_aarch64.tpkg
+
+Package: xdg-document-portal
+Version: 1.18.4-r1
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: fuse3, musl, fuse3-libs, glib
+Description: Desktop integration portal (document portal)
+Homepage: https://github.com/flatpak/xdg-desktop-portal
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/xdg-desktop-portal
+Installed-Size: 213
+Size: 64150
+SHA256: 2b3ac68404577b2503b74f501cdebeba7f81984fd34a02b73c41106c15bfec0b
+Filename: stable-aarch64/xdg-document-portal_1.18.4-r1_aarch64.tpkg
+
+Package: xdg-user-dirs
+Version: 0.18-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: musl, libintl
+Description: Manage user directories like ~/Desktop and ~/Music
+Homepage: https://www.freedesktop.org/wiki/Software/xdg-user-dirs
+License: MIT AND GPL-2.0-only
+Origin: alpine/v3.21/community/xdg-user-dirs
+Installed-Size: 68
+Size: 9102
+SHA256: 758636e47cde730d3b33d7907538275caaf3fe35586ea1d759458e724e5ce8e8
+Filename: stable-aarch64/xdg-user-dirs_0.18-r0_aarch64.tpkg
+
+Package: xdg-utils
+Version: 1.2.1-r1
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: file, xprop, xset
+Description: Basic desktop integration functions
+Homepage: https://www.freedesktop.org/wiki/Software/xdg-utils/
+License: MIT
+Origin: alpine/v3.21/community/xdg-utils
+Installed-Size: 290
+Size: 70004
+SHA256: 7bacaea019c81cc664ca5d215fdae241d589ea3e0eda22be618330752a28401d
+Filename: stable-aarch64/xdg-utils_1.2.1-r1_aarch64.tpkg
+
+Package: xkbcomp
+Version: 1.5.0-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: libx11, musl, libxkbfile
+Description: XKBD keymap compiler
+Homepage: https://xorg.freedesktop.org
+License: MIT
+Origin: alpine/v3.21/main/xkbcomp
+Installed-Size: 200
+Size: 79567
+SHA256: aa727c46681acf3dcfd4e2b275612e5c61a555025cc9f4e3a64634a245c66599
+Filename: stable-aarch64/xkbcomp_1.5.0-r0_aarch64.tpkg
+
+Package: xkeyboard-config
+Version: 2.43-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Description: X keyboard configuration files
+Homepage: https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config
+License: MIT
+Origin: alpine/v3.21/main/xkeyboard-config
+Installed-Size: 3199
+Size: 547432
+SHA256: ddf0be1aefee841bcada3e7e2ff46054c6433cd24b38cf81a1b73ece7f132829
+Filename: stable-aarch64/xkeyboard-config_2.43-r0_aarch64.tpkg
+
+Package: xorg-server-common
+Version: 21.1.16-r0
+Type: legacy
+Architecture: aarch64
+Section: x11
+Description: Xorg server common files
+Homepage: https://www.x.org/wiki
+License: MIT
+Origin: alpine/v3.21/community/xorg-server
+Installed-Size: 26
+Size: 7256
+SHA256: 489bde75cc4c12b625960906feccc69b36218775d6c3304dcb6825ca2e383d7a
+Filename: stable-aarch64/xorg-server-common_21.1.16-r0_aarch64.tpkg
+
 Package: xorriso
 Version: 1.5.6-r0
 Type: legacy
@@ -7404,6 +9435,36 @@ Size: 12081
 SHA256: bfd3a5413591e8ab0a08ca9fda666f532f44f20d0dfdb7f09688f9fcf803e6ec
 Filename: stable-aarch64/xorriso_1.5.6-r0_aarch64.tpkg
 
+Package: xprop
+Version: 1.2.8-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: libx11, musl
+Description: Property displayer for X
+Homepage: https://cgit.freedesktop.org/xorg/app/xprop
+License: MIT
+Origin: alpine/v3.21/community/xprop
+Installed-Size: 69
+Size: 16952
+SHA256: 4dbf42aab3529ef205af4307a878db19a849672da92b0c7a9600e7285e8bf367
+Filename: stable-aarch64/xprop_1.2.8-r0_aarch64.tpkg
+
+Package: xset
+Version: 1.2.5-r1
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: libx11, libxext, libxmu, musl
+Description: X.Org xset application
+Homepage: https://xorg.freedesktop.org/
+License: MIT
+Origin: alpine/v3.21/community/xset
+Installed-Size: 66
+Size: 11460
+SHA256: 034b8709e70b38b82f2c51f543a140dfbf806766d084bd69e3c990f4f38101a6
+Filename: stable-aarch64/xset_1.2.5-r1_aarch64.tpkg
+
 Package: xvidcore
 Version: 1.3.7-r2
 Type: legacy
@@ -7418,6 +9479,21 @@ Installed-Size: 387
 Size: 148366
 SHA256: 48eb5c6ce24f43c18fcb3a1c42a9a8939d3357a77587a0655fcdbc9b576ce8e1
 Filename: stable-aarch64/xvidcore_1.3.7-r2_aarch64.tpkg
+
+Package: xwayland
+Version: 24.1.6-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/community
+Depends: xorg-server-common, xkbcomp, mesa-gl, libxau, libxfont2, musl, libdrm, libepoxy, mesa-gbm, libmd, pixman, libtirpc-nokrb, wayland-libs-client, libxcvt, libxshmfence
+Description: Compact xserver to run under wayland for compatibility
+Homepage: https://www.x.org/wiki
+License: MIT
+Origin: alpine/v3.21/community/xwayland
+Installed-Size: 1821
+Size: 844570
+SHA256: 6755e124fbc34a220162be44fe1c61f74b9b830f3b9fd29f7320154a18ba1a4f
+Filename: stable-aarch64/xwayland_24.1.6-r0_aarch64.tpkg
 
 Package: xxd
 Version: 9.1.1105-r0
