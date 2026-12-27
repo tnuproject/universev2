@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Make the GitHub releases equal to out/: upload what is new or different,
-then delete the files the index no longer names (old versions).
+then delete the files the index no longer names (old versions). Those that the
+public index (origin/main) still names stay until the next time: somebody may be
+downloading by it.
 
     tools/publish.py [--dry-run] [--repo OWNER/NAME]     (UNIVERSE_ARCH as in build.py)
 
@@ -28,8 +30,13 @@ def assets(tag):
              "-q", '.[] | [.name, .size, (.digest // ""), .state, .id] | @tsv').stdout
     return {l.split("\t")[0]: l.split("\t") for l in out.splitlines()}
 
+def public():
+    """TAG/FILE of everything in the index people have now"""
+    r = subprocess.run(["git", "-C", ROOT, "show", f"origin/main:dists/stable{OWN}/Packages"], capture_output=True, text=True)
+    return {l[10:].strip() for l in r.stdout.splitlines() if l.startswith("Filename: ")}
+
 def main():
-    index = {}
+    index, still = {}, public()
     for block in open(os.path.join(OUT, "Packages")).read().split("\n\n"):
         m = dict(l.split(": ", 1) for l in block.splitlines() if ": " in l)
         if "Filename" in m: index.setdefault(m["Filename"].split("/")[0], {})[m["Filename"].split("/", 1)[1]] = m
@@ -48,6 +55,8 @@ def main():
             return bool(a) and a[3] == "uploaded" and int(a[1]) == int(want[f]["Size"]) and a[2] in ("", "sha256:" + want[f]["SHA256"])
         todo = [f for f in sorted(want) if not ok(f)]
         gone = [f for f in sorted(have) if f not in want]
+        # (a release holds 1000 files)
+        if len(have) + len(todo) <= 990: gone = [f for f in gone if f"{tag}/{f}" not in still]
         print(f"{tag}: {len(want)} packages, {len(todo)} to upload, {len(gone)} to delete")
         if DRY:
             for f in gone: print("  delete", f)
