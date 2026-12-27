@@ -14774,7 +14774,7 @@ SHA256: ab3680673b7260a1d830463e267635e5e95dfcb4337303d2446f2a0fd2445ef8
 Filename: stable-x86_64/nghttp2-libs_1.69.0-r0_x86_64.tpkg
 
 Package: nginx
-Version: 1.26.3-r6
+Version: 1.26.3-r6.1
 Type: legacy
 Architecture: x86_64
 Section: universe/main
@@ -14784,9 +14784,9 @@ Homepage: https://www.nginx.org/
 License: BSD-2-Clause
 Origin: alpine/v3.21/main/nginx
 Installed-Size: 1006
-Size: 449129
-SHA256: cccb3ece3544689b39e0652c1432eb7c08a55982bd6c46c85fa8c87e0c64a3d7
-Filename: stable-x86_64/nginx_1.26.3-r6_x86_64.tpkg
+Size: 449125
+SHA256: 2bc5e75119dd0e0671b4dfee4787a54a5c838a5ef158c9c9042e711a67ccd151
+Filename: stable-x86_64/nginx_1.26.3-r6.1_x86_64.tpkg
 
 Package: nginx-vim
 Version: 1.26.3-r6

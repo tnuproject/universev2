@@ -38,7 +38,7 @@ FREETNU = os.path.abspath(os.path.join(ROOT, ".."))
 USERLAND_BIN = os.environ.get("FREETNU_USERLAND", os.path.join(FREETNU, f"userland/target/{ARCH}-unknown-none/release"))
 
 # Alpine packages changed by port_alpine: number of our change
-FIXED = {"linux-pam": 1, "plasma-pa": 1, "wireplumber": 1, "cups": 1, "avahi": 1, "sane-backend-gphoto2": 1, "bluedevil": 1, **{n: 1 for n in alpine.PARTS}}
+FIXED = {"linux-pam": 1, "nginx": 1, "plasma-pa": 1, "wireplumber": 1, "cups": 1, "avahi": 1, "sane-backend-gphoto2": 1, "bluedevil": 1, **{n: 1 for n in alpine.PARTS}}
 
 def asset_name(name, version):
     """GitHub rewrites unusual characters in asset names: keep them safe."""
@@ -166,8 +166,10 @@ def adduser_script(name):
 def postinst_of(name):
     """Install scripts for ported packages whose Alpine .post-install does
     something tpkg must repeat (run by /bin/tsh after unpacking)."""
+    # the default site, unless there is any (Alpine's own post-install does this)
+    site = "ls /etc/nginx/http.d/*.conf >/dev/null 2>&1 || cp /usr/share/nginx/http-default_server.conf /etc/nginx/http.d/default.conf\n" if name == "nginx" else ""
     if adduser_script(name):
-        return {"postinst": adduser_script(name) + f"echo 'To start it: sudo bootctl enable {SERVICES[name][0]} && sudo bootctl start {SERVICES[name][0]}'\n"}
+        return {"postinst": adduser_script(name) + site + f"echo 'To start it: sudo bootctl enable {SERVICES[name][0]} && sudo bootctl start {SERVICES[name][0]}'\n"}
     if name in SERVICES:
         return {"postinst": f"echo 'To start it: sudo bootctl enable {SERVICES[name][0]} && sudo bootctl start {SERVICES[name][0]}'\n"}
     m = re.fullmatch(r"openjdk(\d+)-jre-headless", name)
@@ -304,7 +306,8 @@ class Builder:
             if n == "nginx":
                 # Alpine's default site answers 404 to everything: serve a welcome page
                 for f in files:
-                    if f["path"] == "etc/nginx/http.d/default.conf": f["data"] = NGINX_DEFAULT.encode()
+                    if f["path"] == "usr/share/nginx/http-default_server.conf": f["data"] = NGINX_DEFAULT.encode(); break
+                else: raise SystemExit("nginx: the default site has moved")
             if n == "wireplumber":
                 # with the voice of a Bluetooth headset at 16 kHz PipeWire does not
                 # name the profile in use: the script stopped there with an error,
