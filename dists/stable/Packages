@@ -20492,7 +20492,7 @@ SHA256: af40a6060c1c0219f0e154fbe942911f2758580dc69806f1bbabaf1cd11357a0
 Filename: stable-x86_64-2/wireguard-tools-wg-quick_1.0.20210914-r4_x86_64.tpkg
 
 Package: wireplumber
-Version: 0.5.7-r0
+Version: 0.5.7-r0.1
 Type: legacy
 Architecture: x86_64
 Section: universe/community
@@ -20502,9 +20502,9 @@ Homepage: https://pipewire.org/
 License: LGPL-2.1-or-later
 Origin: alpine/v3.21/community/wireplumber
 Installed-Size: 754
-Size: 197470
-SHA256: 5bf8bc5f37683a8ae617a38c560d91673396ae50e67b5aab470401d88d41455b
-Filename: stable-x86_64/wireplumber_0.5.7-r0_x86_64.tpkg
+Size: 197475
+SHA256: 92e5440c0fd98cd4aefe7ddd4d9ae1112b35928b158334246da25ad555dce440
+Filename: stable-x86_64/wireplumber_0.5.7-r0.1_x86_64.tpkg
 
 Package: wireplumber-libs
 Version: 0.5.7-r0

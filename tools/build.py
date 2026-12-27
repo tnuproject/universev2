@@ -31,7 +31,7 @@ FREETNU = os.path.abspath(os.path.join(ROOT, ".."))
 USERLAND_BIN = os.environ.get("FREETNU_USERLAND", os.path.join(FREETNU, "userland/target/x86_64-unknown-none/release"))
 
 # Alpine packages changed by port_alpine: number of our change
-FIXED = {"linux-pam": 1, "plasma-pa": 1, **{n: 1 for n in alpine.PARTS}}
+FIXED = {"linux-pam": 1, "plasma-pa": 1, "wireplumber": 1, **{n: 1 for n in alpine.PARTS}}
 
 def asset_name(name, version):
     """GitHub rewrites unusual characters in asset names: keep them safe."""
@@ -293,6 +293,14 @@ class Builder:
                 # Alpine's default site answers 404 to everything: serve a welcome page
                 for f in files:
                     if f["path"] == "etc/nginx/http.d/default.conf": f["data"] = NGINX_DEFAULT.encode()
+            if n == "wireplumber":
+                # with the voice of a Bluetooth headset at 16 kHz PipeWire does not
+                # name the profile in use: the script stopped there with an error,
+                # and music stayed in the quality of a call
+                for f in files:
+                    if f["path"].endswith("scripts/device/autoswitch-bluetooth-profile.lua"):
+                        was, now = b'from: " .. cur_profile_name', b'from: " .. tostring (cur_profile_name)'
+                        assert f["data"].count(was) == 2; f["data"] = f["data"].replace(was, now)
             files += service_files(n)
             self.write_tpkg(meta, files, postinst_of(n))
 
