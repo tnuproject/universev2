@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """Alpine Linux package index reader, dependency resolver and fetcher.
 
-universev2 builds its "legacy" packages from Alpine Linux (musl, x86_64)
-binaries: FreeTNU speaks the Linux x86_64 syscall ABI, so unmodified musl
-programs run natively. This module resolves an Alpine package closure and
-downloads the .apk files into a local cache.
+universev2 builds its "legacy" packages from Alpine Linux (musl) binaries for
+x86_64 or, with UNIVERSE_ARCH=aarch64, for 64-bit ARM: FreeTNU speaks Linux'
+syscall ABI, so unmodified musl programs run natively. This module resolves an
+Alpine package closure and downloads the .apk files into a local cache.
 """
 import hashlib, io, os, re, sys, tarfile, urllib.request
 
 ALPINE = "v3.21"
 MIRROR = os.environ.get("ALPINE_MIRROR", "https://dl-cdn.alpinelinux.org/alpine")
 REPOS = ["main", "community"]
+ARCH = os.environ.get("UNIVERSE_ARCH", "x86_64")
+# (the cache of x86_64 has no name of its own: it was there first)
+OWN = "" if ARCH == "x86_64" else "-" + ARCH
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.environ.get("UNIVERSE_CACHE", os.path.join(HERE, "..", ".cache"))
 
@@ -33,12 +36,12 @@ def _fetch(url, dst):
 
 def load_index(branch=ALPINE):
     pkgs, prov = {}, {}
-    sub = "index" if branch == ALPINE else os.path.join("index-" + branch)
+    sub = ("index" if branch == ALPINE else "index-" + branch) + OWN
     for repo in REPOS:
         idx = os.path.join(CACHE, sub, repo, "APKINDEX")
         if not os.path.exists(idx):
             tgz = os.path.join(CACHE, sub, repo + ".tar.gz")
-            _fetch(f"{MIRROR}/{branch}/{repo}/x86_64/APKINDEX.tar.gz", tgz)
+            _fetch(f"{MIRROR}/{branch}/{repo}/{ARCH}/APKINDEX.tar.gz", tgz)
             with tarfile.open(tgz) as t: t.extractall(os.path.join(CACHE, sub, repo), filter="data")
         cur = Pkg()
         for line in open(idx, encoding="utf-8", errors="replace").read().split("\n") + [""]:
@@ -163,9 +166,9 @@ def direct_deps(name, pkgs, prov):
     return res
 
 def fetch_apk(p):
-    dst = os.path.join(CACHE, "apk", p.filename)
+    dst = os.path.join(CACHE, "apk" + OWN, p.filename)
     if not os.path.exists(dst):
-        _fetch(f"{MIRROR}/{p.branch}/{p.repo}/x86_64/{p.filename}", dst)
+        _fetch(f"{MIRROR}/{p.branch}/{p.repo}/{ARCH}/{p.filename}", dst)
     return dst
 
 CAPS = "SCHILY.xattr.security.capability"

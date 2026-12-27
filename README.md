@@ -26,6 +26,11 @@ Outputs: `out/stable-x86_64*/*.tpkg` (the release assets) and
 release, so the packages are spread over the releases `stable-x86_64`,
 `stable-x86_64-2`, ...; a package stays where the index says it is.
 
+For 64-bit ARM set `UNIVERSE_ARCH=aarch64` for both tools: the packages of
+`packages-aarch64.list` (servers and development; no desktop yet) go to
+`out-aarch64/`, the releases `stable-aarch64*` and `dists/stable-aarch64/`,
+which is the suite FreeTNU's ARM images ask for. The key is the same.
+
 Publish, in this order, so the index never names a file that is not there:
 
 ```bash

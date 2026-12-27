@@ -2,7 +2,7 @@
 """Make the GitHub releases equal to out/: upload what is new or different,
 then delete the files the index no longer names (old versions).
 
-    tools/publish.py [--dry-run] [--repo OWNER/NAME]
+    tools/publish.py [--dry-run] [--repo OWNER/NAME]     (UNIVERSE_ARCH as in build.py)
 
 Run it after tools/build.py and before pushing dists/: a pushed index must
 never name a file that is not there. One file at a time: `gh release upload`
@@ -11,7 +11,8 @@ with several files and --clobber loses some. Needs the gh command, logged in.
 import hashlib, json, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "out")
+OWN = "" if os.environ.get("UNIVERSE_ARCH", "x86_64") == "x86_64" else "-" + os.environ["UNIVERSE_ARCH"]
+OUT = os.path.join(ROOT, "out" + OWN)
 REPO = sys.argv[sys.argv.index("--repo") + 1] if "--repo" in sys.argv else "tnuproject/universev2"
 DRY = "--dry-run" in sys.argv
 
@@ -32,15 +33,15 @@ def main():
     for block in open(os.path.join(OUT, "Packages")).read().split("\n\n"):
         m = dict(l.split(": ", 1) for l in block.splitlines() if ": " in l)
         if "Filename" in m: index.setdefault(m["Filename"].split("/")[0], {})[m["Filename"].split("/", 1)[1]] = m
-    if open(os.path.join(OUT, "Packages"), "rb").read() != open(os.path.join(ROOT, "dists/stable/Packages"), "rb").read():
-        sys.exit("out/Packages and dists/stable/Packages differ: run tools/build.py first")
+    if open(os.path.join(OUT, "Packages"), "rb").read() != open(os.path.join(ROOT, f"dists/stable{OWN}/Packages"), "rb").read():
+        sys.exit(f"out{OWN}/Packages and dists/stable{OWN}/Packages differ: run tools/build.py first")
     bad = 0
     for tag, want in sorted(index.items()):
         have = assets(tag)
         if have is None:
             print(f"{tag}: new release")
             if not DRY: gh("release", "create", tag, "--repo", REPO, "--title", tag, "--notes",
-                           "Packages of universev2 (the index is dists/stable/Packages; install with tpkg).")
+                           "Packages of universev2 (the index is dists/stable" + OWN + "/Packages; install with tpkg).")
             have = {}
         def ok(f):
             a = have.get(f)

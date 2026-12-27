@@ -4,12 +4,16 @@
     tools/build.py [--only pkg,...] [--no-alpine] [--out DIR]
 
 * ports every Alpine Linux package listed in packages.list (plus its whole
-  dependency closure) to .tpkg: FreeTNU runs unmodified musl/Linux x86_64
+  dependency closure) to .tpkg: FreeTNU runs unmodified musl/Linux
   binaries through its Linux-compatible syscall ABI;
 * builds the native recipes in recipes/<name>/recipe.py;
 * writes the package index (Packages), signs it with Ed25519 (Packages.sig)
   and copies both to dists/stable/ (committed to git), while the .tpkg files
   go to out/<release-tag>/ to be uploaded as GitHub Release assets.
+
+UNIVERSE_ARCH=aarch64 does all this for 64-bit ARM: packages-aarch64.list,
+out-aarch64/, dists/stable-aarch64/, the releases stable-aarch64*, and of the
+recipes those that are for every computer (ARM below).
 """
 import argparse, gzip, hashlib, importlib.util, io, os, re, shutil, sys, tarfile, time
 
@@ -18,24 +22,27 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import alpine, ed25519
 
-RELEASE_TAG = "stable-x86_64"
+ARCH = alpine.ARCH
+RELEASE_TAG = f"stable-{ARCH}"
 # GitHub allows 1000 assets in a release: the packages are spread over the
 # releases stable-x86_64, stable-x86_64-2, ... A package stays in the release
 # the committed index names (its Filename starts with the tag, which is all
 # tpkg needs); a new one goes to the first release with room. The margin is
 # for the old versions that are still there while an update is uploaded.
 PER_RELEASE = 960
-SUITE = "stable"
+SUITE = "stable" + alpine.OWN
+OUT = os.path.join(ROOT, "out" + alpine.OWN)
+ARM = {"freetnu-samples", "localdns", "maketnu", "tuxjail"}
 EPOCH = int(os.environ.get("SOURCE_DATE_EPOCH", "1765065600"))
 FREETNU = os.path.abspath(os.path.join(ROOT, ".."))
-USERLAND_BIN = os.environ.get("FREETNU_USERLAND", os.path.join(FREETNU, "userland/target/x86_64-unknown-none/release"))
+USERLAND_BIN = os.environ.get("FREETNU_USERLAND", os.path.join(FREETNU, f"userland/target/{ARCH}-unknown-none/release"))
 
 # Alpine packages changed by port_alpine: number of our change
 FIXED = {"linux-pam": 1, "plasma-pa": 1, "wireplumber": 1, "cups": 1, "avahi": 1, "sane-backend-gphoto2": 1, "bluedevil": 1, **{n: 1 for n in alpine.PARTS}}
 
 def asset_name(name, version):
     """GitHub rewrites unusual characters in asset names: keep them safe."""
-    return re.sub(r"[^A-Za-z0-9._-]", "_", f"{name}_{version}_x86_64.tpkg")
+    return re.sub(r"[^A-Za-z0-9._-]", "_", f"{name}_{version}_{ARCH}.tpkg")
 
 def tag_name(n):
     return RELEASE_TAG if n == 1 else f"{RELEASE_TAG}-{n}"
@@ -284,7 +291,7 @@ class Builder:
                 elif m.islnk(): files.append({"path": name, "type": "hardlink", "link": m.linkname.lstrip("./")})
                 elif m.isfile(): files.append({"path": name, "type": "file", "data": data, "mode": m.mode & 0o7777, "caps": m.pax_headers.get(alpine.CAPS, "")})
             meta = {
-                "Package": n, "Version": version, "Type": "legacy", "Architecture": "x86_64", "Section": section_of(p),
+                "Package": n, "Version": version, "Type": "legacy", "Architecture": ARCH, "Section": section_of(p),
                 "Depends": ", ".join(deps), "Description": p.desc, "Homepage": p.url, "License": p.license,
                 "Origin": f"alpine/{p.branch}/{p.repo}/{p.origin or n}",
             }
@@ -327,10 +334,12 @@ class Builder:
         for name in sorted(os.listdir(rdir)):
             path = os.path.join(rdir, name, "recipe.py")
             if not os.path.exists(path) or (only and name not in only): continue
+            if ARCH != "x86_64" and name not in ARM: continue
             spec = importlib.util.spec_from_file_location(f"recipe_{name}", path)
             mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
             print(f"[recipe] {name}", flush=True)
             for pkg in mod.build(Ctx(os.path.join(rdir, name))):
+                if pkg["meta"]["Architecture"] == "x86_64": pkg["meta"]["Architecture"] = ARCH
                 self.write_tpkg(pkg["meta"], pkg["files"], pkg.get("scripts"))
 
     # --------------------------------------------------------------- index
@@ -382,7 +391,7 @@ def main():
     ap.add_argument("--only", help="comma separated package/recipe names")
     ap.add_argument("--no-alpine", action="store_true")
     ap.add_argument("--no-recipes", action="store_true")
-    ap.add_argument("--out", default=os.path.join(ROOT, "out"))
+    ap.add_argument("--out", default=OUT)
     ap.add_argument("--key", default=os.environ.get("UNIVERSE_KEY", os.path.join(ROOT, "keys", "universev2.key")))
     a = ap.parse_args()
     only = set(a.only.split(",")) if a.only else None
@@ -397,7 +406,7 @@ def main():
                 # (a file left in another release's directory is not this package's)
                 if b.tag.setdefault(m["Package"], t) == t: b.index[m["Package"]] = m
     if not a.no_alpine:
-        roots = [l.split("#")[0].strip() for l in open(os.path.join(ROOT, "packages.list"))]
+        roots = [l.split("#")[0].strip() for l in open(os.path.join(ROOT, f"packages{alpine.OWN}.list"))]
         b.port_alpine([r for r in roots if r], only)
     if not a.no_recipes: b.recipes(only)
     b.finish(a.key)
