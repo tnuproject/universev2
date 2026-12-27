@@ -6,7 +6,7 @@ def build(ctx):
     f = lambda n: open(os.path.join(ctx.dir, n), "rb").read()
     d = lambda *p: [{"path": x, "type": "dir", "mode": 0o755} for x in p]
     return [{
-        "meta": {"Package": "appimage", "Version": "1.0.0-r1", "Type": "legacy", "Architecture": "all", "Section": "utils", "Depends": "squashfs-tools, glibc-runtime",
+        "meta": {"Package": "appimage", "Version": "1.0.0-r2", "Type": "legacy", "Architecture": "all", "Section": "utils", "Depends": "squashfs-tools, glibc-runtime",
                  "License": "BSD-2-Clause", "Homepage": "https://github.com/tnuproject/universev2", "Description": "Runs AppImage programs (double click, or ./NAME.AppImage)"},
         "files": d("usr/bin", "usr/lib/binfmt.d", "usr/share/applications", "usr/share/mime/packages") + [
             {"path": "usr/bin/appimage-run", "data": f("appimage-run"), "mode": 0o755},

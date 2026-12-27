@@ -148,7 +148,7 @@ SHA256: 2f7ce890fb4351498951c6bdef6e50142ac6cfa69f6105e8ddc30202d6d160bf
 Filename: stable-aarch64/aom-libs_3.11.0-r0_aarch64.tpkg
 
 Package: appimage
-Version: 1.0.0-r1
+Version: 1.0.0-r2
 Type: legacy
 Architecture: all
 Section: utils
@@ -157,9 +157,9 @@ License: BSD-2-Clause
 Homepage: https://github.com/tnuproject/universev2
 Description: Runs AppImage programs (double click, or ./NAME.AppImage)
 Installed-Size: 3
-Size: 1834
-SHA256: 46b31099a27c74142798cae0a9f020a095f8764889241dff7a38189120bd7a2d
-Filename: stable-aarch64/appimage_1.0.0-r1_aarch64.tpkg
+Size: 2014
+SHA256: 353403b5fe6d620f2330bb27a47e3275f6ae5735b62dd2a7a718be99de216088
+Filename: stable-aarch64/appimage_1.0.0-r2_aarch64.tpkg
 
 Package: appstream
 Version: 1.0.3-r1

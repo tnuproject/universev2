@@ -23,7 +23,10 @@ le() { # OFFSET SIZE: a little-endian number
 }
 [ "$(byte 0)$(byte 1)$(byte 2)$(byte 3)" = 7f454c46 ] && [ "$(byte 8)$(byte 9)" = 4149 ] || die "$f: not an AppImage"
 case $(uname -m) in aarch64) cpu=183 ;; *) cpu=62 ;; esac
-[ "$(le 18 2)" = $cpu ] || die "$f: made for another processor"
+# (many for 64-bit ARM have a program of 32 bits in front; what counts there is what is inside)
+front=$(le 18 2)
+[ "$front" = $cpu ] || [ "$cpu $front" = "183 40" ] || die "$f: made for another processor"
+fits() { for x in "$dir/AppRun" "$dir"/usr/bin/*; do [ "$(head -c 20 "$x" 2> /dev/null | xxd -p | cut -c1-8,37-40)" = 7f454c46b700 ] && return 0; done; return 1; }
 # one copy for each version of the file
 key=$(printf '%s %s' "$f" "$(stat -c '%s %Y' "$f")" | sha256sum | cut -c1-24)
 dir="$C/$key"
@@ -31,13 +34,14 @@ if [ ! -e "$dir/.ready" ]; then
     mkdir -p "$C"; rm -rf "$dir"
     echo "Unpacking $(basename "$f")..." >&2
     if [ "$(byte 10)" = 02 ]; then
-        off=$(($(le 40 8) + $(le 58 2) * $(le 60 2)))
+        if [ "$(byte 4)" = 01 ]; then off=$(($(le 32 4) + $(le 46 2) * $(le 48 2))); else off=$(($(le 40 8) + $(le 58 2) * $(le 60 2))); fi
         unsquashfs -no-progress -no-xattrs -o $off -d "$dir" "$f" > "$C/$key.log" 2>&1 || { rm -rf "$dir"; die "$f: cannot unpack it, see $C/$key.log"; }
     else
         command -v xorriso > /dev/null || die "old AppImages (type 1) need xorriso: sudo tpkg install xorriso"
         xorriso -osirrox on -indev "$f" -extract / "$dir" > "$C/$key.log" 2>&1 || { rm -rf "$dir"; die "$f: cannot unpack it, see $C/$key.log"; }
     fi
     rm -f "$C/$key.log"
+    [ "$front" = $cpu ] || fits || { rm -rf "$dir"; die "$f: made for another processor"; }
     : > "$dir/.ready"
 fi
 [ -x "$dir/AppRun" ] || die "$f: there is no AppRun in it"
