@@ -201,6 +201,9 @@ fprintd
 # iPhones and iPads: the computer they trust (personal hotspot, files, ideviceinfo)
 usbmuxd@v3.25
 libimobiledevice-progs
+# Wi-Fi of companies and universities (802.1X, eduroam); what a wireless card can do
+wpa_supplicant
+iw
 
 # --- Servers: web, databases, remote access, network services. Each daemon
 #     comes with a bootd unit, disabled until: sudo bootctl enable NAME
