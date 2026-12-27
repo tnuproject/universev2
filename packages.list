@@ -186,6 +186,9 @@ usbutils
 py3-usb
 libfprint
 fprintd
+# iPhones and iPads: the computer they trust (personal hotspot, files, ideviceinfo)
+usbmuxd@v3.25
+libimobiledevice-progs
 
 # --- Servers: web, databases, remote access, network services. Each daemon
 #     comes with a bootd unit, disabled until: sudo bootctl enable NAME

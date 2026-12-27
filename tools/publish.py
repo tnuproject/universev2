@@ -18,6 +18,10 @@ OUT = os.path.join(ROOT, "out" + OWN)
 REPO = sys.argv[sys.argv.index("--repo") + 1] if "--repo" in sys.argv else "tnuproject/universev2"
 DRY = "--dry-run" in sys.argv
 
+# (what is not known does nothing: this program changes what everybody downloads)
+rest = [x for i, x in enumerate(sys.argv[1:], 1) if x not in ("--dry-run", "--repo") and sys.argv[i - 1] != "--repo"]
+if rest or sys.argv[-1] == "--repo": sys.exit(__doc__)
+
 def gh(*a, check=True):
     r = subprocess.run(["gh", *a], capture_output=True, text=True)
     if check and r.returncode: sys.exit(f"gh {' '.join(a[:3])}: {r.stderr.strip()[-300:]}")

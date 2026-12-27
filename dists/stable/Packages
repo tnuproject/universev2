@@ -9893,6 +9893,21 @@ Size: 27324
 SHA256: 2306f06df8f345dd17029f5af1ee6349f0966300301f437b7dbb1a53917105a8
 Filename: stable-x86_64/libimobiledevice-glue_1.3.1-r0_x86_64.tpkg
 
+Package: libimobiledevice-progs
+Version: 1.3.0-r9
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl, libcrypto3, libimobiledevice, libplist, libusbmuxd
+Description: Tools that talks iPhone and iPod Touch devices' protocols on Linux
+Homepage: https://libimobiledevice.org
+License: LGPL-2.1-or-later
+Origin: alpine/v3.21/community/libimobiledevice
+Installed-Size: 425
+Size: 109769
+SHA256: 09eb4be8e8f812af5ac0edc2ab4a7182767d6889a3066581e9fcd8876c0188d4
+Filename: stable-x86_64-2/libimobiledevice-progs_1.3.0-r9_x86_64.tpkg
+
 Package: libinkscape_base
 Version: 1.4-r0
 Type: legacy
@@ -21569,6 +21584,21 @@ Size: 138338
 SHA256: 84993af4610dd30e186804633817274f314bbb3768e0803861a9be6a4dd5d07f
 Filename: stable-x86_64/upower_1.90.5-r3_x86_64.tpkg
 
+Package: usbmuxd
+Version: 1.1.1_git20251206-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/community
+Depends: dash-binsh, musl, libimobiledevice, libimobiledevice-glue, libplist, libusb
+Description: Socket Daemon to multiplex connections from iOS
+Homepage: https://libimobiledevice.org
+License: GPL-2.0-or-later
+Origin: alpine/v3.25/community/usbmuxd
+Installed-Size: 83
+Size: 34145
+SHA256: b6f05fa59ffa67cb8373263dae34bc076cdd28cfa95bc5c3ad4957afbf230364
+Filename: stable-x86_64-2/usbmuxd_1.1.1_git20251206-r0_x86_64.tpkg
+
 Package: usbutils
 Version: 018-r0
 Type: legacy
@@ -22049,17 +22079,17 @@ SHA256: 729ce83ffe372ead338d5fb2bbf372d88c7e2f8f575c61ee8fc1623973078eea
 Filename: stable-x86_64/wget_1.25.0-r0_x86_64.tpkg
 
 Package: wifi-firmware
-Version: 20261124-r1
+Version: 20261124-r2
 Type: legacy
 Architecture: all
 Section: kernel
 License: redistributable firmware licences, see /usr/share/doc/wifi-firmware
 Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
-Description: Firmware for Intel, MediaTek, Qualcomm and Broadcom Wi-Fi cards and Intel E800 Ethernet
-Installed-Size: 74580
-Size: 31970731
-SHA256: 2b69656171c065bef3e909e3fadcfe17b660fc8c29a9466c9e44e1210f30194d
-Filename: stable-x86_64-2/wifi-firmware_20261124-r1_x86_64.tpkg
+Description: Firmware for Intel, Realtek, MediaTek, Qualcomm and Broadcom Wi-Fi cards and Intel E800 Ethernet
+Installed-Size: 91107
+Size: 40743666
+SHA256: 0e11b1b8c371707cfeda70937b71a9bbcfac1f01f03efb927bed7c9069399433
+Filename: stable-x86_64-2/wifi-firmware_20261124-r2_x86_64.tpkg
 
 Package: wine
 Version: 9.17-r1

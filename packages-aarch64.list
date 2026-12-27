@@ -188,6 +188,9 @@ sl
 ncurses-terminfo-base
 dash-binsh
 fprintd
+# iPhones and iPads: the computer they trust (personal hotspot, files, ideviceinfo)
+usbmuxd@v3.25
+libimobiledevice-progs
 libfprint
 dbus
 fontconfig
