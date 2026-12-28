@@ -98,7 +98,10 @@ ATH10K = {"QCA988X/hw2.0": ("board", "firmware-5"), "QCA9887/hw1.0": ("board", "
           "QCA6174/hw3.0": ("board", "board-2", "firmware-6"), "QCA9377/hw1.0": ("board", "board-2", "firmware-5", "firmware-6")}
 for d, names in ATH10K.items():
     for n in names: FILES[f"ath10k/{d}/{n}.bin"] = f"ath10k/{d}/{n}.bin"
-LICENCES = ["LICENSES/" + x for x in ("LICENCE.iwlwifi_firmware", "LICENCE.mediatek", "LICENSE.QualcommAtheros_ath10k",
+# cxgbe: Chelsio T4, T5, T6 (asked for only by a card whose own is too old); rtl8192se: Realtek RTL8191SE, 8192SE
+for n in "456": FILES[f"cxgb4/t{n}fw-1.27.5.0.bin"] = f"cxgb4/t{n}fw.bin"
+FILES["rtlwifi/rtl8192sefw.bin"] = "rtlwifi/rtl8192sefw.bin"
+LICENCES = ["LICENSES/" + x for x in ("LICENCE.chelsio_firmware", "LICENCE.iwlwifi_firmware", "LICENCE.mediatek", "LICENSE.QualcommAtheros_ath10k",
             "LICENCE.broadcom_bcm43xx", "LICENCE.cypress", "LICENSE.ice",
             "LICENCE.atheros_firmware", "LICENCE.ralink_a_mediatek_company_firmware", "LICENCE.open-ath9k-htc-firmware")] + ["ath11k/WCN6855/hw2.0/Notice.txt", "ath11k/QCA6390/hw2.0/Notice.txt", "ath11k/QCN9074/hw1.0/Notice.txt", "ath11k/QCA6698AQ/hw2.1/Notice.txt",
             "ath11k/QCA2066/hw2.1/Notice.txt", "ath12k/WCN7850/hw2.0/Notice.txt", "LICENSES/LICENCE.rtlwifi_firmware.txt"] + [
