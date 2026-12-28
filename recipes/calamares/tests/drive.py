@@ -299,9 +299,16 @@ def notools():
 def changed():
     """The disks change while the installer runs: never the wrong one."""
     p = start()
-    flag("sticks", text="two")
+    flag("sticks", text="places")
     next_("LocalePage")
     next_("KeyboardPage"); next_("TnuDiskPage")
+    # beside another system
+    click(card("Use free space on /dev/sda")); check(next_enabled(), "free space needs no consent"); shot("free-space")
+    check(find(name="tnuWarningText", has="stay as they are"), "it is said that the rest stays")
+    click(card("Make room on sda2 Windows NTFS")); check(not next_enabled(), "making room needs a consent"); shot("make-room")
+    click(one(name="tnuDiskUnderstand"), left=True); check(next_enabled(), "a copy of the files is enough")
+    click(card("Replace sda2 Windows NTFS")); check(not next_enabled() and find(name="tnuWarningText", has="ALL DATA on sda2 Windows NTFS"), "replacing needs one of its own")
+    flag("sticks", text="two"); click(one(name="tnuDiskRefresh")); time.sleep(1)
     ultra = lambda: sorted(find(shown=False, name="tnuCardButton", text="SanDisk Ultra"), key=lambda w: w["rect"][1])
     wait("the sticks", lambda: len(ultra()) == 2)
     check(len(find(shown=False, name="tnuCardDetail", text="Another disk is the same model: compare the names and the contents.")) == 2, "disks that look alike are pointed out")

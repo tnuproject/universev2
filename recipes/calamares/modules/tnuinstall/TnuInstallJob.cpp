@@ -214,6 +214,10 @@ QString TnuInstallJob::collect(InstallConfig& config) const
     }
 
     config.add("disk", disk);
+    if (const QString place = get("tnu.place"); !place.isEmpty())
+    {
+        config.add("place", place);
+    }
     config.add("boot", get("tnu.boot") == QLatin1String("uefi") ? "uefi" : "both");
 
     QString layout = get("keyboardLayout");
@@ -314,7 +318,7 @@ QString TnuInstallJob::checkDisk() const
         return tr("The disk %1 could not be checked before the installation. The disk was not changed.").arg(device);
     }
     const auto disks = Tnu::parseDisks(Tnu::parseTsv(QString::fromUtf8(list.readAllStandardOutput())));
-    const Tnu::Disk* now = Tnu::findDisk(disks, device);
+    const Tnu::Disk* now = Tnu::findDisk(disks, gs->value(QStringLiteral("tnu.diskKey")).toString());
     if (!now || !now->usable || now->identity() != chosen)
     {
         cWarning() << "The chosen disk was" << chosen << "and is" << (now ? now->identity() : QStringList());

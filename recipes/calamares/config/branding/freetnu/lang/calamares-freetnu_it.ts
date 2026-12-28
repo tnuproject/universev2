@@ -86,16 +86,8 @@
         <translation>&lt;strong&gt;TUTTI I DATI su %1 (%2) saranno cancellati.&lt;/strong&gt; Ogni partizione, sistema operativo e file che contiene andrà perso e non potrà essere recuperato.</translation>
     </message>
     <message>
-        <source>&lt;strong&gt;ALL DATA on the disk you select will be erased.&lt;/strong&gt; Make a backup of what you want to keep before you continue.</source>
-        <translation>&lt;strong&gt;TUTTI I DATI sul disco che selezioni saranno cancellati.&lt;/strong&gt; Prima di continuare fai una copia di ciò che vuoi conservare.</translation>
-    </message>
-    <message>
         <source>Where should FreeTNU be installed?</source>
         <translation>Dove vuoi installare FreeTNU?</translation>
-    </message>
-    <message>
-        <source>FreeTNU uses the whole disk. Nothing is changed until you confirm the summary.</source>
-        <translation>FreeTNU usa l'intero disco. Nulla viene modificato finché non confermi il riepilogo.</translation>
     </message>
     <message>
         <source>&amp;Refresh</source>
@@ -132,6 +124,82 @@
     <message>
         <source>The disk will start on UEFI and on BIOS computers.</source>
         <translation>Il disco si avvierà su computer UEFI e BIOS.</translation>
+    </message>
+    <message>
+        <source>Use free space on %1</source>
+        <translation>Usa lo spazio libero su %1</translation>
+    </message>
+    <message>
+        <source>Make room on %1</source>
+        <translation>Fai spazio su %1</translation>
+    </message>
+    <message>
+        <source>Replace %1</source>
+        <translation>Sostituisci %1</translation>
+    </message>
+    <message>
+        <source>up to %1</source>
+        <translation>fino a %1</translation>
+    </message>
+    <message>
+        <source>Everything on the disk stays as it is</source>
+        <translation>Tutto ciò che è sul disco resta com&apos;è</translation>
+    </message>
+    <message>
+        <source>This partition gets smaller; the files on it stay</source>
+        <translation>Questa partizione diventa più piccola; i file che contiene restano</translation>
+    </message>
+    <message>
+        <source>This partition is erased; the rest of the disk stays as it is</source>
+        <translation>Questa partizione viene cancellata; il resto del disco resta com&apos;è</translation>
+    </message>
+    <message>
+        <source>Choose a disk, or a place on one. What is lost is said here before anything happens.</source>
+        <translation>Scegli un disco o un punto del disco. Qui viene detto che cosa andrà perso, prima che accada qualcosa.</translation>
+    </message>
+    <message>
+        <source>FreeTNU is installed into the free space of %1. The partitions that are there stay as they are, and a menu after switching on lets you choose the system.</source>
+        <translation>FreeTNU viene installato nello spazio libero di %1. Le partizioni presenti restano come sono e un menu all&apos;accensione permette di scegliere il sistema.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;%1 gets smaller.&lt;/strong&gt; The files on it stay, but have a copy of the important ones. Connect the charger, and do not switch the computer off during the installation.</source>
+        <translation>&lt;strong&gt;%1 diventa più piccola.&lt;/strong&gt; I file che contiene restano, ma tieni una copia di quelli importanti. Collega il caricatore e non spegnere il computer durante l&apos;installazione.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;ALL DATA on %1 will be erased.&lt;/strong&gt; The other partitions of the disk stay as they are.</source>
+        <translation>&lt;strong&gt;TUTTI I DATI su %1 saranno cancellati.&lt;/strong&gt; Le altre partizioni del disco restano come sono.</translation>
+    </message>
+    <message>
+        <source>I have a copy of my important files</source>
+        <translation>Ho una copia dei miei file importanti</translation>
+    </message>
+    <message>
+        <source>I understand that all data on this partition will be erased</source>
+        <translation>Ho capito che tutti i dati su questa partizione saranno cancellati</translation>
+    </message>
+    <message>
+        <source>On a whole disk, or beside another system. Nothing is changed until you confirm the summary.</source>
+        <translation>Su un disco intero o accanto a un altro sistema. Nulla viene modificato finché non confermi il riepilogo.</translation>
+    </message>
+    <message>
+        <source>Space for FreeTNU:</source>
+        <translation>Spazio per FreeTNU:</translation>
+    </message>
+    <message>
+        <source> GB</source>
+        <translation> GB</translation>
+    </message>
+    <message>
+        <source>Install FreeTNU into the &lt;strong&gt;free space&lt;/strong&gt; of %1 (%2). The other partitions stay.</source>
+        <translation>Installa FreeTNU nello &lt;strong&gt;spazio libero&lt;/strong&gt; di %1 (%2). Le altre partizioni restano.</translation>
+    </message>
+    <message>
+        <source>Make &lt;strong&gt;%1&lt;/strong&gt; smaller by %2 GB, with its files, and install FreeTNU there.</source>
+        <translation>Riduci &lt;strong&gt;%1&lt;/strong&gt; di %2 GB, con i suoi file, e installa lì FreeTNU.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Erase the partition %1&lt;/strong&gt; and install FreeTNU in its place. The others stay.</source>
+        <translation>&lt;strong&gt;Cancella la partizione %1&lt;/strong&gt; e installa FreeTNU al suo posto. Le altre restano.</translation>
     </message>
 </context>
 <context>

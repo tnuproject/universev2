@@ -17,7 +17,10 @@
 #include <QLocale>
 #include <QPushButton>
 #include <QRadioButton>
+#include <QSpinBox>
 #include <QToolButton>
+
+#include <algorithm>
 
 TnuDiskPage::TnuDiskPage(QWidget* parent)
     : QWidget(parent)
@@ -28,6 +31,9 @@ TnuDiskPage::TnuDiskPage(QWidget* parent)
     , m_warning(new QFrame(this))
     , m_warningText(new QLabel(m_warning))
     , m_understand(new QCheckBox(m_warning))
+    , m_room(new QWidget(m_warning))
+    , m_roomText(new QLabel(m_room))
+    , m_roomSize(new QSpinBox(m_room))
     , m_advancedToggle(new QToolButton(this))
     , m_advanced(new QWidget(this))
     , m_bootBoth(new QRadioButton(m_advanced))
@@ -38,6 +44,8 @@ TnuDiskPage::TnuDiskPage(QWidget* parent)
     m_warningText->setObjectName(QStringLiteral("tnuWarningText"));
     m_warningText->setWordWrap(true);
     m_understand->setObjectName(QStringLiteral("tnuDiskUnderstand"));
+    m_roomSize->setObjectName(QStringLiteral("tnuDiskRoom"));
+    m_roomText->setBuddy(m_roomSize);
     m_advancedToggle->setObjectName(QStringLiteral("tnuDiskAdvanced"));
     m_bootBoth->setObjectName(QStringLiteral("tnuBootBoth"));
     m_bootUefi->setObjectName(QStringLiteral("tnuBootUefi"));
@@ -52,6 +60,13 @@ TnuDiskPage::TnuDiskPage(QWidget* parent)
     auto* warningLayout = new QVBoxLayout(m_warning);
     warningLayout->setContentsMargins(12, 8, 12, 8);
     warningLayout->addWidget(m_warningText);
+    auto* roomLayout = new QHBoxLayout(m_room);
+    roomLayout->setContentsMargins(0, 0, 0, 0);
+    roomLayout->addWidget(m_roomText);
+    roomLayout->addWidget(m_roomSize);
+    roomLayout->addStretch(1);
+    m_room->hide();
+    warningLayout->addWidget(m_room);
     warningLayout->addWidget(m_understand);
 
     m_advancedToggle->setCheckable(true);
@@ -88,7 +103,7 @@ TnuDiskPage::TnuDiskPage(QWidget* parent)
 
 void TnuDiskPage::setCommand(const QStringList& command)
 {
-    m_command = command.isEmpty() ? QStringList { "/usr/sbin/sysinstall", "--list", "--tsv" } : command;
+    m_command = command.isEmpty() ? QStringList { "/usr/sbin/sysinstall", "--list", "--tsv", "--places" } : command;
 }
 
 void TnuDiskPage::activate()
@@ -129,7 +144,7 @@ void TnuDiskPage::refresh()
                     const Tnu::Disk* now = selected();
                     if (!now || !now->usable || now->identity() != before || Tnu::hasTwin(m_disks, *now))
                     {
-                        m_device.clear();
+                        m_key.clear();
                         m_understand->setChecked(false);
                     }
                     rebuild();
@@ -177,20 +192,33 @@ void TnuDiskPage::rebuild()
 
     for (const auto& d : m_disks)
     {
-        auto* card = new Tnu::ChoiceCard(Tnu::ChoiceCard::Radio, d.title());
-        card->setTrailing(diskSize(d.bytes));
-        QStringList what { d.device };
-        if (!d.kind.isEmpty())
+        const QString title = d.whole() ? d.title()
+            : d.isFree()                ? tr("Use free space on %1").arg(d.device)
+            : d.isShrink()              ? tr("Make room on %1").arg(d.model)
+                                        : tr("Replace %1").arg(d.model);
+        auto* card = new Tnu::ChoiceCard(Tnu::ChoiceCard::Radio, title);
+        card->setTrailing(d.isShrink() ? tr("up to %1").arg(diskSize(d.bytes)) : diskSize(d.bytes));
+        if (d.whole())
         {
-            what << d.kind;
+            QStringList what { d.device };
+            if (!d.kind.isEmpty())
+            {
+                what << d.kind;
+            }
+            if (!d.serial.isEmpty())
+            {
+                what << tr("serial number %1").arg(d.serial);
+            }
+            card->addLine(what.join(QStringLiteral(" · ")));
+            card->addLine(d.contents.isEmpty() ? tr("The disk is empty")
+                                               : tr("Now on the disk: %1").arg(d.contents.join(QStringLiteral(", "))));
         }
-        if (!d.serial.isEmpty())
+        else
         {
-            what << tr("serial number %1").arg(d.serial);
+            card->addLine(d.isFree()        ? tr("Everything on the disk stays as it is")
+                              : d.isShrink() ? tr("This partition gets smaller; the files on it stay")
+                                             : tr("This partition is erased; the rest of the disk stays as it is"));
         }
-        card->addLine(what.join(QStringLiteral(" · ")));
-        card->addLine(d.contents.isEmpty() ? tr("The disk is empty")
-                                           : tr("Now on the disk: %1").arg(d.contents.join(QStringLiteral(", "))));
         if (Tnu::hasTwin(m_disks, d))
         {
             card->addLine(tr("Another disk is the same model: compare the names and the contents."));
@@ -198,19 +226,19 @@ void TnuDiskPage::rebuild()
         m_group->addButton(card->button());
         if (d.usable)
         {
-            if (d.device == m_device)
+            if (d.key() == m_key)
             {
                 card->button()->setChecked(true);
             }
-            const QString device = d.device;
+            const QString key = d.key();
             connect(card->button(),
                     &QAbstractButton::toggled,
                     this,
-                    [this, device](bool on)
+                    [this, key](bool on)
                     {
                         if (on)
                         {
-                            select(device);
+                            select(key);
                         }
                     });
         }
@@ -223,32 +251,74 @@ void TnuDiskPage::rebuild()
     updateState();
 }
 
-void TnuDiskPage::select(const QString& device)
+static constexpr qint64 GIB = 1024 * 1024 * 1024;
+
+void TnuDiskPage::select(const QString& key)
 {
-    if (device != m_device)
+    if (key != m_key)
     {
-        m_device = device;
+        m_key = key;
         // the consent is for one disk
         m_understand->setChecked(false);
+        if (const Tnu::Disk* d = selected(); d && d->isShrink())
+        {
+            // half of what is free there, unless that is too little
+            const int most = std::max<int>(1, d->bytes / GIB);
+            const int least = std::min<int>(most, (d->least + GIB - 1) / GIB);
+            m_roomSize->setRange(least, most);
+            m_roomSize->setValue(std::max(least, most / 2));
+        }
     }
     updateState();
 }
 
 bool TnuDiskPage::isComplete() const
 {
-    return !m_loading && selected() && m_understand->isChecked();
+    const Tnu::Disk* d = selected();
+    return !m_loading && d && (d->isFree() || m_understand->isChecked());
 }
 
 void TnuDiskPage::updateState()
 {
     const Tnu::Disk* d = selected();
-    m_warningText->setText(
-        d ? tr("<strong>ALL DATA on %1 (%2) will be erased.</strong> Every partition, operating system and file on "
-               "it is lost and cannot be recovered.")
-                .arg(d->title().toHtmlEscaped(), details(*d).toHtmlEscaped())
-          : tr("<strong>ALL DATA on the disk you select will be erased.</strong> Make a backup of what you want to "
-               "keep before you continue."));
+    QString text;
+    if (!d)
+    {
+        text = tr("Choose a disk, or a place on one. What is lost is said here before anything happens.");
+    }
+    else if (d->whole())
+    {
+        text = tr("<strong>ALL DATA on %1 (%2) will be erased.</strong> Every partition, operating system and file on "
+                  "it is lost and cannot be recovered.")
+                   .arg(d->title().toHtmlEscaped(), details(*d).toHtmlEscaped());
+    }
+    else if (d->isFree())
+    {
+        text = tr("FreeTNU is installed into the free space of %1. The partitions that are there stay as they are, and a "
+                  "menu after switching on lets you choose the system.")
+                   .arg(d->device.toHtmlEscaped());
+    }
+    else if (d->isShrink())
+    {
+        text = tr("<strong>%1 gets smaller.</strong> The files on it stay, but have a copy of the important ones. Connect "
+                  "the charger, and do not switch the computer off during the installation.")
+                   .arg(d->model.toHtmlEscaped());
+    }
+    else
+    {
+        text = tr("<strong>ALL DATA on %1 will be erased.</strong> The other partitions of the disk stay as they are.")
+                   .arg(d->model.toHtmlEscaped());
+    }
+    m_warningText->setText(text);
+    m_understand->setText(d && d->isShrink() ? tr("I have a copy of my important files")
+                              : d && !d->whole()
+                              ? tr("I understand that all data on this partition will be erased")
+                              : tr("I understand that all data on this disk will be erased"));
+    m_understand->setVisible(!d || !d->isFree());
     m_understand->setEnabled(d != nullptr);
+    m_room->setVisible(d && d->isShrink());
+    // beside another system the installer sees by itself what is possible
+    m_advancedToggle->setEnabled(!d || d->whole());
 
     const bool complete = isComplete();
     if (complete != m_complete)
@@ -261,10 +331,11 @@ void TnuDiskPage::updateState()
 void TnuDiskPage::retranslate()
 {
     m_title->setText(tr("Where should FreeTNU be installed?"));
-    m_subtitle->setText(tr("FreeTNU uses the whole disk. Nothing is changed until you confirm the summary."));
+    m_subtitle->setText(tr("On a whole disk, or beside another system. Nothing is changed until you confirm the summary."));
     m_refresh->setText(tr("&Refresh"));
     m_refresh->setToolTip(tr("Look for disks again"));
-    m_understand->setText(tr("I understand that all data on this disk will be erased"));
+    m_roomText->setText(tr("Space for FreeTNU:"));
+    m_roomSize->setSuffix(tr(" GB"));
     m_advancedToggle->setText(tr("Advanced options"));
     m_bootBoth->setText(tr("Start on UEFI and on BIOS computers (recommended)"));
     m_bootUefi->setText(tr("Start on UEFI computers only"));
@@ -278,6 +349,22 @@ QString TnuDiskPage::summary() const
     {
         return QString();
     }
+    if (d->isFree())
+    {
+        return tr("Install FreeTNU into the <strong>free space</strong> of %1 (%2). The other partitions stay.")
+            .arg(d->device.toHtmlEscaped(), diskSize(d->bytes));
+    }
+    if (d->isShrink())
+    {
+        return tr("Make <strong>%1</strong> smaller by %2 GB, with its files, and install FreeTNU there.")
+            .arg(d->model.toHtmlEscaped())
+            .arg(m_roomSize->value());
+    }
+    if (!d->whole())
+    {
+        return tr("<strong>Erase the partition %1</strong> and install FreeTNU in its place. The others stay.")
+            .arg(d->model.toHtmlEscaped());
+    }
     return tr("<strong>Erase %1</strong> (%2) and install FreeTNU on it.")
                .arg(d->title().toHtmlEscaped(), details(*d).toHtmlEscaped())
         + QStringLiteral("<br/>")
@@ -288,6 +375,8 @@ QString TnuDiskPage::summary() const
 void TnuDiskPage::forget(Calamares::GlobalStorage& gs)
 {
     gs.remove(QStringLiteral("tnu.disk"));
+    gs.remove(QStringLiteral("tnu.place"));
+    gs.remove(QStringLiteral("tnu.diskKey"));
     gs.remove(QStringLiteral("tnu.diskIdentity"));
 }
 
@@ -295,9 +384,13 @@ void TnuDiskPage::store(Calamares::GlobalStorage& gs) const
 {
     if (isComplete())
     {
-        gs.insert(QStringLiteral("tnu.disk"), m_device);
+        const Tnu::Disk* d = selected();
+        gs.insert(QStringLiteral("tnu.disk"), d->device);
+        gs.insert(QStringLiteral("tnu.place"),
+                  d->isShrink() ? QStringLiteral("%1:%2G").arg(d->place).arg(m_roomSize->value()) : d->place);
+        gs.insert(QStringLiteral("tnu.diskKey"), d->key());
         // tnuinstall compares it with the disk of that name before it starts
-        gs.insert(QStringLiteral("tnu.diskIdentity"), selected()->identity());
+        gs.insert(QStringLiteral("tnu.diskIdentity"), d->identity());
     }
     else
     {
