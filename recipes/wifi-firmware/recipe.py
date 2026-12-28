@@ -47,6 +47,10 @@ FILES = {
     # bwfm: Broadcom FullMAC on PCIe
     "brcm/brcmfmac4350c2-pcie.bin": "brcmfmac4350c2-pcie.bin", "brcm/brcmfmac4350-pcie.bin": "brcmfmac4350-pcie.bin",
     "brcm/brcmfmac43602-pcie.bin": "brcmfmac43602-pcie.bin", "brcm/brcmfmac4371-pcie.bin": "brcmfmac4371-pcie.bin",
+    "brcm/brcmfmac4358-pcie.bin": "brcmfmac4358-pcie.bin", "brcm/brcmfmac4366b-pcie.bin": "brcmfmac4366b-pcie.bin",
+    "brcm/brcmfmac4366c-pcie.bin": "brcmfmac4366c-pcie.bin",
+    "cypress/cyfmac43570-pcie.bin": "brcmfmac43570-pcie.bin", "cypress/cyfmac43570-pcie.clm_blob": "brcmfmac43570-pcie.clm_blob",
+    "cypress/cyfmac54591-pcie.bin": "brcmfmac54591-pcie.bin", "cypress/cyfmac54591-pcie.clm_blob": "brcmfmac54591-pcie.clm_blob",
     "cypress/cyfmac4356-pcie.bin": "brcmfmac4356-pcie.bin", "cypress/cyfmac4356-pcie.clm_blob": "brcmfmac4356-pcie.clm_blob",
     # bwfm on USB
     "brcm/brcmfmac43143.bin": "brcmfmac43143.bin", "brcm/brcmfmac43236b.bin": "brcmfmac43236b.bin",
@@ -63,6 +67,7 @@ FILES = {
 for d, names, dirs in (("ath11k/WCN6855/hw2.0", ("amss", "board-2", "m3", "regdb"), ("qwx-wcn6855-hw2.0", "qwx-wcn6855-hw2.1")),
                        ("ath11k/QCA6390/hw2.0", ("amss", "board-2", "m3"), ("qwx-qca6390-hw2.0",)),
                        ("ath11k/QCN9074/hw1.0", ("amss", "board-2", "m3"), ("qwx-qcn9074-hw1.0",)),
+                       ("ath11k/QCA6698AQ/hw2.1", ("amss", "board-2", "m3"), ("qwx-qca6698aq-hw2.1",)),
                        ("ath11k/QCA2066/hw2.1", ("amss", "board-2", "m3"), ("qwx-qca2066-hw2.1",)),
                        ("ath12k/WCN7850/hw2.0", ("amss", "board-2", "m3"), ("qwz-wcn7850-hw2.0",))):
     for n in names: FILES[f"{d}/{n}.bin"] = [f"{x}-{n}" for x in dirs]
@@ -70,11 +75,14 @@ for d, names, dirs in (("ath11k/WCN6855/hw2.0", ("amss", "board-2", "m3", "regdb
 for p in list(FILES):
     if p.startswith("mediatek/") and "WIFI_" in p: FILES[p] = [FILES[p], p]
 # rtw88, rtw89: Realtek Wi-Fi 5 to 7 (of each the newest format that the driver knows)
-for n in ("8703b", "8723d", "8812a", "8814a", "8821a", "8821c", "8822b", "8822c"): FILES[f"rtw88/rtw{n}_fw.bin"] = f"rtw88/rtw{n}_fw.bin"
+for n in ("8703b", "8723b", "8723d", "8812a", "8814a", "8821a", "8821c", "8822b", "8822c"): FILES[f"rtw88/rtw{n}_fw.bin"] = f"rtw88/rtw{n}_fw.bin"
 for n in ("8851b_fw", "8852a_fw", "8852b_fw-1", "8852bt_fw", "8852c_fw-2", "8922a_fw-4"): FILES[f"rtw89/rtw{n}.bin"] = f"rtw89/rtw{n}.bin"
 # mt76: MT7612, MT7615, MT7663 (MT7603's is not in linux-firmware)
 for n in ("mt7662", "mt7662_rom_patch"): FILES[f"mediatek/{n}.bin"] = f"{n}.bin"
 for n in ("mt7615_n9", "mt7615_cr4", "mt7615_rom_patch", "mt7663pr2h", "mt7663_n9_v3", "mt7663pr2h_rebb", "mt7663_n9_rebb"): FILES[f"mediatek/{n}.bin"] = f"mediatek/{n}.bin"
+# MT7610, MT7630, MT7650
+for n in ("mt7610e", "mt7650e"): FILES[f"mediatek/{n}.bin"] = f"mediatek/{n}.bin"
+FILES["mediatek/mt7610u.bin"] = [FILES["mediatek/mt7610u.bin"], "mediatek/mt7610u.bin"]
 # MT7902 (Wi-Fi 6E) and MT7927 (Wi-Fi 7; its firmware has the name of another chip)
 for n in ("WIFI_MT7902_patch_mcu_1_1_hdr", "WIFI_RAM_CODE_MT7902_1", "mt7927/WIFI_MT6639_PATCH_MCU_2_1_hdr", "mt7927/WIFI_RAM_CODE_MT6639_2_1"): FILES[f"mediatek/{n}.bin"] = f"mediatek/{n}.bin"
 # iwlwifi: Intel Wi-Fi 7 (BE200 and the ones in Lunar, Arrow and Panther Lake)
@@ -83,8 +91,8 @@ for n in ("gl-c0-fm-c0-c101.ucode", "gl-c0-fm-c0.pnvm", "bz-b0-fm-c0-c101.ucode"
 for n in ("bz-b0-gf-a0-100.ucode", "bz-b0-gf-a0.pnvm"): FILES[I + n] = [FILES[I + n], "iwlwifi-" + n]
 # brcmsmac: Broadcom BCM4313, 43224, 43225
 for n in ("bcm43xx-0", "bcm43xx_hdr-0"): FILES[f"brcm/{n}.fw"] = f"brcm/{n}.fw"
-# Realtek RTL8723BE, 8812AE, 8821AE, 8192EE
-for n in ("rtl8723befw_36", "rtl8812aefw", "rtl8821aefw_29", "rtl8192eu_nic"): FILES[f"rtlwifi/{n}.bin"] = f"rtlwifi/{n}.bin"
+# Realtek RTL8723BE, 8812AE, 8821AE, 8192EE; 8192FU, 8188GU (8710BU, from two makers)
+for n in ("rtl8723befw_36", "rtl8812aefw", "rtl8821aefw_29", "rtl8192eu_nic", "rtl8192fufw", "rtl8710bufw_SMIC", "rtl8710bufw_UMC"): FILES[f"rtlwifi/{n}.bin"] = f"rtlwifi/{n}.bin"
 # ath10k: Qualcomm Atheros Wi-Fi 5
 ATH10K = {"QCA988X/hw2.0": ("board", "firmware-5"), "QCA9887/hw1.0": ("board", "firmware-5"), "QCA6174/hw2.1": ("board", "board-2", "firmware-5"),
           "QCA6174/hw3.0": ("board", "board-2", "firmware-6"), "QCA9377/hw1.0": ("board", "board-2", "firmware-5", "firmware-6")}
@@ -92,7 +100,7 @@ for d, names in ATH10K.items():
     for n in names: FILES[f"ath10k/{d}/{n}.bin"] = f"ath10k/{d}/{n}.bin"
 LICENCES = ["LICENSES/" + x for x in ("LICENCE.iwlwifi_firmware", "LICENCE.mediatek", "LICENSE.QualcommAtheros_ath10k",
             "LICENCE.broadcom_bcm43xx", "LICENCE.cypress", "LICENSE.ice",
-            "LICENCE.atheros_firmware", "LICENCE.ralink_a_mediatek_company_firmware", "LICENCE.open-ath9k-htc-firmware")] + ["ath11k/WCN6855/hw2.0/Notice.txt", "ath11k/QCA6390/hw2.0/Notice.txt", "ath11k/QCN9074/hw1.0/Notice.txt",
+            "LICENCE.atheros_firmware", "LICENCE.ralink_a_mediatek_company_firmware", "LICENCE.open-ath9k-htc-firmware")] + ["ath11k/WCN6855/hw2.0/Notice.txt", "ath11k/QCA6390/hw2.0/Notice.txt", "ath11k/QCN9074/hw1.0/Notice.txt", "ath11k/QCA6698AQ/hw2.1/Notice.txt",
             "ath11k/QCA2066/hw2.1/Notice.txt", "ath12k/WCN7850/hw2.0/Notice.txt", "LICENSES/LICENCE.rtlwifi_firmware.txt"] + [
             f"ath10k/{d}/notice_ath10k_{n}.txt" for d, names in ATH10K.items() for n in names if n.startswith("firmware")]
 
