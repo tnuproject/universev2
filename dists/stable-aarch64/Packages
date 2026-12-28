@@ -400,17 +400,17 @@ SHA256: 593dd4cea078df053a25f0fcad972974adb0decac5542421660c5469862fa7a4
 Filename: stable-aarch64/bsd-firmware_20261216_aarch64.tpkg
 
 Package: bt-firmware
-Version: 20261124
+Version: 20261124-r1
 Type: legacy
 Architecture: all
 Section: kernel
 License: redistributable firmware licences, see /usr/share/doc/bt-firmware
 Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
-Description: Firmware for Intel and Realtek Bluetooth controllers
-Installed-Size: 18079
-Size: 12920037
-SHA256: bf3a5bd3279289dd78d2b7718714654683f1484155e5f6daa342bfdbb1e1ffba
-Filename: stable-aarch64/bt-firmware_20261124_aarch64.tpkg
+Description: Firmware for the Bluetooth controllers of Intel, Realtek, MediaTek, Qualcomm and Atheros
+Installed-Size: 33849
+Size: 24946460
+SHA256: 87788dc06364cf399f18710761c38dc5b4bcfc9b15085c6184769160e0e89c7b
+Filename: stable-aarch64/bt-firmware_20261124-r1_aarch64.tpkg
 
 Package: btop
 Version: 1.4.0-r0
@@ -2571,6 +2571,21 @@ Installed-Size: 2119
 Size: 843182
 SHA256: 96adefa85e166753ccb8ec89b5388e644b38e75809d474d75eedb1a6b4b13d33
 Filename: stable-aarch64/isl25_0.25-r2_aarch64.tpkg
+
+Package: iw
+Version: 6.9-r0
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: musl, libnl3
+Description: nl80211 based CLI configuration utility for wireless devices
+Homepage: https://wireless.kernel.org/en/users/Documentation/iw
+License: ISC
+Origin: alpine/v3.21/main/iw
+Installed-Size: 272
+Size: 101095
+SHA256: 28b31250e98de13dc4867661dc10b950ca2768466a6bea285b4744ddffab39fb
+Filename: stable-aarch64/iw_6.9-r0_aarch64.tpkg
 
 Package: iwx-firmware
 Version: 20241210
@@ -9200,17 +9215,17 @@ SHA256: ca9eb07c19b307074eb6577979a101e2bdc8537aed52c345f10c7352a8b557be
 Filename: stable-aarch64/wget_1.25.0-r0_aarch64.tpkg
 
 Package: wifi-firmware
-Version: 20261124-r1
+Version: 20261124-r4
 Type: legacy
 Architecture: all
 Section: kernel
 License: redistributable firmware licences, see /usr/share/doc/wifi-firmware
 Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
-Description: Firmware for Intel, MediaTek, Qualcomm and Broadcom Wi-Fi cards and Intel E800 Ethernet
-Installed-Size: 74580
-Size: 31970731
-SHA256: 2b69656171c065bef3e909e3fadcfe17b660fc8c29a9466c9e44e1210f30194d
-Filename: stable-aarch64/wifi-firmware_20261124-r1_aarch64.tpkg
+Description: Firmware for Intel, Realtek, MediaTek, Qualcomm and Broadcom Wi-Fi cards and Intel E800 Ethernet
+Installed-Size: 119562
+Size: 54884550
+SHA256: 63ee8f740d4911e347c643f38c013b85a7df8eb7530c59fc5b29c08859732186
+Filename: stable-aarch64/wifi-firmware_20261124-r4_aarch64.tpkg
 
 Package: wireguard-tools
 Version: 1.0.20210914-r4
@@ -9286,6 +9301,21 @@ Installed-Size: 452
 Size: 159265
 SHA256: 69a7dced288b0280f315c0ef7c9b9d63b05ffc165b7b596177ed1e5b24637f50
 Filename: stable-aarch64/wireplumber-libs_0.5.7-r0_aarch64.tpkg
+
+Package: wpa_supplicant
+Version: 2.10-r11
+Type: legacy
+Architecture: aarch64
+Section: universe/main
+Depends: musl, libcrypto3, dbus-libs, libnl3, pcsc-lite-libs, libssl3
+Description: utility providing key negotiation for WPA wireless networks
+Homepage: https://w1.fi/wpa_supplicant/
+License: BSD-3-Clause
+Origin: alpine/v3.21/main/wpa_supplicant
+Installed-Size: 3920
+Size: 1794180
+SHA256: 8365134ef26759a86e886340b76cd9f4104cd297746890724c4e538bc704fbe4
+Filename: stable-aarch64/wpa_supplicant_2.10-r11_aarch64.tpkg
 
 Package: x264-libs
 Version: 0.164.3108-r0

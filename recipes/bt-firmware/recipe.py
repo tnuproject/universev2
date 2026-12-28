@@ -76,7 +76,7 @@ def build(ctx):
             else: files.append({"path": "lib/firmware/" + n, "type": "symlink", "link": os.path.basename(names[0])})
     for p in LICENCES: files.append({"path": f"{doc}/{p.removeprefix('LICENSES/').replace('/', '-')}", "data": data[p]})
     return [{
-        "meta": {"Package": "bt-firmware", "Version": TAG, "Type": "legacy", "Architecture": "all", "Section": "kernel",
+        "meta": {"Package": "bt-firmware", "Version": TAG + "-r1", "Type": "legacy", "Architecture": "all", "Section": "kernel",
                  "License": "redistributable firmware licences, see " + "/" + doc,
                  "Homepage": "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git",
                  "Description": "Firmware for the Bluetooth controllers of Intel, Realtek, MediaTek, Qualcomm and Atheros"},

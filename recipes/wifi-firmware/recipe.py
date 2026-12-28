@@ -137,7 +137,7 @@ def build(ctx):
             else: files.append({"path": "lib/firmware/" + n, "type": "symlink", "link": os.path.relpath(names[0], os.path.dirname(n) or ".")})
     for p in LICENCES: files.append({"path": f"{doc}/{p.removeprefix('LICENSES/').replace('/', '-')}", "data": data[p]})
     return [{
-        "meta": {"Package": "wifi-firmware", "Version": TAG + "-r3", "Type": "legacy", "Architecture": "all", "Section": "kernel",
+        "meta": {"Package": "wifi-firmware", "Version": TAG + "-r4", "Type": "legacy", "Architecture": "all", "Section": "kernel",
                  "License": "redistributable firmware licences, see " + "/" + doc,
                  "Homepage": "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git",
                  "Description": "Firmware for Intel, Realtek, MediaTek, Qualcomm and Broadcom Wi-Fi cards and Intel E800 Ethernet"},

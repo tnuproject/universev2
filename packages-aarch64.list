@@ -230,3 +230,6 @@ xdg-desktop-portal-gtk
 xdg-utils
 xdg-user-dirs
 bubblewrap
+# Wi-Fi of companies and universities (802.1X, eduroam); what a wireless card can do
+wpa_supplicant
+iw

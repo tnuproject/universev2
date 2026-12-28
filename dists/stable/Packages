@@ -1622,17 +1622,17 @@ SHA256: b88ea4e91665a9ccdff070cffe1f35cf3af7e50bea786b6d1011134683452682
 Filename: stable-x86_64-2/bspwm_0.9.10-r4_x86_64.tpkg
 
 Package: bt-firmware
-Version: 20261124
+Version: 20261124-r1
 Type: legacy
 Architecture: all
 Section: kernel
 License: redistributable firmware licences, see /usr/share/doc/bt-firmware
 Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
-Description: Firmware for Intel and Realtek Bluetooth controllers
-Installed-Size: 18079
-Size: 12920037
-SHA256: bf3a5bd3279289dd78d2b7718714654683f1484155e5f6daa342bfdbb1e1ffba
-Filename: stable-x86_64-2/bt-firmware_20261124_x86_64.tpkg
+Description: Firmware for the Bluetooth controllers of Intel, Realtek, MediaTek, Qualcomm and Atheros
+Installed-Size: 33849
+Size: 24946460
+SHA256: 87788dc06364cf399f18710761c38dc5b4bcfc9b15085c6184769160e0e89c7b
+Filename: stable-x86_64-2/bt-firmware_20261124-r1_x86_64.tpkg
 
 Package: btop
 Version: 1.4.0-r0
@@ -1844,7 +1844,7 @@ SHA256: d7350f392641f6aa2a09192d2fa72860979fe74b5b502e19a15d646c822d9178
 Filename: stable-x86_64-2/cairomm1.16_1.16.2-r1_x86_64.tpkg
 
 Package: calamares
-Version: 3.4.3-r3
+Version: 3.4.3-r4
 Type: legacy
 Architecture: x86_64
 Section: admin
@@ -1852,10 +1852,10 @@ Depends: dbus, font-dejavu, icu-libs, kconfig, kcoreaddons, libgcc, libstdc++, l
 Homepage: https://calamares.io
 License: GPL-3.0-or-later AND LGPL-2.1-only AND LGPL-3.0-or-later AND MIT AND BSD-2-Clause AND CC-BY-4.0 AND CC0-1.0
 Description: Graphical installer for the FreeTNU live desktop (Calamares with FreeTNU's pages and branding)
-Installed-Size: 6097
-Size: 3771726
-SHA256: d1361ced8b0dbb131dfe1d1521c54dcc31f37d79d207125c32354aeca51b0e8e
-Filename: stable-x86_64-2/calamares_3.4.3-r3_x86_64.tpkg
+Installed-Size: 6113
+Size: 3779004
+SHA256: 021e2cf26a590b5432d5413d63b678a85dcc13508f419fb3cc91c6fd56639888
+Filename: stable-x86_64-2/calamares_3.4.3-r4_x86_64.tpkg
 
 Package: cargo
 Version: 1.100.1-r0
@@ -5989,17 +5989,17 @@ SHA256: 7518c6738ea6123383fef48f01bd8e95d6639c0087a42db7fdffd8dfdd1fcd66
 Filename: stable-x86_64-2/intel-media-driver_24.4.3-r0_x86_64.tpkg
 
 Package: invidio
-Version: 0.5.1-r0
+Version: 0.6.0-r0
 Type: legacy
 Architecture: x86_64
 Section: admin
 License: BSD-2-Clause
 Homepage: https://github.com/tnuproject/invidio
 Description: Graphics hardware manager: finds GPUs, chooses drivers, backlight, discrete GPU power
-Installed-Size: 181
-Size: 88723
-SHA256: ba6b10b6857a2763740aa43f4135e55f32fe0ee843f600f93cfcec171bca3dc0
-Filename: stable-x86_64-2/invidio_0.5.1-r0_x86_64.tpkg
+Installed-Size: 185
+Size: 89358
+SHA256: ab443aeee118022cbb42e7a293bd1da976735b4f88117ded7c899e6344818ead
+Filename: stable-x86_64-2/invidio_0.6.0-r0_x86_64.tpkg
 
 Package: iperf3
 Version: 3.17.1-r0
@@ -6133,6 +6133,21 @@ Installed-Size: 17799
 Size: 7036221
 SHA256: 8f18c19eaccfe8e2b9abf94dfd84b1fbe32b99b953ca00bac22ea14526343e01
 Filename: stable-x86_64/iso-codes-lang_4.17.0-r0_x86_64.tpkg
+
+Package: iw
+Version: 6.9-r0
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libnl3
+Description: nl80211 based CLI configuration utility for wireless devices
+Homepage: https://wireless.kernel.org/en/users/Documentation/iw
+License: ISC
+Origin: alpine/v3.21/main/iw
+Installed-Size: 232
+Size: 99923
+SHA256: e53472ec57bf7d82a8a0dc8fcbccb90e7f74994d6aefab76faa8e5575c7b64b5
+Filename: stable-x86_64-2/iw_6.9-r0_x86_64.tpkg
 
 Package: iwx-firmware
 Version: 20241210
@@ -8978,6 +8993,21 @@ Size: 73663
 SHA256: 0c1f7407a5daf06c47a2ed466bbb29fcd81f32a61290ca65b5e046ddcf9f4e1b
 Filename: stable-x86_64/libdisplay-info_0.2.0-r0_x86_64.tpkg
 
+Package: libdisplay-info3
+Version: 0.3.0-r1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: musl
+Description: EDID and DisplayID library
+Homepage: https://gitlab.freedesktop.org/emersion/libdisplay-info
+License: MIT
+Origin: alpine/v3.25/main/libdisplay-info
+Installed-Size: 198
+Size: 77412
+SHA256: 4e89ca6c9cb4c9e8cab1770aa094a951f68fb2d1b0ba18d05562e15c5c0879ba
+Filename: stable-x86_64-2/libdisplay-info3_0.3.0-r1_x86_64.tpkg
+
 Package: libdjvulibre
 Version: 3.5.28-r4
 Type: legacy
@@ -9024,7 +9054,7 @@ SHA256: a3723a3286f87a3d8e796667289cedfb348975de191dc25ccbda7377156fc3a9
 Filename: stable-x86_64/libdovi_3.3.1-r0_x86_64.tpkg
 
 Package: libdrm
-Version: 2.4.123-r1
+Version: 2.4.134-r0
 Type: legacy
 Architecture: x86_64
 Section: libs
@@ -9032,14 +9062,14 @@ Depends: musl, libpciaccess
 Description: Userspace interface to kernel DRM services
 Homepage: https://gitlab.freedesktop.org/mesa/drm
 License: MIT
-Origin: alpine/v3.21/main/libdrm
-Installed-Size: 497
-Size: 195243
-SHA256: c2032a3c71c781197de0ef3841ce419a1cd8eb5506152a3d0835f4957a4d402b
-Filename: stable-x86_64/libdrm_2.4.123-r1_x86_64.tpkg
+Origin: alpine/v3.25/main/libdrm
+Installed-Size: 503
+Size: 200029
+SHA256: 161e805a0544a999f2af3b430faeebca1378983a0e510751753ed8b0cfa0d4e4
+Filename: stable-x86_64/libdrm_2.4.134-r0_x86_64.tpkg
 
 Package: libdrm-tests
-Version: 2.4.123-r1
+Version: 2.4.134-r0
 Type: legacy
 Architecture: x86_64
 Section: libs
@@ -9047,11 +9077,11 @@ Depends: musl, libdrm
 Description: Userspace interface to kernel DRM services
 Homepage: https://gitlab.freedesktop.org/mesa/drm
 License: MIT
-Origin: alpine/v3.21/main/libdrm
-Installed-Size: 384
-Size: 92432
-SHA256: 73313b591d009456e1cd6296c97628a06dc98257a769b0af975da8ce279a2de8
-Filename: stable-x86_64/libdrm-tests_2.4.123-r1_x86_64.tpkg
+Origin: alpine/v3.25/main/libdrm
+Installed-Size: 396
+Size: 95178
+SHA256: 14c65514b631c1c232e273d150d60f0391d5be9553a72b02dd56fd5f951e4aa9
+Filename: stable-x86_64/libdrm-tests_2.4.134-r0_x86_64.tpkg
 
 Package: libdvbpsi
 Version: 1.3.3-r1
@@ -12502,7 +12532,7 @@ SHA256: 621c87efb74303c4e638350520adbcaaa837618368081f2d58e16f46121b757d
 Filename: stable-x86_64/libxaw_1.0.16-r1_x86_64.tpkg
 
 Package: libxcb
-Version: 1.16.1-r0
+Version: 1.17.0-r2
 Type: legacy
 Architecture: x86_64
 Section: x11
@@ -12510,11 +12540,11 @@ Depends: libxau, libxdmcp, musl
 Description: X11 client-side library
 Homepage: https://xcb.freedesktop.org/
 License: MIT
-Origin: alpine/v3.21/main/libxcb
-Installed-Size: 963
-Size: 235356
-SHA256: b56e8492c8a6156ba72f637809fe0d91654bac0a873f32bfd4ae308c79b207b6
-Filename: stable-x86_64/libxcb_1.16.1-r0_x86_64.tpkg
+Origin: alpine/v3.25/main/libxcb
+Installed-Size: 944
+Size: 233465
+SHA256: bcf5e9ed4062b0794fe4c3328667efc450dcc005dc6b2bee85c86730932bc935
+Filename: stable-x86_64/libxcb_1.17.0-r2_x86_64.tpkg
 
 Package: libxcomposite
 Version: 0.4.6-r5
@@ -13952,22 +13982,22 @@ SHA256: 9fb8126951798e62d69fd9f490179f07b285cf4a076b4eaccfda7e1c381dd33b
 Filename: stable-x86_64-2/menu-cache_1.1.0-r1_x86_64.tpkg
 
 Package: mesa
-Version: 24.2.8-r0
+Version: 26.3.2-r0
 Type: legacy
 Architecture: x86_64
 Section: x11
-Depends: llvm19-libs, libx11, musl, libdrm, libelf, libexpat, libgcc, mesa-glapi, libstdc++, libxcb, libxshmfence, zlib, zstd-libs
+Depends: llvm23-libs, spirv-tools, libx11, musl, libdrm, libelf, libexpat, libgcc, libstdc++, libxcb, libxshmfence, zlib, zstd-libs
 Description: Mesa DRI OpenGL library
 Homepage: https://www.mesa3d.org
 License: MIT AND SGI-B-2.0 AND BSL-1.0
-Origin: alpine/v3.21/main/mesa
-Installed-Size: 122999
-Size: 32661353
-SHA256: c124a142df5932cc54b904b594a5840124e01aa7db9af01827a0fb87d29ca0bd
-Filename: stable-x86_64/mesa_24.2.8-r0_x86_64.tpkg
+Origin: alpine/v3.25/main/mesa
+Installed-Size: 44117
+Size: 14430105
+SHA256: 89bb2ad9c08e50b6921334a534b05b5375341b732b31366b79548f1f53d2c61b
+Filename: stable-x86_64/mesa_26.3.2-r0_x86_64.tpkg
 
 Package: mesa-dri-gallium
-Version: 24.2.8-r0
+Version: 26.3.2-r0
 Type: legacy
 Architecture: x86_64
 Section: x11
@@ -13975,56 +14005,56 @@ Depends: mesa, musl, mesa-gbm
 Description: Mesa gallium DRI drivers
 Homepage: https://www.mesa3d.org
 License: MIT AND SGI-B-2.0 AND BSL-1.0
-Origin: alpine/v3.21/main/mesa
-Installed-Size: 82
-Size: 18055
-SHA256: 62ac7233a7ed109a67ae8ee6a7d4b653349cae8538a2b5e8b10297903e9cf403
-Filename: stable-x86_64/mesa-dri-gallium_24.2.8-r0_x86_64.tpkg
+Origin: alpine/v3.25/main/mesa
+Installed-Size: 94
+Size: 20335
+SHA256: 4c64b559d1fda7e5e460c06b7b35ce0f58118e70930d5a2a865e6188ae803812
+Filename: stable-x86_64/mesa-dri-gallium_26.3.2-r0_x86_64.tpkg
 
 Package: mesa-egl
-Version: 24.2.8-r0
+Version: 26.3.2-r0
 Type: legacy
 Architecture: x86_64
 Section: x11
-Depends: mesa, libx11, musl, libdrm, libexpat, mesa-gbm, libgcc, mesa-glapi, wayland-libs-client, wayland-libs-server, libxcb, libxshmfence
+Depends: mesa, mesa-gles, libx11, musl, libdrm, libexpat, mesa-gbm, libgcc, wayland-libs-client, libxcb
 Description: Mesa libEGL runtime libraries
 Homepage: https://www.mesa3d.org
 License: MIT AND SGI-B-2.0 AND BSL-1.0
-Origin: alpine/v3.21/main/mesa
-Installed-Size: 328
-Size: 130651
-SHA256: 867f18af3415c772d3bbde35a9ce3c4091fd76a81febaf482658bee92dbf9787
-Filename: stable-x86_64/mesa-egl_24.2.8-r0_x86_64.tpkg
+Origin: alpine/v3.25/main/mesa
+Installed-Size: 387
+Size: 142239
+SHA256: cebf5f6069c2838969968b045b8db7b42ef09d994a1da9e40d61beb73669e53b
+Filename: stable-x86_64/mesa-egl_26.3.2-r0_x86_64.tpkg
 
 Package: mesa-gbm
-Version: 24.2.8-r0
+Version: 26.3.2-r0
 Type: legacy
 Architecture: x86_64
 Section: x11
-Depends: mesa, musl, libdrm, libexpat, wayland-libs-server, libxcb
+Depends: mesa, musl, libdrm, libexpat, libgcc
 Description: Mesa gbm library
 Homepage: https://www.mesa3d.org
 License: MIT AND SGI-B-2.0 AND BSL-1.0
-Origin: alpine/v3.21/main/mesa
-Installed-Size: 63
-Size: 27258
-SHA256: e1523d4a713b928eb53048dc3b58b77c4278c999ee21b1d989d5304a4877e48a
-Filename: stable-x86_64/mesa-gbm_24.2.8-r0_x86_64.tpkg
+Origin: alpine/v3.25/main/mesa
+Installed-Size: 18
+Size: 5767
+SHA256: 6bf60d4fed07b9c26c2515886015d6bb848cde1f7ae3518fb1262c09d02e3836
+Filename: stable-x86_64/mesa-gbm_26.3.2-r0_x86_64.tpkg
 
 Package: mesa-gl
-Version: 24.2.8-r0
+Version: 26.3.2-r0
 Type: legacy
 Architecture: x86_64
 Section: x11
-Depends: mesa, libx11, libxext, libxfixes, libxxf86vm, musl, libdrm, libexpat, mesa-glapi, libxcb, libxshmfence
+Depends: mesa, libx11, libxext, libxxf86vm, musl, libdrm, libexpat, libgcc, libxcb
 Description: Mesa libGL runtime libraries
 Homepage: https://www.mesa3d.org
 License: MIT AND SGI-B-2.0 AND BSL-1.0
-Origin: alpine/v3.21/main/mesa
-Installed-Size: 583
-Size: 206945
-SHA256: 5bccf983699c74074ea77c240c89aface2fc4ea9ba8f80b21111e823bd6133a0
-Filename: stable-x86_64/mesa-gl_24.2.8-r0_x86_64.tpkg
+Origin: alpine/v3.25/main/mesa
+Installed-Size: 607
+Size: 205922
+SHA256: 29f901fc5406e8d15f068c77262381fc8daa0c7887208434365a85618284938e
+Filename: stable-x86_64/mesa-gl_26.3.2-r0_x86_64.tpkg
 
 Package: mesa-glapi
 Version: 24.2.8-r0
@@ -14042,19 +14072,19 @@ SHA256: f4219728f6b79bdb89985a8e38e44a910db2bda956703692adefb54b1001c4a4
 Filename: stable-x86_64/mesa-glapi_24.2.8-r0_x86_64.tpkg
 
 Package: mesa-gles
-Version: 24.2.8-r0
+Version: 26.3.2-r0
 Type: legacy
 Architecture: x86_64
 Section: x11
-Depends: mesa, mesa-glapi
+Depends: mesa
 Description: Mesa libGLESv2 runtime libraries
 Homepage: https://www.mesa3d.org
 License: MIT AND SGI-B-2.0 AND BSL-1.0
-Origin: alpine/v3.21/main/mesa
+Origin: alpine/v3.25/main/mesa
 Installed-Size: 80
-Size: 20116
-SHA256: 8e31320aae34add151292bdfcf27bf08412da617048486a0797a35a627e83c02
-Filename: stable-x86_64/mesa-gles_24.2.8-r0_x86_64.tpkg
+Size: 20249
+SHA256: 9e7c9a40adb1fab44637654d391dc5f8e67d76128d74de979da2c468a9399e3f
+Filename: stable-x86_64/mesa-gles_26.3.2-r0_x86_64.tpkg
 
 Package: mesa-utils
 Version: 9.0.0-r5
@@ -14072,7 +14102,7 @@ SHA256: 0c9e93cfe5489ebb2f06a9b25ca78e08dfe115ac27f708d973f4bb4205c3e36e
 Filename: stable-x86_64/mesa-utils_9.0.0-r5_x86_64.tpkg
 
 Package: mesa-va-gallium
-Version: 24.2.8-r0
+Version: 26.3.2-r0
 Type: legacy
 Architecture: x86_64
 Section: x11
@@ -14080,11 +14110,11 @@ Depends: mesa, libva
 Description: Mesa gallium VAAPI drivers
 Homepage: https://www.mesa3d.org
 License: MIT AND SGI-B-2.0 AND BSL-1.0
-Origin: alpine/v3.21/main/mesa
+Origin: alpine/v3.25/main/mesa
 Installed-Size: 1
-Size: 499
-SHA256: f5617e7388d3d7496eb0c88cb82e396cd1daf1448770c1f65014d2c287246a1a
-Filename: stable-x86_64-2/mesa-va-gallium_24.2.8-r0_x86_64.tpkg
+Size: 500
+SHA256: 781c3d4f8ea151337f885eb4cab00a454a9d02631708d27aaba0afdca6f3a413
+Filename: stable-x86_64-2/mesa-va-gallium_26.3.2-r0_x86_64.tpkg
 
 Package: mesa-vdpau-gallium
 Version: 24.2.8-r0
@@ -14102,49 +14132,79 @@ SHA256: 127b6d8330a7763b89b69d5c3ad5f3d80d582fba6a5fab9dcd8906158d720202
 Filename: stable-x86_64-2/mesa-vdpau-gallium_24.2.8-r0_x86_64.tpkg
 
 Package: mesa-vulkan-ati
-Version: 24.2.8-r0
+Version: 26.3.2-r0
 Type: legacy
 Architecture: x86_64
 Section: x11
-Depends: mesa, llvm19-libs, libx11, musl, libdrm, libelf, libexpat, libgcc, libstdc++, libudev-zero, wayland-libs-client, libxcb, libxshmfence, zlib, zstd-libs
+Depends: mesa, llvm23-libs, spirv-tools, libx11, musl, libdisplay-info3, libdrm, libelf, libexpat, libgcc, libstdc++, libudev-zero, wayland-libs-client, libxcb, libxshmfence, zlib, zstd-libs
 Description: Mesa Vulkan API driver for ati
 Homepage: https://www.mesa3d.org
 License: MIT AND SGI-B-2.0 AND BSL-1.0
-Origin: alpine/v3.21/main/mesa
-Installed-Size: 12253
-Size: 3340164
-SHA256: e869c58d1e991d0468c92c309479059e571ebd1471b72549e509ccaeddce04cc
-Filename: stable-x86_64-2/mesa-vulkan-ati_24.2.8-r0_x86_64.tpkg
+Origin: alpine/v3.25/main/mesa
+Installed-Size: 18112
+Size: 4630629
+SHA256: 6767cd2dd780564227c3427845408c01b1ce6f2fe40917635809ea781c4e0281
+Filename: stable-x86_64-2/mesa-vulkan-ati_26.3.2-r0_x86_64.tpkg
 
 Package: mesa-vulkan-intel
-Version: 24.2.8-r0
+Version: 26.3.2-r0
 Type: legacy
 Architecture: x86_64
 Section: x11
-Depends: mesa, libx11, musl, libdrm, libexpat, libgcc, libstdc++, libudev-zero, wayland-libs-client, libxcb, libxshmfence, zlib, zstd-libs
+Depends: mesa, spirv-tools, libx11, musl, libdisplay-info3, libdrm, libexpat, libgcc, libstdc++, libudev-zero, wayland-libs-client, libxcb, libxshmfence, zlib, zstd-libs
 Description: Mesa Vulkan API driver for intel
 Homepage: https://www.mesa3d.org
 License: MIT AND SGI-B-2.0 AND BSL-1.0
-Origin: alpine/v3.21/main/mesa
-Installed-Size: 36935
-Size: 8824606
-SHA256: 2192030ce4bdbf46d2618baf60c24e76649294e81e0457cab281c6cb165a43e3
-Filename: stable-x86_64-2/mesa-vulkan-intel_24.2.8-r0_x86_64.tpkg
+Origin: alpine/v3.25/main/mesa
+Installed-Size: 44570
+Size: 10687711
+SHA256: 80e13db31f5a55e4822fb2ab262f880d9938ead0e105c76fa1a2ffa475d30711
+Filename: stable-x86_64-2/mesa-vulkan-intel_26.3.2-r0_x86_64.tpkg
 
-Package: mesa-vulkan-swrast
-Version: 24.2.8-r0
+Package: mesa-vulkan-nouveau
+Version: 26.3.2-r0
 Type: legacy
 Architecture: x86_64
 Section: x11
-Depends: mesa, llvm19-libs, libx11, musl, libdrm, libexpat, libgcc, libstdc++, libudev-zero, wayland-libs-client, libxcb, libxshmfence, zlib, zstd-libs
+Depends: mesa, spirv-tools, libx11, musl, libdisplay-info3, libdrm, libelf, libexpat, libgcc, libstdc++, libudev-zero, wayland-libs-client, libxcb, libxshmfence, zlib, zstd-libs
+Description: Mesa Vulkan API driver for nouveau
+Homepage: https://www.mesa3d.org
+License: MIT AND SGI-B-2.0 AND BSL-1.0
+Origin: alpine/v3.25/main/mesa
+Installed-Size: 17177
+Size: 3801417
+SHA256: 9b6e0fc1ee380c2819b250cfbce6c46b2f205212115d6837604a60ef95705233
+Filename: stable-x86_64-2/mesa-vulkan-nouveau_26.3.2-r0_x86_64.tpkg
+
+Package: mesa-vulkan-swrast
+Version: 26.3.2-r0
+Type: legacy
+Architecture: x86_64
+Section: x11
+Depends: mesa, llvm23-libs, spirv-tools, libx11, musl, libdisplay-info3, libdrm, libexpat, libgcc, libstdc++, libudev-zero, wayland-libs-client, libxcb, libxshmfence, zlib, zstd-libs
 Description: Mesa Vulkan API driver for swrast
 Homepage: https://www.mesa3d.org
 License: MIT AND SGI-B-2.0 AND BSL-1.0
-Origin: alpine/v3.21/main/mesa
-Installed-Size: 9519
-Size: 2333164
-SHA256: 690bdb6e4172b63eea7c25b572f12b43d6a246adace1ca9bad60c73ba85d28d6
-Filename: stable-x86_64/mesa-vulkan-swrast_24.2.8-r0_x86_64.tpkg
+Origin: alpine/v3.25/main/mesa
+Installed-Size: 13986
+Size: 2963817
+SHA256: f0b7add7dcd06007fa44bcd07842002aeba691a5782b04b3cde38834683fa4ca
+Filename: stable-x86_64/mesa-vulkan-swrast_26.3.2-r0_x86_64.tpkg
+
+Package: mesa-vulkan-virtio
+Version: 26.3.2-r0
+Type: legacy
+Architecture: x86_64
+Section: x11
+Depends: mesa, libx11, musl, libdisplay-info3, libdrm, libexpat, libgcc, libudev-zero, wayland-libs-client, libxcb, libxshmfence, zlib, zstd-libs
+Description: Mesa Vulkan API driver for virtio
+Homepage: https://www.mesa3d.org
+License: MIT AND SGI-B-2.0 AND BSL-1.0
+Origin: alpine/v3.25/main/mesa
+Installed-Size: 1937
+Size: 752977
+SHA256: 080ea1e0f1e9b155faa3db8d5f32898cd9fa36ab14bc597dfd72bbe638f93d70
+Filename: stable-x86_64-2/mesa-vulkan-virtio_26.3.2-r0_x86_64.tpkg
 
 Package: meson
 Version: 1.6.1-r0
@@ -21839,7 +21899,7 @@ SHA256: b8a6afda2b5f05539888bb20e00af54b83aa88775cb5d770060eaa15af8021de
 Filename: stable-x86_64-2/vte3_0.78.5-r0_x86_64.tpkg
 
 Package: vulkan-loader
-Version: 1.3.296.0-r0
+Version: 1.4.360-r0
 Type: legacy
 Architecture: x86_64
 Section: universe/main
@@ -21847,14 +21907,14 @@ Depends: musl
 Description: Vulkan Installable Client Driver (ICD) Loader
 Homepage: https://www.khronos.org/vulkan
 License: Apache-2.0
-Origin: alpine/v3.21/main/vulkan-loader
-Installed-Size: 502
-Size: 161218
-SHA256: 009792d9a5aea3007f39b353e7c0cc48cad20c45e7f7afbce04494012e432eb8
-Filename: stable-x86_64/vulkan-loader_1.3.296.0-r0_x86_64.tpkg
+Origin: alpine/v3.25/main/vulkan-loader
+Installed-Size: 622
+Size: 209869
+SHA256: 64c419fd38aeb4304d0f43a179e19f04d32377f1b7b910007965d1adedc4a914
+Filename: stable-x86_64/vulkan-loader_1.4.360-r0_x86_64.tpkg
 
 Package: vulkan-tools
-Version: 1.3.296.0-r0
+Version: 1.4.360-r0
 Type: legacy
 Architecture: x86_64
 Section: universe/main
@@ -21862,11 +21922,11 @@ Depends: libx11, musl, libgcc, libstdc++, wayland-libs-client, libxcb
 Description: Vulkan Utilities and Tools
 Homepage: https://www.khronos.org/vulkan
 License: Apache-2.0
-Origin: alpine/v3.21/main/vulkan-tools
-Installed-Size: 1317
-Size: 322342
-SHA256: 06ea71a6a43fff41bc8c5775ad22b45dc2241b5549da92ac9f47e3c4ffd8748f
-Filename: stable-x86_64/vulkan-tools_1.3.296.0-r0_x86_64.tpkg
+Origin: alpine/v3.25/main/vulkan-tools
+Installed-Size: 1273
+Size: 364173
+SHA256: 11ff68977ccfe76fc9ae98618c39aa3fc7ea12987dc7a9eb1ccf313aa4546d55
+Filename: stable-x86_64/vulkan-tools_1.4.360-r0_x86_64.tpkg
 
 Package: waybar
 Version: 0.11.0-r4
@@ -21884,7 +21944,7 @@ SHA256: 24d99c87bbb52a740d105271a4101b5626f86d7d3638e2238f2412d545eb0f93
 Filename: stable-x86_64-2/waybar_0.11.0-r4_x86_64.tpkg
 
 Package: wayland-libs-client
-Version: 1.23.1-r0
+Version: 1.26.0-r0
 Type: legacy
 Architecture: x86_64
 Section: universe/main
@@ -21892,14 +21952,14 @@ Depends: musl, libffi
 Description: A computer display server protocol (client library)
 Homepage: https://wayland.freedesktop.org
 License: MIT
-Origin: alpine/v3.21/main/wayland
+Origin: alpine/v3.25/main/wayland
 Installed-Size: 51
-Size: 20274
-SHA256: 11ebc90cd76d4addc819b4f3db6bbded30256c05b3701839ca26e2e1c4df7448
-Filename: stable-x86_64/wayland-libs-client_1.23.1-r0_x86_64.tpkg
+Size: 21794
+SHA256: e72f11095d633264d779bc9a6b5d5cdc65eea6682992d437f57f8bf9ba735726
+Filename: stable-x86_64/wayland-libs-client_1.26.0-r0_x86_64.tpkg
 
 Package: wayland-libs-cursor
-Version: 1.23.1-r0
+Version: 1.26.0-r0
 Type: legacy
 Architecture: x86_64
 Section: universe/main
@@ -21907,14 +21967,14 @@ Depends: musl, wayland-libs-client
 Description: A computer display server protocol (cursor library)
 Homepage: https://wayland.freedesktop.org
 License: MIT
-Origin: alpine/v3.21/main/wayland
+Origin: alpine/v3.25/main/wayland
 Installed-Size: 31
-Size: 7884
-SHA256: 9590fe8a9858423176c87ef67608a78296af48cac4aabca6c2e50cc29ba23c32
-Filename: stable-x86_64/wayland-libs-cursor_1.23.1-r0_x86_64.tpkg
+Size: 7973
+SHA256: 6ed3d9bd51931acdc5825e4c56b84abb0832f30cdf34e2cfeb75d2dae529b8ac
+Filename: stable-x86_64/wayland-libs-cursor_1.26.0-r0_x86_64.tpkg
 
 Package: wayland-libs-egl
-Version: 1.23.1-r0
+Version: 1.26.0-r0
 Type: legacy
 Architecture: x86_64
 Section: universe/main
@@ -21922,14 +21982,14 @@ Depends: musl
 Description: A computer display server protocol (egl library)
 Homepage: https://wayland.freedesktop.org
 License: MIT
-Origin: alpine/v3.21/main/wayland
+Origin: alpine/v3.25/main/wayland
 Installed-Size: 14
-Size: 2050
-SHA256: 6dc103ca36b5bf4826de82632435df25679515d72c6dcce613d5643cded0a009
-Filename: stable-x86_64/wayland-libs-egl_1.23.1-r0_x86_64.tpkg
+Size: 2054
+SHA256: d677d49e0468e2e96c112a6446441cbffb57edd3f513b24bf1650ff38f74c240
+Filename: stable-x86_64/wayland-libs-egl_1.26.0-r0_x86_64.tpkg
 
 Package: wayland-libs-server
-Version: 1.23.1-r0
+Version: 1.26.0-r0
 Type: legacy
 Architecture: x86_64
 Section: universe/main
@@ -21937,11 +21997,11 @@ Depends: musl, libffi
 Description: A computer display server protocol (server library)
 Homepage: https://wayland.freedesktop.org
 License: MIT
-Origin: alpine/v3.21/main/wayland
-Installed-Size: 67
-Size: 28657
-SHA256: cebfcd42a9005e5124588e6fe38b1b4ca804867ed5abea3e0f614521e03d64a9
-Filename: stable-x86_64/wayland-libs-server_1.23.1-r0_x86_64.tpkg
+Origin: alpine/v3.25/main/wayland
+Installed-Size: 75
+Size: 30085
+SHA256: 97f515e3262677b3b97f23336dfbe51fc175449400398a7f17102ec76078476e
+Filename: stable-x86_64/wayland-libs-server_1.26.0-r0_x86_64.tpkg
 
 Package: wayland-utils
 Version: 1.2.0-r0
@@ -22079,17 +22139,17 @@ SHA256: 729ce83ffe372ead338d5fb2bbf372d88c7e2f8f575c61ee8fc1623973078eea
 Filename: stable-x86_64/wget_1.25.0-r0_x86_64.tpkg
 
 Package: wifi-firmware
-Version: 20261124-r2
+Version: 20261124-r4
 Type: legacy
 Architecture: all
 Section: kernel
 License: redistributable firmware licences, see /usr/share/doc/wifi-firmware
 Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
 Description: Firmware for Intel, Realtek, MediaTek, Qualcomm and Broadcom Wi-Fi cards and Intel E800 Ethernet
-Installed-Size: 91107
-Size: 40743666
-SHA256: 0e11b1b8c371707cfeda70937b71a9bbcfac1f01f03efb927bed7c9069399433
-Filename: stable-x86_64-2/wifi-firmware_20261124-r2_x86_64.tpkg
+Installed-Size: 119562
+Size: 54884550
+SHA256: 63ee8f740d4911e347c643f38c013b85a7df8eb7530c59fc5b29c08859732186
+Filename: stable-x86_64-2/wifi-firmware_20261124-r4_x86_64.tpkg
 
 Package: wine
 Version: 9.17-r1
@@ -22225,6 +22285,21 @@ Installed-Size: 88
 Size: 36508
 SHA256: 0ff24e412f05235bb0d9f4c523bb4551f13eff74e59f0b8bacc991101a5d1973
 Filename: stable-x86_64-2/wofi_1.4.1-r1_x86_64.tpkg
+
+Package: wpa_supplicant
+Version: 2.10-r11
+Type: legacy
+Architecture: x86_64
+Section: universe/main
+Depends: musl, libcrypto3, dbus-libs, libnl3, pcsc-lite-libs, libssl3
+Description: utility providing key negotiation for WPA wireless networks
+Homepage: https://w1.fi/wpa_supplicant/
+License: BSD-3-Clause
+Origin: alpine/v3.21/main/wpa_supplicant
+Installed-Size: 3773
+Size: 1794602
+SHA256: d7ffb7c7c024c0dc3f6a849e50659977b028bce1970f9b6cd824a7ed819e3435
+Filename: stable-x86_64-2/wpa_supplicant_2.10-r11_x86_64.tpkg
 
 Package: x264-libs
 Version: 0.164.3108-r0
