@@ -5,7 +5,7 @@ import os, stat, sys, time
 T = os.environ.get("TNU_TEST", "/tmp/tnu-test")
 mode = open(T + "/mode").read().strip() if os.path.exists(T + "/mode") else "ok"
 
-if sys.argv[1:] == ["--list", "--tsv"]:
+if sys.argv[1:] == ["--list", "--tsv", "--places"]:
     if mode == "slow": time.sleep(2)
     # "hold": no answer as long as the test wants
     for _ in range(500):
@@ -17,6 +17,10 @@ if sys.argv[1:] == ["--list", "--tsv"]:
         ("/dev/sdb", 1073741824, 512, "SATA SSD", "Transcend TS1GSSD", "no", "Too small: FreeTNU needs at least 2 GiB", "FAT16"),
         ("/dev/sdc", 30765219840, 512, "USB", "Kingston DataTraveler 3.0", "no", "FreeTNU is running from this disk", "FREETNU (ISO 9660)"),
     ]
+    if "places" in (open(T + "/sticks").read() if os.path.exists(T + "/sticks") else ""):
+        rows[1:1] = [("/dev/sda", 120 << 30, 512, "SATA SSD", "free space", "yes", "", "", "-", "free:300000"),
+                     ("/dev/sda", 200 << 30, 512, "SATA SSD", "sda2 Windows NTFS", "yes", "", "", "-", "shrink:/dev/sda2", 9 << 30),
+                     ("/dev/sda", 300 << 30, 512, "SATA SSD", "sda2 Windows NTFS", "yes", "", "", "-", "/dev/sda2")]
     # two sticks of the same model, which can swap their names; with their
     # serial numbers if the test wants
     a, b = ("Backup (NTFS)", "SN-BACKUP"), ("", "SN-EMPTY")
