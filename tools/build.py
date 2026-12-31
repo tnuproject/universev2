@@ -166,12 +166,8 @@ def change(name, files):
     if name in LIBS_ONLY:
         files = [f for f in files if re.match(r"usr(/lib(/(lib[^/]+|pkgconfig(/.*)?|girepository-1.0(/.*)?))?|/include(/.*)?|/share(/(licenses|gir-1.0)(/.*)?)?)?$", f["path"])]
     if name == "glibc":
-        # the loader where programs name it; of the languages' texts only what is used
-        files += [{"path": "lib64", "type": "dir", "mode": 0o755}, {"path": "lib64/ld-linux-x86-64.so.2", "type": "symlink", "link": "../usr/lib/ld-linux-x86-64.so.2"}] if ARCH == "x86_64" else \
-                 [{"path": "lib/ld-linux-aarch64.so.1", "type": "symlink", "link": "../usr/lib/ld-linux-aarch64.so.1"}]
+        # (/lib and /lib64 are /usr/lib on FreeTNU 0.8 as they are there)
         files = [f for f in files if not f["path"].startswith(("usr/lib/getconf", "usr/lib/audit"))]
-    if name == "lib32-glibc":
-        files = [f for f in files if f["path"] != "lib"] + [{"path": "lib/ld-linux.so.2", "type": "symlink", "link": "../usr/lib32/ld-linux.so.2"}]
     if name == "systemd-libs":
         # FreeTNU has no udevd: the libudev of systemd reports devices as
         # uninitialized then, and libinput would ignore every one of them.
