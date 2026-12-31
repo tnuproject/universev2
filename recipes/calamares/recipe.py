@@ -1,8 +1,8 @@
 """calamares: the graphical installer of FreeTNU's live desktop.
 
-Alpine has no Calamares package, so it is compiled from the upstream release,
-together with FreeTNU's modules (modules/), by build.sh in an alpine:3.21
-container on GitHub Actions (.github/workflows/calamares.yml). The result is
+CachyOS has a Calamares of its own; this one is compiled from the upstream release,
+together with FreeTNU's modules (modules/), by build.sh in an Arch
+Linux container on GitHub Actions (.github/workflows/calamares.yml). The result is
 an asset of this repository's release `calamares-VER-rREL`, pinned here by its
 SHA-256. This recipe adds the configuration, the branding and the launcher.
 
@@ -18,15 +18,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SHA256 = "e47e7d449de3e181787d054646a197448e9b607ab053c95a0f7a3d567216d966"
 RELEASES = "https://github.com/tnuproject/universev2/releases/download"
 
+# where the libraries it is linked with are
+LIBS = {
+    "libc": "glibc", "libm": "glibc", "ld-linux-x86-64": "glibc", "libstdc++": "libstdc++", "libgcc_s": "libgcc", "libyaml-cpp": "yaml-cpp", "libKF6CoreAddons": "kcoreaddons",
+    "libxkbcommon": "libxkbcommon", "libicuuc": "icu", "libicui18n": "icu", "libQt6Svg": "qt6-svg", "libQt6SvgWidgets": "qt6-svg", "libcrypt": "libxcrypt",
+    **{f"libQt6{x}": "qt6-base" for x in ("Core", "Gui", "Widgets", "Network", "DBus", "Xml", "Concurrent")}, **{f"libQt6{x}": "qt6-declarative" for x in ("Qml", "Quick", "QuickWidgets", "QmlModels")},
+}
+
 # used, but not linked: found by reading the package's files or started by it
 RUNTIME = [
-    "qt6-qtwayland",       # Qt's Wayland platform plugin
-    "qt6-qtsvg",           # reads the pictures of the branding
-    "qt6-qtdeclarative",   # the QtQuick modules of the slideshow
+    "qt6-wayland",         # Qt's Wayland platform plugin
+    "qt6-svg",             # reads the pictures of the branding
+    "qt6-declarative",     # the QtQuick modules of the slideshow
     "xkeyboard-config",    # the lists of keyboard layouts
     "kconfig",             # kwriteconfig6: keyboard layout of the live session
     "dbus",                # dbus-send, for the same
-    "font-dejavu",
+    "ttf-dejavu",
 ]
 
 # the program, and the parts with other terms (NOTICE)
@@ -115,16 +122,12 @@ def libraries(files):
     return sorted(need - own)
 
 def depends(files):
-    import alpine  # tools/ is on the path of build.py
-    pkgs, prov = alpine.load_index()
     deps = []
     for lib in libraries(files):
-        # musl's libc is libc.musl-x86_64.so.1 (package musl)
-        n = alpine.resolve_one("so:" + lib, pkgs, prov)
-        if n is None: raise SystemExit(f"calamares: no Alpine package has {lib}")
+        n = LIBS.get(lib.split(".so")[0])
+        if n is None: raise SystemExit(f"calamares: which package has {lib}?")
         if n not in deps: deps.append(n)
     for n in RUNTIME:
-        if n not in pkgs: raise SystemExit(f"calamares: no Alpine package {n}")
         if n not in deps: deps.append(n)
     return sorted(deps)
 
@@ -132,7 +135,7 @@ def build(ctx):
     ver, rel = version()
     files = assemble(fetch(ctx))
     return [{
-        "meta": {"Package": "calamares", "Version": f"{ver}-r{rel}", "Type": "legacy", "Architecture": "x86_64", "Section": "admin",
+        "meta": {"Package": "calamares", "Version": f"{ver}-{rel}", "Type": "legacy", "Architecture": "x86_64", "Section": "admin",
                  "Depends": ", ".join(depends(files)), "Homepage": "https://calamares.io", "License": LICENSE,
                  "Description": "Graphical installer for the FreeTNU live desktop (Calamares with FreeTNU's pages and branding)"},
         "files": files,

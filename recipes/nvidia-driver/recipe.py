@@ -108,6 +108,14 @@ def build(ctx):
                  ("15_nvidia_gbm.json", "egl/egl_external_platform.d"), ("20_nvidia_xcb.json", "egl/egl_external_platform.d"), ("20_nvidia_xlib.json", "egl/egl_external_platform.d"),
                  (f"nvidia-application-profiles-{VERSION}-rc", "nvidia"), ("nvoptix.bin", "nvidia")):
         if n in data and n != "nvoptix.bin": out.append({"path": f"{RT}/share/{p}/{n}", "data": get(n)})
+    # programs of the system itself (the desktop!) find them where they look
+    mine = [f["path"] for f in out if f["path"].startswith(RT + "/") and f.get("type") != "dir"]
+    seen = set()
+    for p in mine:
+        to = p.replace(f"{RT}/lib/x86_64-linux-gnu", "usr/lib").replace(f"{RT}/lib/i386-linux-gnu", "usr/lib32").replace(f"{RT}/share", "usr/share")
+        d = os.path.dirname(to)
+        if d not in seen: seen.add(d); out += dirs(d)
+        out.append({"path": to, "type": "symlink", "link": os.path.relpath(p, d)})
     out += [{"path": f"{RT}/bin/nvidia-smi", "data": get("nvidia-smi"), "mode": 0o755},
             {"path": "usr/bin/nvidia-smi", "data": SMI, "mode": 0o755},
             # the second GPU of a laptop runs a program: nvidia-run glibc-run ./game
@@ -121,4 +129,4 @@ def build(ctx):
         {"path": "usr/share/doc/nvidia-kernel-closed/LICENSE", "data": lic}]
     return [{"meta": {**base, "Package": "nvidia-kernel-closed", "Architecture": "x86_64", "Section": "kernel", "Depends": "nvidia-firmware", "Description": "NVIDIA's proprietary kernel driver core (invidio setup --driver nvidia); used after a restart"}, "files": closed},
             {"meta": {**base, "Package": "nvidia-firmware", "Architecture": "all", "Section": "kernel", "Description": "Firmware for NVIDIA GeForce, RTX and GTX 16 GPUs (Turing and later)"}, "files": fw},
-            {"meta": {**base, "Version": VERSION + "-r2", "Package": "nvidia-driver", "Architecture": "x86_64", "Section": "libs", "Depends": "nvidia-firmware, glibc-runtime", "Description": "NVIDIA's OpenGL, Vulkan and EGL libraries and nvidia-smi (GTX 16, RTX 20 and later)"}, "files": out, "scripts": {"postinst": post}}]
+            {"meta": {**base, "Version": VERSION + "-r3", "Package": "nvidia-driver", "Architecture": "x86_64", "Section": "libs", "Depends": "nvidia-firmware, glibc-runtime", "Description": "NVIDIA's OpenGL, Vulkan and EGL libraries and nvidia-smi (GTX 16, RTX 20 and later)"}, "files": out, "scripts": {"postinst": post}}]

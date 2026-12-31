@@ -1,429 +1,369 @@
-# universev2 — Alpine Linux (v3.21, musl, x86_64) packages ported to FreeTNU.
-# Every entry is pulled in together with its full dependency closure.
-# Native FreeTNU packages live in recipes/ (doomgeneric, freedoom, tuxjail, ...).
-
-# --- required set
-nano
-bash
+# Packages of CachyOS universev2 carries, with everything they need.
+#
+#   NAME                    a package
+#   NAME: OLD OLD ...       and the names it had here until FreeTNU 0.7, when the
+#                           packages came from Alpine Linux (musl). `tpkg install OLD`
+#                           still finds it, and `tpkg upgrade` puts it in OLD's place.
+#
+# --- the small system
 curl
-wget
-git
-python3
-gcc
-musl-dev
-xorg-server
-firefox
-
-# --- X11 desktop pieces
-xinit
-xf86-video-fbdev
-xf86-input-libinput
-xf86-input-evdev
-libudev-zero
-xsetroot
-xclock
-xterm
-twm
-xeyes
-xclock
-xauth
-font-misc-misc
-font-dejavu
-i3wm
-dmenu
-
+ca-certificates: ca-certificates-bundle
+ncurses: ncurses-terminfo-base
+e2fsprogs: e2fsprogs-extra
+ntfs-3g
+ntfsprogs: ntfs-3g-progs
+glibc: musl musl-utils musl-dev
+gcc-libs
 # --- shells and editors
-zsh
+bash
+zsh: zsh-pcre
 fish
+nano
 vim
 micro
-less
-
-# --- system and network tools
-htop
-tmux
-tree
+neovim
+# --- the classic tools the base system does not have
+wget
+git: git-perl
+rsync
 file
 jq
-rsync
-openssh-client
-ca-certificates-bundle
-iproute2-minimal
-bind-tools
-nmap
-iperf3
-tcpdump
-lynx
-fastfetch
-
-# --- archives
-zip
-unzip
-xz
-zstd
-p7zip
-
-# --- development
-make
-cmake
-binutils
-gdb
-strace
-pkgconf
-lua5.4
-perl
-nodejs
-npm
-sqlite
-py3-pip
-
-# --- fun
-nethack
-figlet
-cmatrix
-sl
-
-# --- Wayland (software rendering on FreeTNU's simpledrm-style /dev/dri/card0)
-seatd
-seatd-launch
-libdrm-tests
-wayland-utils
-weston
-weston-backend-drm
-weston-shell-desktop
-weston-clients
-weston-terminal
-foot
-cage
-mesa-dri-gallium
-mesa-gbm
-mesa-egl
-mesa-utils
-xwayland
-
-# --- KDE Plasma 6 (Wayland session) and SDDM
-dbus
-dbus-x11
-qt6-qtwayland
-kwin
-kwayland
-plasma-workspace
-plasma-desktop
-kscreen
-kde-cli-tools
-systemsettings
-breeze
-breeze-icons
-sddm
-sddm-breeze
-konsole
-dolphin
-breeze-cursors
-xdg-desktop-portal-kde
-plasma-nm
-# battery and brightness applets, power management in System Settings
-powerdevil
-# the password window for what needs an administrator (tnu-polkitd asks for it)
-polkit-kde-agent-1
-bluedevil
-networkmanager-cli
-
-# --- graphical installer (recipes/calamares)
-yaml-cpp
-
-# --- invidio (graphics): Vulkan on the CPU (lavapipe), tools, backlight
-mesa-vulkan-swrast
-# Vulkan and video on Intel and AMD GPUs
-mesa-vulkan-intel
-mesa-vulkan-ati
-mesa-va-gallium
-mesa-vdpau-gallium
-intel-media-driver
-libva-intel-driver
-libva-utils
-vulkan-loader
-vulkan-tools
-brightnessctl
-kinfocenter
-spectacle
-gwenview
-ark
-kate
-kcalc
-gsettings-desktop-schemas
-shared-mime-info
-firefox
-
-# --- sound (FreeTNU's HDA/ALSA driver): PipeWire with its PulseAudio and ALSA
-#     front ends, the Plasma volume applet, alsa-utils (aplay, alsamixer)
-alsa-utils
-pipewire
-pipewire-pulse
-pipewire-alsa
-pipewire-spa-bluez
-wireplumber
-plasma-pa
-
-# --- Java, Rust, media, Minecraft (Java 25 and Rust 1.100 are backported
-#     from Alpine v3.25: Minecraft 26.x needs Java 25, Horizon a recent Rust)
-openjdk21-jre
-openjdk25-jre@v3.25
-openjdk25-jdk@v3.25
-rust@v3.25
-cargo@v3.25
-g++
-cmake
-ninja
-vlc
-vlc-qt
-mpv
-ffmpeg
-yt-dlp
-prismlauncher
-
-# USB from user space (libusb over /dev/bus/usb): lsusb, pyusb, fingerprint readers
-usbutils
-py3-usb
-libfprint
-fprintd
-# iPhones and iPads: the computer they trust (personal hotspot, files, ideviceinfo)
-usbmuxd@v3.25
-libimobiledevice-progs
-
-# --- Servers: web, databases, remote access, network services. Each daemon
-#     comes with a bootd unit, disabled until: sudo bootctl enable NAME
-nginx
-apache2
-apache2-utils
-apache2-ssl
-apache2-proxy
-lighttpd
-caddy
-haproxy
-php83
-php83-fpm
-php83-apache2
-php83-mysqli
-php83-pdo_mysql
-php83-pdo_pgsql
-php83-pdo_sqlite
-php83-curl
-php83-mbstring
-php83-openssl
-php83-session
-php83-ctype
-php83-xml
-php83-zip
-php83-gd
-php83-intl
-composer
-certbot
-certbot-nginx
-certbot-apache
-mariadb
-mariadb-client
-postgresql17
-postgresql17-client
-redis
-memcached
-openssh
-openssh-server
-dnsmasq
-unbound
-bind-tools
-vsftpd
-samba-server
-mosquitto
-squid
-cronie
-logrotate
-prometheus-node-exporter
-restic
-borgbackup
-screen
-npm
-py3-pip
-openssl
-gnupg
-ncdu
-iperf3
-nmap
-socat
-
-# --- applications and roles offered by tnu-setup and the installers
-# (freetnu: rootfs/usr/share/freetnu/{apps,roles}; tools/check_editions.py lists
-# what is missing here)
-okular
-plasma-systemmonitor
-ksystemstats
-filelight
-libreoffice
-libreoffice-qt6
-thunderbird
-keepassxc
-gimp
-inkscape
-kolourpaint
-elisa
-qbittorrent
-kfind
-samba-common-tools
-
-# --- Windows programs (the base of ProtonTNU)
-wine
-
-# --- other desktops (recipes/desktop-install): login screen, tiling window
-# managers on Wayland and X11, Xfce, LXQt
-greetd
-greetd-tuigreet
-hyprland
-hyprland-wallpapers
-xdg-desktop-portal-wlr
-xdg-desktop-portal-gtk
-sway
-waybar
-wofi
-rofi-wayland
-swaync
-swww
-mako
-grim
-slurp
-wl-clipboard
-kitty
-alacritty
-i3status
-dmenu
-bspwm
-sxhkd
-polybar
-picom
-rofi
-feh
-dunst
-xterm
-xfce4
-xfce4-terminal
-lxqt-desktop
-adwaita-icon-theme
-font-jetbrains-mono-nerd
-font-awesome
-starship
-fastfetch
-btop
-pavucontrol
-playerctl
-neovim
-
-# --- AppImage (recipes/appimage), containers
-squashfs-tools
-fuse3
-bubblewrap
-xdg-user-dirs
-
-# --- SFTP
-openssh-sftp-server
-
-# --- what maketnu needs to build images on FreeTNU
-xorriso
-mtools
-
-# --- parts Alpine adds by itself (install_if); tools/alpine.py PARTS makes
-# the ones a program cannot do without dependencies of it
-ibus-gtk4
-gst-plugin-pipewire
-libcanberra-gstreamer
-libreoffice-gtk
-libreoffice-kf5
-keepassxc-autotype
-networkmanager-dnsmasq
-plasma-workspace-x11
-git-perl
-cmake-vim
-nginx-vim
-gcc-gdb
-zsh-pcre
-
-# --- the classic tools the base system does not have
 patch
 bc
 ed
 lsof
 psmisc
 pciutils
-bzip2
+usbutils
+hwdata: hwdata-usb
 cpio
-e2fsprogs
-e2fsprogs-extra
+bzip2
+xz
+zstd
+zip
+unzip
+7zip: p7zip
+tree
+tmux
+screen
+htop
+btop
+ncdu
+bat
+fd
+fzf
+ripgrep
+go-yq: yq
+lynx
+strace
+ltrace
+inotify-tools
+gnupg
+openssl
+sqlite
+starship
+fastfetch
+figlet
+cmatrix
+sl
+nethack
+# --- disks
 cryptsetup
 lvm2
 device-mapper
 dosfstools
-ntfs-3g
-ntfs-3g-progs
 exfatprogs
+btrfs-progs
+xfsprogs
 parted
-gptfdisk
-sgdisk
-mtr
-ripgrep
-fd
-fzf
-bat
-yq
-iftop
-lftp
-aria2
-git-lfs
-ruby
+gptfdisk: sgdisk
 ddrescue
 smartmontools
 hdparm
 nvme-cli
-lm-sensors
+fio
+squashfs-tools
+mtools
+libisoburn: xorriso
+lm_sensors: lm-sensors
 acpi
-inotify-tools
+# --- network
+iproute2: iproute2-minimal
+openssh: openssh-client openssh-server openssh-sftp-server openssh-keygen
+bind: bind-tools
+nmap
+iperf3
+tcpdump
+socat
+mtr
+iftop
+lftp
+aria2
 wireguard-tools
 openvpn
+wpa_supplicant
+networkmanager: networkmanager-cli networkmanager-dnsmasq
+dnsmasq
+nftables
+iptables
+usbmuxd
+libimobiledevice: libimobiledevice-progs
+# --- development
+gcc: g++
+gdb: gcc-gdb
+make
+cmake: cmake-vim
+ninja
+meson
+binutils
+pkgconf
+clang
+lld
+go
+rust: cargo
+python: python3
+python-pip: py3-pip
+python-pyusb: py3-usb
+perl
+lua54: lua5.4
+nodejs
+npm
+ruby
+git-lfs
+jre21-openjdk: openjdk21-jre
+jre-openjdk: openjdk25-jre
+jdk-openjdk: openjdk25-jdk
+# --- X11
+xorg-server
+xorg-xinit: xinit
+xorg-xauth: xauth
+xorg-xsetroot: xsetroot
+xorg-xset: xset
+xorg-xrandr: xrandr
+xorg-xprop: xprop
+xorg-xclock: xclock
+xorg-xeyes: xeyes
+xorg-twm: twm
+xorg-fonts-misc: font-misc-misc
+xf86-video-fbdev
+xf86-input-libinput
+xf86-input-evdev
+xterm
+# --- the graphics card
+mesa: mesa-dri-gallium mesa-gbm mesa-egl mesa-gl mesa-glapi mesa-va-gallium mesa-vdpau-gallium
+mesa-utils
+vulkan-swrast: mesa-vulkan-swrast
+vulkan-intel: mesa-vulkan-intel
+vulkan-radeon: mesa-vulkan-ati
+vulkan-nouveau
+vulkan-virtio
+vulkan-icd-loader: vulkan-loader
+vulkan-tools
+intel-media-driver
+libva-intel-driver
+libva-utils
+libdrm: libdrm-tests
+brightnessctl
+# --- Wayland
+seatd: seatd-launch
+wayland-utils
+weston: weston-backend-drm weston-shell-desktop weston-clients weston-terminal
+foot
+cage
+xorg-xwayland: xwayland
+wl-clipboard
+# --- fonts
+ttf-dejavu: font-dejavu
+ttf-jetbrains-mono-nerd: font-jetbrains-mono-nerd
+otf-font-awesome: font-awesome
+gnu-free-fonts: font-freefont
+noto-fonts: font-noto
+noto-fonts-emoji: font-noto-emoji
+# --- KDE Plasma
+dbus: dbus-x11 dbus-daemon-launch-helper
+qt6-wayland: qt6-qtwayland
+kwin
+plasma-workspace: plasma-workspace-x11
+plasma-desktop
+kscreen
+kde-cli-tools
+systemsettings
+breeze: breeze-cursors
+breeze-icons
+sddm: sddm-breeze
+konsole
+dolphin
+xdg-desktop-portal-kde
+plasma-nm
+powerdevil
+polkit-kde-agent: polkit-kde-agent-1
+bluedevil
+kinfocenter
+gsettings-desktop-schemas
+shared-mime-info
+plasma-systemmonitor
+ksystemstats
+xdg-user-dirs
+xdg-utils
+# --- sound
+alsa-utils
+pipewire: pipewire-tools
+pipewire-pulse
+pipewire-alsa
+pipewire-audio: pipewire-spa-bluez
+gst-plugin-pipewire
+wireplumber
+plasma-pa
+libcanberra: libcanberra-gstreamer
+pavucontrol
+playerctl
+# --- applications
+firefox
+thunderbird
+libreoffice-fresh: libreoffice libreoffice-qt6 libreoffice-gtk libreoffice-kf5
+gimp
+inkscape
+kolourpaint
+okular
+gwenview
+spectacle
+ark
+kate
+kcalc
+kfind
+filelight
+elisa
+mpv
+vlc
+vlc-plugins-all: vlc-qt
+ffmpeg
+yt-dlp
+qbittorrent
+keepassxc: keepassxc-autotype
+prismlauncher
 imagemagick
-xsetroot
-
-# --- what the light desktops start with
+poppler: poppler-utils
+libheif: libheif-tools heif-thumbnailer
+fprintd
+libfprint
+# --- printers and scanners (brlaser, splix and epson-inkjet-printer-escpr are recipes: CachyOS has them not)
+cups: cups-client
+cups-filters
+libcupsfilters: cups-filters-libs
+cups-pk-helper
+ghostscript
+avahi: avahi-glib
+sane: sane-backends sane-utils
+simple-scan
+skanlite
+print-manager
+libpaper
+qpdf: qpdf-libs
+# --- other desktops
+greetd
+greetd-tuigreet
+hyprland: hyprland-wallpapers
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-wlr
+xdg-desktop-portal-gtk
+sway: swaynag swaybar
 swaybg
-swaynag
 swaylock
 swayidle
+waybar
+wofi
+rofi: rofi-wayland
+swaync
+awww: swww
+mako
+grim
+slurp
+kitty
+alacritty
+i3-wm: i3wm
+i3status
+dmenu
+bspwm
+sxhkd
+polybar
+picom
+feh
+dunst
+openbox
+xfce4-session: xfce4
+xfce4-panel
+xfce4-settings
+xfdesktop
+xfwm4
+xfce4-appfinder
+xfce4-power-manager
+xfce4-terminal
 xfce4-notifyd
 xfce4-pulseaudio-plugin
 xfce4-whiskermenu-plugin
 xfce4-screenshooter
 xfce4-taskmanager
+thunar
 thunar-archive-plugin
 thunar-volman
 mousepad
 ristretto
 papirus-icon-theme
-openbox
-qterminal
+adwaita-icon-theme
+lxqt-session: lxqt-desktop
+lxqt-panel
+lxqt-config
+lxqt-themes
+lxqt-notificationd
+lxqt-powermanagement
+lxqt-globalkeys
+lxqt-runner
+lxqt-qtplugin
+lxqt-policykit
+lxqt-openssh-askpass
 pcmanfm-qt
-
-# --- compilers
-clang
-lld
-go
-rust
-cargo
-meson
-
-# --- Windows programs (the base of ProtonTNU)
-wine
-
-# --- measuring
-fio
-hwdata-usb
-
-# --- containers
+qterminal
+ibus: ibus-gtk4
+# --- servers
+nginx: nginx-vim
+apache: apache2 apache2-utils apache2-ssl apache2-proxy
+lighttpd
+caddy
+haproxy
+php: php83 php83-intl php83-curl php83-mbstring php83-openssl php83-session php83-ctype php83-xml php83-zip php83-mysqli php83-pdo_mysql
+php-fpm: php83-fpm
+php-apache: php83-apache2
+php-gd: php83-gd
+php-pgsql: php83-pdo_pgsql
+php-sqlite: php83-pdo_sqlite
+composer
+certbot
+certbot-nginx
+certbot-apache
+mariadb
+mariadb-clients: mariadb-client
+postgresql: postgresql17
+postgresql-libs: postgresql17-client
+valkey: redis
+memcached
+unbound
+vsftpd
+samba: samba-server samba-common-tools
+mosquitto
+squid
+cronie
+logrotate
+prometheus-node-exporter
+restic
+borg: borgbackup
+# --- containers and sandboxes
+bubblewrap
+flatpak
+ostree
+fuse3
+fuse2
 docker
+docker-compose
 podman
 crun
 conmon
@@ -432,40 +372,20 @@ aardvark-dns
 fuse-overlayfs
 passt
 slirp4netns
-nftables
-iptables
 skopeo
 buildah
 catatonit
 containers-common
-shadow-subids
-
-# --- applications in containers (Flathub), what a desktop of one's own needs
-flatpak
-xdg-desktop-portal-gtk
-xdg-user-dirs
-xdg-utils
-poppler-utils
-pipewire-tools
-libheif-tools
-cups
-cups-client
-cups-filters
-cups-filters-libs
-cups-pk-helper
-avahi
-# printers without a driver of their own maker's in CUPS, scanners
-brlaser
-splix
-epson-inkjet-printer-escpr
-sane-backends
-sane-utils
-simple-scan
-skanlite
-print-manager
-avahi-glib
-font-freefont
-heif-thumbnailer
-libpaper
-ostree
-qpdf-libs
+# --- Windows programs
+wine
+# --- 32-bit programs (Steam, games)
+lib32-glibc
+lib32-gcc-libs
+lib32-mesa
+lib32-vulkan-swrast
+lib32-vulkan-intel
+lib32-vulkan-radeon
+lib32-vulkan-icd-loader
+lib32-libpulse
+lib32-alsa-plugins
+lib32-gtk3

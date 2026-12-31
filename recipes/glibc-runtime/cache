@@ -1,0 +1,5 @@
+#!/bin/sh
+# writes the list of the runtime's libraries (ld.so.cache)
+R=/usr/lib/glibc-runtime
+exec bwrap --bind $R/usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --dev /dev --tmpfs /etc --bind $R /run/r \
+    /usr/sbin/ldconfig -f /run/r/ld.so.conf -C /run/r/ld.so.cache

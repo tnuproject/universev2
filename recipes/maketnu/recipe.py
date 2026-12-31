@@ -23,7 +23,7 @@ def build(ctx):
             if t.isdir(): dirs.add("usr/share/maketnu/" + rel)
             else: files.append({"path": "usr/share/maketnu/" + rel, "data": t_data(raw, t), "mode": 0o644})
     return [{
-        "meta": {"Package": "maketnu", "Version": VERSION + "-r0", "Type": "legacy", "Architecture": "all", "Section": "admin", "Depends": "xorriso", "License": "BSD-2-Clause",
+        "meta": {"Package": "maketnu", "Version": VERSION + "-r0", "Type": "legacy", "Architecture": "all", "Section": "admin", "Depends": "libisoburn", "License": "BSD-2-Clause",
                  "Homepage": "https://github.com/tnuproject/maketnu", "Description": "Build your own bootable distribution (ISO image) from FreeTNU"},
         "files": [{"path": d, "type": "dir", "mode": 0o755} for d in sorted(dirs)] + files,
     }]

@@ -1,10 +1,11 @@
 #!/bin/sh
-# Compiles Calamares and FreeTNU's modules for it in an Alpine container.
+# Compiles Calamares and FreeTNU's modules for it in an Arch Linux container (CachyOS' KDE
+# and Qt are the same versions).
 #
 # SPDX-FileCopyrightText: 2026 The FreeTNU project
 # SPDX-License-Identifier: BSD-2-Clause
 #
-#   docker run --rm -v "$PWD":/src -w /src alpine:3.21 \
+#   docker run --rm -v "$PWD":/src -w /src archlinux:base-devel \
 #       sh recipes/calamares/build.sh [OUTPUT DIRECTORY]
 #
 # Output: calamares-VER-rREL-x86_64.tar.gz (what `make install` gives, without
@@ -13,9 +14,8 @@
 # from. The configuration, the branding, the scripts and the launcher are not in
 # it: recipe.py adds them.
 #
-# The same container packages give the same archive, byte for byte. They are
-# listed in builder-packages.txt; the build stops when Alpine has others. Then
-# look at the differences, copy the list the build prints there, and raise REL.
+# The same container packages give the same archive, byte for byte: which they
+# were is in the .buildinfo.
 set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
@@ -30,19 +30,9 @@ SHA256=144cbbf6bdcebfb21685950db4f0777218519df095f62f4aa392f28348110d18
 export SOURCE_DATE_EPOCH=1767225600 LC_ALL=C TZ=UTC
 umask 022
 
-# git and tar: also used by the workflow, and so on the list
-apk add --no-cache \
-	git tar \
-	build-base cmake samurai extra-cmake-modules gettext-dev \
-	qt6-qtbase-dev qt6-qtsvg-dev qt6-qtdeclarative-dev qt6-qttools-dev \
-	yaml-cpp-dev kcoreaddons-dev icu-dev libxkbcommon-dev patch
-
-LC_ALL=C apk info -v 2>/dev/null | sort > /tmp/builder-packages.txt
-if ! diff -u "$here/builder-packages.txt" /tmp/builder-packages.txt; then
-	echo "The packages of the container are not those of builder-packages.txt. The new list:"
-	cat /tmp/builder-packages.txt
-	[ "${OTHER_PACKAGES:-no}" = yes ] || exit 1
-fi
+pacman -Syu --noconfirm --needed git cmake ninja extra-cmake-modules gettext wget \
+	qt6-base qt6-svg qt6-declarative qt6-tools yaml-cpp kcoreaddons icu libxkbcommon
+pacman -Q | sort > /tmp/builder-packages.txt
 
 mkdir -p "$out" "$work"
 out=$(cd "$out" && pwd)

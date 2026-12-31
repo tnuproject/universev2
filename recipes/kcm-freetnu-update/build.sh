@@ -1,12 +1,12 @@
 #!/bin/sh
-# Compiles the System Settings page in an alpine:3.21 container:
+# Compiles the System Settings page in an archlinux:base-devel container:
 #   sh recipes/kcm-freetnu-update/build.sh OUTPUT_DIRECTORY
 # Output: kcm-freetnu-update-VER-rREL-x86_64.tar.gz (paths relative to /), .sha256
 set -eu
 here=$(cd "$(dirname "$0")" && pwd); . "$here/version"
 mkdir -p "$1"; out=$(cd "$1" && pwd)
 export SOURCE_DATE_EPOCH=1767225600 LC_ALL=C TZ=UTC
-apk add --no-cache build-base cmake samurai extra-cmake-modules qt6-qtbase-dev qt6-qtdeclarative-dev kcmutils-dev kcoreaddons-dev ki18n-dev
+pacman -Syu --noconfirm --needed cmake ninja extra-cmake-modules qt6-base qt6-declarative kcmutils kcoreaddons ki18n
 cmake -S "$here/src" -B /tmp/kcm -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF
 cmake --build /tmp/kcm
 rm -rf /tmp/kcm-root; DESTDIR=/tmp/kcm-root cmake --install /tmp/kcm --strip

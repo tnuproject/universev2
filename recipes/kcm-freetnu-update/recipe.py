@@ -25,5 +25,5 @@ def build(ctx):
             if not p or p == ".": continue
             if m.isdir(): files.append({"path": p, "type": "dir", "mode": 0o755})
             elif m.isreg(): files.append({"path": p, "data": t.extractfile(m).read(), "mode": m.mode & 0o755})
-    return [{"meta": {"Package": "kcm-freetnu-update", "Version": f"{v['VER']}-r{v['REL']}", "Type": "legacy", "Architecture": "x86_64", "Section": "kde", "License": "BSD-2-Clause",
+    return [{"meta": {"Package": "kcm-freetnu-update", "Version": f"{v['VER']}-{v['REL']}", "Type": "legacy", "Architecture": "x86_64", "Section": "kde", "License": "BSD-2-Clause",
                       "Homepage": "https://github.com/tnuproject/universev2", "Depends": "kcmutils, systemsettings", "Description": "FreeTNU system updates in KDE's System Settings"}, "files": files}]

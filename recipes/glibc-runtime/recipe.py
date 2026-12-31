@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
 import ubuntu
 
-VERSION = "24.04.4-r1"
+VERSION = "24.04.4-r2"
 ARM = ubuntu.ARM
 LOCKS = ["LOCK-aarch64"] if ARM else ["LOCK", "LOCK32"]
 LIB = "usr/lib/aarch64-linux-gnu" if ARM else "usr/lib/x86_64-linux-gnu"
@@ -79,29 +79,24 @@ def build(ctx):
     # where glibc-run shows the directories of the system
     for p in ("usr/local", "usr/share/fonts", "usr/share/icons", "usr/share/themes", "usr/share/zoneinfo", "usr/share/applications", "usr/share/mime", "usr/share/X11/xkb"):
         if f"{ROOT}/{p}" not in have: out.append({"path": f"{ROOT}/{p}", "type": "dir", "mode": 0o755})
-    # the loader and the library directory where glibc programs look for them:
-    # most start without glibc-run too (musl's programs look elsewhere)
-    out += [{"path": os.path.dirname(LOADER), "type": "dir", "mode": 0o755}, {"path": LOADER, "type": "symlink", "link": f"/{ROOT}/{LIB}/{os.path.basename(LOADER)}"},
-            {"path": LIB, "type": "symlink", "link": "glibc-runtime/" + LIB}]
-    # (musl's loader does not read these; postinst writes ld.so.cache, which
-    # Steam's containers look libraries up in)
-    out += [{"path": "etc", "type": "dir", "mode": 0o755}, {"path": "etc/ld.so.conf", "data": b"/usr/lib/aarch64-linux-gnu\n" if ARM else b"/usr/lib/x86_64-linux-gnu\n/usr/lib/i386-linux-gnu\n"}]
-    out += [{"path": "usr/bin/glibc-run", "data": open(os.path.join(ctx.dir, "glibc-run"), "rb").read(), "mode": 0o755}]
+    # (the list of its libraries, which Steam's containers look them up in, is
+    # its own: the one in /etc is that of the system. postinst writes it)
+    out += [{"path": f"{ROOT}/ld.so.conf", "data": b"/usr/lib/aarch64-linux-gnu\n" if ARM else b"/usr/lib/x86_64-linux-gnu\n/usr/lib/i386-linux-gnu\n"}]
+    out += [{"path": "usr/bin/glibc-run", "data": open(os.path.join(ctx.dir, "glibc-run"), "rb").read(), "mode": 0o755}, {"path": f"{ROOT}/cache", "data": open(os.path.join(ctx.dir, "cache"), "rb").read(), "mode": 0o755}]
     main = {
         "meta": {"Package": "glibc-runtime", "Version": VERSION, "Type": "legacy", "Architecture": "x86_64", "Section": "libs", "Depends": "bubblewrap",
                  "License": "LGPL-2.1-or-later and others, see /usr/lib/glibc-runtime/usr/share/doc", "Homepage": "https://packages.ubuntu.com/noble/",
-                 "Description": "GNU C library and desktop libraries for programs built for glibc distributions (glibc-run PROGRAM)"},
+                 "Description": "Libraries of Ubuntu 24.04 for programs that count on that release (glibc-run PROGRAM)"},
         "files": out, "scripts": {"postinst": open(os.path.join(ctx.dir, "postinst"), "rb").read()}}
     if ARM: return [main]
     # the 32-bit half: what is not in the other package
     small = [{**f, "path": f"{ROOT}/{f['path']}"} for f in tree(lock("LOCK32")).values() if f"{ROOT}/{f['path']}" not in have
              and (f["path"].startswith(("usr/lib/i386-linux-gnu", "usr/lib/ld-linux", "usr/share/vulkan")) or f["path"].endswith("/copyright") or f.get("type") == "dir" and f["path"].startswith("usr/share/doc/"))]
-    small += [{"path": "lib/ld-linux.so.2", "type": "symlink", "link": f"/{ROOT}/usr/lib/i386-linux-gnu/ld-linux.so.2"}, {"path": "usr/lib/i386-linux-gnu", "type": "symlink", "link": "glibc-runtime/usr/lib/i386-linux-gnu"}]
     return [{
         "meta": {"Package": "glibc-runtime-32", "Version": VERSION, "Type": "legacy", "Architecture": "x86_64", "Section": "libs", "Depends": "glibc-runtime",
                  "License": "LGPL-2.1-or-later and others, see /usr/lib/glibc-runtime/usr/share/doc", "Homepage": "https://packages.ubuntu.com/noble/",
                  "Description": "32-bit half of glibc-runtime, for Steam and other 32-bit programs"},
-        "files": small, "scripts": {"postinst": b"#!/bin/sh\nexec glibc-run /usr/sbin/ldconfig\n"}}, main]
+        "files": small, "scripts": {"postinst": b"#!/bin/sh\nexec /usr/lib/glibc-runtime/cache\n"}}, main]
 
 def pin():
     pk, prov = ubuntu.index()

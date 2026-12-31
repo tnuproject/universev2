@@ -50,6 +50,6 @@ def build(ctx):
              {"path": "usr/share/papermc/paper.jar", "data": data, "mode": 0o644},
              {"path": "usr/bin/papermc", "data": LAUNCHER.encode(), "mode": 0o755}]
     return [{"meta": {"Package": "papermc", "Version": f"{MC}.{b['id']}", "Type": "legacy", "Architecture": "all", "Section": "games",
-                      "Depends": "openjdk25-jre-headless", "Homepage": "https://papermc.io", "License": "GPL-3.0-only AND MIT",
+                      "Depends": "jre-openjdk", "Homepage": "https://papermc.io", "License": "GPL-3.0-only AND MIT",
                       "Description": f"PaperMC {MC} (build {b['id']}): Minecraft: Java Edition server (run: papermc [dir])"},
              "files": files}]

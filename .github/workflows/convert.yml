@@ -1,0 +1,42 @@
+# Turns the packages of CachyOS (packages.list and all they need) into ours and
+# puts them into the releases glibc-*. The index comes out unsigned: the key is
+# on nobody's server. Then, on the computer that has it:
+#
+#     gh run download RUN -n index-x86_64 -D /tmp/index
+#     python3 tools/build.py --no-ports --merge /tmp/index/Packages
+#     python3 tools/publish.py      (our own packages; checks all the others)
+#
+# and the signed index is committed.
+name: convert
+on:
+  push:
+    branches: [convert]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: convert }
+jobs:
+  convert:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    permissions: { contents: write }
+    strategy:
+      fail-fast: false
+      matrix: { arch: [x86_64, aarch64] }
+    env:
+      UNIVERSE_ARCH: ${{ matrix.arch }}
+      UNIVERSE_DROP: "1"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.14" }
+      - run: python tools/build.py --no-recipes --no-sign --jobs 6
+      - run: python tools/publish.py --unsigned --repo "$GITHUB_REPOSITORY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: index-${{ matrix.arch }}
+          path: |
+            out-glibc*/Packages
+            out-glibc*/scripts.txt

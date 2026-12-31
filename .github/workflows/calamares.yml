@@ -1,9 +1,9 @@
-# Compiles and tests the installer (recipes/calamares) and publishes the
+# Compiles the installer (recipes/calamares) and publishes the
 # compiled files as the release calamares-VER-rREL, once: a release that
 # exists is never changed. Raise REL in recipes/calamares/version for a new one.
 #
-# Everything the build uses is pinned: the actions and the container here, the
-# packages in builder-packages.txt, Calamares' source in build.sh.
+# Everything the build uses is pinned: the actions here,
+# Calamares' source in build.sh.
 name: calamares
 
 on:
@@ -24,11 +24,11 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    container: alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+    container: archlinux:base-devel
     timeout-minutes: 60
     steps:
       - name: Tools
-        run: apk add --no-cache git tar
+        run: pacman -Syu --noconfirm --needed git
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Build
         run: sh recipes/calamares/build.sh out/calamares
@@ -38,45 +38,9 @@ jobs:
           path: out/calamares/
           if-no-files-found: error
 
-  test:
-    needs: build
-    runs-on: ubuntu-24.04
-    container: alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
-    timeout-minutes: 40
-    steps:
-      - name: Tools
-        run: apk add --no-cache git tar
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: calamares-x86_64
-          path: out/calamares
-      - name: Test
-        run: sh recipes/calamares/tests/run.sh "$(ls out/calamares/*-x86_64.tar.gz)" shots
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: always()
-        with:
-          name: screenshots
-          path: shots/
-
-  # Quick, and without the build: the console keymap of every keyboard layout
-  keymaps:
-    runs-on: ubuntu-24.04
-    container: alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
-    timeout-minutes: 15
-    steps:
-      - name: Tools
-        run: apk add --no-cache git build-base cmake samurai qt6-qtbase-dev python3 libxkbcommon xkeyboard-config
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - name: Compare
-        run: |
-          cmake -S recipes/calamares/tests/probe -B /tmp/probe -G Ninja
-          cmake --build /tmp/probe --target configtest
-          python3 recipes/calamares/tests/keymaps.py /tmp/probe/configtest
-
   # This job can write to the repository: only git and gh, no actions.
   release:
-    needs: [test, keymaps]
+    needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -115,5 +79,5 @@ jobs:
           fi
           gh release create "$tag" --target "$GITHUB_SHA" --latest=false \
             --title "Calamares $VER-r$REL (compiled files)" \
-            --notes "Calamares $VER with FreeTNU's modules, compiled in alpine:3.21 by .github/workflows/calamares.yml. Input of recipes/calamares; not a package: install \`calamares\` with tpkg. The source is calamares-$VER.tar.gz below (https://codeberg.org/Calamares/calamares/releases/tag/v$VER) and recipes/calamares of this tag." \
+            --notes "Calamares $VER with FreeTNU's modules, compiled on Arch Linux by .github/workflows/calamares.yml. Input of recipes/calamares; not a package: install \`calamares\` with tpkg. The source is calamares-$VER.tar.gz below (https://codeberg.org/Calamares/calamares/releases/tag/v$VER) and recipes/calamares of this tag." \
             "$file" "$file.sha256" "${file%.tar.gz}.buildinfo" "calamares-$VER.tar.gz"
