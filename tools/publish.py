@@ -7,10 +7,11 @@ downloading by it.
     tools/publish.py [--dry-run] [--repo OWNER/NAME]     (UNIVERSE_ARCH as in build.py)
 
 Run it after tools/build.py and before pushing dists/: a pushed index must
-never name a file that is not there. One file at a time: `gh release upload`
-with several files and --clobber loses some. Needs the gh command, logged in.
+never name a file that is not there. One file at a time, with one request each
+(GitHub allows a workflow 1000 of them an hour: then it waits for the next
+hour). Needs the gh command, logged in.
 """
-import hashlib, json, os, subprocess, sys
+import hashlib, json, os, subprocess, sys, time, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OWN = "" if os.environ.get("UNIVERSE_ARCH", "x86_64") == "x86_64" else "-" + os.environ["UNIVERSE_ARCH"]
@@ -24,16 +25,39 @@ rest = [x for i, x in enumerate(sys.argv[1:], 1) if x not in ("--dry-run", "--un
 if rest or sys.argv[-1] == "--repo": sys.exit(__doc__)
 
 def gh(*a, check=True):
-    r = subprocess.run(["gh", *a], capture_output=True, text=True)
+    while True:
+        r = subprocess.run(["gh", *a], capture_output=True, text=True)
+        if r.returncode == 0 or "rate limit" not in r.stderr + r.stdout: break
+        # (to ask for the limit does not count)
+        q = subprocess.run(["gh", "api", "rate_limit", "-q", ".resources.core | [.remaining, .reset] | @tsv"], capture_output=True, text=True).stdout.split()
+        wait = max(60, int(q[1]) - time.time() + 5) if len(q) == 2 and q[0] == "0" else 120
+        print(f"  too many requests; going on in {wait / 60:.0f} min", flush=True)
+        time.sleep(min(wait, 3700))
     if check and r.returncode: sys.exit(f"gh {' '.join(a[:3])}: {r.stderr.strip()[-300:]}")
     return r
 
 def assets(tag):
     r = gh("api", f"repos/{REPO}/releases/tags/{tag}", "-q", ".id", check=False)
-    if r.returncode: return None
+    if r.returncode and "404" in r.stderr + r.stdout: return None
+    if r.returncode: sys.exit(f"{tag}: {r.stderr.strip()[-300:]}")
     out = gh("api", "--paginate", f"repos/{REPO}/releases/{r.stdout.strip()}/assets?per_page=100",
              "-q", '.[] | [.name, .size, (.digest // ""), .state, .id] | @tsv').stdout
     return {l.split("\t")[0]: l.split("\t") for l in out.splitlines()}
+
+def release(tag): return gh("api", f"repos/{REPO}/releases/tags/{tag}", "-q", ".id").stdout.strip()
+
+def upload(rel, old, path):
+    """One file into a release; `old`: the id of what has its name now."""
+    for k in range(4):
+        if old: gh("api", "-X", "DELETE", f"repos/{REPO}/releases/assets/{old}", check=False)
+        r = gh("api", "-X", "POST", "-H", "Content-Type: application/octet-stream", "--input", path, "-q", ".state",
+               f"https://uploads.github.com/repos/{REPO}/releases/{rel}/assets?name={urllib.parse.quote(os.path.basename(path), safe='')}", check=False)
+        if r.returncode == 0 and r.stdout.strip() == "uploaded": return True
+        time.sleep(3 * (k + 1))
+        # (a part of it may lie there)
+        old = next((l.split("\t")[0] for l in gh("api", "--paginate", f"repos/{REPO}/releases/{rel}/assets?per_page=100", "-q", ".[] | [.id, .name] | @tsv").stdout.splitlines() if l.split("\t")[1] == os.path.basename(path)), None)
+    print("  failed:", os.path.basename(path), r.stderr.strip()[-200:])
+    return False
 
 def public():
     """TAG/FILE of everything in the index people have now"""
@@ -70,13 +94,12 @@ def main():
         if DRY:
             for f in gone: print("  delete", f)
             continue
+        rel = release(tag) if todo else ""
         for i, f in enumerate(todo, 1):
             p = os.path.join(OUT, tag, f)
             if not os.path.exists(p): sys.exit(f"{tag}/{f}: neither here nor in the release")
             if hashlib.sha256(open(p, "rb").read()).hexdigest() != want[f]["SHA256"]: sys.exit(f"{p} is not the file of the index")
-            for _ in range(3):
-                if gh("release", "upload", tag, "--repo", REPO, "--clobber", p, check=False).returncode == 0: break
-            else: print("  failed:", f)
+            upload(rel, have[f][4] if f in have else None, p)
             if i % 20 == 0: print(f"  {i}/{len(todo)}", flush=True)
         have = assets(tag) or {}
         left = [f for f in want if not ok(f)]
