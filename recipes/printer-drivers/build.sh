@@ -22,6 +22,7 @@ cmake -S brlaser -B b1 -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFI
 cmake --build b1; DESTDIR=$w/root/brlaser cmake --install b1 --strip
 
 make -C splix DRV_ONLY=1 CUPSFILTER=/usr/lib/cups/filter
+make -C splix/ppd drv
 make -C splix DRV_ONLY=1 CUPSFILTER=/usr/lib/cups/filter DESTDIR=$w/root/splix install
 
 (cd epson-inkjet-printer-escpr && autoreconf -fi

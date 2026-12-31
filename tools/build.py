@@ -116,7 +116,7 @@ MORE = {"mariadb": ["sed"], "gcc": ["glibc-dev", "linux-api-headers"], "clang": 
 # or not at all: programs without which it works, large and wanted by few
 LESS = {
     "glibc": {"linux-api-headers", "tzdata"}, "plasma-workspace": {"gettext", "xorg-xrdb-git"}, "ntfs-3g": set(), "sddm": {"xorg-server", "xorg-xauth"}, "glib2": {"libsysprof-capture"},
-    "bash": set(), "krb5": {"lmdb"}, "gdbm": {"bash"}, "gmp": {"bash"}, "kinfocenter": {"clinfo", "dmidecode", "aha", "vulkan-tools", "mesa-utils", "wayland-utils", "xorg-xdpyinfo", "libva-utils"},
+    "purpose": {"kaccounts-integration"}, "bash": set(), "krb5": {"lmdb"}, "gdbm": {"bash"}, "gmp": {"bash"}, "kinfocenter": {"clinfo", "dmidecode", "aha", "vulkan-tools", "mesa-utils", "wayland-utils", "xorg-xdpyinfo", "libva-utils"},
 }
 
 # FreeTNU has programs of its own for these, and only their libraries are used
