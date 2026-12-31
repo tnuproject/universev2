@@ -15,7 +15,7 @@ the workflow prints below.
 import hashlib, io, os, struct, sys, tarfile, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SHA256 = "849ccda08d00cbea4cc8d6a2aaef53d1fd243ae15ba63babe676477678826c31"
+SHA256 = "5e66646d132685ba969f8fee8e478552bbf9279023945b0183b63fdd1c1df814"
 RELEASES = "https://github.com/tnuproject/universev2/releases/download"
 
 # where the libraries it is linked with are

@@ -5,7 +5,7 @@ system. For a new build: raise REL in `version`, push to the branch kcm, and
 put the SHA-256 of the release here."""
 import hashlib, io, os, re, tarfile, urllib.request
 
-SHA256 = "a327a604e7df8583a477400e393104eb9d8a5fb2384e67e7a67db14708fc7d26"
+SHA256 = "7f16e40a1a2a1b40650e34b144f1363f1e44e5d8c0eb83f287c28f23af33e483"
 
 
 def build(ctx):
