@@ -60,9 +60,12 @@ def load_index():
     for repo, base in REPOS:
         db = fetch(f"{base}/{repo}.db", os.path.join(CACHE, "db" + OWN, repo + ".db"))
         with tarfile.open(db) as t:
+            # (Arch Linux ARM has a second file, depends, for what follows from it)
+            both = {}
             for m in t:
-                if not m.name.endswith("/desc"): continue
-                d = desc(t.extractfile(m).read().decode())
+                d_, _, f_ = m.name.rpartition("/")
+                if f_ in ("desc", "depends"): both.setdefault(d_, {}).update(desc(t.extractfile(m).read().decode()))
+            for d in both.values():
                 one = lambda k, v="": (d.get(k) or [v])[0]
                 p = Pkg()
                 p.name, p.version, p.size, p.isize, p.desc, p.url = one("NAME"), one("VERSION"), int(one("CSIZE", "0")), int(one("ISIZE", "0")), one("DESC"), one("URL")
@@ -74,6 +77,7 @@ def load_index():
                 pkgs[p.name] = p
                 # (a library also with its version, libz.so=1-64: there is one of 32 bits by the same name)
                 for x in {p.name, *map(dep_name, p.provides), *(x for x in p.provides if ".so=" in x)}: prov.setdefault(x, []).append(p.name)
+    if "glib2" in pkgs and not pkgs["glib2"].depends: raise SystemExit("cachyos: the archive's list has no dependencies")
     return pkgs, prov
 
 
