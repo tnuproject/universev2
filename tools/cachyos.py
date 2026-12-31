@@ -83,8 +83,8 @@ def dep_name(d): return re.split(r"[=<>]", d.split(":")[0].strip())[0]
 # (bootd starts services, tnu-logind and tnu-polkitd answer on the bus, tnu-btd
 # speaks for BlueZ, and the usual commands are its own.)
 HERE_ALREADY = {
-    "filesystem", "systemd", "systemd-sysvcompat", "systemd-ukify", "polkit", "bluez", "udisks2", "upower", "linux", "linux-firmware", "mkinitcpio", "pacman", "pacman-contrib", "hwdata-git",
-    "coreutils", "findutils", "grep", "sed", "gawk", "awk", "util-linux", "shadow", "procps-ng", "which", "kmod", "inetutils", "iputils", "tar", "gzip", "less", "man-db", "sudo", "sh", "udev", "dbus-units",
+    "filesystem", "systemd", "systemd-sysvcompat", "systemd-ukify", "bluez", "udisks2", "upower", "linux", "linux-firmware", "mkinitcpio", "pacman", "pacman-contrib", "hwdata-git",
+    "coreutils", "findutils", "grep", "sed", "gawk", "awk", "util-linux", "shadow", "procps-ng", "which", "inetutils", "iputils", "tar", "gzip", "less", "man-db", "sudo", "sh", "udev", "dbus-units",
     "archlinux-keyring", "cachyos-keyring", "cachyos-mirrorlist", "cachyos-settings", "chwd", "run-parts", "logrotate-units", "cron",
 }
 # Of several that provide the same.

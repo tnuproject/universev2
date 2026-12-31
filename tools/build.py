@@ -119,6 +119,9 @@ LESS = {
     "bash": set(), "krb5": {"lmdb"}, "gdbm": {"bash"}, "gmp": {"bash"}, "kinfocenter": {"clinfo", "dmidecode", "aha", "vulkan-tools", "mesa-utils", "wayland-utils", "xorg-xdpyinfo", "libva-utils"},
 }
 
+# FreeTNU has programs of its own for these, and only their libraries are used
+LIBS_ONLY = {"polkit", "kmod"}
+
 def fits(name): return name not in WHOLE and not name.startswith(("lib32-", "python-", "perl-", "xorg-font"))
 
 # Built here (recipes/), though CachyOS may have one by the name
@@ -160,6 +163,8 @@ def change(name, files):
         unit, text = DROPINS[name]
         files += [{"path": f"usr/lib/systemd/system/{unit}.service.d", "type": "dir", "mode": 0o755},
                   {"path": f"usr/lib/systemd/system/{unit}.service.d/freetnu.conf", "type": "file", "data": text.encode(), "mode": 0o644}]
+    if name in LIBS_ONLY:
+        files = [f for f in files if re.match(r"usr(/lib(/(lib[^/]+|pkgconfig(/.*)?|girepository-1.0(/.*)?))?|/include(/.*)?|/share(/(licenses|gir-1.0)(/.*)?)?)?$", f["path"])]
     if name == "glibc":
         # the loader where programs name it; of the languages' texts only what is used
         files += [{"path": "lib64", "type": "dir", "mode": 0o755}, {"path": "lib64/ld-linux-x86-64.so.2", "type": "symlink", "link": "../usr/lib/ld-linux-x86-64.so.2"}] if ARCH == "x86_64" else \

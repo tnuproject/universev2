@@ -40,3 +40,24 @@ jobs:
           path: |
             out-glibc*/Packages
             out-glibc*/scripts.txt
+
+  # every program finds its libraries in some package (the optional parts of a
+  # few do not: see the list)
+  check:
+    needs: convert
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.14" }
+      - uses: actions/download-artifact@v4
+        with: { name: index-x86_64, path: . }
+      - name: Fetch the packages
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          find . -name Packages -path '*out-glibc*' | head; f=$(find . -name Packages -path '*out-glibc*' | head -1)
+          grep '^Filename:' "$f" | cut -d' ' -f2 | sed 's|^|https://github.com/'"$GITHUB_REPOSITORY"'/releases/download/|' > urls
+          cd "$(dirname "$f")" && xargs -P 8 -I{} sh -c 'u={}; d=$(basename "$(dirname "$u")"); mkdir -p "$d"; curl -sSfL --retry 5 "$u" -o "$d/$(basename "$u")"' < "$OLDPWD/urls" || true
+      - run: python tools/check_libs.py "$(find . -name Packages -path '*out-glibc*' | head -1)" | cut -c1-300 | tee missing.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: missing, path: missing.txt }
