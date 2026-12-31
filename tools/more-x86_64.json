@@ -1,0 +1,30 @@
+{
+"fastfetch": [
+"libgcc"
+],
+"ldb": [
+"smbclient"
+],
+"libvpx": [
+"libgcc",
+"libstdc++"
+],
+"modemmanager": [
+"polkit"
+],
+"ppp": [
+"pam"
+],
+"rsync": [
+"libidn2"
+],
+"sdl3": [
+"libunwind"
+],
+"sed": [
+"attr"
+],
+"util-linux-libs": [
+"systemd-libs"
+]
+}

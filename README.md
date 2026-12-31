@@ -18,7 +18,7 @@ Layout (what `tpkg` expects):
 Build:
 
 ```bash
-python3 tools/build.py          # fetches Alpine packages, builds recipes, signs the index
+python3 tools/build.py          # fetches the packages of CachyOS and Arch Linux, builds recipes, signs the index
 ```
 
 Outputs: `out/stable-x86_64*/*.tpkg` (the release assets) and
@@ -41,11 +41,11 @@ git add dists packages.list && git commit && git push
 key shipped in FreeTNU as `/etc/tpkg/keys/universev2.pub`. **`keys/universev2.key`
 is the secret signing key: it is git-ignored, keep it private and back it up.**
 
-Contents: `packages.list` (ported Alpine packages and their dependencies:
+Contents: `packages.list` (packages of CachyOS and Arch Linux and their dependencies:
 xorg, nano, git, curl, wget, bash, python3, gcc, firefox, ...) and `recipes/`
 (native packages: doomgeneric + freedoom, tuxjail, sample apps).
 
 `recipes/calamares` (the graphical installer) needs compiled files that GitHub
-Actions builds and tests in an Alpine container (`.github/workflows/calamares.yml`)
+Actions builds and tests in an Arch Linux container (`.github/workflows/calamares.yml`)
 and publishes as the release `calamares-VERSION-rREL`; the recipe downloads them
 and checks their SHA-256.

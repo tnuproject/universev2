@@ -8,7 +8,7 @@ asset of the release `printer-drivers-VER-rREL`, pinned here by its SHA-256.
 import hashlib, io, os, tarfile, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SHA256 = "0"
+SHA256 = "fed05f39771ace6038d1a2964ab7b197a7152836105b52e377d3f2e6dca9f87d"
 V = dict(l.strip().split("=", 1) for l in open(os.path.join(HERE, "version")) if "=" in l)
 PACKAGES = [
     ("brlaser", V["BRLASER"], "cups, cups-filters, libcups, glibc, libgcc, libstdc++", "GPL-2.0-or-later", "https://github.com/Owl-Maintain/brlaser", "Driver for laser printers of Brother (DCP, HL, MFC) and some of Lenovo, Fuji Xerox and Dell"),

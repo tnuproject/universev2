@@ -18,7 +18,7 @@ that are for every computer (ARM below).
 dists/stable is what FreeTNU 0.7 and older use (Alpine Linux, musl). It stays
 as it is, for those who have not updated yet.
 """
-import argparse, concurrent.futures, gzip, hashlib, importlib.util, io, os, re, shutil, sys, tarfile, time
+import argparse, concurrent.futures, gzip, hashlib, importlib.util, io, json, os, re, shutil, sys, tarfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -43,7 +43,7 @@ USERLAND_BIN = os.environ.get("FREETNU_USERLAND", os.path.join(FREETNU, f"userla
 # Taken over from dists/stable as they are (Builder.adopt); a recipe that makes
 # a new version of one comes first
 ADOPTED = {"amdgpu-firmware", "bsd-firmware", "bt-firmware", "cowsay", "doomgeneric", "fortune", "fortune-data", "freedoom", "hello", "i915-firmware", "invidio", "iwx-firmware", "localdns", "nouveau-firmware",
-           "nvidia-firmware", "nvidia-kernel-closed", "radeon-firmware", "sof-firmware", "tuxjail", "wifi-firmware", "xe-firmware", "bluez-obexd"}
+           "nvidia-firmware", "nvidia-kernel-closed", "radeon-firmware", "sof-firmware", "wifi-firmware", "xe-firmware", "bluez-obexd"}
 
 # Packages port() changes: the number of our change, which goes behind the version
 FIXED = {}
@@ -113,6 +113,10 @@ WHOLE = {"linux-api-headers", "xorgproto", "gcc", "clang", "llvm", "rust", "go",
 DROP = re.compile(r"usr/share/(doc|gtk-doc|info|devhelp|libalpm|bash-completion/completions/pacman|help/(?!C/|it/|de/|fr/|es/)|icons/HighContrast)/|usr/lib/(systemd/(user-generators|system-generators|system-sleep|system-shutdown|catalog|user-preset|system-preset)|initcpio|dracut|debug|sysctl\.d/50-default|kernel/install\.d)/|usr/lib/libexec/installed-tests/|usr/share/installed-tests/")
 # needed besides what the package says
 MORE = {"mariadb": ["sed"], "gcc": ["glibc-dev", "linux-api-headers"], "clang": ["glibc-dev", "gcc"], "rust": ["gcc"], "sddm": ["pambase"], "curl": ["ca-certificates"], "systemd-libs": ["libudev-zero"], "networkmanager": ["libnm"]}
+# libraries a program is linked with and its package does not name (check_libs.py --each)
+try:
+    for _n, _v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"more-{ARCH}.json"))).items(): MORE[_n] = MORE.get(_n, []) + [x for x in _v if x not in MORE.get(_n, [])]
+except OSError: pass
 # or not at all: programs without which it works, large and wanted by few
 LESS = {
     "glibc": {"linux-api-headers", "tzdata"}, "plasma-workspace": {"gettext", "xorg-xrdb-git"}, "ntfs-3g": set(), "sddm": {"xorg-server", "xorg-xauth"}, "glib2": {"libsysprof-capture"},

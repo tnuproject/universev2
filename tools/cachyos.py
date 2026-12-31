@@ -27,7 +27,7 @@ AGENT = {"User-Agent": "Mozilla/5.0 (compatible; build-script)"}
 
 
 class Pkg:
-    __slots__ = ("name", "version", "size", "isize", "desc", "url", "license", "origin", "depends", "provides", "conflicts", "repo", "base", "file", "sha")
+    __slots__ = ("name", "version", "size", "isize", "desc", "url", "license", "origin", "depends", "provides", "conflicts", "optional", "repo", "base", "file", "sha")
 
 
 def fetch(url, dst, sha=None):
@@ -67,6 +67,7 @@ def load_index():
                 p = Pkg()
                 p.name, p.version, p.size, p.isize, p.desc, p.url = one("NAME"), one("VERSION"), int(one("CSIZE", "0")), int(one("ISIZE", "0")), one("DESC"), one("URL")
                 p.license, p.origin, p.depends, p.provides, p.conflicts = " AND ".join(d.get("LICENSE", [])), one("BASE") or one("NAME"), d.get("DEPENDS", []), d.get("PROVIDES", []), d.get("CONFLICTS", [])
+                p.optional = {dep_name(x) for x in d.get("OPTDEPENDS", [])}
                 p.repo, p.base, p.file, p.sha = repo, base, one("FILENAME"), one("SHA256SUM") or None
                 # (what follows the newest of a project by the day is not for us)
                 if p.name in pkgs or p.name.endswith("-git"): continue

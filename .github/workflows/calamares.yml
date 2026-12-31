@@ -38,6 +38,23 @@ jobs:
           path: out/calamares/
           if-no-files-found: error
 
+  # The installer itself, with stub tools, in a virtual screen.
+  test:
+    needs: build
+    runs-on: ubuntu-24.04
+    container: { image: "archlinux:base-devel", options: --privileged }
+    timeout-minutes: 45
+    steps:
+      - name: Tools
+        run: pacman -Syu --noconfirm --needed git python
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/download-artifact@v4
+        with: { name: calamares-x86_64, path: out }
+      - run: sh recipes/calamares/tests/run.sh out/calamares-*-x86_64.tar.gz shots
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with: { name: calamares-pictures, path: shots, if-no-files-found: ignore }
+
   # This job can write to the repository: only git and gh, no actions.
   release:
     needs: build

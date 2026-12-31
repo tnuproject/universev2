@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installs the package's files in this container (alpine:3.21, as root) and
+# Installs the package's files in this container (archlinux:base-devel, as root) and
 # tests the real installer with stub tools.
 #
 # SPDX-FileCopyrightText: 2026 The FreeTNU project
@@ -18,28 +18,28 @@ mkdir -p "$shots"; shots=$(cd "$shots" && pwd)
 T=/tmp/tnu-test
 export PYTHONDONTWRITEBYTECODE=1
 
-apk add --no-cache python3 >/dev/null
+pacman -Syu --noconfirm --needed python >/dev/null
 echo "== dependencies"
 deps=$(cd "$recipe/../../tools" && python3 - "$recipe" "$tarball" <<'P'
 import sys
 sys.path[:0] = [".", sys.argv[1]]
-import alpine, recipe
+import cachyos, recipe
 files = recipe.assemble(open(sys.argv[2], "rb").read())
 deps = recipe.depends(files)
-print(" ".join(deps))
 # every library is in the closure of what universev2 ports?
-pkgs, prov = alpine.load_index()
-roots = [l.split("#")[0].strip() for l in open("../packages.list")]
-have = set(alpine.closure(alpine.backport([r for r in roots if r], pkgs, prov), pkgs, prov))
-missing = [d for d in deps if d not in have]
+pkgs, prov = cachyos.load_index()
+roots = [l.split("#")[0].split(":")[0].strip() for l in open("../packages.list")]
+have = set(cachyos.closure([r for r in roots if r in pkgs], pkgs, prov))
+missing = [d for d in deps if d in pkgs and d not in have]
+deps = [d for d in deps if d in pkgs]
+print(" ".join(deps))
 print("not ported by packages.list:", missing or "nothing", file=sys.stderr)
 sys.exit(1 if missing else 0)
 P
 )
 echo "Depends: $deps"
-# libudev-zero replaces eudev-libs on FreeTNU only
 # shellcheck disable=SC2086
-apk add --no-cache $deps
+pacman -S --noconfirm --needed $deps >/dev/null
 python3 "$recipe/recipe.py" install "$tarball" /
 echo "== libraries"
 for f in /usr/bin/calamares /usr/lib/libcalamares*.so.* /usr/lib/calamares/modules/*/*.so /usr/lib/calamares/freetnu/ckbcomp; do
@@ -48,8 +48,8 @@ done
 echo "all resolved"
 
 echo "== tools for the test"
-apk add --no-cache build-base cmake samurai qt6-qtbase-dev qt6-qttools-dev xvfb xdotool \
-	openbox imagemagick setxkbmap xprop dbus sudo cage grim wtype kconfig desktop-file-utils tzdata >/dev/null
+pacman -S --noconfirm --needed cmake ninja qt6-base qt6-tools xorg-server-xvfb xdotool \
+	openbox imagemagick xorg-setxkbmap xorg-xprop dbus sudo cage grim wtype kconfig desktop-file-utils tzdata >/dev/null
 cmake -S "$here/probe" -B /tmp/probe-build -G Ninja >/dev/null
 cmake --build /tmp/probe-build
 mkdir -p /tmp/tnu-plugins/generic

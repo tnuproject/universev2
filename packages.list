@@ -83,6 +83,7 @@ hdparm
 nvme-cli
 fio
 squashfs-tools
+yaml-cpp
 mtools
 libisoburn: xorriso
 lm_sensors: lm-sensors
