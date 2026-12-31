@@ -41,7 +41,7 @@ def fetch(cache, paths):
     lost = [p for p in paths if not os.path.exists(os.path.join(root, p))]
     if lost:
         os.makedirs(root, exist_ok=True)
-        curl = subprocess.Popen(["curl", "-fsSL", "--retry", "4", "-A", "curl/8 (universev2 build)", ARCHIVE], stdout=subprocess.PIPE)
+        curl = subprocess.Popen(["curl", "-fsSL", "--retry", "4", "-A", "Mozilla/5.0 (compatible; build-script)", ARCHIVE], stdout=subprocess.PIPE)
         with tarfile.open(fileobj=curl.stdout, mode="r|xz") as t:
             for m in t:
                 name = m.name.split("/", 1)[-1]

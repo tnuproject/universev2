@@ -1,0 +1,61 @@
+# Old names (Alpine Linux, until FreeTNU 0.7) of packages that came along with
+# others and are not in packages.list: "NAME: OLD OLD ...". Only the index says
+# so, the packages do not: `tpkg install OLD` finds NAME, `tpkg upgrade` puts it
+# in OLD's place.
+docker: docker-cli
+glib2: glib
+gnupg: gpg
+go-yq: yq-go
+graphicsmagick: graphicsmagick-c++
+gtk3: gtk+3.0
+gtk4: gtk4.0
+kitty: kitty-wayland kitty-x11
+libfdk-aac: fdk-aac
+libgexiv2: gexiv2
+libinih: inih
+libkeybinder3: keybinder3
+libsoxr: soxr
+libtiff: tiff
+libutf8proc: utf8proc
+libyaml: yaml
+ninja: samurai
+pipewire-jack: jack
+python-acme: py3-acme
+python-augeas: py3-augeas
+python-cairo: py3-cairo
+python-certifi: py3-certifi
+python-cffi: py3-cffi
+python-charset-normalizer: py3-charset-normalizer
+python-configargparse: py3-configargparse
+python-configobj: py3-configobj
+python-cryptography: py3-cryptography
+python-distro: py3-distro
+python-idna: py3-idna
+python-josepy: py3-josepy
+python-msgpack: py3-msgpack
+python-packaging: py3-packaging
+python-parsedatetime: py3-parsedatetime
+python-pyrfc3339: py3-pyrfc3339
+python-requests: py3-requests
+python-six: py3-six
+python-urllib3: py3-urllib3
+qt6-5compat: qt6-qt5compat
+qt6-base: qt6-qtbase
+qt6-declarative: qt6-qtdeclarative
+qt6-imageformats: qt6-qtimageformats
+qt6-multimedia: qt6-qtmultimedia
+qt6-multimedia-ffmpeg: qt6-qtmultimedia-ffmpeg
+qt6-networkauth: qt6-qtnetworkauth
+qt6-positioning: qt6-qtpositioning
+qt6-shadertools: qt6-qtshadertools
+qt6-speech: qt6-qtspeech
+qt6-svg: qt6-qtsvg
+qt6-tools: qt6-qttools
+qt6-virtualkeyboard: qt6-qtvirtualkeyboard
+ttf-hack: font-hack
+xorg-iceauth: iceauth
+xorg-setxkbmap: setxkbmap
+xorg-xkbcomp: xkbcomp
+xorg-xmodmap: xmodmap
+xorg-xrdb: xrdb
+sdl2-compat: sdl2

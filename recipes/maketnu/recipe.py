@@ -10,7 +10,7 @@ def build(ctx):
     path = os.path.join(ctx.cache, "src", f"maketnu-{VERSION}.tar.gz")
     if not os.path.exists(path):
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        data = urllib.request.urlopen(urllib.request.Request(URL, headers={"User-Agent": "curl/8 (universev2 build)"}), timeout=60).read()
+        data = urllib.request.urlopen(urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 (compatible; build-script)"}), timeout=60).read()
         open(path, "wb").write(data)
     raw = open(path, "rb").read()
     if hashlib.sha256(raw).hexdigest() != SHA256: os.remove(path); raise SystemExit("maketnu: checksum mismatch")

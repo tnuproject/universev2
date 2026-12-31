@@ -14,7 +14,7 @@ def build(ctx):
     cache = os.path.join(os.path.dirname(__file__), "../../.cache/kcm", tag + ".tar.gz")
     data = open(cache, "rb").read() if os.path.exists(cache) else b""
     if hashlib.sha256(data).hexdigest() != SHA256:
-        req = urllib.request.Request(f"https://github.com/tnuproject/universev2/releases/download/{tag}/{tag}-x86_64.tar.gz", headers={"User-Agent": "curl/8 (universev2 build)"})
+        req = urllib.request.Request(f"https://github.com/tnuproject/universev2/releases/download/{tag}/{tag}-x86_64.tar.gz", headers={"User-Agent": "Mozilla/5.0 (compatible; build-script)"})
         data = urllib.request.urlopen(req, timeout=120).read()
         if hashlib.sha256(data).hexdigest() != SHA256: raise SystemExit("kcm-freetnu-update: the SHA-256 does not match")
         os.makedirs(os.path.dirname(cache), exist_ok=True); open(cache, "wb").write(data)

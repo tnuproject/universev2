@@ -50,7 +50,7 @@ def fetch(ctx):
     p = os.path.join(ctx.cache, "src", "calamares", name)
     if not os.path.exists(p):
         os.makedirs(os.path.dirname(p), exist_ok=True)
-        req = urllib.request.Request(f"{RELEASES}/calamares-{ver}-r{rel}/{name}", headers={"User-Agent": "universev2-builder/1.0"})
+        req = urllib.request.Request(f"{RELEASES}/calamares-{ver}-r{rel}/{name}", headers={"User-Agent": "Mozilla/5.0 (compatible; build-script)"})
         with urllib.request.urlopen(req, timeout=120) as r, open(p + ".part", "wb") as f:
             f.write(r.read())
         os.replace(p + ".part", p)

@@ -22,7 +22,7 @@ def fetch(ctx):
     if not os.path.exists(p):
         os.makedirs(os.path.dirname(p), exist_ok=True)
         url = f"https://github.com/tnuproject/universev2/releases/download/{name.removesuffix('-x86_64.tar.gz')}/{name}"
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "universev2-builder/1.0"}), timeout=120) as r, open(p + ".part", "wb") as f: f.write(r.read())
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; build-script)"}), timeout=120) as r, open(p + ".part", "wb") as f: f.write(r.read())
         os.replace(p + ".part", p)
     data = open(p, "rb").read()
     got = hashlib.sha256(data).hexdigest()

@@ -8,7 +8,8 @@ Downloads are pinned to a linux-firmware tag and checked against SHA-256.
 import hashlib, os, urllib.request
 
 TAG = "20241210"
-BASE = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/plain/{}?h=" + TAG
+# (the mirror its makers work with: git.kernel.org asks for a browser now)
+BASE = "https://gitlab.com/kernel-firmware/linux-firmware/-/raw/" + TAG + "/{}"
 FILES = [
     ("LICENCE.iwlwifi_firmware", "16d5040c7cf851fc693b7542e20870935b99802533ea1bfd231c377a2305e5c5"),
     ("iwlwifi-Qu-b0-hr-b0-77.ucode", "fb35f94c8c5622af02928203a0113c13db1b9a5608c2d50c04437dd66b0df64c"),
@@ -38,7 +39,7 @@ def fetch(ctx, name, sha):
     p = os.path.join(ctx.cache, "src", "linux-firmware-" + TAG, name)
     if not os.path.exists(p):
         os.makedirs(os.path.dirname(p), exist_ok=True)
-        req = urllib.request.Request(BASE.format(name), headers={"User-Agent": "curl/8 (universev2 build)"})
+        req = urllib.request.Request(BASE.format(name), headers={"User-Agent": "Mozilla/5.0 (compatible; build-script)"})
         with urllib.request.urlopen(req) as r, open(p + ".part", "wb") as o:
             o.write(r.read())
         os.replace(p + ".part", p)

@@ -21,7 +21,7 @@ StartupWMClass=VSCodium
 def build(ctx):
     p = os.path.join(ctx.cache, "src", f"vscodium-{VERSION}.tar.gz")
     if not os.path.exists(p):
-        subprocess.run(["curl", "-fsSL", "--retry", "4", "-A", "curl/8 (universev2 build)", "-o", p + ".part", URL], check=True); os.replace(p + ".part", p)
+        subprocess.run(["curl", "-fsSL", "--retry", "4", "-A", "Mozilla/5.0 (compatible; build-script)", "-o", p + ".part", URL], check=True); os.replace(p + ".part", p)
     if hashlib.sha256(open(p, "rb").read()).hexdigest() != SHA256: raise SystemExit("code: checksum mismatch")
     d = lambda *q: [{"path": x, "type": "dir", "mode": 0o755} for x in q]
     files = d("opt", "opt/code", "usr/bin", "usr/share/applications", "usr/share/pixmaps")

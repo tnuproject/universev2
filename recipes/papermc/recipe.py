@@ -8,7 +8,7 @@ import hashlib, json, os, urllib.request
 
 MC = "26.3"
 API = f"https://fill.papermc.io/v3/projects/paper/versions/{MC}/builds"
-UA = {"User-Agent": "universev2-builder/1.0 (FreeTNU package build)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; build-script)"}
 
 LAUNCHER = r'''#!/bin/sh
 # papermc [DIR] [-- extra server arguments]: run the PaperMC server in DIR

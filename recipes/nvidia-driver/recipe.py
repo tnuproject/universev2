@@ -28,7 +28,7 @@ def archive(cache):
     p = os.path.join(cache, "src", os.path.basename(URL))
     if not os.path.exists(p):
         os.makedirs(os.path.dirname(p), exist_ok=True)
-        subprocess.run(["curl", "-fsSL", "--retry", "4", "-A", "curl/8 (universev2 build)", "-o", p + ".part", URL], check=True)
+        subprocess.run(["curl", "-fsSL", "--retry", "4", "-A", "Mozilla/5.0 (compatible; build-script)", "-o", p + ".part", URL], check=True)
         os.replace(p + ".part", p)
     b = open(p, "rb").read()
     if hashlib.sha256(b).hexdigest() != SHA256: raise SystemExit("nvidia-driver: checksum mismatch")

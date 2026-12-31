@@ -391,3 +391,21 @@ lib32-libpulse
 lib32-alsa-plugins
 lib32-gtk3
 iw
+# --- what people had by itself with the old base
+dash: dash-binsh
+dialog
+docker-buildx: docker-cli-buildx
+ffmpegthumbnailer
+flite
+gzip
+kbd
+less
+lrzip
+lxqt-about
+lxqt-admin
+lxqt-archiver
+lxqt-sudo
+openresolv
+system-config-printer
+tar
+xscreensaver

@@ -261,6 +261,14 @@ def wanted():
         out[n.strip()] = old.split()
     return out
 
+def also():
+    """names.list: name -> old names only the index knows"""
+    out = {}
+    for l in open(os.path.join(ROOT, "names.list")):
+        n, _, old = l.split("#")[0].partition(":")
+        if old.strip(): out[n.strip()] = old.split()
+    return out
+
 class Writer:
     """Writes a .tpkg and says what the index has to know of it."""
     def write(self, meta, files, assets, scripts=None):
@@ -361,7 +369,7 @@ class Builder:
                 print(f"{n}: not for {ARCH}"); continue
             names.append(n); todo += needs(n)
         if only: names = [n for n in names if n in only]
-        work, seen = [], {}
+        work, more = [], also()
         for n in names:
             p = pkgs[n]
             version = p.version + (f".{FIXED[n]}" if n in FIXED else "")
@@ -370,7 +378,7 @@ class Builder:
             m = eval(open(f).read()) if os.path.exists(f) else self.known.get(n)
             # (or published already)
             if m is self.known.get(n) and m and m["Version"] == version and n + "-dev" in self.known: self.index[n + "-dev"] = self.known[n + "-dev"]
-            if m and m["Version"] == version and m.get("Depends", "") == ", ".join(needs(n)) and m.get("Replaces", "") == ", ".join(want.get(n, [])): self.index[n] = m; continue
+            if m and m["Version"] == version and m.get("Depends", "") == ", ".join(needs(n)) and [x for x in m.get("Replaces", "").split(", ") if x and x not in more.get(n, [])] == want.get(n, []): self.index[n] = m; continue
             work.append((p, needs(n), want.get(n, []), {x: self.assets_of(x) for x in (n, n + "-dev")}, None))
         # large ones first, or the last one is waited for alone
         work.sort(key=lambda w: -w[0].isize)
@@ -428,6 +436,10 @@ class Builder:
 
     # --------------------------------------------------------------- index
     def finish(self, key_path):
+        for n, old in also().items():
+            if n in self.index:
+                m = self.index[n] = dict(self.index[n])
+                m["Replaces"] = ", ".join(dict.fromkeys([x for x in m.get("Replaces", "").split(", ") if x] + [x for x in old if x not in self.index]))
         text = "\n".join(stanza(self.index[k]) for k in sorted(self.index)).encode()
         open(os.path.join(self.out, "Packages"), "wb").write(text)
         if key_path is None:  # on a computer that has not the key (GitHub's): signed later

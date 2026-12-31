@@ -14,7 +14,7 @@ def build(ctx):
     p = os.path.join(ctx.cache, "src", f"darling-{VERSION}.zip")
     if not os.path.exists(p):
         os.makedirs(os.path.dirname(p), exist_ok=True)
-        subprocess.run(["curl", "-fsSL", "--retry", "4", "-A", "curl/8 (universev2 build)", "-o", p + ".part", URL], check=True); os.replace(p + ".part", p)
+        subprocess.run(["curl", "-fsSL", "--retry", "4", "-A", "Mozilla/5.0 (compatible; build-script)", "-o", p + ".part", URL], check=True); os.replace(p + ".part", p)
     if hashlib.sha256(open(p, "rb").read()).hexdigest() != SHA256: raise SystemExit("darling: checksum mismatch")
     files = {}
     with zipfile.ZipFile(p) as z, tempfile.TemporaryDirectory() as tmp:

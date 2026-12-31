@@ -12,7 +12,8 @@ writes it anew after TAG or FILES changed.
 import concurrent.futures, hashlib, os, subprocess, sys
 
 TAG = "20261124"
-BASE = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/plain/{}?h=" + TAG
+# (the mirror its makers work with: git.kernel.org asks for a browser now)
+BASE = "https://gitlab.com/kernel-firmware/linux-firmware/-/raw/" + TAG + "/{}"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # name below intel/ -> other names of it
@@ -55,7 +56,7 @@ def fetch(cache, path, sha):
     p = os.path.join(cache, "src", "linux-firmware-" + TAG, path)
     if not os.path.exists(p):
         os.makedirs(os.path.dirname(p), exist_ok=True)
-        subprocess.run(["curl", "-fsSL", "--retry", "4", "-A", "curl/8 (universev2 build)", "-o", p + ".part", BASE.format(path)], check=True)
+        subprocess.run(["curl", "-fsSL", "--retry", "4", "-A", "Mozilla/5.0 (compatible; build-script)", "-o", p + ".part", BASE.format(path)], check=True)
         os.replace(p + ".part", p)
     data = open(p, "rb").read()
     if sha is not None and hashlib.sha256(data).hexdigest() != sha:
