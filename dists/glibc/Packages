@@ -1028,6 +1028,21 @@ Size: 449206
 SHA256: 0c7e4bbc01af344e703ddd0e24e262f40aa6f5808b34afad2079e19f5d6a31a2
 Filename: glibc-x86_64-2/bluez-qt_6.33.0-1_x86_64.tpkg
 
+Package: bluez-utils
+Version: 5.88-1
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: dbus, systemd-libs, glib2, glibc, readline
+Description: Development and debugging utilities for the bluetooth protocol stack
+Homepage: http://www.bluez.org/
+License: GPL-2.0-only
+Origin: cachyos/extra/bluez
+Installed-Size: 3878
+Size: 1671180
+SHA256: 39f50594bfe6389065f3aab7883eae5e71aff93cdec11bfc46fd5ffbcb23a90a
+Filename: glibc-x86_64/bluez-utils_5.88-1_x86_64.tpkg
+
 Package: boost-libs
 Version: 1.93.0-1
 Type: legacy
@@ -1533,6 +1548,21 @@ Size: 76606
 SHA256: 82501dec1e1d3ff6b28d7b440eec3e73fec162708d9c476dbfd785f1f6377c14
 Filename: glibc-x86_64-3/cblas_3.12.1-3_x86_64.tpkg
 
+Package: cdparanoia
+Version: 10.2-10
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: glibc
+Description: Compact Disc Digital Audio extraction tool
+Homepage: https://www.xiph.org/paranoia/
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
+Origin: cachyos/extra/cdparanoia
+Installed-Size: 191
+Size: 83323
+SHA256: 3aed8b9f3e0aa851e221bf27425fe6234b4178f948624017d0605137aee2a8d0
+Filename: glibc-x86_64/cdparanoia_10.2-10_x86_64.tpkg
+
 Package: certbot
 Version: 5.12.1-1
 Type: legacy
@@ -1607,6 +1637,21 @@ Installed-Size: 213
 Size: 38355
 SHA256: 5baac8b71a6ceb3228981be63e88aff08d0c75b82040df84377d36d975eae5b6
 Filename: glibc-x86_64-2/cfitsio-dev_1_4.8.0-1_x86_64.tpkg
+
+Package: chromaprint
+Version: 1.6.2-1
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: glibc, libgcc, libstdc++, ffmpeg
+Description: Library for extracting fingerprints from any audio source
+Homepage: https://acoustid.org/chromaprint
+License: LGPL-2.1-or-later AND MIT
+Origin: cachyos/extra/chromaprint
+Installed-Size: 134
+Size: 52848
+SHA256: 4de119220a37cadc560c0595fe44a12115f421122aca94c954efc033c1b23902
+Filename: glibc-x86_64/chromaprint_1.6.2-1_x86_64.tpkg
 
 Package: cifs-utils
 Version: 7.9-1
@@ -2886,6 +2931,21 @@ Size: 120768
 SHA256: 070060dfa09e38cfad3f7c56836f61b0646d0bca2d1e939d0f3f400ae41b3f37
 Filename: glibc-x86_64/expat_2.11.0-1_x86_64.tpkg
 
+Package: faac
+Version: 2.2-1
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: glibc
+Description: Freeware Advanced Audio Coder
+Homepage: https://github.com/knik0/faac
+License: LGPL-2.1-or-later
+Origin: cachyos/extra/faac
+Installed-Size: 190
+Size: 94031
+SHA256: 16071bebbcead484808708fa80c1be29143a8072a2b063c34c408396ebfd47b2
+Filename: glibc-x86_64/faac_2.2-1_x86_64.tpkg
+
 Package: faad2
 Version: 2.11.4-1
 Type: legacy
@@ -3095,6 +3155,96 @@ Installed-Size: 315533
 Size: 120340146
 SHA256: 69149f48fc694d3188cdbd8ce53574c9a2b7d918218adb1978e8b9b03526cae5
 Filename: glibc-x86_64/firefox_162.0.2-1_x86_64.tpkg
+
+Package: firefox-i18n-de
+Version: 162.0.2-1
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: firefox
+Description: German language pack for Firefox
+Homepage: https://www.mozilla.org/firefox/
+License: MPL-2.0
+Origin: cachyos/extra/firefox-i18n
+Installed-Size: 534
+Size: 502126
+SHA256: 2ef20051bdbf4f8fe3a2b22fb4e7484e341826f90389fbe3ce24c69fb1f6af0b
+Filename: glibc-x86_64/firefox-i18n-de_162.0.2-1_x86_64.tpkg
+
+Package: firefox-i18n-es-es
+Version: 162.0.2-1
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: firefox
+Description: Spanish (Spain) language pack for Firefox
+Homepage: https://www.mozilla.org/firefox/
+License: MPL-2.0
+Origin: cachyos/extra/firefox-i18n
+Installed-Size: 524
+Size: 467693
+SHA256: 30569c98d7a7a9f0c6acac542dab7fb0e5a751668deb57fa19481e560a38ef49
+Filename: glibc-x86_64/firefox-i18n-es-es_162.0.2-1_x86_64.tpkg
+
+Package: firefox-i18n-fr
+Version: 162.0.2-1
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: firefox
+Description: French language pack for Firefox
+Homepage: https://www.mozilla.org/firefox/
+License: MPL-2.0
+Origin: cachyos/extra/firefox-i18n
+Installed-Size: 539
+Size: 505778
+SHA256: 3f754a53f1203959efaf6e41a3a68cc681b2f22b593f383c9b313af990694bbe
+Filename: glibc-x86_64/firefox-i18n-fr_162.0.2-1_x86_64.tpkg
+
+Package: firefox-i18n-it
+Version: 162.0.2-1
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: firefox
+Description: Italian language pack for Firefox
+Homepage: https://www.mozilla.org/firefox/
+License: MPL-2.0
+Origin: cachyos/extra/firefox-i18n
+Installed-Size: 519
+Size: 484684
+SHA256: 371962a60197a3a4e43349fa942f812584be6e88f8a114a147160af33b705310
+Filename: glibc-x86_64/firefox-i18n-it_162.0.2-1_x86_64.tpkg
+
+Package: firefox-i18n-pt-br
+Version: 162.0.2-1
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: firefox
+Description: Portuguese (Brazilian) language pack for Firefox
+Homepage: https://www.mozilla.org/firefox/
+License: MPL-2.0
+Origin: cachyos/extra/firefox-i18n
+Installed-Size: 517
+Size: 482398
+SHA256: b3681901bd7498eefe7bdf03e8059f83aeec68deb44d6612668d9b968b442f0f
+Filename: glibc-x86_64/firefox-i18n-pt-br_162.0.2-1_x86_64.tpkg
+
+Package: firefox-i18n-pt-pt
+Version: 162.0.2-1
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: firefox
+Description: Portuguese (Portugal) language pack for Firefox
+Homepage: https://www.mozilla.org/firefox/
+License: MPL-2.0
+Origin: cachyos/extra/firefox-i18n
+Installed-Size: 525
+Size: 488207
+SHA256: f8fb822b8304f6c0d11dfd906dce3817fe25f4f14b0ce605425381a2e63f5af4
+Filename: glibc-x86_64/firefox-i18n-pt-pt_162.0.2-1_x86_64.tpkg
 
 Package: fish
 Version: 4.10.0-1
@@ -4633,6 +4783,21 @@ Size: 63490
 SHA256: bebd1a31e20ed40585b00128c0b0952be77750a2ed5ca7e1618985ba8d6719df
 Filename: glibc-x86_64-3/gssdp_1.6.6-1_x86_64.tpkg
 
+Package: gst-libav
+Version: 1.28.10-3
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: gst-plugins-base-libs, gstreamer, ffmpeg, glib2, glibc
+Description: Multimedia graph framework - libav plugin
+Homepage: https://gstreamer.freedesktop.org/
+License: LGPL-2.1-or-later
+Origin: cachyos/extra/gstreamer
+Installed-Size: 255
+Size: 110955
+SHA256: e0343fd7126b652eb9098c6f393a7ac888b2c50ad21952fe522c26c34bdce175
+Filename: glibc-x86_64/gst-libav_1.28.10-3_x86_64.tpkg
+
 Package: gst-plugin-pipewire
 Version: 1:1.6.12-1
 Type: legacy
@@ -4647,6 +4812,21 @@ Installed-Size: 176
 Size: 79407
 SHA256: 02e03974bc1a94d87d59e7d90c3e16f022430ccaf483cfbdb9395f3dd6cfd59b
 Filename: glibc-x86_64/gst-plugin-pipewire_1_1.6.12-1_x86_64.tpkg
+
+Package: gst-plugins-bad
+Version: 1.28.10-3
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: gst-plugins-bad-libs, gst-plugins-base-libs, gstreamer, aom, bzip2, cairo, chromaprint, curl, faac, faad2, fluidsynth, glib2, glibc, gsm, imath, json-glib, lcms2, libass, libavtp, libbs2b, libdc1394, libdca, libde265, libdvdnav, libdvdread, libfdk-aac, libfreeaptx, libgcc, libgme, liblc3, libldac, liblrdf, libltc, libmicrodns, libmodplug, libmpcdec, libopenmpt, librsvg, libsndfile, libsrtp, libstdc++, libwebp, libxml2, lilv, mjpegtools, neon, nettle, openal, openexr, openh264, openjpeg2, openssl, opus, pango, qrencode, rtmpdump, sbc, soundtouch, spandsp, srt, svt-av1, webrtc-audio-processing-1, wildmidi, x265, zbar, zvbi, zxing-cpp
+Description: Multimedia graph framework - bad plugins
+Homepage: https://gstreamer.freedesktop.org/
+License: LGPL-2.1-or-later
+Origin: cachyos/extra/gstreamer
+Installed-Size: 3845
+Size: 1489449
+SHA256: bc81e2b3cab763734074e85a0f3b227d51f9097ed3b44bb20e97bf486427b3ea
+Filename: glibc-x86_64/gst-plugins-bad_1.28.10-3_x86_64.tpkg
 
 Package: gst-plugins-bad-libs
 Version: 1.28.10-3
@@ -4678,6 +4858,21 @@ Size: 613327
 SHA256: 1a874142c7449ed6ab260d94f9c8e51b43075f9475db24f768215ff75e66ba63
 Filename: glibc-x86_64-3/gst-plugins-bad-libs-dev_1.28.10-3_x86_64.tpkg
 
+Package: gst-plugins-base
+Version: 1.28.10-3
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: gst-plugins-base-libs, gstreamer, alsa-lib, cairo, cdparanoia, glib2, glibc, libgcc, libogg, libtheora, libvorbis, opus, pango
+Description: Multimedia graph framework - base plugins
+Homepage: https://gstreamer.freedesktop.org/
+License: LGPL-2.1-or-later
+Origin: cachyos/extra/gstreamer
+Installed-Size: 645
+Size: 259844
+SHA256: 87c625b072801c20a26994d5e981248caa4765bd7498c1afa3922bb1784579f3
+Filename: glibc-x86_64/gst-plugins-base_1.28.10-3_x86_64.tpkg
+
 Package: gst-plugins-base-libs
 Version: 1.28.10-3
 Type: legacy
@@ -4707,6 +4902,36 @@ Installed-Size: 6253
 Size: 709609
 SHA256: 45f9be3cd40b941301490f5e7afd29112c17a5f7e998ada7b35b6033cf889bee
 Filename: glibc-x86_64-2/gst-plugins-base-libs-dev_1.28.10-3_x86_64.tpkg
+
+Package: gst-plugins-good
+Version: 1.28.10-3
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: gst-plugins-base-libs, gstreamer, aalib, bzip2, cairo, flac, gdk-pixbuf2, glib2, glibc, lame, libavc1394, libcaca, libdv, libgcc, libgudev, libiec61883, libjpeg-turbo, libpng, libpulse, libraw1394, libshout, libsoup3, libstdc++, libvpx, libx11, libxdamage, libxext, libxfixes, libxml2, libxtst, mpg123, nettle, opencore-amr, orc, speex, taglib, twolame, v4l-utils, wavpack, zlib
+Description: Multimedia graph framework - good plugins
+Homepage: https://gstreamer.freedesktop.org/
+License: LGPL-2.1-or-later
+Origin: cachyos/extra/gstreamer
+Installed-Size: 7613
+Size: 3041165
+SHA256: 7cdf2baea72baad8bdbdc938e47c04859b7f4f937b0b837e6a7f6ddceda4125f
+Filename: glibc-x86_64/gst-plugins-good_1.28.10-3_x86_64.tpkg
+
+Package: gst-plugins-ugly
+Version: 1.28.10-3
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: gst-plugins-base-libs, gstreamer, a52dec, glib2, glibc, libcdio, libdvdread, libmpeg2, x264
+Description: Multimedia graph framework - ugly plugins
+Homepage: https://gstreamer.freedesktop.org/
+License: LGPL-2.1-or-later
+Origin: cachyos/extra/gstreamer
+Installed-Size: 562
+Size: 214999
+SHA256: 60d83a02e34e3f2f2f2cf2c159ae75a64823bd7e66d32330ab6abd0e18181337
+Filename: glibc-x86_64/gst-plugins-ugly_1.28.10-3_x86_64.tpkg
 
 Package: gstreamer
 Version: 1.28.10-3
@@ -7616,6 +7841,36 @@ Size: 1222600
 SHA256: 5ee38db8b4428ebd66ea5a1b3334c74b4b9096356816bb134d3cb4b629afcb0d
 Filename: glibc-x86_64-2/kxmlgui_6.33.0-1_x86_64.tpkg
 
+Package: kyotocabinet
+Version: 1.2.80-2
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: glibc, libgcc, libstdc++, zlib
+Description: a modern implementation of DBM in C++
+Homepage: https://dbmx.net/kyotocabinet
+License: GPL-3.0-or-later
+Origin: cachyos/extra/kyotocabinet
+Installed-Size: 7744
+Size: 2314164
+SHA256: 72611a26cac8b70ca18adcf83d572522d7811c2087a6faa5686fef0d77d3dbb8
+Filename: glibc-x86_64/kyotocabinet_1.2.80-2_x86_64.tpkg
+
+Package: kyotocabinet-dev
+Version: 1.2.80-2
+Type: legacy
+Architecture: x86_64
+Section: devel
+Depends: kyotocabinet, glibc-dev
+Description: a modern implementation of DBM in C++ (for building programs)
+Homepage: https://dbmx.net/kyotocabinet
+License: GPL-3.0-or-later
+Origin: cachyos/extra/kyotocabinet
+Installed-Size: 985
+Size: 165633
+SHA256: 16b56f5101de0db9eea3e7853f19996571b7e82381197c1cfde7f4888ef29fc7
+Filename: glibc-x86_64/kyotocabinet-dev_1.2.80-2_x86_64.tpkg
+
 Package: l-smash
 Version: 2.14.5-4
 Type: legacy
@@ -9715,6 +9970,20 @@ Size: 380598
 SHA256: 7387b0287518f62f36ec1c6b76cef0d1ec0ee2c483b1d9ac4d2beb13a6f46f61
 Filename: glibc-x86_64-3/libavif_1.4.2-1_x86_64.tpkg
 
+Package: libavtp
+Version: 0.2.0-4
+Type: legacy
+Architecture: x86_64
+Section: libs
+Description: Open source implementation of Audio Video Transport Protocol
+Homepage: https://github.com/Avnu/libavtp
+License: BSD-3-Clause
+Origin: cachyos/extra/libavtp
+Installed-Size: 45
+Size: 9405
+SHA256: 6ad01391641a58825fd4ac1b80ddcfdb7ba0720ae6211cdaea9823c63f3a193b
+Filename: glibc-x86_64/libavtp_0.2.0-4_x86_64.tpkg
+
 Package: libb2
 Version: 0.98.1-4
 Type: legacy
@@ -10015,6 +10284,21 @@ Installed-Size: 29
 Size: 12065
 SHA256: 539b7eb91ef33186a1d02955a5b35780294ed9c6696c0e72ddc84667a81625e7
 Filename: glibc-x86_64-3/libcgif_0.5.4-1_x86_64.tpkg
+
+Package: libchewing
+Version: 0.13.1-1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: sqlite
+Description: Intelligent Chinese phonetic input method
+Homepage: https://chewing.im/
+License: LGPL-2.1-or-later
+Origin: cachyos/extra/libchewing
+Installed-Size: 7106
+Size: 3195075
+SHA256: 5b4091e2f1d4d74ff34581ff155673be2aea8e19aaa5aa51dc7b2a2cc9b238c4
+Filename: glibc-x86_64/libchewing_0.13.1-1_x86_64.tpkg
 
 Package: libcloudproviders
 Version: 0.4.2-1
@@ -10377,6 +10661,21 @@ Installed-Size: 733
 Size: 191808
 SHA256: 482daa6a36d4f3957b2513e5b6d7739e6870a7c20719f7046b0a980865c24fb2
 Filename: glibc-x86_64/libdrm-dev_2.4.134-1_x86_64.tpkg
+
+Package: libdv
+Version: 1.0.0-12
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: glibc, popt
+Description: Decoder library for DV video
+Homepage: https://libdv.sourceforge.net/
+License: LGPL-2.1-or-later
+Origin: cachyos/extra/libdv
+Installed-Size: 206
+Size: 85632
+SHA256: 09b64a2ae34926952a382d9bef9c13390336f07a4d54ebb7b97fcefeb84c5a6b
+Filename: glibc-x86_64/libdv_1.0.0-12_x86_64.tpkg
 
 Package: libdvbpsi
 Version: 1:1.3.3-4
@@ -11870,6 +12169,21 @@ Size: 31868
 SHA256: 6f821747caf87c0dbe0d5335abb4512d08fb38354f49c9366a089ca47ea88f00
 Filename: glibc-x86_64-2/liblqr_0.4.3-1_x86_64.tpkg
 
+Package: liblrdf
+Version: 0.6.1-5
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: raptor
+Description: A library for the manipulation of RDF file in LADSPA plugins
+Homepage: https://github.com/swh/LRDF
+License: GPL2
+Origin: cachyos/extra/liblrdf
+Installed-Size: 54
+Size: 18519
+SHA256: f2b389b230a3b3d4b4e4421ab52d7ffa52c43025731947868ac33f7b71ae00e2
+Filename: glibc-x86_64/liblrdf_0.6.1-5_x86_64.tpkg
+
 Package: liblsan
 Version: 16.2.1+r23+gd564253eb6c8-1
 Type: legacy
@@ -11884,6 +12198,21 @@ Installed-Size: 560
 Size: 258146
 SHA256: b54f776d737ae6e7ec4155a5a21286e02eb35d7bf3411cd8090f4af138b378dc
 Filename: glibc-x86_64/liblsan_16.2.1_r23_gd564253eb6c8-1_x86_64.tpkg
+
+Package: libltc
+Version: 1.3.2-2
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: glibc
+Description: Linear/Logitudinal Time Code (LTC) Library
+Homepage: https://x42.github.io/libltc/
+License: GPL3
+Origin: cachyos/extra/libltc
+Installed-Size: 72
+Size: 32463
+SHA256: f3eb271a51e0c05536bb8db06a61dd5875a2fc1b3284f40de5da8ee95bff2b9a
+Filename: glibc-x86_64/libltc_1.3.2-2_x86_64.tpkg
 
 Package: libluv
 Version: 1.53.0.1-1
@@ -12950,6 +13279,21 @@ Size: 190427
 SHA256: 5049fd0353983ad0d4cfb2c49318f4959abfe8fad2543155828117a81c644d8a
 Filename: glibc-x86_64-3/libpgm_5.3.128-4_x86_64.tpkg
 
+Package: libpinyin
+Version: 2.10.3-2
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: kyotocabinet, glib2
+Description: Library to deal with pinyin
+Homepage: https://github.com/libpinyin/libpinyin
+License: GPL-3.0-or-later
+Origin: cachyos/extra/libpinyin
+Installed-Size: 40201
+Size: 13899266
+SHA256: f913d165af56ca260e17848695697d35e3aa3acf5dabf9e78c955df8bd74e025
+Filename: glibc-x86_64/libpinyin_2.10.3-2_x86_64.tpkg
+
 Package: libpipewire
 Version: 1:1.6.12-1
 Type: legacy
@@ -13731,6 +14075,21 @@ Installed-Size: 39
 Size: 18490
 SHA256: eb4c69999d45039ed3db4a11e2f504bb33c9b67cb14bb9639d7075830119d690
 Filename: glibc-x86_64-3/libspiro_1_20261208-1_x86_64.tpkg
+
+Package: libsrtp
+Version: 1:2.8.3-1
+Type: legacy
+Architecture: x86_64
+Section: libs
+Depends: glibc, nspr, nss
+Description: Library for SRTP (Secure Realtime Transport Protocol)
+Homepage: https://github.com/cisco/libsrtp
+License: BSD-3-Clause
+Origin: cachyos/extra/libsrtp
+Installed-Size: 180
+Size: 58679
+SHA256: 009a3a6c172c15e1522c1f606d6dcc49e4d957a98ee45c845618e1505c27ed29
+Filename: glibc-x86_64/libsrtp_1_2.8.3-1_x86_64.tpkg
 
 Package: libssc
 Version: 0.4.4-1
@@ -16668,6 +17027,36 @@ Installed-Size: 97
 Size: 33556
 SHA256: 2f255a0565dd4fa6945cedd5e38287e6f05f8c4592a513ea83028d4da684f4a1
 Filename: glibc-x86_64-2/minizip_1_1.4-1_x86_64.tpkg
+
+Package: mjpegtools
+Version: 2.2.1-4
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: bash, glibc, libdv, libgcc, libjpeg-turbo, libpng, libstdc++
+Description: Video capture, editing, playback and compression to MPEG of MJPEG video
+Homepage: https://mjpeg.sourceforge.io/
+License: GPL-2.0-or-later
+Origin: cachyos/extra/mjpegtools
+Installed-Size: 2005
+Size: 773795
+SHA256: 1227dc88c3c5304a0a5d31c562bdc037dd8097661fd6f26da07e07037d173ee7
+Filename: glibc-x86_64/mjpegtools_2.2.1-4_x86_64.tpkg
+
+Package: mjpegtools-dev
+Version: 2.2.1-4
+Type: legacy
+Architecture: x86_64
+Section: devel
+Depends: mjpegtools, bash-dev, glibc-dev
+Description: Video capture, editing, playback and compression to MPEG of MJPEG video (for building programs)
+Homepage: https://mjpeg.sourceforge.io/
+License: GPL-2.0-or-later
+Origin: cachyos/extra/mjpegtools
+Installed-Size: 219
+Size: 54498
+SHA256: 6efd098f89b0e55235b71d9506e3c0a41bb6f239a51c519373c9a78dc11eaff5
+Filename: glibc-x86_64/mjpegtools-dev_2.2.1-4_x86_64.tpkg
 
 Package: mobile-broadband-provider-info
 Version: 20261111-1
@@ -21389,6 +21778,36 @@ Size: 500426
 SHA256: 3e87310a2151de5ff10ebad1fedb73a6ecc8c412d081ac7d28037fc80de9bafc
 Filename: glibc-x86_64/rsync_3.5.3-1_x86_64.tpkg
 
+Package: rtkit
+Version: 0.14-2
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: dbus, glibc, libcap, polkit, systemd-libs
+Description: Realtime Policy and Watchdog Daemon
+Homepage: https://gitlab.freedesktop.org/pipewire/rtkit
+License: GPL-3.0-or-later AND MIT
+Origin: cachyos/extra/rtkit
+Installed-Size: 91
+Size: 30653
+SHA256: 83c2d7566110ae82dfea14c93bbef73caf6c4606523446f1fee35522ef3c2939
+Filename: glibc-x86_64/rtkit_0.14-2_x86_64.tpkg
+
+Package: rtmpdump
+Version: 1:2.6-2
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: glibc, gnutls, zlib
+Description: A toolkit for RTMP streams
+Homepage: https://rtmpdump.mplayerhq.hu/
+License: GPL-2.0-only AND LGPL-2.1-only
+Origin: cachyos/extra/rtmpdump
+Installed-Size: 271
+Size: 112943
+SHA256: f1da8e5e828e1ba74574a06ee7e3f189a4824e4123bacd44fa263a1b14d87f24
+Filename: glibc-x86_64/rtmpdump_1_2.6-2_x86_64.tpkg
+
 Package: rubberband
 Version: 4.0.0-2
 Type: legacy
@@ -22141,6 +22560,21 @@ Installed-Size: 462
 Size: 387626
 SHA256: b8c3251fd2efa5c0d5e6ad1724763119e3fe92c5a72f0c08abdf8f0d86d4fe58
 Filename: glibc-x86_64-2/sound-theme-freedesktop_0.8-6_x86_64.tpkg
+
+Package: soundtouch
+Version: 2.4.1-1
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: libgcc, libstdc++
+Description: An audio processing library
+Homepage: https://www.surina.net/soundtouch/
+License: LGPL-2.1-only
+Origin: cachyos/extra/soundtouch
+Installed-Size: 206
+Size: 77993
+SHA256: 7f2fd3bea3a2afc38201248cf28a300c8fd8768b2f835a332fae960fabd5e5a1
+Filename: glibc-x86_64/soundtouch_2.4.1-1_x86_64.tpkg
 
 Package: source-highlight
 Version: 3.1.9-21
@@ -24885,6 +25319,21 @@ Size: 656985
 SHA256: 41762931016e237cb6550c368855b386a83b6621e795fa1b18cfb3573c2de22d
 Filename: glibc-x86_64/vulkan-virtio_3_26.3.2-3_x86_64.tpkg
 
+Package: wavpack
+Version: 5.9.0-1
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: glibc
+Description: Audio compression format with lossless, lossy and hybrid compression modes
+Homepage: https://www.wavpack.com/
+License: BSD
+Origin: cachyos/extra/wavpack
+Installed-Size: 506
+Size: 239699
+SHA256: fe7f982da4b5156ab3abf2cbee6a7703cffa57270abe5ba7b7c4932c4343e38c
+Filename: glibc-x86_64/wavpack_5.9.0-1_x86_64.tpkg
+
 Package: waybar
 Version: 0.16.0-3
 Type: legacy
@@ -25033,6 +25482,21 @@ Size: 54884550
 SHA256: 63ee8f740d4911e347c643f38c013b85a7df8eb7530c59fc5b29c08859732186
 Filename: stable-x86_64-2/wifi-firmware_20261124-r4_x86_64.tpkg
 
+Package: wildmidi
+Version: 0.5.2-1
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: alsa-lib, glibc
+Description: Simple software MIDI player which has a core softsynth library
+Homepage: https://github.com/Mindwerks/wildmidi
+License: GPL-3.0-or-later AND LGPL-3.0-or-later
+Origin: cachyos/extra/wildmidi
+Installed-Size: 363
+Size: 200871
+SHA256: 6c0296d1eb40aee29ea45e36171759642ec70f5270fe2c759344526abd161b19
+Filename: glibc-x86_64/wildmidi_0.5.2-1_x86_64.tpkg
+
 Package: wine
 Version: 11.23-1
 Type: legacy
@@ -25077,6 +25541,21 @@ Installed-Size: 267
 Size: 97003
 SHA256: cb4c41d762cfbffd1f5c1af8be0ebb9685e4010f576d005fa9252294418ee67a
 Filename: glibc-x86_64/wireguard-tools_1.0.20260223-1_x86_64.tpkg
+
+Package: wireless-regdb
+Version: 2026.09.03-1
+Type: legacy
+Architecture: x86_64
+Section: universe/core
+Depends: bash, iw
+Description: Central Regulatory Domain Database
+Homepage: https://wireless.wiki.kernel.org/en/developers/regulatory/wireless-regdb
+License: LicenseRef-custom
+Origin: cachyos/core/wireless-regdb
+Installed-Size: 22
+Size: 10449
+SHA256: 86d5c4c0d0cd8ddd38bd321cf1da952ee7fb11949c821810ceafbddf587d3cf9
+Filename: glibc-x86_64/wireless-regdb_2026.09.03-1_x86_64.tpkg
 
 Package: wireplumber
 Version: 0.5.21-1
@@ -26377,6 +26856,21 @@ Installed-Size: 329
 Size: 41684
 SHA256: 3374d4b8434cf6eda4b0b12e749206808c901d6e035dc9b44b312ea8f46c04e7
 Filename: glibc-x86_64/yyjson-dev_0.13.0-1_x86_64.tpkg
+
+Package: zbar
+Version: 0.23.95-3
+Type: legacy
+Architecture: x86_64
+Section: universe/extra
+Depends: dbus, graphicsmagick, libxv, v4l-utils
+Description: Application and library for reading bar codes from various sources
+Homepage: https://github.com/mchehab/zbar
+License: LGPL-2.1-or-later
+Origin: cachyos/extra/zbar
+Installed-Size: 752
+Size: 288532
+SHA256: e227252b98342d4f43f55721de631d065101fee500d98f73c79996495e3131e6
+Filename: glibc-x86_64/zbar_0.23.95-3_x86_64.tpkg
 
 Package: zeromq
 Version: 4.3.5-3

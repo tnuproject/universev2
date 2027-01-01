@@ -409,3 +409,20 @@ openresolv
 system-config-printer
 tar
 xscreensaver
+# --- what astraOS's own base on FreeTNU has beside all that
+firefox-i18n-it
+firefox-i18n-es-es
+firefox-i18n-fr
+firefox-i18n-de
+firefox-i18n-pt-pt
+firefox-i18n-pt-br
+wireless-regdb
+bluez-utils
+gst-plugins-base
+gst-plugins-good
+gst-plugins-bad
+gst-plugins-ugly
+gst-libav
+rtkit
+libpinyin
+libchewing
